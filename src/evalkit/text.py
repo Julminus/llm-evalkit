@@ -58,7 +58,8 @@ _MAY_END_SENTENCE = frozenset({"etc", "dll", "dsb", "dst", "maks"})
 # Of those, the ones that abbreviate only before a number ("No. 27",
 # "Rp. 50.000"). Anywhere else "No." is the answer word and ends a sentence.
 _BEFORE_NUMBER_ONLY = frozenset({"no", "rp"})
-_RUPIAH_AMOUNT_RE = re.compile(r"rp\.?\s?\d", re.IGNORECASE)  # "Rp2.000", "RP. 2.000", not "RPP"
+# A rupiah amount: "Rp2.000", "RP. **2.000**", but not "RPP".
+_RUPIAH_AMOUNT_RE = re.compile(r"rp\.?\s*[*_]*\d", re.IGNORECASE)
 
 _OPENING_PUNCT = "(\"'“‘["
 
@@ -169,7 +170,8 @@ def sentences(text: str) -> list[str]:
     except after a known abbreviation or a name initial (see ``_is_initial``).
     "No." and "Rp." count as abbreviations only before a number; "etc.",
     "dll.", "maks." and the like end a sentence before a capital, but not
-    before "Rp". Segments without any letter or digit (e.g. ``---``) are dropped.
+    before a rupiah amount ("Rp 10.000"). Segments without any letter or digit
+    (e.g. ``---``) are dropped.
     """
     result: list[str] = []
     for raw_line in strip_code(text).splitlines():

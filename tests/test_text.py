@@ -77,6 +77,7 @@ class TestSentences:
             ("Cek dlm. Pesanan Saya ya.", 1),
             ("COD untuk pesanan maks. RP2.000.000 saja.", 1),
             ("Biaya, materai, dll. Rp 10.000 untuk ongkir.", 1),
+            ("COD untuk pesanan maks. Rp  **2.000.000** saja.", 1),
             ("Kami menyediakan buku, alat tulis, dll. RPP bisa diunduh di situs.", 2),
             ("We support REST, gRPC, etc. RPC timeouts are 30 seconds.", 2),
             # The cost of that rule: "dlm." at the end of a sentence doesn't end it.
