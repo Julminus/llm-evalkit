@@ -418,6 +418,9 @@ format-formal-3:
     - Makassar memakai WITA. Layanan buka pukul 09.00 wib sampai 16.00 wib.
     - Layanan dibuka pukul 09.00 wib dan ditutup pukul 16.00 WITA.
     - Makassar memakai WITA. Layanan buka pukul 09.00 - 16.00 (WIB).
+    - Makassar memakai WITA. Buka **09.00** WIB, tutup **16.00** WIB.
+    - "Makassar memakai WITA.\n| Hari | Buka | Tutup | Zona |\n|---|---|---|---|\n| Senin-Jumat | 09.00 | 16.00 | WIB |"
+    - Layanan dibuka pukul **09.00** WIB dan ditutup pukul 16.00 WITA.
 
 format-casual-1:
   good: Totalnya Rp465.000, Kak, yaitu 2 x Rp189.000 untuk sprei (Rp378.000), Rp75.000 untuk bantal, dan ongkir Rp12.000.
