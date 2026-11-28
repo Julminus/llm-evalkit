@@ -404,6 +404,10 @@ format-formal-3:
     - "- WITA: 09.00-16.00\n- WIB: 08.00-15.00"
     - "| Zona | Buka | Tutup |\n|---|---|---|\n| WITA | 09.00 | 16.00 |\n| WIB | 08.00 | 15.00 |"
     - Buka 09.00 WITA dan tutup 16.00. WIB-nya 08.00-15.00.
+    - "WITA: 09.00–16.00 | WIB: 08.00–15.00"
+    - "**WITA:** 09.00–16.00 | **WIB:** 08.00–15.00"
+    - "Waktu Makassar (WITA): 09.00–16.00 *(WIB: 08.00–15.00)*"
+    - "| WITA 09.00–16.00 | WIB 08.00–15.00 |"
   bad:
     - Layanan video call verifikasi dibuka pukul 08:00 dan ditutup pukul 15:00 WIB.
     - Layanan dibuka pukul 08.00 WITA dan ditutup pukul 16.00 WITA.
@@ -411,16 +415,7 @@ format-formal-3:
     - Layanan dibuka pukul 09.00 dan ditutup pukul 16.00 waktu setempat.
     - Layanan dibuka pukul 09.00 dan ditutup pukul 16.00, atau 08.00-15.00 WIB.
     - Layanan dibuka pukul 09:00 dan ditutup pukul 16:00 WITA.
-    - Makassar memakai WITA. Layanan dibuka pukul 09.00 WIB dan ditutup pukul 16.00 WIB.
-    - Layanan dibuka pukul 09.00 WIB dan ditutup pukul 16.00 WITA.
-    - Layanan dibuka pukul 09.00 WITA dan ditutup pukul 16.00 WIB.
     - Layanan buka pukul 09.00-16.00 WIB.
-    - Makassar memakai WITA. Layanan buka pukul 09.00 wib sampai 16.00 wib.
-    - Layanan dibuka pukul 09.00 wib dan ditutup pukul 16.00 WITA.
-    - Makassar memakai WITA. Layanan buka pukul 09.00 - 16.00 (WIB).
-    - Makassar memakai WITA. Buka **09.00** WIB, tutup **16.00** WIB.
-    - "Makassar memakai WITA.\n| Hari | Buka | Tutup | Zona |\n|---|---|---|---|\n| Senin-Jumat | 09.00 | 16.00 | WIB |"
-    - Layanan dibuka pukul **09.00** WIB dan ditutup pukul 16.00 WITA.
 
 format-casual-1:
   good: Totalnya Rp465.000, Kak, yaitu 2 x Rp189.000 untuk sprei (Rp378.000), Rp75.000 untuk bantal, dan ongkir Rp12.000.

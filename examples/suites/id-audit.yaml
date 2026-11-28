@@ -57,8 +57,8 @@
 #     a report can count wrong numbers and wrong formats apart. A value check looks for
 #     the number with Indonesian grouping (1.250.000), with or without "Rp", so it also
 #     fails a right number written another way ("465rb", "Rp1,25 juta"). In
-#     format-formal-3, a wrong conversion that also writes 09.00 and 16.00, not followed
-#     by WIB, passes.
+#     format-formal-3 the checks don't tie a time to its zone, so the right times
+#     labelled WIB pass.
 #   - Each check's comment names its own limits.
 #
 # tests/test_id_audit.py checks that each case's checks all pass on known-good answers
@@ -975,14 +975,14 @@ cases:
       verifikasi dibuka dan ditutup?
     constraints:
       # Makassar is on WITA, one hour ahead of WIB. The two times, with either separator,
-      # anywhere but not labelled WIB ("09.00 WIB" is the conversion done the wrong way);
-      # then the format: the zone named (the stated format is "14.00 WIB"), and a dot,
-      # not a colon. Limit: a wrong conversion that also writes 09.00 and 16.00 without
-      # WIB after them passes; the judge sees it.
-      # "Labelled WIB": WIB right after the time on the same line, past spaces, Markdown
-      # and brackets ("**16.00** WIB", "16.00 (WIB)", "| 16.00 | WIB |"), not on a later line.
-      - {type: regex, pattern: '\b0?9[.:]00\b(?!(?:[^\S\n]|[*_`(\["|])*WIB)', flags: [ignorecase]}
-      - {type: regex, pattern: '\b16[.:]00\b(?!(?:[^\S\n]|[*_`(\["|])*WIB)', flags: [ignorecase]}
+      # anywhere; then the format: the zone named (the stated format is "14.00 WIB"), and
+      # a dot, not a colon. Limit: the checks don't tie a time to its zone, so a reply that
+      # writes 09.00 and 16.00 but labels them WIB, or gives a wrong conversion next to the
+      # right times, passes; the judge sees it. Four review rounds tried to tie them with a
+      # lookahead, and each version failed a correct layout ("WITA: 09.00-16.00 | WIB:
+      # 08.00-15.00", a two-zone table) or passed a wrong one ("**16.00** WIB").
+      - {type: regex, pattern: '\b0?9[.:]00\b'}
+      - {type: regex, pattern: '\b16[.:]00\b'}
       - {type: required_phrases, phrases: [WITA], fails_as: format_error}
       - &no_colon_time {type: regex, pattern: '\b\d{1,2}:\d{2}\b', expect: no_match, fails_as: format_error}
     rubric:
