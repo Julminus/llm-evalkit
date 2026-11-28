@@ -76,6 +76,9 @@ class TestSentences:
             ("Dana kembali (s.d. Rp2.000.000) dlm. 1-3 hari kerja.", 1),
             ("Cek dlm. Pesanan Saya ya.", 1),
             ("COD untuk pesanan maks. RP2.000.000 saja.", 1),
+            ("Biaya, materai, dll. Rp 10.000 untuk ongkir.", 1),
+            ("Kami menyediakan buku, alat tulis, dll. RPP bisa diunduh di situs.", 2),
+            ("We support REST, gRPC, etc. RPC timeouts are 30 seconds.", 2),
             # The cost of that rule: "dlm." at the end of a sentence doesn't end it.
             ("Sudah termasuk di dlm. Harga di atas sudah final.", 1),
             ("Layanan Senin s.d. Jumat. Libur hari Sabtu.", 2),

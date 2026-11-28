@@ -58,6 +58,7 @@ _MAY_END_SENTENCE = frozenset({"etc", "dll", "dsb", "dst", "maks"})
 # Of those, the ones that abbreviate only before a number ("No. 27",
 # "Rp. 50.000"). Anywhere else "No." is the answer word and ends a sentence.
 _BEFORE_NUMBER_ONLY = frozenset({"no", "rp"})
+_RUPIAH_AMOUNT_RE = re.compile(r"rp\.?\s?\d", re.IGNORECASE)  # "Rp2.000", "RP. 2.000", not "RPP"
 
 _OPENING_PUNCT = "(\"'“‘["
 
@@ -155,7 +156,7 @@ def _is_abbreviation_stop(line: str, start: int, boundary: re.Match[str]) -> boo
     if token in _BEFORE_NUMBER_ONLY:
         return rest[:1].isdigit()
     if token in _MAY_END_SENTENCE:
-        return not rest[:1].isupper() or rest[:2].lower() == "rp"
+        return not rest[:1].isupper() or _RUPIAH_AMOUNT_RE.match(rest) is not None
     return True
 
 
