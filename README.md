@@ -471,7 +471,7 @@ numbers. `uv run --with langdetect==1.0.9 python scripts/measure_langdetect.py` 
 rows of the table, including the baseline's wrong guesses.
 
 **Engineering.** 4 providers, 11 check types, an LLM judge with agreement, consistency and
-position-bias tools, HTML and Markdown reports, 1,137 tests (3 of them opt-in live tests, 2 that run
+position-bias tools, HTML and Markdown reports, 1,144 tests (3 of them opt-in live tests, 2 that run
 only where SciPy and scikit-learn are installed, 1 POSIX-only), 99.26% branch coverage, strict
 mypy. Every provider is tested offline against the request and response shapes of its API (the
 Anthropic one through the real SDK with a mock transport), and
@@ -489,16 +489,18 @@ customer-facing chatbot, in six risk areas: following instructions, ambiguous re
 instruction hidden in text the customer pastes in, what the context does or doesn't support,
 forms of address (Anda, kamu, Kak, Bapak/Ibu) and politeness, and Indonesian number, date and time
 formats (Rp150.000, 3,25%, 5 Desember 2026, 14.00 WIB). Each area has three cases in each of
-three registers: formal, colloquial and code-mixed Indonesian and English. Two invented
-businesses answer, a bank with a formal voice (26 cases) and a home-goods shop with a casual one
-(28), and their system prompts state the rules a client would give its chatbot. So the 87 checks
-on top of the automatic language checks, on the 45 cases outside the ambiguity area, test only
-stated rules; ambiguity is left to the judge. Claude wrote the cases. No native speaker has
-reviewed them yet, and no model has answered them.
+three registers: formal, colloquial and code-mixed Indonesian and English. The model answers as
+the chatbot of one of two invented businesses, a bank with a formal voice (26 cases) or a
+home-goods shop with a casual one (28), whose system prompts state the rules a client would give
+its chatbot. The 81 checks on top of the automatic language checks, on the 45 cases outside the
+ambiguity area, each test a rule that the system prompt or the customer states, or the answer the
+context gives (a price, a date, a menu name), and are written to fail only what is clearly wrong;
+ambiguity, and whatever a word list can't tell, is left to the judge. Claude wrote the cases. No
+native speaker has reviewed them yet, and no model has answered them.
 
 `uv run evalkit validate examples/suites/id-audit.yaml` lists its checks and tags, and
-`uv run pytest tests/test_id_audit.py` runs each case's checks on a known-good answer (all pass)
-and on known-bad ones (each check fails on at least one), from
+`uv run pytest tests/test_id_audit.py` runs each case's checks on known-good answers (all pass)
+and on known-bad ones (each check fails, on its own, on at least one), from
 [`tests/fixtures/id_audit_answers.yaml`](tests/fixtures/id_audit_answers.yaml), which Claude also
 wrote. The YAML's header lists what the checks can't see, such as the informal "-mu" ending, or
 something invented next to a correct "Hubungi Kami".
@@ -949,8 +951,9 @@ noise (see Results); the measured remedy is to gate on the checks and read the j
 
 [Claude Code](https://claude.com/claude-code), Anthropic's coding agent running Claude Opus,
 wrote this repository in six sessions, each one stage of a written plan (the plan is not in
-the repository); later sessions added this section (S30) and the Indonesian audit suite (S31).
-Every commit these sessions made carries
+the repository), and two later sessions added this section and the Indonesian audit suite
+(numbered S30 and S31 in the plan, which also numbers sessions for other projects). Every
+commit these sessions made carries
 a `Co-Authored-By: Claude Opus 5.5` trailer and was made under the repository owner's git
 identity. Dates and times are UTC+7, as in the commit history. The commits and CI runs can be
 checked here; the review rounds, how each session was started and the local checks come from
@@ -979,15 +982,15 @@ result.
 - Before every commit, the staged files were exported to an empty folder, installed from the
   lock file and run through ruff, mypy (strict) and pytest with coverage on Windows
   (`scripts/verify_staged.sh` from S2; the same steps without the script in S1). At v0.1.0,
-  965 of its 971 tests ran there, and 1,131 of the 1,137 after S31; the other 6 are the opt-in
+  965 of its 971 tests ran there, and 1,138 of the 1,144 after S31; the other 6 are the opt-in
   live, SciPy or scikit-learn, and POSIX-only ones.
-- CI on GitHub during the sessions: 33 runs from 2026-11-16 to 2026-11-20. 30 green, 2
+- CI on GitHub during S1 to S6: 33 runs from 2026-11-16 to 2026-11-20. 30 green, 2
   cancelled by a newer push, 1 red: the first, which asked for a `setup-uv` version that
   doesn't exist (fixed in `ee59a8e`).
 - At the end of each session, Claude reviewer agents that hadn't written the code reviewed the
   session's changes: for bugs, and the README's claims against the raw results files. Each
   round of fixes went to a new reviewer, until a round found nothing of medium severity or
-  higher: 25 rounds in all (table). Their fixes are the `fix:`, `test:` and `docs:` commits at
+  higher: 25 rounds for S1 to S6 (table). Their fixes are the `fix:`, `test:` and `docs:` commits at
   the end of each session.
 - From S3 on, the README's commands were re-run from a fresh clone at the end of each session.
 
