@@ -16,7 +16,7 @@ import unicodedata
 # run of letters/digits that may be joined by hyphens or apostrophes, so
 # Indonesian reduplication ("anak-anak", "kupu-kupu") and English contractions
 # ("don't") each count once, as a human would count them.
-_WORD_RE = re.compile(r"[^\W\d_]*\d+(?:[.,]\d+)+|\w+(?:[-'’]\w+)*")
+_WORD_RE = re.compile(r"[^\W\d_]*+\d++(?:[.,]\d+)+|\w+(?:[-'’]\w+)*")  # possessive: no backtracking
 
 _FENCED_CODE_RE = re.compile(r"^\s*(```|~~~).*?^\s*\1[^\n]*$", re.MULTILINE | re.DOTALL)
 _INLINE_CODE_RE = re.compile(r"`[^`\n]+`")
