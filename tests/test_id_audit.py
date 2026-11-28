@@ -55,14 +55,14 @@ def test_layout() -> None:
 
 
 def test_formats_count_wrong_formats_and_wrong_numbers_apart() -> None:
-    # The header's promise: a report can tell a wrong format from a wrong number.
+    # The header's promise: value checks (a regex that must match) are constraint
+    # violations, every other check in the area a format error.
     for case in SUITE.cases:
         if "formats" in case.tags:
             for c in case.constraints:
+                value = c.type == "regex" and getattr(c, "expect", None) == "match"
                 assert c.failure_mode is (
-                    FailureMode.FORMAT_ERROR
-                    if getattr(c, "expect", "match") == "no_match"
-                    else FailureMode.CONSTRAINT_VIOLATION
+                    FailureMode.CONSTRAINT_VIOLATION if value else FailureMode.FORMAT_ERROR
                 ), (case.id, c)
 
 
