@@ -926,8 +926,8 @@ noise (see Results); the measured remedy is to gate on the checks and read the j
 
 [Claude Code](https://claude.com/claude-code), Anthropic's coding agent running Claude Opus,
 wrote this repository in six sessions, each one stage of a written plan (the plan is not in
-the repository). All 138 commits carry a `Co-Authored-By: Claude Opus 5.5` trailer and were
-made under the repository owner's git identity. Dates and times are UTC+7, as in the commit
+the repository). Every commit these sessions made carries a `Co-Authored-By: Claude Opus 5.5`
+trailer and was made under the repository owner's git identity. Dates and times are UTC+7, as in the commit
 history.
 
 | Session | Stage | Commits | Started | Review rounds |
