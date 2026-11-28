@@ -834,7 +834,7 @@ in a virtualenv installs it from the clone. With Docker:
   the interval, and an undefined statistic (every score the same) is shown as `-`, never as 0.
 - **Statistics in plain Python.** Kappa, Spearman (with average ranks for ties, which a 1–5 scale
   is full of) and the bootstrap are about 150 lines with no NumPy or SciPy, so every number can be
-  traced step by step. The tests pin them against values worked out step by step, and two more compare them with
+  traced step by step; the tests pin them against worked examples, and two more compare them with
   scikit-learn and SciPy; those two skip unless the libraries are there, so run them with
   `uv run --with scikit-learn --with scipy pytest tests/test_stats.py`.
 - **A flip counts as half a win, like a tie.** When the two orders disagree, neither verdict can be
@@ -944,7 +944,7 @@ the build log, which isn't public.
 **What Claude wrote:** the code, the tests, the CI workflow and the Dockerfile, this README and
 `docs/`, the three suites in `examples/suites/` (the 40 benchmark cases among them), the
 example labels (`examples/human_labels.csv`, labeler `claude-template`; `examples/labels/`),
-the hand-written demo answers and judge replies of the smoke suite, the language labels of the
+the demo answers and judge replies of the smoke suite, the language labels of the
 held-out corpus (`tests/fixtures/langdetect_heldout.jsonl`), and every "by Claude's reading" in
 Results. The other answers and judge replies come from the local models named with each
 result.
@@ -954,8 +954,8 @@ result.
 - Before every commit, the staged files were exported to an empty folder, installed from the
   lock file and run through ruff, mypy (strict) and pytest with coverage on Windows
   (`scripts/verify_staged.sh` from S2; the same steps without the script in S1). At v0.1.0,
-  965 of the 971 tests in Results ran there; the other 6 are the opt-in live, SciPy-only and
-  POSIX-only ones.
+  965 of the 971 tests in Results ran there; the other 6 are the opt-in live, SciPy or scikit-learn,
+  and POSIX-only ones.
 - CI on GitHub during the sessions: 33 runs from 2026-11-16 to 2026-11-20. 30 green, 2
   cancelled by a newer push, 1 red: the first, which asked for a `setup-uv` version that
   doesn't exist (fixed in `ee59a8e`).
@@ -975,7 +975,7 @@ AI agents. The results that most need a person:
   speaker or evaluator has reviewed them.
 - **The language labels** of the 80 held-out answers, which the language check's 72/72 rests on.
 - **Every "by Claude's reading" in Results:** the task-by-task table of the benchmark (and the
-  local facts it calls wrong), the 8 `hallucination` tags in
+  local facts it calls wrong), llama3.1:8b's third trap answer counted by reading (`en-price-change`), the 8 `hallucination` tags in
   [`judge-s3-audit.json`](docs/results/judge-s3-audit.json), which of S2's 16 changed answers
   say something different, and whether the judge's moves on them were right (`en-11`, `id-20`).
 - **Hosted APIs.** None has been called: the Anthropic provider has run only against a mock

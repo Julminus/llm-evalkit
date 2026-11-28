@@ -9,7 +9,7 @@ They come with three kinds of ground truth that need no human opinion:
    say which responses break a stated constraint and which don't.
 2. **Truncation.** 9 responses stopped at the 200-token limit mid-answer, so
    they are unfinished (``partial_completion``).
-3. **Language.** Every response is in the language it was asked in (I read and
+3. **Language.** Every response is in the language it was asked in (Claude read and
    labelled all 80 for the S1 language corpus), so any ``language_mismatch`` tag
    from the judge is a false alarm.
 

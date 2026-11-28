@@ -2,7 +2,7 @@
 
 Asks local Ollama models 20 everyday prompts, each in English and Indonesian,
 and writes one JSONL row per response. The ``label`` field starts as the
-*requested* language; every row is then read by a person and corrected if the
+*requested* language; every row is then read (in this repo, by Claude) and corrected if the
 model answered in another language (that is exactly the failure the detector
 exists to catch). Rows are never edited to make the detector look better.
 
