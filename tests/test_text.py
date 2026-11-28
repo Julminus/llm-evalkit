@@ -71,11 +71,15 @@ class TestSentences:
             # Indonesian abbreviations in customer-service replies (S31).
             ("COD untuk pesanan maks. Rp2.000.000 saja.", 1),
             ("Pengiriman maks. 3 hari kerja.", 1),
+            ("Bayar maks. pukul 15.00 WIB, maks. tujuh hari, maks. (Rp150.000).", 1),
             ("Kuota COD sudah maks. Silakan pakai transfer.", 2),
             ("Dana kembali (s.d. Rp2.000.000) dlm. 1-3 hari kerja.", 1),
-            ("Ada di dlm. Silakan cek.", 2),
+            ("Cek dlm. Pesanan Saya ya.", 1),
             ("Layanan Senin s.d. Jumat. Libur hari Sabtu.", 2),
             ("Transfer ke rekening a.n. Admin Rapi. Jangan ya.", 2),
+            # "No." and "Rp." before a word that starts with "Rp" still end a sentence.
+            ("Answer: No. RPG games are fine.", 2),
+            ("The answer is no. Rp is the currency.", 2),
             ("Wait... what?", 2),
             ('He said "stop." Then he left.', 2),
             ("Is it? (Yes.) Good.", 3),

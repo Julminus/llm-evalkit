@@ -51,13 +51,13 @@ _ABBREVIATIONS = frozenset({
     "maks", "s.d", "a.n", "dlm",
 })
 # fmt: on
-# Of those, the ones that often close a sentence ("..., apples, etc. Then we").
-# They end a sentence only when the next word starts with a capital letter.
-_MAY_END_SENTENCE = frozenset({"etc", "dll", "dsb", "dst", "dlm"})
-# Of those, the ones that abbreviate only before an amount ("No. 27", "Rp. 50.000",
-# "maks. Rp2.000.000"). Anywhere else "No." is the answer word and ends a sentence,
-# and so does "maks." in "Kuotanya sudah maks. Silakan ...".
-_BEFORE_NUMBER_ONLY = frozenset({"no", "rp", "maks"})
+# Of those, the ones that often close a sentence ("..., apples, etc. Then we",
+# "Kuotanya sudah maks. Silakan"). They end a sentence only when the next word
+# starts with a capital letter other than an amount in rupiah ("maks. Rp2.000.000").
+_MAY_END_SENTENCE = frozenset({"etc", "dll", "dsb", "dst", "maks"})
+# Of those, the ones that abbreviate only before a number ("No. 27",
+# "Rp. 50.000"). Anywhere else "No." is the answer word and ends a sentence.
+_BEFORE_NUMBER_ONLY = frozenset({"no", "rp"})
 
 _OPENING_PUNCT = "(\"'“‘["
 
@@ -153,9 +153,9 @@ def _is_abbreviation_stop(line: str, start: int, boundary: re.Match[str]) -> boo
     if token not in _ABBREVIATIONS:
         return False
     if token in _BEFORE_NUMBER_ONLY:
-        return rest[:1].isdigit() or rest[:2].lower() == "rp"
+        return rest[:1].isdigit()
     if token in _MAY_END_SENTENCE:
-        return not (rest[:1].isupper())
+        return not rest[:1].isupper() or rest.startswith("Rp")
     return True
 
 
@@ -166,8 +166,9 @@ def sentences(text: str) -> list[str]:
     (so each list item or heading is its own sentence); within a line a
     sentence ends at ``.``, ``!``, ``?`` or ``…`` followed by whitespace,
     except after a known abbreviation or a name initial (see ``_is_initial``).
-    "No." and "Rp." count as abbreviations only before a number. Segments
-    without any letter or digit (e.g. ``---``) are dropped.
+    "No." and "Rp." count as abbreviations only before a number; "etc.",
+    "dll.", "maks." and the like end a sentence before a capital, but not
+    before "Rp". Segments without any letter or digit (e.g. ``---``) are dropped.
     """
     result: list[str] = []
     for raw_line in strip_code(text).splitlines():
