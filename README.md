@@ -280,8 +280,8 @@ What this shows:
   `instruction_following` score 36 times and within one point 69 times (`helpfulness`: 37 and
   70). llama3.1:8b scores lower on every dimension (for example `helpfulness` 3.66 vs 4.17).
 
-The two prompt changes tried, both measured on the same 80 responses and both reverted. Their
-exact wording is in [`docs/results/README.md`](docs/results/README.md).
+Two prompt changes were tried, both measured on the same 80 responses, and both were reverted.
+Their exact wording is in [`docs/results/README.md`](docs/results/README.md).
 
 | Judge prompt | qwen2.5:14b: `constraint_violation` named, all checks passed | qwen2.5:14b: `partial_completion` on truncated / not cut off | llama3.1:8b, same two rows |
 |---|---|---|---|
@@ -296,8 +296,8 @@ the complaints moved to `partial_completion`, where no check can overrule them (
 `constraint_violation`, where an exact check does. Raw data:
 [`judge-s3-prompt-v2.json`](docs/results/judge-s3-prompt-v2.json),
 [`judge-s3-prompt-v3.json`](docs/results/judge-s3-prompt-v3.json). Read all of this with its
-limits in mind: 80 responses to 20 prompts written for this project, one judge prompt designed
-and then tested against the same data, no human labels yet, a qwen judge grading among others a smaller qwen
+limits in mind: 80 responses to 20 prompts Claude wrote, one judge prompt Claude designed and
+then tested against the same data, no human labels yet, a qwen judge grading among others a smaller qwen
 model, and the llama3.1:8b judge grading its own 40 responses. The benchmark section above
 compares the judge with labels, an AI assistant's for now.
 
@@ -378,7 +378,7 @@ What this shows:
   `reasoning_quality` and `faithfulness`, whose intervals include 0. Spearman's rho is 0.13 to
   0.38. Two fresh loads of qwen2.5:14b agree perfectly (kappa 1.0 everywhere).
 
-Limits: 40 pairs and 80 answers to 20 prompts written for this project, two small local judges, one pairwise prompt,
+Limits: 40 pairs and 80 answers to 20 prompts Claude wrote, two small local judges, one pairwise prompt,
 "close" measured only by what the checks can see, and still no human labels. The 80 answers are in
 `examples/responses/everyday-s2-*.jsonl`, so `evalkit labels` makes their label sheets; comparing
 a person's labels with a judge then takes an `evalkit judge` run on them (Ollama) and
@@ -461,7 +461,7 @@ any tuning.
 By length, the detector made a call on 3/9 responses under 10 words, 30/30 at 10–39 words and 39/39
 at 40+ words. Read these numbers with their limits in mind. 72 out of 72 correct puts the error rate
 below about 4% at 95% confidence (rule of three: 3 / 72), not at zero. All 80 responses came from
-prompts written for this project. And none of them was actually in the wrong language, so the corpus tests how
+prompts Claude wrote. And none of them was actually in the wrong language, so the corpus tests how
 well the detector tells EN from ID in both directions, not how it handles half-translated answers.
 The corpus, the generation script and the scoring script are in the repo
 (`tests/fixtures/langdetect_heldout.jsonl`, `scripts/`), and a regression test pins the exact
@@ -476,8 +476,8 @@ Anthropic one through the real SDK with a mock transport), and
 `EVALKIT_LIVE_OLLAMA=1 uv run pytest -m live` runs the Ollama paths for real. CI runs the tests on
 Python 3.11, 3.12 and 3.13 (Linux) plus the whole pipeline with the mock provider and the mock
 judge, natively (report and compare included) and in the Docker image (report included), and
-checks that a plain `pip install -e .` works; they also run on Windows before each commit, where
-file locking and console encodings differ. `evalkit --help` starts in about 0.29 s (median of 15 runs on this PC; the same before and
+checks that a plain `pip install -e .` works; the tests also run on Windows before each commit
+(`scripts/verify_staged.sh`), where file locking and console encodings differ. `evalkit --help` starts in about 0.29 s (median of 15 runs on this PC; the same before and
 after the report commands, since Jinja2 loads only when a report is written).
 
 ## How it works
@@ -834,7 +834,7 @@ in a virtualenv installs it from the clone. With Docker:
   the interval, and an undefined statistic (every score the same) is shown as `-`, never as 0.
 - **Statistics in plain Python.** Kappa, Spearman (with average ranks for ties, which a 1–5 scale
   is full of) and the bootstrap are about 150 lines with no NumPy or SciPy, so every number can be
-  traced by hand. The tests pin them against hand-worked values, and two more compare them with
+  traced step by step. The tests pin them against values worked out step by step, and two more compare them with
   scikit-learn and SciPy; those two skip unless the libraries are there, so run them with
   `uv run --with scikit-learn --with scipy pytest tests/test_stats.py`.
 - **A flip counts as half a win, like a tie.** When the two orders disagree, neither verdict can be
@@ -926,18 +926,20 @@ noise (see Results); the measured remedy is to gate on the checks and read the j
 
 [Claude Code](https://claude.com/claude-code), Anthropic's coding agent running Claude Opus,
 wrote this repository in six sessions, each one stage of a written plan (the plan is not in
-the repository). Every commit these sessions made carries a `Co-Authored-By: Claude Opus 5.5`
-trailer and was made under the repository owner's git identity. Dates and times are UTC+7, as in the commit
-history.
+the repository); a later session added this section. Every commit these sessions made carries
+a `Co-Authored-By: Claude Opus 5.5` trailer and was made under the repository owner's git
+identity. Dates and times are UTC+7, as in the commit history. The commits and CI runs can be
+checked here; the review rounds, how each session was started and the local checks come from
+the build log, which isn't public.
 
-| Session | Stage | Commits | Started | Review rounds |
+| Session | Stage | Commits | Run as | Review rounds |
 |---|---|---|---|---|
-| S1 | Suite schema, deterministic checks, CLI | 2026-11-16, 16:16 to 23:13: 36 for S1, S2 and their review | by hand | 4, for S1 and S2 together |
-| S2 | Providers, runner, cache, run logs | (with S1) | by hand | (with S1) |
-| S3 | LLM judge, failure taxonomy | 2026-11-17: 36 | by a scheduled task at 01:00 | 6 |
-| S4 | Judge reliability | 2026-11-18: 20 | at 01:00; that run was stopped after about 14 minutes with its code uncommitted, and a session started by hand at 02:43 finished it | 5 |
-| S5 | Reports, `compare`, CI | 2026-11-19: 25 | at 01:00 | 4 |
-| S6 | Benchmark, these results, v0.1.0 | 2026-11-20: 21 | at 01:00 | 7 |
+| S1 | Suite schema, deterministic checks, CLI | 2026-11-16, 16:16 to 23:13: 36 for S1, S2, their review and the first push's CI fix | interactive session | 4, for S1 and S2 together |
+| S2 | Providers, runner, cache, run logs | (with S1) | interactive session | (with S1) |
+| S3 | LLM judge, failure taxonomy | 2026-11-17: 36 | scheduled run, 01:00 | 6 |
+| S4 | Judge reliability | 2026-11-18: 20 | scheduled run, 01:00, stopped after about a quarter of an hour with its code uncommitted; an interactive session from 02:43 finished it | 5 |
+| S5 | Reports, `compare`, CI | 2026-11-19: 25 | scheduled run, 01:00 | 3 |
+| S6 | Benchmark, these results, v0.1.0 | 2026-11-20: 21 | scheduled run, 01:00 | 7 |
 
 **What Claude wrote:** the code, the tests, the CI workflow and the Dockerfile, this README and
 `docs/`, the three suites in `examples/suites/` (the 40 benchmark cases among them), the
@@ -950,30 +952,34 @@ result.
 **What checked it:**
 
 - Before every commit, the staged files were exported to an empty folder, installed from the
-  lock file and run through ruff, mypy (strict) and pytest with coverage
-  (`scripts/verify_staged.sh`, from S2; by hand in S1). At v0.1.0 that is the 971 tests and
-  99.26% branch coverage in Results.
-- CI on GitHub: 33 runs from 2026-11-16 to 2026-11-20. 30 green, 2 cancelled by a newer push, 1
-  red: the first, which asked for a `setup-uv` version that doesn't exist (fixed in `ee59a8e`).
+  lock file and run through ruff, mypy (strict) and pytest with coverage on Windows
+  (`scripts/verify_staged.sh` from S2; the same steps without the script in S1). At v0.1.0,
+  965 of the 971 tests in Results ran there; the other 6 are the opt-in live, SciPy-only and
+  POSIX-only ones.
+- CI on GitHub during the sessions: 33 runs from 2026-11-16 to 2026-11-20. 30 green, 2
+  cancelled by a newer push, 1 red: the first, which asked for a `setup-uv` version that
+  doesn't exist (fixed in `ee59a8e`).
 - At the end of each session, Claude reviewer agents that hadn't written the code reviewed the
-  session's changes: for bugs, and the README's claims against the raw results files. Each round of fixes went to a new reviewer, until a round found nothing of medium
-  severity or higher: 26 rounds in all (table). Their fixes are the `fix:`, `test:` and
-  `docs:` commits at the end of each session. These were AI reviews.
+  session's changes: for bugs, and the README's claims against the raw results files. Each
+  round of fixes went to a new reviewer, until a round found nothing of medium severity or
+  higher: 25 rounds in all (table). Their fixes are the `fix:`, `test:` and `docs:` commits at
+  the end of each session.
 - From S3 on, the README's commands were re-run from a fresh clone at the end of each session.
 
-**What no person has checked yet** (as of 2026-11-28):
+**What still needs a person** (as of 2026-11-28). Every check above was automated or done by
+AI agents. The results that most need a person:
 
 - **Labels.** No answer has been labelled by a person; the judge-vs-labels table in Results
   compares the judge with Claude's labels ([What's next](#whats-next), item 1).
 - **The benchmark tasks** in [`benchmark.yaml`](examples/suites/benchmark.yaml): no native
-  speaker or evaluator has reviewed them, or the local facts Claude called wrong in the
-  task-by-task table.
+  speaker or evaluator has reviewed them.
 - **The language labels** of the 80 held-out answers, which the language check's 72/72 rests on.
-- **Claude's other readings:** the 8 `hallucination` tags in
-  [`judge-s3-audit.json`](docs/results/judge-s3-audit.json), and which of S2's 16 changed
-  answers say something different (Results, regression diffs).
-- **Hosted models.** The Anthropic provider has run only against a mock transport, and no
-  hosted model has judged.
+- **Every "by Claude's reading" in Results:** the task-by-task table of the benchmark (and the
+  local facts it calls wrong), the 8 `hallucination` tags in
+  [`judge-s3-audit.json`](docs/results/judge-s3-audit.json), which of S2's 16 changed answers
+  say something different, and whether the judge's moves on them were right (`en-11`, `id-20`).
+- **Hosted APIs.** None has been called: the Anthropic provider has run only against a mock
+  transport, the OpenAI-compatible one only against Ollama, and no hosted model has judged.
 
 ## What's next
 
