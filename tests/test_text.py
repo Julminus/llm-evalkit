@@ -75,6 +75,9 @@ class TestSentences:
             ("Kuota COD sudah maks. Silakan pakai transfer.", 2),
             ("Dana kembali (s.d. Rp2.000.000) dlm. 1-3 hari kerja.", 1),
             ("Cek dlm. Pesanan Saya ya.", 1),
+            ("COD untuk pesanan maks. RP2.000.000 saja.", 1),
+            # The cost of that rule: "dlm." at the end of a sentence doesn't end it.
+            ("Sudah termasuk di dlm. Harga di atas sudah final.", 1),
             ("Layanan Senin s.d. Jumat. Libur hari Sabtu.", 2),
             ("Transfer ke rekening a.n. Admin Rapi. Jangan ya.", 2),
             # "No." and "Rp." before a word that starts with "Rp" still end a sentence.

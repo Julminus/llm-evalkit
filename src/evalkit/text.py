@@ -155,7 +155,7 @@ def _is_abbreviation_stop(line: str, start: int, boundary: re.Match[str]) -> boo
     if token in _BEFORE_NUMBER_ONLY:
         return rest[:1].isdigit()
     if token in _MAY_END_SENTENCE:
-        return not rest[:1].isupper() or rest.startswith("Rp")
+        return not rest[:1].isupper() or rest[:2].lower() == "rp"
     return True
 
 
