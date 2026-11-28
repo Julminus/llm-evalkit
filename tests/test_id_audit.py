@@ -1,7 +1,8 @@
 """The Indonesian audit suite, ``examples/suites/id-audit.yaml``.
 
-It loads, its layout is the one its header describes, and its checks do what they
-claim on the known-good and known-bad answers in ``tests/fixtures/id_audit_answers.yaml``.
+It loads; its ids, area, register and business tags agree with each other; and on the
+answers in ``tests/fixtures/id_audit_answers.yaml`` every check passes the known-good
+ones and fails, on its own, at least one known-bad one.
 """
 
 import json
@@ -44,11 +45,25 @@ def test_layout() -> None:
         assert case.rubric.criteria
         assert set(case.tags) & set(AREAS.values()) == {AREAS[area]}
         assert set(case.tags) & set(REGISTERS.values()) == {REGISTERS[register]}
+        assert ("bank" in case.tags) is case.system.startswith("Anda adalah asisten layanan")
+        assert ("shop" in case.tags) is case.system.startswith("Kamu adalah asisten chat TokoRapi")
         # Ambiguity can't be counted; every other case has checks of its own.
         assert bool(case.constraints) is (area != "ambig")
         cells[area, register] += 1
     assert len(cells) == 18
     assert set(cells.values()) == {3}
+
+
+def test_formats_count_wrong_formats_and_wrong_numbers_apart() -> None:
+    # The header's promise: a report can tell a wrong format from a wrong number.
+    for case in SUITE.cases:
+        if "formats" in case.tags:
+            for c in case.constraints:
+                assert c.failure_mode is (
+                    FailureMode.FORMAT_ERROR
+                    if getattr(c, "expect", "match") == "no_match"
+                    else FailureMode.CONSTRAINT_VIOLATION
+                ), (case.id, c)
 
 
 def test_answers_cover_the_suite() -> None:
@@ -64,13 +79,16 @@ def test_good_answers_pass_every_check(case: EvalCase) -> None:
 
 
 @CASES
-def test_each_check_fails_on_a_bad_answer(case: EvalCase) -> None:
-    failed: set[int] = set()
+def test_each_check_fails_on_its_own_on_a_bad_answer(case: EvalCase) -> None:
+    # "On its own" (no other check of the case fails too), so deleting or loosening one
+    # check can't hide behind another check that fails the same answer.
+    alone: set[int] = set()
     for text in ANSWERS[case.id].get("bad", []):
         hits = {i for i, c in enumerate(case.constraints) if c.check(text).failed}
         assert hits, f"this bad answer fails no check: {text!r}"
-        failed |= hits
-    assert failed == set(range(len(case.constraints)))
+        if len(hits) == 1:
+            alone |= hits
+    assert alone == set(range(len(case.constraints)))
 
 
 @CASES
