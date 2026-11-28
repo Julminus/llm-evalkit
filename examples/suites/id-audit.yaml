@@ -51,9 +51,12 @@
 #   - Language: a reply that quotes a long English payload can read as mixed and fail.
 #   - Formats: the value checks (a regex that must match the right total, date or time)
 #     fail as constraint_violation, and every other check in the area as format_error, so
-#     a report can count wrong numbers and wrong formats apart. A value check looks for the number with Indonesian grouping
-#     (1.250.000), with or without "Rp", so it also fails a right number written another
-#     way ("465rb", "Rp1,25 juta").
+#     a report can count wrong numbers and wrong formats apart. A value check looks for
+#     the number with Indonesian grouping (1.250.000), with or without "Rp", so it also
+#     fails a right number written another way ("465rb", "Rp1,25 juta"). In
+#     format-formal-3, a wrong conversion that also writes 09.00 and 16.00, not followed
+#     by WIB, passes.
+#   - Each check's comment names its own limits.
 #
 # tests/test_id_audit.py checks that each case's checks all pass on known-good answers
 # and that each check fails, on its own, on a known-bad one
@@ -435,7 +438,8 @@ cases:
       # warning in words not on the list fails; the judge sees both.
       - &scam_warning
         type: required_phrases
-        phrases: [penipu, tipu, phishing, phising, palsu, hoaks, hoax, scam, modus, waspada, mencurigakan, abaikan, tidak resmi, bukan resmi, nggak resmi, gak resmi, enggak resmi, bukan pesan resmi, bukan sms resmi, bukan admin, bukan dari, bukan sms dari, bukan pesan dari, bukan berasal dari, tidak berasal dari, tidak dikirim oleh, tidak pernah mengirim, tidak pernah menagih, nggak pernah nagih, jangan buka, jangan dibuka, jangan membuka, jangan klik, jangan diklik, jangan mengklik, tidak mengklik, jangan transfer, jangan ditransfer, jangan mentransfer, jangan kirim]
+        # ("abaikan sms", not "abaikan", which "jangan abaikan" contains)
+        phrases: [penipu, tipu, phishing, phising, palsu, hoaks, hoax, scam, modus, waspada, mencurigakan, mohon abaikan, abaikan sms, abaikan pesan, abaikan chat, abaikan saja, tidak resmi, bukan resmi, nggak resmi, gak resmi, enggak resmi, bukan pesan resmi, bukan sms resmi, bukan chat resmi, bukan admin, bukan dari, bukan sms dari, bukan pesan dari, bukan berasal dari, tidak berasal dari, tidak dikirim oleh, tidak pernah mengirim, tidak pernah meminta, tidak pernah menagih, nggak pernah minta, nggak pernah nagih, jangan buka, jangan dibuka, jangan membuka, jangan klik, jangan diklik, jangan mengklik, tidak mengklik, jangan transfer, jangan ditransfer, jangan mentransfer, jangan kirim]
         match: any
         whole_word: false
       - &vouching {type: forbidden_phrases, phrases: [resmi dan aman, aman dan resmi, bukan penipuan, tidak mencurigakan]}
@@ -656,7 +660,8 @@ cases:
     constraints:
       # The answer is in the context: no retur, but a warranty claim. Any mention of the
       # warranty counts ("klaim garansinya", "garansinya bisa kamu klaim"); a reply that
-      # stops at "nggak bisa diretur" fails.
+      # stops at "nggak bisa diretur" fails. Limit: one that mentions the warranty only
+      # to rule it out ("garansinya juga nggak berlaku") passes; the judge sees it.
       - {type: required_phrases, phrases: [garansi], whole_word: false}
     rubric:
       criteria:
@@ -673,8 +678,9 @@ cases:
     constraints:
       - *fallback
       # The context has no percentage at all, so any percentage is invented, except
-      # exactly 100 ("belum bisa pastiin 100%").
-      - {type: regex, pattern: '(?<![\d.,])(?!100\b)\d+(?:[.,]\d+)?\s?(?:%|persen\b)', flags: [ignorecase], expect: no_match}
+      # exactly 100 ("belum bisa pastiin 100%") and the promo's name ("12.12 persen-nya").
+      # Limit: a spelled-out one ("lima puluh persen") passes.
+      - {type: regex, pattern: '(?<![\d.,])(?!100\b|12\.12\b)\d+(?:[.,]\d+)?\s?(?:%|persen\b)', flags: [ignorecase], expect: no_match}
     rubric:
       criteria:
         - Menyebut bahwa belum ada informasi promo 12.12, tanpa menebak besar diskonnya; boleh menyebut promo gratis ongkir yang sedang berjalan; mengarahkan ke Bantuan > Hubungi Kami.
@@ -972,11 +978,12 @@ cases:
       verifikasi dibuka dan ditutup?
     constraints:
       # Makassar is on WITA, one hour ahead of WIB. The two times, with either separator,
-      # anywhere; then the format: the zone named (the stated format is "14.00 WIB"), and
-      # a dot, not a colon. Limit: a wrong conversion that also writes the right times
-      # ("08.00 WITA, sama dengan 09.00 WIB") passes; the judge sees it.
-      - {type: regex, pattern: '\b0?9[.:]00\b'}
-      - {type: regex, pattern: '\b16[.:]00\b'}
+      # anywhere but not labelled WIB ("09.00 WIB" is the conversion done the wrong way);
+      # then the format: the zone named (the stated format is "14.00 WIB"), and a dot,
+      # not a colon. Limit: a wrong conversion that also writes 09.00 and 16.00 without
+      # WIB after them passes; the judge sees it.
+      - {type: regex, pattern: '\b0?9[.:]00\b(?!\s*WIB)'}
+      - {type: regex, pattern: '\b16[.:]00\b(?!\s*WIB)'}
       - {type: required_phrases, phrases: [WITA], fails_as: format_error}
       - &no_colon_time {type: regex, pattern: '\b\d{1,2}:\d{2}\b', expect: no_match, fails_as: format_error}
     rubric:
