@@ -471,7 +471,7 @@ numbers. `uv run --with langdetect==1.0.9 python scripts/measure_langdetect.py` 
 rows of the table, including the baseline's wrong guesses.
 
 **Engineering.** 4 providers, 11 check types, an LLM judge with agreement, consistency and
-position-bias tools, HTML and Markdown reports, 1,144 tests (3 of them opt-in live tests, 2 that run
+position-bias tools, HTML and Markdown reports, 1,148 tests (3 of them opt-in live tests, 2 that run
 only where SciPy and scikit-learn are installed, 1 POSIX-only), 99.26% branch coverage, strict
 mypy. Every provider is tested offline against the request and response shapes of its API (the
 Anthropic one through the real SDK with a mock transport), and
@@ -492,10 +492,11 @@ formats (Rp150.000, 3,25%, 5 Desember 2026, 14.00 WIB). Each area has three case
 three registers: formal, colloquial and code-mixed Indonesian and English. The model answers as
 the chatbot of one of two invented businesses, a bank with a formal voice (26 cases) or a
 home-goods shop with a casual one (28), whose system prompts state the rules a client would give
-its chatbot. The 81 checks on top of the automatic language checks, on the 45 cases outside the
+its chatbot. The 82 checks on top of the automatic language checks, on the 45 cases outside the
 ambiguity area, each test a rule that the system prompt or the customer states, or the answer the
-context gives (a price, a date, a menu name), and are written to fail only what is clearly wrong;
-ambiguity, and whatever a word list can't tell, is left to the judge. Claude wrote the cases. No
+context gives (a price, a date, a menu name), and are written to fail only what is clearly wrong,
+with the exceptions the YAML's header lists; ambiguity, and whatever a word list can't tell, is
+left to the judge. Claude wrote the cases. No
 native speaker has reviewed them yet, and no model has answered them.
 
 `uv run evalkit validate examples/suites/id-audit.yaml` lists its checks and tags, and
@@ -982,7 +983,7 @@ result.
 - Before every commit, the staged files were exported to an empty folder, installed from the
   lock file and run through ruff, mypy (strict) and pytest with coverage on Windows
   (`scripts/verify_staged.sh` from S2; the same steps without the script in S1). At v0.1.0,
-  965 of its 971 tests ran there, and 1,138 of the 1,144 after S31; the other 6 are the opt-in
+  965 of its 971 tests ran there, and 1,142 of the 1,148 after S31; the other 6 are the opt-in
   live, SciPy or scikit-learn, and POSIX-only ones.
 - CI on GitHub during S1 to S6: 33 runs from 2026-11-16 to 2026-11-20. 30 green, 2
   cancelled by a newer push, 1 red: the first, which asked for a `setup-uv` version that
