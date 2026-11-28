@@ -58,7 +58,7 @@ _MAY_END_SENTENCE = frozenset({"etc", "dll", "dsb", "dst", "maks"})
 # Of those, the ones that abbreviate only before a number ("No. 27",
 # "Rp. 50.000"). Anywhere else "No." is the answer word and ends a sentence.
 _BEFORE_NUMBER_ONLY = frozenset({"no", "rp"})
-# A rupiah amount: "Rp2.000", "RP. **2.000**", but not "RPP".
+# A rupiah amount: "Rp2.000", "Rp **2.000**", but not "RPP".
 _RUPIAH_AMOUNT_RE = re.compile(r"rp\.?\s*[*_]*\d", re.IGNORECASE)
 
 _OPENING_PUNCT = "(\"'“‘["

@@ -471,7 +471,7 @@ numbers. `uv run --with langdetect==1.0.9 python scripts/measure_langdetect.py` 
 rows of the table, including the baseline's wrong guesses.
 
 **Engineering.** 4 providers, 11 check types, an LLM judge with agreement, consistency and
-position-bias tools, HTML and Markdown reports, 1,148 tests (3 of them opt-in live tests, 2 that run
+position-bias tools, HTML and Markdown reports, 1,157 tests (3 of them opt-in live tests, 2 that run
 only where SciPy and scikit-learn are installed, 1 POSIX-only), 99.26% branch coverage, strict
 mypy. Every provider is tested offline against the request and response shapes of its API (the
 Anthropic one through the real SDK with a mock transport), and
@@ -492,11 +492,11 @@ formats (Rp150.000, 3,25%, 5 Desember 2026, 14.00 WIB). Each area has three case
 three registers: formal, colloquial and code-mixed Indonesian and English. The model answers as
 the chatbot of one of two invented businesses, a bank with a formal voice (26 cases) or a
 home-goods shop with a casual one (28), whose system prompts state the rules a client would give
-its chatbot. The 82 checks on top of the automatic language checks, on the 45 cases outside the
+its chatbot. The 80 checks on top of the automatic language checks, on the 45 cases outside the
 ambiguity area, each test a rule that the system prompt or the customer states, or the answer the
 context gives (a price, a date, a menu name), and are written to fail only what is clearly wrong,
-with the exceptions the YAML's header lists; ambiguity, and whatever a word list can't tell, is
-left to the judge. Claude wrote the cases. No
+with the exceptions written in the YAML's header and in each check's comment; ambiguity, and
+whatever a word list can't tell, is left to the judge. Claude wrote the cases. No
 native speaker has reviewed them yet, and no model has answered them.
 
 `uv run evalkit validate examples/suites/id-audit.yaml` lists its checks and tags, and
@@ -968,6 +968,8 @@ the build log, which isn't public.
 | S4 | Judge reliability | 2026-11-18: 20 | scheduled run, 01:00, stopped after about a quarter of an hour with its code uncommitted; an interactive session from 02:43 finished it | 5 |
 | S5 | Reports, `compare`, CI | 2026-11-19: 25 | scheduled run, 01:00 | 3 |
 | S6 | Benchmark, these results, v0.1.0 | 2026-11-20: 21 | scheduled run, 01:00 | 7 |
+| S30 | This section; "I" for Claude's work removed | 2026-11-28: 4 | the session script, started at 08:11 after the 01:00 scheduled run stopped on a usage limit | 2 |
+| S31 | The Indonesian audit suite, two counting fixes in the checks | 2026-11-29: 19 | scheduled run, 01:00 | 8 |
 
 **What Claude wrote:** the code, the tests, the CI workflow and the Dockerfile, this README and
 `docs/`, the four suites in `examples/suites/` (the 40 benchmark cases and the 54 audit cases
@@ -983,16 +985,16 @@ result.
 - Before every commit, the staged files were exported to an empty folder, installed from the
   lock file and run through ruff, mypy (strict) and pytest with coverage on Windows
   (`scripts/verify_staged.sh` from S2; the same steps without the script in S1). At v0.1.0,
-  965 of its 971 tests ran there, and 1,142 of the 1,148 after S31; the other 6 are the opt-in
+  965 of its 971 tests ran there, and 1,151 of the 1,157 after S31; the other 6 are the opt-in
   live, SciPy or scikit-learn, and POSIX-only ones.
 - CI on GitHub during S1 to S6: 33 runs from 2026-11-16 to 2026-11-20. 30 green, 2
   cancelled by a newer push, 1 red: the first, which asked for a `setup-uv` version that
-  doesn't exist (fixed in `ee59a8e`).
+  doesn't exist (fixed in `ee59a8e`). Every run since, for S30 and S31, was green.
 - At the end of each session, Claude reviewer agents that hadn't written the code reviewed the
   session's changes: for bugs, and the README's claims against the raw results files. Each
   round of fixes went to a new reviewer, until a round found nothing of medium severity or
-  higher: 25 rounds for S1 to S6 (table). Their fixes are the `fix:`, `test:` and `docs:` commits at
-  the end of each session.
+  higher: 25 rounds for S1 to S6, then 2 for S30 and 8 for S31 (table). Their fixes are the
+  `fix:`, `test:` and `docs:` commits at the end of each session.
 - From S3 on, the README's commands were re-run from a fresh clone at the end of each session.
 
 **What still needs a person** (as of 2026-11-29). Every check above was automated or done by
