@@ -15,6 +15,10 @@ class TestWords:
             ("don't stop", 2),
             ("Rp 50.000 or 1,250 or 3.14", 6),
             ("COVID-19 cases", 2),
+            # Letters stuck to a grouped number: one word, as a reader counts it (S31).
+            ("biaya Rp12.500 dan Rp7.500", 4),
+            ("versi v2.0", 2),
+            ("kalimat.123", 2),  # letters, then a dot: still two words
             ("**bold** and _italic_", 3),
             ("Hello, world! Apa kabar?", 4),
         ],
@@ -64,6 +68,10 @@ class TestSentences:
             ("No. The capital is Canberra.", 2),
             ("Lihat UU No. 27 Tahun 2022.", 1),
             ("Harganya Rp. 50.000 saja.", 1),
+            # Indonesian abbreviations in customer-service replies (S31).
+            ("COD untuk pesanan maks. Rp2.000.000 saja.", 1),
+            ("Dana kembali (s.d. Rp2.000.000) dlm. 1-3 hari kerja.", 1),
+            ("Transfer ke rekening a.n. Admin Rapi. Jangan ya.", 2),
             ("Wait... what?", 2),
             ('He said "stop." Then he left.', 2),
             ("Is it? (Yes.) Good.", 3),

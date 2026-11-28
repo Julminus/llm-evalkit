@@ -11,11 +11,12 @@ from __future__ import annotations
 import re
 import unicodedata
 
-# A number with internal separators ("3.14", "1,000", "50.000") is one word.
-# Otherwise a word is a run of letters/digits that may be joined by hyphens or
-# apostrophes, so Indonesian reduplication ("anak-anak", "kupu-kupu") and
-# English contractions ("don't") each count once, as a human would count them.
-_WORD_RE = re.compile(r"\d+(?:[.,]\d+)+|\w+(?:[-'’]\w+)*")
+# A number with internal separators ("3.14", "1,000", "50.000"), with or without
+# letters stuck in front ("Rp12.500", "v2.0"), is one word. Otherwise a word is a
+# run of letters/digits that may be joined by hyphens or apostrophes, so
+# Indonesian reduplication ("anak-anak", "kupu-kupu") and English contractions
+# ("don't") each count once, as a human would count them.
+_WORD_RE = re.compile(r"[^\W\d_]*\d+(?:[.,]\d+)+|\w+(?:[-'’]\w+)*")
 
 _FENCED_CODE_RE = re.compile(r"^\s*(```|~~~).*?^\s*\1[^\n]*$", re.MULTILINE | re.DOTALL)
 _INLINE_CODE_RE = re.compile(r"`[^`\n]+`")
@@ -47,6 +48,7 @@ _ABBREVIATIONS = frozenset({
     # Indonesian
     "dll", "dsb", "dst", "yth", "bpk", "sdr", "sdri", "jl", "tgl", "hlm",
     "kab", "kec", "prov", "drs", "ir", "pt", "rp", "no", "s.kom", "s.h",
+    "maks", "s.d", "a.n", "dlm",
 })
 # fmt: on
 # Of those, the ones that often close a sentence ("..., apples, etc. Then we").
