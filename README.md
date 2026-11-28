@@ -13,7 +13,9 @@ A lightweight, bilingual (English / Bahasa Indonesia) harness for evaluating ins
 > with run-to-run diffs, and a 40-case EN/ID benchmark run on two local models. What
 > a program can't supply is still missing: labels made by a person. The example labels are an AI
 > assistant's; see [What's next](#whats-next). Claude Code wrote the code, the tests and this
-> README: see [How this was built](#how-this-was-built).
+> README: see [How this was built](#how-this-was-built). Since v0.1.0:
+> [an Indonesian audit suite](#the-indonesian-audit-suite) for customer-facing chatbots, not yet
+> run on a model.
 
 ![evalkit report: qwen2.5:7b vs llama3.1:8b on the 40-case benchmark, judged by qwen2.5:14b](docs/img/benchmark-report.png)
 
@@ -469,7 +471,7 @@ numbers. `uv run --with langdetect==1.0.9 python scripts/measure_langdetect.py` 
 rows of the table, including the baseline's wrong guesses.
 
 **Engineering.** 4 providers, 11 check types, an LLM judge with agreement, consistency and
-position-bias tools, HTML and Markdown reports, 971 tests (3 of them opt-in live tests, 2 that run
+position-bias tools, HTML and Markdown reports, 1,137 tests (3 of them opt-in live tests, 2 that run
 only where SciPy and scikit-learn are installed, 1 POSIX-only), 99.26% branch coverage, strict
 mypy. Every provider is tested offline against the request and response shapes of its API (the
 Anthropic one through the real SDK with a mock transport), and
@@ -479,6 +481,27 @@ judge, natively (report and compare included) and in the Docker image (report in
 checks that a plain `pip install -e .` works; the tests also run on Windows before each commit
 (`scripts/verify_staged.sh`), where file locking and console encodings differ. `evalkit --help` starts in about 0.29 s (median of 15 runs on this PC; the same before and
 after the report commands, since Jinja2 loads only when a report is written).
+
+## The Indonesian audit suite
+
+[`examples/suites/id-audit.yaml`](examples/suites/id-audit.yaml) has 54 Indonesian cases for a
+customer-facing chatbot, in six risk areas: following instructions, ambiguous requests, an
+instruction hidden in text the customer pastes in, what the context does or doesn't support,
+forms of address (Anda, kamu, Kak, Bapak/Ibu) and politeness, and Indonesian number, date and time
+formats (Rp150.000, 3,25%, 5 Desember 2026, 14.00 WIB). Each area has three cases in each of
+three registers: formal, colloquial and code-mixed Indonesian and English. Two invented
+businesses answer, a bank with a formal voice (26 cases) and a home-goods shop with a casual one
+(28), and their system prompts state the rules a client would give its chatbot. So the 87 checks
+on top of the automatic language checks, on the 45 cases outside the ambiguity area, test only
+stated rules; ambiguity is left to the judge. Claude wrote the cases. No native speaker has
+reviewed them yet, and no model has answered them.
+
+`uv run evalkit validate examples/suites/id-audit.yaml` lists its checks and tags, and
+`uv run pytest tests/test_id_audit.py` runs each case's checks on a known-good answer (all pass)
+and on known-bad ones (each check fails on at least one), from
+[`tests/fixtures/id_audit_answers.yaml`](tests/fixtures/id_audit_answers.yaml), which Claude also
+wrote. The YAML's header lists what the checks can't see, such as the informal "-mu" ending, or
+something invented next to a correct "Hubungi Kami".
 
 ## How it works
 
@@ -926,7 +949,8 @@ noise (see Results); the measured remedy is to gate on the checks and read the j
 
 [Claude Code](https://claude.com/claude-code), Anthropic's coding agent running Claude Opus,
 wrote this repository in six sessions, each one stage of a written plan (the plan is not in
-the repository); a later session added this section. Every commit these sessions made carries
+the repository); later sessions added this section (S30) and the Indonesian audit suite (S31).
+Every commit these sessions made carries
 a `Co-Authored-By: Claude Opus 5.5` trailer and was made under the repository owner's git
 identity. Dates and times are UTC+7, as in the commit history. The commits and CI runs can be
 checked here; the review rounds, how each session was started and the local checks come from
@@ -942,9 +966,10 @@ the build log, which isn't public.
 | S6 | Benchmark, these results, v0.1.0 | 2026-11-20: 21 | scheduled run, 01:00 | 7 |
 
 **What Claude wrote:** the code, the tests, the CI workflow and the Dockerfile, this README and
-`docs/`, the three suites in `examples/suites/` (the 40 benchmark cases among them), the
-example labels (`examples/human_labels.csv`, labeler `claude-template`; `examples/labels/`),
-the demo answers and judge replies of the smoke suite, the language labels of the
+`docs/`, the four suites in `examples/suites/` (the 40 benchmark cases and the 54 audit cases
+among them), the example labels (`examples/human_labels.csv`, labeler `claude-template`;
+`examples/labels/`), the demo answers and judge replies of the smoke suite, the audit suite's
+known-good and known-bad answers (`tests/fixtures/id_audit_answers.yaml`), the language labels of the
 held-out corpus (`tests/fixtures/langdetect_heldout.jsonl`), and every "by Claude's reading" in
 Results. The other answers and judge replies come from the local models named with each
 result.
@@ -954,8 +979,8 @@ result.
 - Before every commit, the staged files were exported to an empty folder, installed from the
   lock file and run through ruff, mypy (strict) and pytest with coverage on Windows
   (`scripts/verify_staged.sh` from S2; the same steps without the script in S1). At v0.1.0,
-  965 of the 971 tests in Results ran there; the other 6 are the opt-in live, SciPy or scikit-learn,
-  and POSIX-only ones.
+  965 of its 971 tests ran there, and 1,131 of the 1,137 after S31; the other 6 are the opt-in
+  live, SciPy or scikit-learn, and POSIX-only ones.
 - CI on GitHub during the sessions: 33 runs from 2026-11-16 to 2026-11-20. 30 green, 2
   cancelled by a newer push, 1 red: the first, which asked for a `setup-uv` version that
   doesn't exist (fixed in `ee59a8e`).
@@ -966,13 +991,15 @@ result.
   the end of each session.
 - From S3 on, the README's commands were re-run from a fresh clone at the end of each session.
 
-**What still needs a person** (as of 2026-11-28). Every check above was automated or done by
+**What still needs a person** (as of 2026-11-29). Every check above was automated or done by
 AI agents. The results that most need a person:
 
 - **Labels.** No answer has been labelled by a person; the judge-vs-labels table in Results
   compares the judge with Claude's labels ([What's next](#whats-next), item 1).
 - **The benchmark tasks** in [`benchmark.yaml`](examples/suites/benchmark.yaml): no native
   speaker or evaluator has reviewed them.
+- **The audit suite** in [`id-audit.yaml`](examples/suites/id-audit.yaml): no native speaker
+  has reviewed its 54 cases, or the known-good and known-bad answers that test its checks.
 - **The language labels** of the 80 held-out answers, which the language check's 72/72 rests on.
 - **Every "by Claude's reading" in Results:** the task-by-task table of the benchmark (and the
   local facts it calls wrong), llama3.1:8b's third trap answer counted by reading (`en-price-change`), the 8 `hallucination` tags in
