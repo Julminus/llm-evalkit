@@ -12,7 +12,8 @@ A lightweight, bilingual (English / Bahasa Indonesia) harness for evaluating ins
 > (agreement with labels or another judge, self-consistency, position bias), HTML/Markdown reports
 > with run-to-run diffs, and a 40-case EN/ID benchmark run on two local models. What
 > a program can't supply is still missing: labels made by a person. The example labels are an AI
-> assistant's; see [What's next](#whats-next).
+> assistant's; see [What's next](#whats-next). Claude Code wrote the code, the tests and this
+> README: see [How this was built](#how-this-was-built).
 
 ![evalkit report: qwen2.5:7b vs llama3.1:8b on the 40-case benchmark, judged by qwen2.5:14b](docs/img/benchmark-report.png)
 
@@ -169,7 +170,7 @@ fresh model load and once on the already-warm server. The second run changed 12 
 between 0.51 and 0.75: 7 are near-identical rewordings (0.75 to 0.98: "[Your Name]" for "[Nama
 Anda]", an emoji added, a phrase with a typo replaced), and 9 say something different (0.17 to 0.51: qwen2.5:7b's
 Cinderella summary lost its factual error and its ending; its octopus fact became a different
-false one). I judged all 160 answers with qwen2.5:14b (prompt v1, temperature 0, seed 0, at most
+false one). All 160 answers were judged with qwen2.5:14b (prompt v1, temperature 0, seed 0, at most
 1024 tokens, one request at a time, fresh model load) through one response cache, as a CI run
 would, so an unchanged answer replays its earlier judgment and only the 16 changed ones are judged
 again. Then `evalkit compare` (the library's `diff_runs`), fresh against warm. Script:
@@ -220,8 +221,8 @@ What this shows:
   caveats apply too: one small local judge from the same family as one of the models, noisy tags,
   and no human labels yet. Building the 80-case report took 0.05 s.
 
-**The LLM judge on real responses.** I judged the 80 responses saved by the runner measurement
-below (`qwen2.5:7b` and `llama3.1:8b` on the 40-case everyday suite) with two local judges,
+**The LLM judge on real responses.** The 80 responses saved by the runner measurement below
+(`qwen2.5:7b` and `llama3.1:8b` on the 40-case everyday suite) were judged by two local judges,
 `qwen2.5:14b` and `llama3.1:8b`, through Ollama 0.40.16 on an RTX 5080 with an otherwise idle GPU.
 Settings: temperature 0, seed 0, at most 1024 tokens per reply, one request at a time, and each
 condition starts from a fresh model load. No human labels exist for these answers, so the
@@ -279,7 +280,7 @@ What this shows:
   `instruction_following` score 36 times and within one point 69 times (`helpfulness`: 37 and
   70). llama3.1:8b scores lower on every dimension (for example `helpfulness` 3.66 vs 4.17).
 
-The two prompt changes I tried, both measured on the same 80 responses and both reverted. Their
+The two prompt changes tried, both measured on the same 80 responses and both reverted. Their
 exact wording is in [`docs/results/README.md`](docs/results/README.md).
 
 | Judge prompt | qwen2.5:14b: `constraint_violation` named, all checks passed | qwen2.5:14b: `partial_completion` on truncated / not cut off | llama3.1:8b, same two rows |
@@ -295,8 +296,8 @@ the complaints moved to `partial_completion`, where no check can overrule them (
 `constraint_violation`, where an exact check does. Raw data:
 [`judge-s3-prompt-v2.json`](docs/results/judge-s3-prompt-v2.json),
 [`judge-s3-prompt-v3.json`](docs/results/judge-s3-prompt-v3.json). Read all of this with its
-limits in mind: 80 responses to 20 prompts I wrote, one judge prompt that I designed and then
-tested against the same data, no human labels yet, a qwen judge grading among others a smaller qwen
+limits in mind: 80 responses to 20 prompts written for this project, one judge prompt designed
+and then tested against the same data, no human labels yet, a qwen judge grading among others a smaller qwen
 model, and the llama3.1:8b judge grading its own 40 responses. The benchmark section above
 compares the judge with labels, an AI assistant's for now.
 
@@ -358,7 +359,7 @@ What this shows:
   (p ≈ 0.17), which could be chance. In Indonesian both judges gave qwen2.5:7b 11 wins, llama3.1:8b
   4, and 5 flips. The qwen2.5:14b judge is from the same family as A; llama3.1:8b, comparing its own
   answers with qwen2.5:7b's, leans the same way, so family preference doesn't obviously explain it.
-  Without human labels I can't say whether the judges are right.
+  Without human labels there's no telling whether the judges are right.
 - **At temperature 0.7 the scores move by a fifth of a point to half a point.** The mean standard
   deviation per dimension is 0.19 to 0.38 for qwen2.5:14b and 0.45 to 0.57 for llama3.1:8b.
   qwen2.5:14b gave the same `instruction_following` score in all 5 samples for only 24 of the 80
@@ -377,14 +378,14 @@ What this shows:
   `reasoning_quality` and `faithfulness`, whose intervals include 0. Spearman's rho is 0.13 to
   0.38. Two fresh loads of qwen2.5:14b agree perfectly (kappa 1.0 everywhere).
 
-Limits: 40 pairs and 80 answers to 20 prompts I wrote, two small local judges, one pairwise prompt,
+Limits: 40 pairs and 80 answers to 20 prompts written for this project, two small local judges, one pairwise prompt,
 "close" measured only by what the checks can see, and still no human labels. The 80 answers are in
 `examples/responses/everyday-s2-*.jsonl`, so `evalkit labels` makes their label sheets; comparing
 a person's labels with a judge then takes an `evalkit judge` run on them (Ollama) and
 `evalkit agree`.
 
 **Providers and runner on real local models.** `examples/suites/everyday.yaml` has 20 everyday
-prompts, each asked in English and in Indonesian (40 cases). I ran it through Ollama 0.40.16 on
+prompts, each asked in English and in Indonesian (40 cases). It ran through Ollama 0.40.16 on
 an RTX 5080 (16 GB) with the settings used to build the language corpus below (temperature 0,
 seed 0, max 200 tokens). Each "fresh" run starts by unloading the model and loading it with one
 warm-up request, so no timing includes model loading. When the measurement started, 13.1 of the
@@ -418,18 +419,18 @@ What this shows:
   on all 80 responses. But a second run on the already-warm server changed 12/40 qwen2.5:7b
   responses and 4/40 llama3.1:8b responses. The changes are real, not whitespace: 7 are
   near-identical rewordings (in one, an Indonesian message ended with "[Your Name]" instead of
-  "[Nama Anda]"), and 9 say something different (see the regression diffs above). When I repeated the
-  warm run (three times for qwen2.5:7b, twice for llama3.1:8b), the same cases changed each time,
+  "[Nama Anda]"), and 9 say something different (see the regression diffs above). When the
+  warm run was repeated (three times for qwen2.5:7b, twice for llama3.1:8b), the same cases changed each time,
   which points to what the server processed since the model was loaded rather than to chance; only
-  one warm run per model is saved in the results file. I have not isolated the mechanism inside the
-  inference engine. On this suite no change flipped a check, but a pass-rate difference smaller
+  one warm run per model is saved in the results file. The mechanism inside the inference engine
+  has not been isolated. On this suite no change flipped a check, but a pass-rate difference smaller
   than the disagreement between two "identical" runs is not evidence of anything. This is why the
   runner caches responses: a cached re-run returns exactly what was graded.
 - **More requests in flight did not help locally.** This Ollama server runs with
   `OLLAMA_NUM_PARALLEL=1`, so it answers one request at a time: with 4 in flight, wall time stayed
   the same and each request waited about 4× longer. The concurrency limit is for servers that do
-  run requests in parallel (hosted APIs, vLLM, Ollama with more parallel slots), which I did not
-  measure. Wall times for the same work also varied between runs (llama3.1:8b, concurrency 1:
+  run requests in parallel (hosted APIs, vLLM, Ollama with more parallel slots), which were not
+  measured. Wall times for the same work also varied between runs (llama3.1:8b, concurrency 1:
   20.0–28.6 s), so read small time differences as noise.
 - **Read the check failures before the pass rate.** The suite only checks constraints the prompt
   states. 9 of the 10 failures are sentence counts. Four of llama3.1:8b's five are the same habit:
@@ -442,7 +443,7 @@ What this shows:
   failures, but one llama3.1:8b case was skipped (35/40 vs 34/39).
 
 **Language check on real model output.** The language check matters most in a bilingual suite, so
-it was measured on responses it had never seen. I generated 80 responses from two local models
+it was measured on responses it had never seen: 80 responses from two local models
 (`qwen2.5:7b` and `llama3.1:8b`, Q4_K_M, via Ollama, temperature 0) to 20 everyday prompts, each
 asked in English and in Indonesian. Then Claude (the AI assistant used to build this project) read
 every response to record its true language: 39 EN, 39 ID, and 2 language-neutral ("Tokyo."). A
@@ -460,7 +461,7 @@ any tuning.
 By length, the detector made a call on 3/9 responses under 10 words, 30/30 at 10–39 words and 39/39
 at 40+ words. Read these numbers with their limits in mind. 72 out of 72 correct puts the error rate
 below about 4% at 95% confidence (rule of three: 3 / 72), not at zero. All 80 responses came from
-prompts I wrote myself. And none of them was actually in the wrong language, so the corpus tests how
+prompts written for this project. And none of them was actually in the wrong language, so the corpus tests how
 well the detector tells EN from ID in both directions, not how it handles half-translated answers.
 The corpus, the generation script and the scoring script are in the repo
 (`tests/fixtures/langdetect_heldout.jsonl`, `scripts/`), and a regression test pins the exact
@@ -475,8 +476,8 @@ Anthropic one through the real SDK with a mock transport), and
 `EVALKIT_LIVE_OLLAMA=1 uv run pytest -m live` runs the Ollama paths for real. CI runs the tests on
 Python 3.11, 3.12 and 3.13 (Linux) plus the whole pipeline with the mock provider and the mock
 judge, natively (report and compare included) and in the Docker image (report included), and
-checks that a plain `pip install -e .` works; I also run them on Windows, where file locking and console encodings
-differ. `evalkit --help` starts in about 0.29 s (median of 15 runs on this PC; the same before and
+checks that a plain `pip install -e .` works; they also run on Windows before each commit, where
+file locking and console encodings differ. `evalkit --help` starts in about 0.29 s (median of 15 runs on this PC; the same before and
 after the report commands, since Jinja2 loads only when a report is written).
 
 ## How it works
@@ -785,8 +786,8 @@ in a virtualenv installs it from the clone. With Docker:
   faithfulness and reasoning quality. Both use the same failure-mode taxonomy, so the two kinds of
   result can be counted together, but each record keeps them apart.
 - **Code decides what code can check.** For `constraint_violation`, `format_error` and
-  `language_mismatch`, only the checks count. I tried to get the judge to stop contradicting them
-  (an instruction, then removing the three modes from its list) and measured both: the instruction
+  `language_mismatch`, only the checks count. Two ways to get the judge to stop contradicting them
+  (an instruction, then removing the three modes from its list) were tried and measured: the instruction
   didn't reduce the false tags, and removing the modes moved the same complaints to `partial_completion`, where
   nothing can overrule them. Asking about all seven and ignoring its checkable tags keeps that noise
   where an exact check sits next to it, and the "judge only" count makes it visible on every run.
@@ -920,6 +921,59 @@ with the new version can show changes that come from the suite, not the model. A
 (`evalkit consistency`) is reported by its first sample. The HTML report holds every response, so it
 grows with the suite: 102 KB for the 80 answers above. A diff of judged runs inherits the judge's
 noise (see Results); the measured remedy is to gate on the checks and read the judge's changes.
+
+## How this was built
+
+[Claude Code](https://claude.com/claude-code), Anthropic's coding agent running Claude Opus,
+wrote this repository in six sessions, each one stage of a written plan (the plan is not in
+the repository). All 138 commits carry a `Co-Authored-By: Claude Opus 5.5` trailer and were
+made under the repository owner's git identity. Dates and times are UTC+7, as in the commit
+history.
+
+| Session | Stage | Commits | Started | Review rounds |
+|---|---|---|---|---|
+| S1 | Suite schema, deterministic checks, CLI | 2026-11-16, 16:16 to 23:13: 36 for S1, S2 and their review | by hand | 4, for S1 and S2 together |
+| S2 | Providers, runner, cache, run logs | (with S1) | by hand | (with S1) |
+| S3 | LLM judge, failure taxonomy | 2026-11-17: 36 | by a scheduled task at 01:00 | 6 |
+| S4 | Judge reliability | 2026-11-18: 20 | at 01:00; that run was stopped after about 14 minutes with its code uncommitted, and a session started by hand at 02:43 finished it | 5 |
+| S5 | Reports, `compare`, CI | 2026-11-19: 25 | at 01:00 | 4 |
+| S6 | Benchmark, these results, v0.1.0 | 2026-11-20: 21 | at 01:00 | 7 |
+
+**What Claude wrote:** the code, the tests, the CI workflow and the Dockerfile, this README and
+`docs/`, the three suites in `examples/suites/` (the 40 benchmark cases among them), the
+example labels (`examples/human_labels.csv`, labeler `claude-template`; `examples/labels/`),
+the hand-written demo answers and judge replies of the smoke suite, the language labels of the
+held-out corpus (`tests/fixtures/langdetect_heldout.jsonl`), and every "by Claude's reading" in
+Results. The other answers and judge replies come from the local models named with each
+result.
+
+**What checked it:**
+
+- Before every commit, the staged files were exported to an empty folder, installed from the
+  lock file and run through ruff, mypy (strict) and pytest with coverage
+  (`scripts/verify_staged.sh`, from S2; by hand in S1). At v0.1.0 that is the 971 tests and
+  99.26% branch coverage in Results.
+- CI on GitHub: 33 runs from 2026-11-16 to 2026-11-20. 30 green, 2 cancelled by a newer push, 1
+  red: the first, which asked for a `setup-uv` version that doesn't exist (fixed in `ee59a8e`).
+- At the end of each session, Claude reviewer agents that hadn't written the code reviewed the
+  session's changes: for bugs, and the README's claims against the raw results files. Each round of fixes went to a new reviewer, until a round found nothing of medium
+  severity or higher: 26 rounds in all (table). Their fixes are the `fix:`, `test:` and
+  `docs:` commits at the end of each session. These were AI reviews.
+- From S3 on, the README's commands were re-run from a fresh clone at the end of each session.
+
+**What no person has checked yet** (as of 2026-11-28):
+
+- **Labels.** No answer has been labelled by a person; the judge-vs-labels table in Results
+  compares the judge with Claude's labels ([What's next](#whats-next), item 1).
+- **The benchmark tasks** in [`benchmark.yaml`](examples/suites/benchmark.yaml): no native
+  speaker or evaluator has reviewed them, or the local facts Claude called wrong in the
+  task-by-task table.
+- **The language labels** of the 80 held-out answers, which the language check's 72/72 rests on.
+- **Claude's other readings:** the 8 `hallucination` tags in
+  [`judge-s3-audit.json`](docs/results/judge-s3-audit.json), and which of S2's 16 changed
+  answers say something different (Results, regression diffs).
+- **Hosted models.** The Anthropic provider has run only against a mock transport, and no
+  hosted model has judged.
 
 ## What's next
 
