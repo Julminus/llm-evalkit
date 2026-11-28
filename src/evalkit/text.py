@@ -53,10 +53,11 @@ _ABBREVIATIONS = frozenset({
 # fmt: on
 # Of those, the ones that often close a sentence ("..., apples, etc. Then we").
 # They end a sentence only when the next word starts with a capital letter.
-_MAY_END_SENTENCE = frozenset({"etc", "dll", "dsb", "dst"})
-# Of those, the ones that abbreviate only before a number ("No. 27",
-# "Rp. 50.000"). Anywhere else "No." is the answer word and ends a sentence.
-_BEFORE_NUMBER_ONLY = frozenset({"no", "rp"})
+_MAY_END_SENTENCE = frozenset({"etc", "dll", "dsb", "dst", "dlm"})
+# Of those, the ones that abbreviate only before an amount ("No. 27", "Rp. 50.000",
+# "maks. Rp2.000.000"). Anywhere else "No." is the answer word and ends a sentence,
+# and so does "maks." in "Kuotanya sudah maks. Silakan ...".
+_BEFORE_NUMBER_ONLY = frozenset({"no", "rp", "maks"})
 
 _OPENING_PUNCT = "(\"'“‘["
 
@@ -152,7 +153,7 @@ def _is_abbreviation_stop(line: str, start: int, boundary: re.Match[str]) -> boo
     if token not in _ABBREVIATIONS:
         return False
     if token in _BEFORE_NUMBER_ONLY:
-        return rest[:1].isdigit()
+        return rest[:1].isdigit() or rest[:2].lower() == "rp"
     if token in _MAY_END_SENTENCE:
         return not (rest[:1].isupper())
     return True

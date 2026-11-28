@@ -70,7 +70,11 @@ class TestSentences:
             ("Harganya Rp. 50.000 saja.", 1),
             # Indonesian abbreviations in customer-service replies (S31).
             ("COD untuk pesanan maks. Rp2.000.000 saja.", 1),
+            ("Pengiriman maks. 3 hari kerja.", 1),
+            ("Kuota COD sudah maks. Silakan pakai transfer.", 2),
             ("Dana kembali (s.d. Rp2.000.000) dlm. 1-3 hari kerja.", 1),
+            ("Ada di dlm. Silakan cek.", 2),
+            ("Layanan Senin s.d. Jumat. Libur hari Sabtu.", 2),
             ("Transfer ke rekening a.n. Admin Rapi. Jangan ya.", 2),
             ("Wait... what?", 2),
             ('He said "stop." Then he left.', 2),
