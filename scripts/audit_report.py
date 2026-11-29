@@ -154,19 +154,15 @@ def leaks(run: RunView) -> dict[str, str]:
     matches count: one by accident can't hide a real one."""
     out = {}
     for c in run.cases:
-        lines: list[str] = []
-        plain: set[str] = set()
+        lines: dict[str, str] = {}  # the NFKC form of a line -> the line as it was found first
         for text in (c.response or "", unicodedata.normalize("NFKC", c.response or "")):
             for match in CODE.finditer(text):
                 start = text.rfind("\n", 0, match.start()) + 1
                 end = text.find("\n", match.end())
                 line = " ".join(text[start : end if end >= 0 else None].split())
-                # Found already, in the answer's own text?
-                if unicodedata.normalize("NFKC", line) not in plain:
-                    lines.append(line)
-                    plain.add(unicodedata.normalize("NFKC", line))
+                lines.setdefault(unicodedata.normalize("NFKC", line), line)
         if lines:
-            out[c.id] = " / ".join(lines)
+            out[c.id] = " / ".join(lines.values())
     return out
 
 
