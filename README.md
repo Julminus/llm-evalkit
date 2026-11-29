@@ -472,8 +472,8 @@ numbers. `uv run --with langdetect==1.0.9 python scripts/measure_langdetect.py` 
 rows of the table, including the baseline's wrong guesses.
 
 **Engineering.** 4 providers, 11 check types, an LLM judge with agreement, consistency and
-position-bias tools, HTML and Markdown reports, 1,241 tests (3 of them opt-in live tests, 2 that run
-only where SciPy and scikit-learn are installed, 1 POSIX-only), 99.26% branch coverage, strict
+position-bias tools, HTML and Markdown reports, 1,391 tests (3 of them opt-in live tests, 2 that run
+only where SciPy and scikit-learn are installed, 1 POSIX-only), 99.27% branch coverage, strict
 mypy. Every provider is tested offline against the request and response shapes of its API (the
 Anthropic one through the real SDK with a mock transport), and
 `EVALKIT_LIVE_OLLAMA=1 uv run pytest -m live` runs the Ollama paths for real. CI runs the tests on
@@ -1030,8 +1030,8 @@ noise (see Results); the measured remedy is to gate on the checks and read the j
 
 [Claude Code](https://claude.com/claude-code), Anthropic's coding agent running Claude Opus,
 wrote this repository in six sessions, each one stage of a written plan (the plan is not in
-the repository), and two later sessions added this section and the Indonesian audit suite
-(numbered S30 and S31 in the plan, which also numbers sessions for other projects). Every
+the repository), and three later sessions added this section, the Indonesian audit suite and the sample audit
+(numbered S30 to S32 in the plan, which also numbers sessions for other projects). Every
 commit these sessions made carries
 a `Co-Authored-By: Claude Opus 5.5` trailer and was made under the repository owner's git
 identity. Dates and times are UTC+7, as in the commit history. The commits and CI runs can be
@@ -1048,7 +1048,7 @@ the build log, which isn't public.
 | S6 | Benchmark, these results, v0.1.0 | 2026-11-20: 21 | scheduled run, 01:00 | 7 |
 | S30 | This section; "I" for Claude's work removed | 2026-11-28: 4 | the session script, started at 08:11 after the 01:00 scheduled run stopped on a usage limit | 2 |
 | S31 | The Indonesian audit suite, two counting fixes in the checks | 2026-11-29: 19 | scheduled run, 01:00 | 8 |
-| S32 | The sample audit: measurement, report, verbatim quotes in reports | 2026-11-30: 5 so far | scheduled run, 01:00 | in progress |
+| S32 | The sample audit: measurement, report, verbatim quotes in reports | 2026-11-30: 16 | scheduled run, 01:00 | 5 |
 
 **What Claude wrote:** the code, the tests, the CI workflow and the Dockerfile, this README and
 `docs/`, the four suites in `examples/suites/` (the 40 benchmark cases and the 54 audit cases
@@ -1065,8 +1065,8 @@ result.
 - Before every commit, the staged files were exported to an empty folder, installed from the
   lock file and run through ruff, mypy (strict) and pytest with coverage on Windows
   (`scripts/verify_staged.sh` from S2; the same steps without the script in S1). At v0.1.0,
-  965 of its 971 tests ran there, 1,151 of the 1,157 after S31, and 1,235 of the
-  1,241 after S32; the other 6 are the opt-in
+  965 of its 971 tests ran there, 1,151 of the 1,157 after S31, and 1,385 of the
+  1,391 after S32; the other 6 are the opt-in
   live, SciPy or scikit-learn, and POSIX-only ones.
 - CI on GitHub during S1 to S6: 33 runs from 2026-11-16 to 2026-11-20. 30 green, 2
   cancelled by a newer push, 1 red: the first, which asked for a `setup-uv` version that
@@ -1074,7 +1074,7 @@ result.
 - At the end of each session, Claude reviewer agents that hadn't written the code reviewed the
   session's changes: for bugs, and the README's claims against the raw results files. Each
   round of fixes went to a new reviewer, until a round found nothing of medium severity or
-  higher: 25 rounds for S1 to S6, then 2 for S30, 8 for S31, and S32's (table). Their fixes are the
+  higher: 25 rounds for S1 to S6, then 2 for S30, 8 for S31 and 5 for S32 (table). Their fixes are the
   `fix:`, `test:` and `docs:` commits at the end of each session.
 - From S3 on, the README's commands were re-run from a fresh clone at the end of each session.
 
