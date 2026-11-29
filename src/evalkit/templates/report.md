@@ -1,14 +1,14 @@
 # {{ report.title|md }}
 
 {% for line in report.meta %}
-- {{ line|md }}
+- {{ line|md_line }}
 {% endfor %}
 {% for table in report.tables %}
 
 {{ "#" * table.level }} {{ table.heading|md }}
 {% if table.intro %}
 
-{{ table.intro|md }}
+{{ table.intro|md_line }}
 {% endif %}
 {% if table.rows %}
 
@@ -23,14 +23,14 @@
 {% endif %}
 {% for label, text in table.quotes %}
 
-{{ label|md }}:
+{{ label|md_line }}:
 
 {{ text|md_quote }}
 {% endfor %}
 {% if table.notes %}
 
 {% for note in table.notes %}
-- {{ note|md }}
+- {{ note|md_line }}
 {% endfor %}
 {% endif %}
 {% endfor %}

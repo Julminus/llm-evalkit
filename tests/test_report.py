@@ -582,7 +582,18 @@ NASTY = [
     "- butir",
     "+ butir",
     "---",
+    "--",
+    "-- -",
+    "--- ---",
+    "-",
+    "+",
+    "- ",
+    "+ empat",
+    "-5 persen",
+    "+0.20",
     "~~~",
+    "WWW.BANK.ID dan www.bank.id",
+    "gue_lagi _gue",
     "a | b | c",
     "akhir \\",
     "   spasi   ",
@@ -603,6 +614,14 @@ def test_text_in_cells_and_notes_is_not_markdown(text: str) -> None:
     for where, fragment in shown.items():
         assert "<" not in fragment, (where, fragment)  # nothing was read as formatting
         assert unescape(fragment) == text.strip(), where
+
+
+def test_a_leading_line_break_in_a_response_survives(tmp_path: Path) -> None:
+    path = tmp_path / "r.jsonl"
+    path.write_text(json.dumps({"id": "en-math-001", "response": "\n\nawal"}) + "\n", "utf-8")
+    html = render_html(build_report(SUITE, load_runs([path], SUITE), now=NOW))
+    # A parser drops the first line break after <pre>; the template puts one there for it.
+    assert "<pre>\n\n\nawal</pre>" in html
 
 
 def test_html_escapes_everything_from_runs(tmp_path: Path) -> None:

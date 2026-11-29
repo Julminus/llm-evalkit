@@ -822,6 +822,10 @@ answers resolve), `uv run evalkit check
 examples/suites/benchmark.yaml examples/responses/benchmark-llama3.1-8b.jsonl` re-grades one
 model's answers, and `uv run python scripts/measure_benchmark.py --summary
 docs/results/benchmark-s6.json` prints the benchmark's tables.
+The audit's saved runs work the same way: `uv run evalkit report examples/suites/id-audit.yaml
+docs/results/audit-s32/judged-qwen2.5-7b docs/results/audit-s32/judged-llama3.1-8b --name
+qwen2.5:7b --name llama3.1:8b` rebuilds a report of them, and `uv run python
+scripts/audit_report.py --check` says whether `docs/sample-audit/` is what the raw files give.
 
 `make pairwise` and `make consistency` run the reliability tools on the mock judge, `make report`
 and `make compare` the report tools, and
@@ -961,8 +965,9 @@ in a virtualenv installs it from the clone. With Docker:
   through Jinja2's autoescaping, so a response containing `<script>` shows as text (a test checks
   it). The file has no scripts and loads nothing: inline CSS, collapsible `<details>` instead of
   JavaScript, so it opens offline and can be attached to a CI run as it is. The Markdown report
-  escapes what a renderer would act on (HTML, links, images, formatting), and a table can carry
-  verbatim quotes (`Table.quotes`) whose rendering a test reads back.
+  escapes what a renderer would act on (HTML, images, links, formatting; a mail address may
+  still be linked), and a table can carry verbatim quotes (`Table.quotes`) whose rendering a test
+  reads back.
 - **A diff case by case, not only of the means.** Two runs can have the same mean score while
   half their cases moved. `compare` lists every case whose verdict changed and says which way,
   and it compares like with like: judge scores only where both runs judged the case, the checks

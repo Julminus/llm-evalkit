@@ -821,25 +821,31 @@ def build_report(
 # ---------------------------------------------------------------- rendering
 
 
-_MARKER = re.compile(r"#{1,6}(?=\s|$)|[+-](?=\s)|>|-{3,}(?=\s*$)|\d{1,9}[.)](?=\s|$)")
-"""A Markdown block marker at the start of a text (`#` ... heading, list, quote, rule, number)."""
-
-
 def _md(text: object) -> str:
-    """Text for a Markdown table cell or list item. It may be model output, so nothing in it
-    may break the table or become HTML, a link, an image or formatting."""
+    """Text for a Markdown heading or table cell. It may be model output, so nothing in it may
+    break the table or become HTML, a link, an image or formatting."""
     # Links, images, code, emphasis, strikethrough, math, entities, mail links, and an
     # underscore that isn't inside a word ("_u_" and "__u__" are emphasis, "a_b" isn't).
     safe = re.sub(r"[\\|`*!\[\]&@~$]|(?<![^\W_])_|_(?![^\W_])", r"\\\g<0>", str(text).strip())
-    # A leading marker would open a heading, a list, a quote or a rule.
+    # Autolinks: "://" and "www.". (A mail address may still be linked; it's harmless.)
+    safe = safe.replace("<", "&lt;").replace("://", "\\://")
+    safe = re.sub(r"(?i)(?<![^\W_])(www)\.", r"\1\\.", safe)
+    return safe.replace("\r", " ").replace("\n", " ")
+
+
+_MARKER = re.compile(r"#{1,6}(?=\s|$)|[+-](?=\s|$)|-[-\s]*$|>|\d{1,9}[.)](?=\s|$)")
+"""What opens a block at the start of a line: a heading, a list, a rule, a quote, a number."""
+
+
+def _md_line(text: object) -> str:
+    """:func:`_md` for a line of its own (a paragraph, a list item), where a leading marker
+    would open a heading, a list, a quote or a rule."""
+    safe = _md(text)
     marker = re.match(_MARKER, safe)
     if marker:
         at = marker.end() - 1 if marker[0][0].isdigit() else 0
         safe = safe[:at] + "\\" + safe[at:]
-    # Autolinks: "://" and "www.". (A mail address may still be linked; it's harmless.)
-    safe = safe.replace("<", "&lt;").replace("://", "\\://")
-    safe = re.sub(r"(?i)(?<![^\W_])www\.", r"www\\.", safe)
-    return safe.replace("\r", " ").replace("\n", " ")
+    return safe
 
 
 def _md_quote(text: str) -> str:
@@ -878,6 +884,7 @@ def _environment() -> Any:
         keep_trailing_newline=True,
     )
     env.filters["md"] = _md
+    env.filters["md_line"] = _md_line
     env.filters["md_quote"] = _md_quote
     return env
 
