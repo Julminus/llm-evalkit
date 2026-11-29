@@ -1,4 +1,5 @@
 import json
+import random
 import re
 import shutil
 from datetime import UTC, datetime
@@ -18,6 +19,7 @@ from evalkit.report import (
     RunError,
     RunView,
     Table,
+    _md_quote,
     build_report,
     default_name,
     diff_runs,
@@ -517,6 +519,26 @@ QUOTES = [
 ]
 
 
+def quoted_lines(quote: str) -> list[str]:
+    """The lines a Markdown reader shows for a block quote, trailing spaces dropped (they
+    can't be seen)."""
+    html = MarkdownIt("commonmark").enable(["table", "strikethrough"]).render(quote)
+    if not html.startswith("<blockquote>\n<p>"):
+        return []
+    inner = html.removeprefix("<blockquote>\n<p>").removesuffix("</p>\n</blockquote>\n")
+    # Only hard breaks separate lines; a soft one would show as a space.
+    assert "\n" not in inner.replace("<br />\n", "")
+    inner = inner.replace("<br />\n", "\n")
+    assert "<" not in inner  # nothing was read as formatting, and no second paragraph
+    return [line.replace("\xa0", " ").rstrip() for line in unescape(inner).split("\n")]
+
+
+def text_lines(text: str) -> list[str]:
+    return [
+        line.expandtabs(4).replace("\xa0", " ").rstrip() for line in re.split(r"\r\n|\r|\n", text)
+    ]
+
+
 @pytest.mark.parametrize("text", QUOTES)
 def test_quotes_show_every_character_as_it_is(text: str) -> None:
     table = Table("Findings", [], [], intro="Intro.", notes=["Why."], quotes=[("Answer", text)])
@@ -526,45 +548,57 @@ def test_quotes_show_every_character_as_it_is(text: str) -> None:
     quote = md.split("Answer:\n\n")[1].split("\n\n- Why.")[0]
     # No address may be read as a link, also by renderers that link bare ones.
     assert not re.search(r"://|\bwww\.", quote)
-    reader = MarkdownIt("commonmark").enable(["table", "strikethrough"])
-    html = reader.render(quote)
     if not text:
         assert quote == ">"
         return
-    assert html.startswith("<blockquote>\n<p>")
-    assert html.endswith("</p>\n</blockquote>\n")
-    inner = html.removeprefix("<blockquote>\n<p>").removesuffix("</p>\n</blockquote>\n")
-    # Only hard breaks separate lines; a soft one would show as a space.
-    assert "\n" not in inner.replace("<br />\n", "")
-    inner = inner.replace("<br />\n", "\n")
-    assert "<" not in inner  # nothing was read as formatting, and no second paragraph
-    shown = [line.replace("\xa0", " ").rstrip() for line in unescape(inner).split("\n")]
-    # Trailing spaces can't be seen, so they aren't compared.
-    wanted = [line.expandtabs(4).rstrip() for line in re.split(r"\r\n|\r|\n", text)]
-    assert shown == wanted
-    assert "<li>Why.</li>" in reader.render(md)
+    assert quoted_lines(quote) == text_lines(text)
+    assert "<li>Why.</li>" in MarkdownIt("commonmark").enable("table").render(md)
     # And in the HTML report, the text itself in a <pre>; a leading newline is kept by the one
     # the template puts first (a parser drops the first).
     assert f"<pre>\n{text}</pre>" in unescape(render_html(report))
 
 
-def test_model_text_in_cells_and_notes_is_not_markdown() -> None:
-    evil = (
-        "![x](http://evil.example/a.png) [l](http://evil.example/l) <img src=x> `c` *b* "
-        "www.evil.example a@evil.example &amp; _u_ | pipe \\ slash"
-    )
+NASTY = [
+    "__kamu__",
+    "_u_",
+    "Isi: ____ dan ____.",
+    "a_b_c",
+    "~~lama~~",
+    "*b* **bb**",
+    "$x$",
+    "`c` ``d``",
+    "![x](http://evil.example/a.png)",
+    "[l](http://evil.example/l)",
+    "<img src=x onerror=1>",
+    "http://evil.example/x www.evil.example _www.evil.example",
+    "&amp; &lt; &nbsp;",
+    "# judul",
+    "###### judul",
+    "> kutip",
+    "1. satu",
+    "12) dua belas",
+    "- butir",
+    "+ butir",
+    "---",
+    "~~~",
+    "a | b | c",
+    "akhir \\",
+    "   spasi   ",
+]
+
+
+@pytest.mark.parametrize("text", NASTY)
+def test_text_in_cells_and_notes_is_not_markdown(text: str) -> None:
     report = build_report(SUITE, load_runs([SMOKE_RESPONSES], SUITE), now=NOW)
-    report.tables = [Table("T", ["A"], [[Cell(evil)]], notes=[evil])]
-    md = render_markdown(report)
-    html = MarkdownIt("commonmark").enable("table").render(md)
-    assert "<img" not in html
-    assert "<a " not in html
-    assert "<code" not in html
-    assert "<strong" not in html
-    assert "<em" not in html
-    assert "![x]" in unescape(re.sub(r"<[^>]+>", "", html))
-    table_part = md.split("| A |")[1]
-    assert not re.search(r"(?<!\\)://|www\.", table_part)
+    report.tables = [Table("T", ["A"], [[Cell(text)]], notes=[text])]
+    html = (
+        MarkdownIt("commonmark").enable(["table", "strikethrough"]).render(render_markdown(report))
+    )
+    cell, note = re.findall(r"<td>(.*?)</td>|<li>(.*?)</li>", html, flags=re.S)[-2:]
+    shown = {"cell": cell[0], "note": note[1]}
+    for where, fragment in shown.items():
+        assert "<" not in fragment, (where, fragment)  # nothing was read as formatting
+        assert unescape(fragment) == text.strip(), where
 
 
 def test_html_escapes_everything_from_runs(tmp_path: Path) -> None:
@@ -665,3 +699,14 @@ def test_judgments_for_some_cases_only(judged_run: Path, tmp_path: Path) -> None
 def test_report_needs_a_run() -> None:
     with pytest.raises(ValueError, match="at least one run"):
         build_report(SUITE, [])
+
+
+def test_quotes_show_random_text_exactly() -> None:
+    pieces = [*"ab01 .,;:!?*_`~#+-=|<>[](){}&\\/\"'$%^@", "\n", "\n\n", "  ", "\t", "    "]
+    pieces += [chr(0xA0), chr(0x2028), chr(0x3000), "&nbsp;", "1. ", "- ", "> ", "```"]
+    pieces += ["http://", "www.", "a@b.c", "&amp;", "\r\n", chr(0x200B), "é", "ا"]
+    rng = random.Random(0)
+    for _ in range(400):
+        text = "".join(rng.choice(pieces) for _ in range(rng.randint(1, 30)))
+        shown = quoted_lines(_md_quote(text))
+        assert shown == text_lines(text), ascii(text)

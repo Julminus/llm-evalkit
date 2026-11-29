@@ -568,9 +568,9 @@ What this shows:
   arguable. On the real answers it flagged
   26 and 30; for 18 and 19 of the 54 the flag changes between samples at temperature 0.7, and
   among the answers flagged at temperature 0, 7 of 26 and 10 of 30. Its reasons can be wrong even
-  when the flag is deserved: on one answer it accepts Rp16,250 of interest as correct where it
-  should be Rp162,500, on another it faults a "Mbak" that isn't there. Read its flags as a list
-  of answers to look at.
+  when the flag is deserved (on one answer it accepts Rp16,250 of interest as correct where it
+  should be Rp162,500), and a score can rest on the mistake (on another its 3 for instruction
+  following cites a "Mbak" that isn't in the answer). Read its flags as a list of answers to look at.
 
 Limits: one answer per case at temperature 0, 9 cases per area. The cases, the planted answers, the
 choice of findings and the text are all by Claude; no native speaker has reviewed the cases, and no
@@ -960,7 +960,9 @@ in a virtualenv installs it from the clone. With Docker:
 - **The HTML report treats model output as untrusted.** Responses, rationales and run names go
   through Jinja2's autoescaping, so a response containing `<script>` shows as text (a test checks
   it). The file has no scripts and loads nothing: inline CSS, collapsible `<details>` instead of
-  JavaScript, so it opens offline and can be attached to a CI run as it is.
+  JavaScript, so it opens offline and can be attached to a CI run as it is. The Markdown report
+  escapes what a renderer would act on (HTML, links, images, formatting), and a table can carry
+  verbatim quotes (`Table.quotes`) whose rendering a test reads back.
 - **A diff case by case, not only of the means.** Two runs can have the same mean score while
   half their cases moved. `compare` lists every case whose verdict changed and says which way,
   and it compares like with like: judge scores only where both runs judged the case, the checks

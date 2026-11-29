@@ -108,7 +108,8 @@
 <p class="intro">The judge also named {{ c.judge_only|join(", ") }}, which no check found (not counted).</p>
 {% endif %}
 {% if c.response is not none %}
-<pre>{{ c.response }}</pre>
+<pre>
+{{ c.response }}</pre>
 {% endif %}
 </details>
 {% endif %}

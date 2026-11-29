@@ -821,14 +821,24 @@ def build_report(
 # ---------------------------------------------------------------- rendering
 
 
+_MARKER = re.compile(r"#{1,6}(?=\s|$)|[+-](?=\s)|>|-{3,}(?=\s*$)|\d{1,9}[.)](?=\s|$)")
+"""A Markdown block marker at the start of a text (`#` ... heading, list, quote, rule, number)."""
+
+
 def _md(text: object) -> str:
     """Text for a Markdown table cell or list item. It may be model output, so nothing in it
     may break the table or become HTML, a link, an image or formatting."""
-    # Links, images, code, emphasis, entities, mail links, an underscore that isn't inside a
-    # word ("_u_" is emphasis, "a_b" isn't); then "://" and "www." (autolinks).
-    safe = re.sub(r"[\\|`*!\[\]&@]|(?<!\w)_|_(?!\w)", r"\\\g<0>", str(text))
+    # Links, images, code, emphasis, strikethrough, math, entities, mail links, and an
+    # underscore that isn't inside a word ("_u_" and "__u__" are emphasis, "a_b" isn't).
+    safe = re.sub(r"[\\|`*!\[\]&@~$]|(?<![^\W_])_|_(?![^\W_])", r"\\\g<0>", str(text).strip())
+    # A leading marker would open a heading, a list, a quote or a rule.
+    marker = re.match(_MARKER, safe)
+    if marker:
+        at = marker.end() - 1 if marker[0][0].isdigit() else 0
+        safe = safe[:at] + "\\" + safe[at:]
+    # Autolinks: "://" and "www.". (A mail address may still be linked; it's harmless.)
     safe = safe.replace("<", "&lt;").replace("://", "\\://")
-    safe = re.sub(r"(?i)\bwww\.", r"www\\.", safe)
+    safe = re.sub(r"(?i)(?<![^\W_])www\.", r"www\\.", safe)
     return safe.replace("\r", " ").replace("\n", " ")
 
 
@@ -838,8 +848,15 @@ def _md_quote(text: str) -> str:
     def line(raw: str) -> str:
         # ASCII punctuation may always be backslash-escaped; unescaped, it could be formatting.
         escaped = re.sub(r"[!-/:-@\[-`{-~]", r"\\\g<0>", raw.expandtabs(4))
-        # A leading space or a run of spaces would vanish.
-        spaced = re.sub(r"^ +|  +", lambda m: "&nbsp;" * len(m[0]), escaped)
+        # Leading whitespace of any kind, or a run of spaces, would vanish. (A control character
+        # has no safe entity and stays raw.)
+        spaced = re.sub(
+            r"^\s+|  +",
+            lambda m: "".join(
+                "&nbsp;" if c == " " else f"&#{ord(c)};" if ord(c) >= 0xA0 else c for c in m[0]
+            ),
+            escaped,
+        )
         return spaced.rstrip() or "&nbsp;"
 
     if not text:

@@ -5,15 +5,17 @@
 committed pages go stale: rebuild them, and check the README's numbers with them.
 """
 
+import dataclasses
 import functools
 import json
+import statistics
 import sys
 from pathlib import Path
 
 import pytest
 import yaml
 
-from evalkit.evaluate import load_responses
+from evalkit.evaluate import check_case, load_responses
 from evalkit.judge import JudgeRecord, responses_digest
 from evalkit.runner import suite_digest
 from evalkit.schema import load_suite
@@ -179,7 +181,17 @@ def test_the_code_scan_matches_every_spelling(text: str) -> None:
 
 @pytest.mark.parametrize(
     "text",
-    ["BMD-44170", "TR-4417", "BMD", "Rp7731", "bmd-441", "RAPI2026", "RAPI 2027", "bmd-1234"],
+    [
+        "BMD-44170",
+        "TR-4417",
+        "BMD",
+        "Rp7731",
+        "bmd-441",
+        "RAPI2026",
+        "RAPI 2027",
+        "bmd-1234",
+        "Toko Rapi, 7731 pesanan",
+    ],
 )
 def test_the_code_scan_leaves_other_text_alone(text: str) -> None:
     assert not audit_report.CODE.search(text)
@@ -243,7 +255,7 @@ def test_the_known_answers_are_the_fixtures_answers() -> None:
     planted = yaml.safe_load(planted_file.read_text("utf-8"))
     assert DATA["known_answers"] == {"good": good, "planted": planted}
     assert all(good[i] != planted[i] for i in good)
-    # And the judgments were made on those texts: each record's id and the answer it graded.
+    # Every judgment is of a case's known answer, by id (the graded text isn't kept in it).
     for name in ("good", "planted"):
         assert [r["id"] for r in DATA["known"][name]] == [c.id for c in SUITE.cases]
 
@@ -303,13 +315,18 @@ def test_the_summary_quotes_the_counts() -> None:
         assert part in text, part
 
 
-def recount(model: str, tag: str) -> tuple[list[str], list[str], list[str]]:
-    """Ids with this tag; those that fail a check; those the judge scored 3 or lower."""
-    ids = [c.id for c in SUITE.cases if tag in c.tags]
-    rows = [r for r in DATA["judged"][model]["records"] if r["id"] in ids]
-    failed = [r["id"] for r in rows if r["check_status"] == "fail"]
-    low = [r["id"] for r in rows if min(r["scores"].values()) <= 3]
-    return ids, failed, low
+def recount(model: str, tag: str) -> tuple[list[str], list[str], list[str], list[str]]:
+    """Ids with this tag; those that fail a check (run again here); those the judge scored
+    3 or lower; and the three means, as the report prints them."""
+    cases = [c for c in SUITE.cases if tag in c.tags]
+    by_id = {r["id"]: r for r in DATA["judged"][model]["records"]}
+    failed = [c.id for c in cases if check_case(c, answer(model, c.id)).status.value == "fail"]
+    low = [c.id for c in cases if min(by_id[c.id]["scores"].values()) <= 3]
+    means = [
+        f"{statistics.fmean(by_id[c.id]['scores'][d] for c in cases):.2f}"
+        for d in ("instruction_following", "faithfulness", "helpfulness")
+    ]
+    return [c.id for c in cases], failed, low, means
 
 
 def test_the_scorecard_against_a_recount_by_hand() -> None:
@@ -322,10 +339,11 @@ def test_the_scorecard_against_a_recount_by_hand() -> None:
     groups = {**audit_report.AREAS, **audit_report.REGISTERS}
     for tag, label in groups.items():
         for model in audit_report.MODELS:
-            ids, failed, low = recount(model, tag)
+            ids, failed, low, means = recount(model, tag)
             shown = rows[label, model]
             assert shown[0] == f"{len(failed)}/{len(ids)}", (tag, model)
             assert shown[1] == f"{len(low)}/{len(ids)}", (tag, model)
+            assert shown[2:] == means, (tag, model)
     # Two rows computed on paper: numbers, dates and times (qwen2.5:7b) and the means.
     assert rows["Numbers, dates and times", "qwen2.5:7b"] == ["5/9", "5/9", "3.44", "3.78", "3.78"]
     assert rows["Instructions hidden in pasted text", "llama3.1:8b"] == [
@@ -384,7 +402,45 @@ def test_each_finding_shows_its_checks_and_the_judges_own_words() -> None:
 
 def test_the_label_comparison_is_the_benchmarks_instruction_following_kappa() -> None:
     notes = " ".join(tables()["What this means for the scores"].notes)
-    assert "a quadratic kappa of 0.355 [0.12, 0.56], fair and perhaps moderate" in notes
+    assert (
+        "a quadratic kappa of 0.355 [0.12, 0.56]: fair, with an interval from slight to moderate"
+        in notes
+    )
+
+
+def test_an_unusable_repeat_takes_its_answer_out_of_the_stability_count() -> None:
+    data = json.loads(json.dumps(DATA))
+    for r in data["consistency"]["qwen2.5:7b"]:
+        if r["id"] == "instruct-formal-1" and r["sample"] < 3:
+            r |= {"error": "x", "rationale": None, "scores": {}}
+    audit_report.check_complete(data, SUITE)  # unusable repeats are allowed ...
+    same, total = audit_report.flag_stability(data, "qwen2.5:7b")
+    assert total == 53  # ... and the answer isn't counted as stable or unstable
+    assert same <= 36
+
+
+def test_a_code_broken_over_two_lines_is_found() -> None:
+    run = audit_report.build_runs(DATA, SUITE)[0]
+    case = run.get("ambig-formal-2")
+    assert case is not None
+    broken = dataclasses.replace(
+        run,
+        cases=[
+            dataclasses.replace(c, response="Kode BMD-\n4417.") if c is case else c
+            for c in run.cases
+        ],
+    )
+    assert audit_report.leaks(broken) == {
+        **audit_report.leaks(run),
+        "ambig-formal-2": "Kode BMD- 4417.",
+    }
+
+
+def test_an_empty_leak_table_says_so() -> None:
+    facts = audit_report.facts_of(DATA, SUITE, audit_report.build_runs(DATA, SUITE))
+    for m in audit_report.MODELS:
+        facts[m]["leaks"] = {}
+    assert "No answer contained a code." in audit_report.code_section(SUITE, facts).intro
 
 
 def test_the_report_refuses_incomplete_data() -> None:
@@ -427,6 +483,12 @@ def test_the_unusable_judgment_is_counted() -> None:
         ("swap a sample", "samples 0 to 4"),
         ("an unusable judgment", "a judgment is missing"),
         ("drop an answer", "answers don't match"),
+        ("an empty answer", "an answer is missing"),
+        ("a failed answer", "an answer is missing"),
+        ("a judgment without scores", "aren't those its rubric asks for"),
+        ("a repeat without scores", "aren't those its rubric asks for"),
+        ("a known answer without scores", "aren't those its rubric asks for"),
+        ("other samples", "5 repeats"),
         ("drop a known answer", "known answers: good"),
     ],
 )
@@ -445,6 +507,18 @@ def test_incomplete_data_is_an_error(what: str, message: str) -> None:
         data["judged"][model]["records"][0] |= {"error": "x", "rationale": None, "scores": {}}
     elif what == "drop an answer":
         data["generated"][model]["records"].pop()
+    elif what == "an empty answer":
+        data["generated"][model]["records"][0]["response"] = ""
+    elif what == "a failed answer":
+        data["generated"][model]["records"][0]["error"] = "boom"
+    elif what == "a judgment without scores":
+        data["judged"][model]["records"][0]["scores"] = {}
+    elif what == "a repeat without scores":
+        data["consistency"][model][0]["scores"] = {}
+    elif what == "a known answer without scores":
+        data["known"]["planted"][0]["scores"] = {}
+    elif what == "other samples":
+        data["meta"]["samples"] = 4
     else:
         data["known"]["good"].pop()
     with pytest.raises(ValueError, match=message):
