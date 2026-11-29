@@ -5,6 +5,7 @@
 committed pages go stale: rebuild them, and check the README's numbers with them.
 """
 
+import functools
 import json
 import sys
 from pathlib import Path
@@ -38,13 +39,18 @@ def answer(model: str, case: str) -> str:
     return next(r["response"] for r in DATA["generated"][model]["records"] if r["id"] == case)
 
 
+@functools.cache  # every test reads it, none changes it
+def the_report() -> audit_report.Report:
+    return audit_report.build(DATA, FINDINGS)
+
+
 def rationale(model: str, case: str) -> str:
     return str(next(r["rationale"] for r in DATA["judged"][model]["records"] if r["id"] == case))
 
 
 @pytest.mark.parametrize("page", ["report.html", "report.md"])
 def test_the_committed_pages_are_what_the_script_builds(page: str) -> None:
-    built = audit_report.pages(audit_report.build(DATA, FINDINGS))
+    built = audit_report.pages(the_report())
     committed = (ROOT / "docs" / "sample-audit" / page).read_text("utf-8")
     assert committed == built[page], "stale: run `uv run python scripts/audit_report.py`"
 
@@ -71,7 +77,7 @@ def test_the_findings_are_five_different_answers() -> None:
 
 
 def test_the_status_line_says_machine_judged_and_review_pending() -> None:
-    first = audit_report.render_markdown(audit_report.build(DATA, FINDINGS)).splitlines()[2]
+    first = audit_report.render_markdown(the_report()).splitlines()[2]
     assert "MACHINE-JUDGED" in first
     assert "HUMAN REVIEW PENDING" in first
     assert "Ahmad" in first
@@ -246,11 +252,11 @@ def test_the_known_answers_are_the_fixtures_answers() -> None:
 
 
 def tables() -> dict[str, audit_report.Table]:
-    return {t.heading: t for t in audit_report.build(DATA, FINDINGS).tables}
+    return {t.heading: t for t in the_report().tables}
 
 
 def test_the_report_has_every_part_a_client_needs() -> None:
-    report = audit_report.build(DATA, FINDINGS)
+    report = the_report()
     assert report.title == (
         "Sample audit: an Indonesian customer-service chatbot "
         "(machine-judged, human review pending)"
