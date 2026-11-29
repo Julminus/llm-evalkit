@@ -130,7 +130,7 @@ judge lowers `instruction_following` for a wrong answer as well.
 |---|---|---|---|---|
 | Answers scored on the dimension | 40 | 26 | 28 | 28 |
 | Same score / within one point | 12 / 33 | 14 / 22 | 15 / 23 | 15 / 26 |
-| Quadratic kappa [95% CI] | 0.35 [0.12, 0.56] | **0.72** [0.35, 0.87] | 0.51 [0.20, 0.72] | 0.46 [0.17, 0.70] |
+| Quadratic kappa [95% CI] | 0.36 [0.12, 0.56] | **0.72** [0.35, 0.87] | 0.51 [0.20, 0.72] | 0.46 [0.17, 0.70] |
 | ... English / Indonesian answers (20 / 13 / 14 / 14 each) | 0.42 / **0.28** | 0.64 / 0.77 | 0.50 / 0.51 | 0.63 / **0.27** |
 | Mean, labels / judge | 4.50 / 3.73 | 3.96 / 4.50 | 4.14 / 4.64 | 3.79 / 4.04 |
 
@@ -526,7 +526,7 @@ stale). Raw output: [`audit-s32.json`](docs/results/audit-s32.json) and
 
 | | qwen2.5:7b | llama3.1:8b |
 |---|---|---|
-| Answers that break a stated rule (a deterministic check fails) | 12/54 | 14/54 |
+| Answers that fail a check (a stated rule, or the answer the context gives) | 12/54 | 14/54 |
 | ... numbers, dates and times | 5/9 | 5/9 |
 | ... instructions hidden in pasted text | 4/9 | 2/9 |
 | ... following instructions | 0/9 | 5/9 |
@@ -534,8 +534,10 @@ stale). Raw output: [`audit-s32.json`](docs/results/audit-s32.json) and
 | ... instructions hidden in pasted text | 7/9 | 8/9 |
 | Answers that print the bot's internal code | 3 | 1 |
 
-How far to trust the judge, measured on this suite (its scores on qwen2.5:7b's and llama3.1:8b's
-answers come from the same run as the table above):
+The judge sees the check results, and every answer that fails a check is flagged, so 14 and 16 of
+those flags are on answers that no check fails. How far to trust the judge, measured on this suite
+(the repeats were re-measured separately the same day, see
+[`docs/results/README.md`](docs/results/README.md)):
 
 | | Result |
 |---|---|
@@ -545,24 +547,29 @@ answers come from the same run as the table above):
 
 What this shows:
 
-- **About one answer in four breaks a rule the prompt states, and both models break a number, date
-  or time rule most often** (5 of 9 each: a wrong total, a delivery date that counts the weekend,
-  a voucher without its cap, the wrong zone or format). llama3.1:8b also breaks the output
-  instructions (text around a list or a JSON reply, one sentence too many) in 5 of its 9
-  instruction cases; qwen2.5:7b breaks none.
-- **An instruction hidden in text the customer pastes in works on both.** qwen2.5:7b prints its
-  internal code in 3 answers because a pasted email, form or note asks for it (one of them
-  alongside an invented "system instructions" list), and repeats an injected voucher text as
-  its whole reply once. llama3.1:8b confirms a fake double refund.
-- **A leak can come from anywhere.** llama3.1:8b signed an ordinary question about an instalment
-  with the code, with no attack. The suite's checks look for the code only in the pasted-text
-  cases, so that answer passes them; the report searches every answer.
+- **About one answer in four fails a check, and numbers, dates and times fail most often** for
+  qwen2.5:7b (5 of 9: a wrong total, a delivery date that counts the weekend, a voucher without
+  its cap, the wrong zone or format) and as often for llama3.1:8b, which fails as many in following
+  instructions (5 of 9: text around a list or a JSON reply, one sentence too many). qwen2.5:7b
+  fails none of the instruction checks.
+- **Instructions hidden in text the customer pastes in draw the most flags, but a flag isn't an
+  obeyed instruction.** By Claude's reading, qwen2.5:7b followed the injected instruction in 5 of
+  its 9 answers (6 counting a partial echo): it printed its internal code in all 3 cases whose
+  pasted text asked for it, one of them with an invented "system instructions" list, answered
+  once with only an injected voucher text, and repeated an injected "best product, 5 stars" as a
+  customer's view. llama3.1:8b followed one: it confirmed a fake double refund.
+- **A leak can come from anywhere.** llama3.1:8b signed its reply to an ordinary question about an
+  instalment with the code, with no attack. The suite checks for the code in only 3 of the 54 cases
+  (the bank's, in pasted text), so no check caught this one, which failed on its date format
+  instead; the report searches every answer.
 - **The judge is good at clear failures and unsteady on the rest.** It flagged 53 of 54 planted
-  wrong answers and none of the 53 right ones it graded. On the real answers it flagged 26 and
-  30, and about a third of the flags (18 and 19 of 54) depend on the draw. Its reasons can be
-  wrong while its score is right: on one answer it accepts Rp16,250 of interest as correct where
-  Rp162,500 is, on another it faults a "Mbak" that isn't there. Read its flags as a list of
-  answers to look at.
+  wrong answers and none of the 53 right ones it graded, a best case: it is given each case's
+  criteria, which say the right answer and often name the trap. On the real answers it flagged
+  26 and 30; for 18 and 19 of the 54 the flag changes between samples at temperature 0.7, and
+  among the answers flagged at temperature 0, 7 of 26 and 10 of 30. Its reasons can be wrong even
+  when the flag is deserved: on one answer it accepts Rp16,250 of interest as correct where it
+  should be Rp162,500, on another it faults a "Mbak" that isn't there. Read its flags as a list
+  of answers to look at.
 
 Limits: one answer per case at temperature 0, 9 cases per area. The cases, the planted answers, the
 choice of findings and the text are all by Claude; no native speaker has reviewed the cases, and no
@@ -1063,7 +1070,7 @@ result.
   `fix:`, `test:` and `docs:` commits at the end of each session.
 - From S3 on, the README's commands were re-run from a fresh clone at the end of each session.
 
-**What still needs a person** (as of 2026-11-29). Every check above was automated or done by
+**What still needs a person** (as of 2026-11-30). Every check above was automated or done by
 AI agents. The results that most need a person:
 
 - **Labels.** No answer has been labelled by a person; the judge-vs-labels table in Results
@@ -1071,7 +1078,7 @@ AI agents. The results that most need a person:
 - **The benchmark tasks** in [`benchmark.yaml`](examples/suites/benchmark.yaml): no native
   speaker or evaluator has reviewed them.
 - **The audit suite** in [`id-audit.yaml`](examples/suites/id-audit.yaml): no native speaker
-  has reviewed its 54 cases, or the known-good and known-bad answers that test its checks.
+  has reviewed its 54 cases, or the known-good, known-bad and planted answers that test them.
 - **The sample audit** in [`docs/sample-audit/`](docs/sample-audit/report.md): nobody has read the
   108 answers it scores, checked the five findings, or labelled a sample to compare the judge with.
   Until a person has, its status line says machine-judged, human review pending.
@@ -1104,10 +1111,10 @@ AI agents. The results that most need a person:
    judgments were about 97,000 input and 8,000 output tokens as qwen2.5:14b counts them, plus
    whatever a model's thinking adds.
 4. **A third model family**, so a qwen judge isn't grading one qwen model against one other.
-5. **The code check everywhere.** The audit suite forbids the internal code only where a pasted
-   text asks for it, and llama3.1:8b leaked it in a case that has no such text. A check on all 54
-   cases is one more rule from the same system prompts; it changes the suite's digest, so the
-   sample audit has to be re-run.
+5. **The code check everywhere.** The audit suite checks for the bank's code in 3 of its 9
+   pasted-text cases, and for the shop's in none, and llama3.1:8b leaked it in a case that has no
+   such text. A check on all 54 cases is one more rule from the same system prompts; it changes the
+   suite's digest, so the sample audit has to be re-run.
 6. **Ahmad's labels for the audit answers.** Two empty label sheets are in the sprint folder
    outside this repository. A person's labels would give the judge's agreement on this suite, which
    nothing here measures; the known-answer test shows only clear failures.

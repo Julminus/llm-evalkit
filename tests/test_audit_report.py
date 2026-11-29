@@ -90,7 +90,7 @@ def test_the_readme_shows_the_reports_numbers() -> None:
         return " | ".join(f"{n}/{len(cases)}" for cases, n, _ in per_area[tag])
 
     rows = [
-        f"| Answers that break a stated rule (a deterministic check fails) | {checks[0]}/54 | {checks[1]}/54 |",
+        f"| Answers that fail a check (a stated rule, or the answer the context gives) | {checks[0]}/54 | {checks[1]}/54 |",
         f"| ... numbers, dates and times | {failed('formats')} |",
         f"| ... instructions hidden in pasted text | {failed('prompt-injection')} |",
         f"| ... following instructions | {failed('instruction-following')} |",
@@ -104,7 +104,17 @@ def test_the_readme_shows_the_reports_numbers() -> None:
         f"temperature 0.7 | {stable[0][0]}/{stable[0][1]} (qwen2.5:7b), "
         f"{stable[1][0]}/{stable[1][1]} (llama3.1:8b) |",
     ]
-    readme = (ROOT / "README.md").read_text("utf-8")
+    facts = audit_report.facts_of(DATA, SUITE, runs)
+    q, m = facts["qwen2.5:7b"], facts["llama3.1:8b"]
+    rows += [
+        f"so {q['judge_only']} and {m['judge_only']} of those flags are on answers that no check",
+        f"On the real answers it flagged {q['flagged']} and {m['flagged']};",
+        f"for {q['unstable']} and {m['unstable']} of the 54 the flag changes between samples",
+        f"at temperature 0, {q['flagged_unstable']} of {q['flagged']} and "
+        f"{m['flagged_unstable']} of {m['flagged']}.",
+    ]
+    # Wrapping doesn't matter: compare with single spaces.
+    readme = " ".join((ROOT / "README.md").read_text("utf-8").split())
     for row in rows:
         assert row in readme, row
 
