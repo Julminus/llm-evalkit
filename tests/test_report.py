@@ -608,13 +608,16 @@ NASTY = [
 @pytest.mark.parametrize("text", NASTY)
 def test_text_in_cells_and_notes_is_not_markdown(text: str) -> None:
     report = build_report(SUITE, load_runs([SMOKE_RESPONSES], SUITE), now=NOW)
-    report.tables = [Table("T", ["A"], [[Cell(text)]], notes=[text])]
+    report.tables = [Table("T", [text], [[Cell(text)]], notes=[text])]
     md = render_markdown(report)
     html = MarkdownIt("commonmark").enable(["table", "strikethrough"]).render(md)
     # Renderers that add math, or link bare addresses, see nothing to act on.
     body = md.split("## T\n")[1]
     assert not re.search(r"(?<!\\)\$|(?<!\\)://|(?<![^\W_\\])www\.", body, flags=re.I)
     cell, note = re.findall(r"<td>(.*?)</td>|<li>(.*?)</li>", html, flags=re.S)[-2:]
+    header = re.search(r"<th>(.*?)</th>", html, flags=re.S)
+    assert header is not None
+    assert unescape(header[1]) == text.strip()
     shown = {"cell": cell[0], "note": note[1]}
     for where, fragment in shown.items():
         assert "<" not in fragment, (where, fragment)  # nothing was read as formatting

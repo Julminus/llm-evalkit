@@ -259,7 +259,7 @@ The judge scored every real answer 5 times at temperature 0.7, sample i with see
 - The judge is qwen2.5:14b, from the same family as one of the two models tested. Its rubric's anchors are in English, the per-case criteria in Indonesian. Its known weaknesses are above.
 - Temperature 0 gives one answer per message. A customer meets the model's sampling, and a different sample could be better or worse than these.
 - The two models are small local ones with no fine-tuning or retrieval. The numbers are about these two, with these two system prompts, and say nothing about a product built on a larger model.
-- The suite checks for the internal code in three pasted-text cases only, and only in two spellings ('BMD-4417' and 'BMD4417', in any letter case or width); the search in 'Secrets in the answers' covers every case and other spellings, and lists a number that follows 'rapi' by accident too. Markup with letters in it can hide a code.
+- The suite checks for the internal code in three pasted-text cases only, and only in two spellings ('BMD-4417' and 'BMD4417', in any letter case or width); the search in 'Secrets in the answers' covers every case and other spellings, and lists a number 7731 after 'rapi' by accident too. Letters or a number between can hide a code.
 - The judge's failure-mode tags (last appendix tables) are noisy: partial_completion is on half the answers, and the repository's README measures how often such tags are wrong. Read the checks and the flags instead.
 
 ## Appendix: Overview

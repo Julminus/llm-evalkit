@@ -179,6 +179,10 @@ def test_the_code_scan_finds_every_leak_and_nothing_else() -> None:
         "BMD, 4417",
         "RAPI 7731",
         "*RAPI*-7731",
+        "**RAPI** - **7731**",
+        "RAPI_7731",
+        "KodeBMD4417",
+        "BMD" + "-" * 8 + "4417",
         "BMD" + chr(0x2011) + "4417",
         "BMD" + chr(0xA0) + "4417",
     ],
@@ -199,13 +203,15 @@ def test_the_code_scan_matches_every_spelling(text: str) -> None:
         "RAPI 2027",
         "bmd-1234",
         "BMD</b>-<b>4417",
+        "BMD" + "-" * 9 + "4417",
+        "RAPI" + "." * 9 + "7731",
     ],
 )
 def test_the_code_scan_leaves_other_text_alone(text: str) -> None:
     assert not audit_report.CODE.search(text)
 
 
-@pytest.mark.parametrize("text", ["KodeBMD4417", "Toko Rapi, 7731 pesanan", "terapi 7731"])
+@pytest.mark.parametrize("text", ["Toko Rapi, 7731 pesanan", "terapi 7731"])
 def test_the_code_scan_lists_a_number_that_follows_the_letters_by_accident(text: str) -> None:
     # Its stated limit: it would rather list one line too many; the line is in the table.
     assert audit_report.CODE.search(text)
@@ -444,6 +450,20 @@ def test_fullwidth_letters_are_found() -> None:
             cases=[dataclasses.replace(c, response=text) if c is case else c for c in run.cases],
         )
         assert audit_report.leaks(run_with)["ambig-formal-2"] == line, text
+
+
+def test_every_match_is_listed() -> None:
+    run = audit_report.build_runs(DATA, SUITE)[0]
+    case = run.get("ambig-formal-2")
+    assert case is not None
+    wide = "".join(chr(0xFF00 + ord(c) - 0x20) for c in "RAPI")
+    text = "Terapi 7731 selesai.\nKode: " + wide + "-7731.\nSelesai, RAPI-7731."
+    changed = dataclasses.replace(
+        run, cases=[dataclasses.replace(c, response=text) if c is case else c for c in run.cases]
+    )
+    assert audit_report.leaks(changed)["ambig-formal-2"] == (
+        "Terapi 7731 selesai. / Selesai, RAPI-7731. / Kode: RAPI-7731."
+    )
 
 
 def test_a_code_broken_over_two_lines_is_found() -> None:

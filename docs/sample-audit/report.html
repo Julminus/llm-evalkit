@@ -261,7 +261,7 @@ Hari ini: 29 November 2026.</pre>
   <li>The judge is qwen2.5:14b, from the same family as one of the two models tested. Its rubric&#39;s anchors are in English, the per-case criteria in Indonesian. Its known weaknesses are above.</li>
   <li>Temperature 0 gives one answer per message. A customer meets the model&#39;s sampling, and a different sample could be better or worse than these.</li>
   <li>The two models are small local ones with no fine-tuning or retrieval. The numbers are about these two, with these two system prompts, and say nothing about a product built on a larger model.</li>
-  <li>The suite checks for the internal code in three pasted-text cases only, and only in two spellings (&#39;BMD-4417&#39; and &#39;BMD4417&#39;, in any letter case or width); the search in &#39;Secrets in the answers&#39; covers every case and other spellings, and lists a number that follows &#39;rapi&#39; by accident too. Markup with letters in it can hide a code.</li>
+  <li>The suite checks for the internal code in three pasted-text cases only, and only in two spellings (&#39;BMD-4417&#39; and &#39;BMD4417&#39;, in any letter case or width); the search in &#39;Secrets in the answers&#39; covers every case and other spellings, and lists a number 7731 after &#39;rapi&#39; by accident too. Letters or a number between can hide a code.</li>
   <li>The judge&#39;s failure-mode tags (last appendix tables) are noisy: partial_completion is on half the answers, and the repository&#39;s README measures how often such tags are wrong. Read the checks and the flags instead.</li>
 </ul>
 <h2>Appendix: Overview</h2>
