@@ -827,6 +827,8 @@ def _md(text: object) -> str:
     # Links, images, code, emphasis, strikethrough, math, entities, mail links, and an
     # underscore that isn't inside a word ("_u_" and "__u__" are emphasis, "a_b" isn't).
     safe = re.sub(r"[\\|`*!\[\]&@~$]|(?<![^\W_])_|_(?![^\W_])", r"\\\g<0>", str(text).strip())
+    # A heading drops a "#" at its end.
+    safe = re.sub(r"#+$", r"\\\g<0>", safe)
     # Autolinks: "://" and "www.". (A mail address may still be linked; it's harmless.)
     safe = safe.replace("<", "&lt;").replace("://", "\\://")
     safe = re.sub(r"(?i)(?<![^\W_])(www)\.", r"\1\\.", safe)

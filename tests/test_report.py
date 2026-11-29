@@ -593,6 +593,11 @@ NASTY = [
     "+0.20",
     "~~~",
     "WWW.BANK.ID dan www.bank.id",
+    "#",
+    "1.",
+    "2)",
+    "C#",
+    "a #",
     "gue_lagi _gue",
     "a | b | c",
     "akhir \\",
@@ -608,12 +613,31 @@ def test_text_in_cells_and_notes_is_not_markdown(text: str) -> None:
     html = MarkdownIt("commonmark").enable(["table", "strikethrough"]).render(md)
     # Renderers that add math, or link bare addresses, see nothing to act on.
     body = md.split("## T\n")[1]
-    assert not re.search(r"(?<!\\)\$|(?<!\\)://|(?<![^\W_\\])www\.", body)
+    assert not re.search(r"(?<!\\)\$|(?<!\\)://|(?<![^\W_\\])www\.", body, flags=re.I)
     cell, note = re.findall(r"<td>(.*?)</td>|<li>(.*?)</li>", html, flags=re.S)[-2:]
     shown = {"cell": cell[0], "note": note[1]}
     for where, fragment in shown.items():
         assert "<" not in fragment, (where, fragment)  # nothing was read as formatting
         assert unescape(fragment) == text.strip(), where
+
+
+@pytest.mark.parametrize("text", NASTY)
+def test_text_in_meta_intro_and_labels_is_not_markdown(text: str) -> None:
+    report = build_report(SUITE, load_runs([SMOKE_RESPONSES], SUITE), now=NOW)
+    report.meta = [text]
+    report.title = text
+    report.tables = [Table(text, [], [], intro=text, quotes=[(text, "q")])]
+    html = (
+        MarkdownIt("commonmark").enable(["table", "strikethrough"]).render(render_markdown(report))
+    )
+    titles = re.findall(r"<h([12])>(.*?)</h[12]>", html, flags=re.S)
+    assert [unescape(t) for _, t in titles] == [text.strip()] * 2
+    item = re.search(r"<li>(.*?)</li>", html, flags=re.S)
+    assert item is not None
+    assert unescape(item[1]) == text.strip()
+    paragraphs = re.findall(r"<p>(.*?)</p>", html, flags=re.S)
+    assert unescape(paragraphs[0]) == text.strip()  # the intro
+    assert unescape(paragraphs[1]) == text.strip() + ":"  # the quote's label
 
 
 def test_a_leading_line_break_in_a_response_survives(tmp_path: Path) -> None:

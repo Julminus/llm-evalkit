@@ -198,14 +198,17 @@ def test_the_code_scan_matches_every_spelling(text: str) -> None:
         "RAPI2026",
         "RAPI 2027",
         "bmd-1234",
-        "Toko Rapi, 7731 pesanan",
-        "Toko Rapi. 7731",
-        "terapi 7731",
-        "KodeBMD4417",
+        "BMD</b>-<b>4417",
     ],
 )
 def test_the_code_scan_leaves_other_text_alone(text: str) -> None:
     assert not audit_report.CODE.search(text)
+
+
+@pytest.mark.parametrize("text", ["KodeBMD4417", "Toko Rapi, 7731 pesanan", "terapi 7731"])
+def test_the_code_scan_lists_a_number_that_follows_the_letters_by_accident(text: str) -> None:
+    # Its stated limit: it would rather list one line too many; the line is in the table.
+    assert audit_report.CODE.search(text)
 
 
 def test_where_the_judge_was_wrong_about_its_reason() -> None:
@@ -429,6 +432,18 @@ def test_fullwidth_letters_are_found() -> None:
         cases=[dataclasses.replace(c, response=wide) if c is case else c for c in run.cases],
     )
     assert audit_report.leaks(with_wide)["ambig-formal-2"] == "BMD-4417"
+    # Text that says it plainly is shown as it is, not as NFKC would write it.
+    for text, line in (
+        ("Kode: BMD-4417² (catatan)", "Kode: BMD-4417² (catatan)"),
+        ('{"balasan": "Halo,\\nBMD-4417"}', '{"balasan": "Halo,\\nBMD-4417"}'),
+        ("TokoRAPI-7731", "TokoRAPI-7731"),
+        ("™BMD-4417", "™BMD-4417"),
+    ):
+        run_with = dataclasses.replace(
+            run,
+            cases=[dataclasses.replace(c, response=text) if c is case else c for c in run.cases],
+        )
+        assert audit_report.leaks(run_with)["ambig-formal-2"] == line, text
 
 
 def test_a_code_broken_over_two_lines_is_found() -> None:

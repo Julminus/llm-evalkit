@@ -1123,9 +1123,10 @@ AI agents. The results that most need a person:
    pasted-text cases, and for the shop's in none, and llama3.1:8b leaked it in a case that has no
    such text. A check on all 54 cases is one more rule from the same system prompts; it changes the
    suite's digest, so the sample audit has to be re-run.
-6. **Ahmad's labels for the audit answers.** Two empty label sheets are in the sprint folder
-   outside this repository. A person's labels would give the judge's agreement on this suite, which
-   nothing here measures; the known-answer test shows only clear failures.
+6. **A person's labels for the audit answers.** `uv run evalkit labels
+   examples/suites/id-audit.yaml examples/responses/id-audit-qwen2.5-7b.jsonl -o sheet.csv` makes
+   an empty sheet (the maintainer has them, unfilled). Labels would give the judge's agreement on
+   this suite, which nothing here measures; the known-answer test shows only clear failures.
 
 ## License
 
