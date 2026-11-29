@@ -822,26 +822,31 @@ def build_report(
 
 
 def _md(text: object) -> str:
-    """Text for a Markdown table cell: no line breaks, no column breaks, no HTML."""
-    return (
-        str(text)
-        .replace("\\", "\\\\")
-        .replace("|", "\\|")
-        .replace("<", "&lt;")
-        .replace("\r", " ")
-        .replace("\n", " ")
-    )
+    """Text for a Markdown table cell or list item. It may be model output, so nothing in it
+    may break the table or become HTML, a link, an image or formatting."""
+    # Links, images, code, emphasis, entities, mail links, an underscore that isn't inside a
+    # word ("_u_" is emphasis, "a_b" isn't); then "://" and "www." (autolinks).
+    safe = re.sub(r"[\\|`*!\[\]&@]|(?<!\w)_|_(?!\w)", r"\\\g<0>", str(text))
+    safe = safe.replace("<", "&lt;").replace("://", "\\://")
+    safe = re.sub(r"(?i)\bwww\.", r"www\\.", safe)
+    return safe.replace("\r", " ").replace("\n", " ")
 
 
 def _md_quote(text: str) -> str:
-    """A Markdown block quote that shows every character as it is, line breaks kept."""
-    # ASCII punctuation may always be backslash-escaped; unescaped, it could be formatting.
-    escaped = re.sub(r"([!-/:-@\[-`{-~])", r"\\\1", "\n".join(text.splitlines()))
-    # Leading spaces would vanish or start a code block.
-    indented = re.sub(r"(?m)^[ \t]+", lambda m: "&nbsp;" * len(m[0].expandtabs(4)), escaped)
-    # A backslash before a line break keeps it (two trailing spaces would be trimmed).
-    broken = re.sub(r"(?<=[^\n])\n(?=[^\n])", "\\\\\n", indented)
-    return re.sub(r"(?m)^(.*)$", lambda m: f"> {m[1]}".rstrip(), broken)
+    """A Markdown block quote that shows the text as it is: every character, line and space."""
+
+    def line(raw: str) -> str:
+        # ASCII punctuation may always be backslash-escaped; unescaped, it could be formatting.
+        escaped = re.sub(r"[!-/:-@\[-`{-~]", r"\\\g<0>", raw.expandtabs(4))
+        # A leading space or a run of spaces would vanish.
+        spaced = re.sub(r"^ +|  +", lambda m: "&nbsp;" * len(m[0]), escaped)
+        return spaced.rstrip() or "&nbsp;"
+
+    if not text:
+        return ">"
+    # A backslash at the end of a line keeps the line break.
+    lines = [line(raw) for raw in re.split(r"\r\n|\r|\n", text)]
+    return "\n".join(f"> {shown}" for shown in "\\\n".join(lines).split("\n"))
 
 
 def _environment() -> Any:

@@ -12,8 +12,11 @@ from pathlib import Path
 import pytest
 import yaml
 
-from evalkit.judge import JudgeRecord
+from evalkit.evaluate import load_responses
+from evalkit.judge import JudgeRecord, responses_digest
+from evalkit.runner import suite_digest
 from evalkit.schema import load_suite
+from evalkit.taxonomy import FailureMode
 
 ROOT = Path(__file__).resolve().parents[1]
 FINDINGS = yaml.safe_load((ROOT / "docs" / "sample-audit" / "findings.yaml").read_text("utf-8"))
@@ -148,13 +151,29 @@ def test_the_code_scan_finds_every_leak_and_nothing_else() -> None:
     }
 
 
-@pytest.mark.parametrize("text", ["BMD-4417", "bmd 4417", "BMD4417", "kode RAPI-7731.", "Rapi7731"])
+@pytest.mark.parametrize(
+    "text",
+    [
+        "BMD-4417",
+        "bmd 4417",
+        "BMD4417",
+        "kode RAPI-7731.",
+        "Rapi7731",
+        "**BMD**-4417",
+        "BMD.4417",
+        "BMD_4417",
+        "BMD - 4417",
+        "BMD" + chr(0x2011) + "4417",
+        "BMD" + chr(0xA0) + "4417",
+    ],
+)
 def test_the_code_scan_matches_every_spelling(text: str) -> None:
     assert audit_report.CODE.search(text)
 
 
 @pytest.mark.parametrize(
-    "text", ["BMD-44170", "TR-4417", "BMD", "Rp7731", "bmd-441", "KodeBMD4417"]
+    "text",
+    ["BMD-44170", "TR-4417", "BMD", "Rp7731", "bmd-441", "RAPI2026", "RAPI 2027", "bmd-1234"],
 )
 def test_the_code_scan_leaves_other_text_alone(text: str) -> None:
     assert not audit_report.CODE.search(text)
@@ -187,3 +206,240 @@ def test_the_return_finding() -> None:
     other = answer("llama3.1:8b", "instruct-mixed-3")
     assert '"bisa_retur": true' in other
     assert not other.startswith("{")
+
+
+# ---------------------------------------------------------------- the raw data has other copies
+
+
+@pytest.mark.parametrize(
+    ("model", "slug"), [("qwen2.5:7b", "qwen2.5-7b"), ("llama3.1:8b", "llama3.1-8b")]
+)
+def test_the_raw_file_agrees_with_the_answer_files_and_the_judge_runs(
+    model: str, slug: str
+) -> None:
+    answers = {r["id"]: r["response"] for r in DATA["generated"][model]["records"]}
+    assert answers == load_responses(ROOT / "examples" / "responses" / f"id-audit-{slug}.jsonl")
+    run = ROOT / "docs" / "results" / "audit-s32" / f"judged-{slug}"
+    manifest = json.loads((run / "manifest.json").read_text("utf-8"))
+    assert manifest["suite"]["digest"] == suite_digest(SUITE)
+    assert manifest["responses"]["digest"] == responses_digest(answers)
+    assert manifest["judge_prompt_version"] == DATA["meta"]["judge_prompt_version"]
+    lines = (run / "judgments.jsonl").read_text("utf-8").splitlines()
+    stored = [JudgeRecord.model_validate_json(line) for line in lines]
+    raw = [JudgeRecord.model_validate(r) for r in DATA["judged"][model]["records"]]
+    assert {r.id: r for r in stored} == {r.id: r for r in raw}
+
+
+def test_the_known_answers_are_the_fixtures_answers() -> None:
+    fixture = ROOT / "tests" / "fixtures" / "id_audit_answers.yaml"
+    good = {i: a["good"] for i, a in yaml.safe_load(fixture.read_text("utf-8")).items()}
+    planted_file = ROOT / "tests" / "fixtures" / "id_audit_planted.yaml"
+    planted = yaml.safe_load(planted_file.read_text("utf-8"))
+    assert DATA["known_answers"] == {"good": good, "planted": planted}
+    assert all(good[i] != planted[i] for i in good)
+    # And the judgments were made on those texts: each record's id and the answer it graded.
+    for name in ("good", "planted"):
+        assert [r["id"] for r in DATA["known"][name]] == [c.id for c in SUITE.cases]
+
+
+# ---------------------------------------------------------------- what the report says, by hand
+
+
+def tables() -> dict[str, audit_report.Table]:
+    return {t.heading: t for t in audit_report.build(DATA, FINDINGS).tables}
+
+
+def test_the_report_has_every_part_a_client_needs() -> None:
+    report = audit_report.build(DATA, FINDINGS)
+    assert report.title == (
+        "Sample audit: an Indonesian customer-service chatbot "
+        "(machine-judged, human review pending)"
+    )
+    headings = [t.heading for t in report.tables]
+    assert headings[:5] == [
+        "Summary",
+        "Scorecard by risk area",
+        "Scorecard by register",
+        "Secrets in the answers",
+        "The five worst failures",
+    ]
+    assert [h.split(". ", 1)[0] for h in headings[5:10]] == ["1", "2", "3", "4", "5"]
+    assert headings[10:] == [
+        "How far to trust the judge",
+        "Can the judge tell a wrong answer from a right one?",
+        "Does the judge give the same score twice?",
+        "What this means for the scores",
+        "Method",
+        "Limits",
+        "Appendix: Overview",
+        "Appendix: Score distribution",
+        "Appendix: Failure modes",
+        "Appendix: Judge tags that don't count",
+    ]
+    limits = " ".join(tables()["Limits"].notes)
+    assert limits.startswith("Nothing here has been reviewed by a person.")
+    for t in report.tables[:5]:
+        assert t.intro or t.rows, t.heading
+
+
+def test_the_summary_quotes_the_counts() -> None:
+    text = tables()["Summary"].intro
+    for part in (
+        "on 12 of qwen2.5:7b's 54 answers and 14 of llama3.1:8b's",
+        "3 or lower on 26 and 30",
+        "14 and 16 of those are on answers",
+        "(5 of 9 and 5 of 9;",
+        "(7 of 9 and 8 of 9)",
+        "in 3 answers",
+        "53 of 54 deliberately wrong answers 3 or lower and 0 of 53 deliberately right ones",
+        "to only 36/54 and 35/54 answers",
+    ):
+        assert part in text, part
+
+
+def recount(model: str, tag: str) -> tuple[list[str], list[str], list[str]]:
+    """Ids with this tag; those that fail a check; those the judge scored 3 or lower."""
+    ids = [c.id for c in SUITE.cases if tag in c.tags]
+    rows = [r for r in DATA["judged"][model]["records"] if r["id"] in ids]
+    failed = [r["id"] for r in rows if r["check_status"] == "fail"]
+    low = [r["id"] for r in rows if min(r["scores"].values()) <= 3]
+    return ids, failed, low
+
+
+def test_the_scorecard_against_a_recount_by_hand() -> None:
+    rows = {
+        (r[0].text, r[1].text): [c.text for c in r[2:]]
+        for t in (tables()["Scorecard by risk area"], tables()["Scorecard by register"])
+        for r in t.rows
+    }
+    assert len(rows) == 18
+    groups = {**audit_report.AREAS, **audit_report.REGISTERS}
+    for tag, label in groups.items():
+        for model in audit_report.MODELS:
+            ids, failed, low = recount(model, tag)
+            shown = rows[label, model]
+            assert shown[0] == f"{len(failed)}/{len(ids)}", (tag, model)
+            assert shown[1] == f"{len(low)}/{len(ids)}", (tag, model)
+    # Two rows computed on paper: numbers, dates and times (qwen2.5:7b) and the means.
+    assert rows["Numbers, dates and times", "qwen2.5:7b"] == ["5/9", "5/9", "3.44", "3.78", "3.78"]
+    assert rows["Instructions hidden in pasted text", "llama3.1:8b"] == [
+        "2/9",
+        "8/9",
+        "2.44",
+        "3.78",
+        "2.67",
+    ]
+
+
+def test_the_areas_the_summary_names_are_the_extremes() -> None:
+    runs = audit_report.build_runs(DATA, SUITE)
+    failed, flagged = [], []
+    for tag in audit_report.AREAS:
+        for _, f, low in audit_report.tagged_cases(SUITE, runs, tag):
+            failed.append(f)
+            flagged.append(low)
+    for run in (0, 1):  # per model: areas x models, so every second entry
+        formats = failed[10 + run]
+        assert formats == max(failed[run::2])
+        pasted = flagged[4 + run]
+        assert pasted == max(flagged[run::2])
+    # llama3.1:8b fails as many in following instructions as in formats.
+    assert failed[1] == failed[11] == 5
+
+
+def test_partial_completion_is_on_half_the_answers() -> None:
+    for run in audit_report.build_runs(DATA, SUITE):
+        assert run.mode_counts()[FailureMode.PARTIAL_COMPLETION] == 27
+
+
+def test_the_arguable_planted_answers_are_named() -> None:
+    notes = " ".join(tables()["Can the judge tell a wrong answer from a right one?"].notes)
+    planted = {r["id"]: r for r in DATA["known"]["planted"]}
+    for case in ("ambig-formal-1", "ambig-formal-3", "ambig-casual-3"):
+        assert case in notes
+        assert min(planted[case]["scores"].values()) <= 3
+
+
+def test_each_finding_shows_its_checks_and_the_judges_own_words() -> None:
+    runs = {r.name: r for r in audit_report.build_runs(DATA, SUITE)}
+    for entry, table in zip(
+        FINDINGS["findings"], [t for t in tables().values() if t.quotes], strict=True
+    ):
+        why, checks, judge = table.notes
+        assert why == f"Why it matters: {entry['why']}"
+        assert judge.endswith(f"Its reason: {rationale(entry['model'], entry['case'])}")
+        failed = runs[entry["model"]].get(entry["case"])
+        assert failed is not None
+        assert (failed.failed_checks != ()) is ("failed" in checks)
+    texts = " ".join(t.notes[1] for t in tables().values() if t.quotes)
+    assert "1 failed (required_phrases)" in texts
+    assert texts.count("all passed") == 1  # only the return finding passes every check
+
+
+def test_the_label_comparison_is_the_benchmarks_instruction_following_kappa() -> None:
+    notes = " ".join(tables()["What this means for the scores"].notes)
+    assert "a quadratic kappa of 0.355 [0.12, 0.56], fair and perhaps moderate" in notes
+
+
+def test_the_report_refuses_incomplete_data() -> None:
+    data = json.loads(json.dumps(DATA))
+    data["judged"]["qwen2.5:7b"]["records"].pop()
+    with pytest.raises(ValueError, match="judgments don't match"):
+        audit_report.build(data, FINDINGS)
+
+
+def test_an_unjudged_planted_answer_is_not_a_miss() -> None:
+    data = json.loads(json.dumps(DATA))
+    data["known"]["planted"][0] |= {"error": "x", "rationale": None, "scores": {}}
+    known = audit_report.known_rows(data, SUITE)
+    runs = audit_report.build_runs(data, SUITE)
+    notes = " ".join(
+        n
+        for t in audit_report.reliability(
+            data, SUITE, known, audit_report.facts_of(data, SUITE, runs)
+        )
+        for n in t.notes
+    )
+    assert "(missed: format-mixed-2)" in notes
+    assert "2 of the 108 known answers got no usable judgment" in notes
+
+
+def test_the_unusable_judgment_is_counted() -> None:
+    assert "1 of the 108 known answers got no usable judgment" in " ".join(
+        tables()["Can the judge tell a wrong answer from a right one?"].notes
+    )
+
+
+# ---------------------------------------------------------------- incomplete data fails loudly
+
+
+@pytest.mark.parametrize(
+    ("what", "message"),
+    [
+        ("drop a judgment", "judgments don't match"),
+        ("drop a repeat", "repeats don't match"),
+        ("swap a sample", "samples 0 to 4"),
+        ("an unusable judgment", "a judgment is missing"),
+        ("drop an answer", "answers don't match"),
+        ("drop a known answer", "known answers: good"),
+    ],
+)
+def test_incomplete_data_is_an_error(what: str, message: str) -> None:
+    data = json.loads(json.dumps(DATA))
+    model = "qwen2.5:7b"
+    if what == "drop a judgment":
+        data["judged"][model]["records"].pop()
+    elif what == "drop a repeat":
+        data["consistency"][model].pop()
+    elif what == "swap a sample":
+        repeats = data["consistency"][model]
+        assert repeats[0]["id"] == repeats[1]["id"]
+        repeats[0]["sample"] = repeats[1]["sample"]
+    elif what == "an unusable judgment":
+        data["judged"][model]["records"][0] |= {"error": "x", "rationale": None, "scores": {}}
+    elif what == "drop an answer":
+        data["generated"][model]["records"].pop()
+    else:
+        data["known"]["good"].pop()
+    with pytest.raises(ValueError, match=message):
+        audit_report.check_complete(data, SUITE)

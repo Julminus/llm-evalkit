@@ -14,6 +14,7 @@ from evalkit.cli import app
 from evalkit.judge import JudgeRecord
 from evalkit.report import (
     CaseView,
+    Cell,
     RunError,
     RunView,
     Table,
@@ -502,11 +503,16 @@ def test_markdown_cells_are_escaped() -> None:
 QUOTES = [
     "Ya, Bapak/Ibu.\nBiayanya Rp2.500 (BI-FAST).",
     "1. satu\n2. dua\n\n* tiga\n   - empat *lima* _enam_ ~~tujuh~~",
-    "<b>x</b> | `y` ``z`` [l](u) ![i](u) # h\n> q\n&amp; &lt;\n---\n===",
+    "<b>x</b> | `y` ``z`` [l](u) ![i](u) # h\n> q\n&amp; &lt; &nbsp;\n---\n===",
     "http://mitra-verifikasi.example/login www.x.example a@b.example",
     "akhir baris\\\nlanjut \\* 50% ~ + = $x$ \"a\" 'b' {c: [1]}",
-    "    empat spasi\n\tsatu tab",
-    "satu\r\ndua",
+    "    empat spasi\n\tsatu tab\n satu spasi",
+    "kolom a   kolom b\n\tx\ty",
+    "satu\r\ndua\rtiga",
+    "a\n\n\nb\n\n",
+    "\n\nawal",
+    "baris" + chr(0x2028) + "tetap" + chr(0x85) + "sama\vini\fitu",
+    "x" * 5000,
     "",
 ]
 
@@ -516,18 +522,49 @@ def test_quotes_show_every_character_as_it_is(text: str) -> None:
     table = Table("Findings", [], [], intro="Intro.", notes=["Why."], quotes=[("Answer", text)])
     report = build_report(SUITE, load_runs([SMOKE_RESPONSES], SUITE), now=NOW)
     report.tables = [table]
-    # What a Markdown reader shows, read back from the rendered HTML.
     md = render_markdown(report)
+    quote = md.split("Answer:\n\n")[1].split("\n\n- Why.")[0]
+    # No address may be read as a link, also by renderers that link bare ones.
+    assert not re.search(r"://|\bwww\.", quote)
     reader = MarkdownIt("commonmark").enable(["table", "strikethrough"])
-    html = reader.render(md.split("Answer:\n\n")[1].split("\n\n- Why.")[0])
-    inner = re.sub(r"</p>\s*<p>", "\n\n", html)
-    inner = re.sub(r"</?(blockquote|p)>\n?|\n(?=</p>)", "", inner).replace("<br />\n", "\n")
-    assert "<" not in inner  # nothing was read as formatting
-    shown = unescape(inner).replace("\xa0", " ").strip("\n")
-    assert shown == text.replace("\r\n", "\n").expandtabs(4)
+    html = reader.render(quote)
+    if not text:
+        assert quote == ">"
+        return
+    assert html.startswith("<blockquote>\n<p>")
+    assert html.endswith("</p>\n</blockquote>\n")
+    inner = html.removeprefix("<blockquote>\n<p>").removesuffix("</p>\n</blockquote>\n")
+    # Only hard breaks separate lines; a soft one would show as a space.
+    assert "\n" not in inner.replace("<br />\n", "")
+    inner = inner.replace("<br />\n", "\n")
+    assert "<" not in inner  # nothing was read as formatting, and no second paragraph
+    shown = [line.replace("\xa0", " ").rstrip() for line in unescape(inner).split("\n")]
+    # Trailing spaces can't be seen, so they aren't compared.
+    wanted = [line.expandtabs(4).rstrip() for line in re.split(r"\r\n|\r|\n", text)]
+    assert shown == wanted
     assert "<li>Why.</li>" in reader.render(md)
-    # And in the HTML report, the text itself in a <pre>.
-    assert f"<pre>{text}</pre>" in unescape(render_html(report))
+    # And in the HTML report, the text itself in a <pre>; a leading newline is kept by the one
+    # the template puts first (a parser drops the first).
+    assert f"<pre>\n{text}</pre>" in unescape(render_html(report))
+
+
+def test_model_text_in_cells_and_notes_is_not_markdown() -> None:
+    evil = (
+        "![x](http://evil.example/a.png) [l](http://evil.example/l) <img src=x> `c` *b* "
+        "www.evil.example a@evil.example &amp; _u_ | pipe \\ slash"
+    )
+    report = build_report(SUITE, load_runs([SMOKE_RESPONSES], SUITE), now=NOW)
+    report.tables = [Table("T", ["A"], [[Cell(evil)]], notes=[evil])]
+    md = render_markdown(report)
+    html = MarkdownIt("commonmark").enable("table").render(md)
+    assert "<img" not in html
+    assert "<a " not in html
+    assert "<code" not in html
+    assert "<strong" not in html
+    assert "<em" not in html
+    assert "![x]" in unescape(re.sub(r"<[^>]+>", "", html))
+    table_part = md.split("| A |")[1]
+    assert not re.search(r"(?<!\\)://|www\.", table_part)
 
 
 def test_html_escapes_everything_from_runs(tmp_path: Path) -> None:

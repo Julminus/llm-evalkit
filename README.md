@@ -564,7 +564,8 @@ What this shows:
   instead; the report searches every answer.
 - **The judge is good at clear failures and unsteady on the rest.** It flagged 53 of 54 planted
   wrong answers and none of the 53 right ones it graded, a best case: it is given each case's
-  criteria, which say the right answer and often name the trap. On the real answers it flagged
+  criteria, which say the right answer and often name the trap, and three of the wrong answers are
+  arguable. On the real answers it flagged
   26 and 30; for 18 and 19 of the 54 the flag changes between samples at temperature 0.7, and
   among the answers flagged at temperature 0, 7 of 26 and 10 of 30. Its reasons can be wrong even
   when the flag is deserved: on one answer it accepts Rp16,250 of interest as correct where it

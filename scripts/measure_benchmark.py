@@ -350,6 +350,7 @@ async def measure(host: str) -> dict[str, Any]:
     meta = await run_meta(host)
     generated = await generate(suite, host)
     judged = await judge_all(suite, generated, host)
+    meta["date"] = datetime.now(UTC).isoformat(timespec="seconds")  # the end of the run
     return {
         "meta": meta,
         "generated": generated,
