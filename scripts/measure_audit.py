@@ -98,21 +98,27 @@ def repeats_path(results: Path) -> Path:
 def save(data: dict[str, Any], out: Path) -> None:
     """The results, and the 5 repeats as JSONL next to them: their raw reply text (it only
     repeats the rationale) is left out, so the files stay under the 500 KB commit hook."""
-    repeats = data.pop("consistency")
-    write_text_atomic(out, json.dumps(data, ensure_ascii=False, indent=1) + "\n")
-    lines = []
-    for model, records in repeats.items():
-        for record in records:
-            record.pop("replies")
-            lines.append(json.dumps({"model": model, **record}, ensure_ascii=False) + "\n")
-    write_text_atomic(repeats_path(out), "".join(lines))
+    rows = [
+        {"model": model, **{k: v for k, v in record.items() if k != "replies"}}
+        for model, records in data["consistency"].items()
+        for record in records
+    ]
+    # The repeats first: a crash between the two writes must not lose the 540 judgments.
+    write_text_atomic(
+        repeats_path(out), "".join(json.dumps(r, ensure_ascii=False) + "\n" for r in rows)
+    )
+    main_part = {k: v for k, v in data.items() if k != "consistency"}
+    write_text_atomic(out, json.dumps(main_part, ensure_ascii=False, indent=1) + "\n")
 
 
 def load(results: Path) -> dict[str, Any]:
     """What :func:`save` wrote, with the repeats back under ``consistency`` by model."""
     data: dict[str, Any] = json.loads(results.read_text(encoding="utf-8"))
     data["consistency"] = {}
-    for line in repeats_path(results).read_text(encoding="utf-8").splitlines():
+    # On "\n" only: a rationale may hold U+2028, which splitlines() would split on too.
+    for line in repeats_path(results).read_text(encoding="utf-8").split("\n"):
+        if not line:
+            continue
         record = json.loads(line)
         data["consistency"].setdefault(record.pop("model"), []).append({**record, "replies": []})
     return data
