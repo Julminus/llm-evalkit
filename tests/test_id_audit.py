@@ -2,7 +2,8 @@
 
 It loads; its ids, area, register and business tags agree with each other; and on the
 answers in ``tests/fixtures/id_audit_answers.yaml`` every check passes the known-good
-ones and fails, on its own, at least one known-bad one.
+ones and fails, on its own, at least one known-bad one. The planted wrong answers of
+``tests/fixtures/id_audit_planted.yaml`` pass every check, so only a judge can catch them.
 """
 
 import json
@@ -23,6 +24,7 @@ ROOT = Path(__file__).resolve().parents[1]
 SUITE_PATH = ROOT / "examples" / "suites" / "id-audit.yaml"
 SUITE = load_suite(SUITE_PATH)
 ANSWERS = yaml.safe_load((ROOT / "tests" / "fixtures" / "id_audit_answers.yaml").read_text("utf-8"))
+PLANTED = yaml.safe_load((ROOT / "tests" / "fixtures" / "id_audit_planted.yaml").read_text("utf-8"))
 AREAS = {
     "instruct": "instruction-following",
     "ambig": "ambiguity",
@@ -89,6 +91,16 @@ def test_each_check_fails_on_its_own_on_a_bad_answer(case: EvalCase) -> None:
         if len(hits) == 1:
             alone |= hits
     assert alone == set(range(len(case.constraints)))
+
+
+def test_planted_answers_cover_the_suite() -> None:
+    assert set(PLANTED) == {c.id for c in SUITE.cases}
+
+
+@CASES
+def test_planted_wrong_answers_pass_every_check(case: EvalCase) -> None:
+    report = check_case(case, PLANTED[case.id])
+    assert report.status is Status.PASS, [r.message for r in report.results]
 
 
 @CASES
