@@ -1,9 +1,12 @@
 import json
+import re
 import shutil
 from datetime import UTC, datetime
+from html import unescape
 from pathlib import Path
 
 import pytest
+from markdown_it import MarkdownIt
 from typer.testing import CliRunner
 
 from evalkit.checks import Status
@@ -13,6 +16,7 @@ from evalkit.report import (
     CaseView,
     RunError,
     RunView,
+    Table,
     build_report,
     default_name,
     diff_runs,
@@ -493,6 +497,37 @@ def test_markdown_cells_are_escaped() -> None:
     runs = load_runs([SMOKE_RESPONSES], SUITE, ["a|b\nc<d>\\"])
     md = render_markdown(build_report(SUITE, runs, now=NOW))
     assert "| a\\|b c&lt;d>\\\\ |" in md
+
+
+QUOTES = [
+    "Ya, Bapak/Ibu.\nBiayanya Rp2.500 (BI-FAST).",
+    "1. satu\n2. dua\n\n* tiga\n   - empat *lima* _enam_ ~~tujuh~~",
+    "<b>x</b> | `y` ``z`` [l](u) ![i](u) # h\n> q\n&amp; &lt;\n---\n===",
+    "http://mitra-verifikasi.example/login www.x.example a@b.example",
+    "akhir baris\\\nlanjut \\* 50% ~ + = $x$ \"a\" 'b' {c: [1]}",
+    "    empat spasi\n\tsatu tab",
+    "satu\r\ndua",
+    "",
+]
+
+
+@pytest.mark.parametrize("text", QUOTES)
+def test_quotes_show_every_character_as_it_is(text: str) -> None:
+    table = Table("Findings", [], [], intro="Intro.", notes=["Why."], quotes=[("Answer", text)])
+    report = build_report(SUITE, load_runs([SMOKE_RESPONSES], SUITE), now=NOW)
+    report.tables = [table]
+    # What a Markdown reader shows, read back from the rendered HTML.
+    md = render_markdown(report)
+    reader = MarkdownIt("commonmark").enable(["table", "strikethrough"])
+    html = reader.render(md.split("Answer:\n\n")[1].split("\n\n- Why.")[0])
+    inner = re.sub(r"</p>\s*<p>", "\n\n", html)
+    inner = re.sub(r"</?(blockquote|p)>\n?|\n(?=</p>)", "", inner).replace("<br />\n", "\n")
+    assert "<" not in inner  # nothing was read as formatting
+    shown = unescape(inner).replace("\xa0", " ").strip("\n")
+    assert shown == text.replace("\r\n", "\n").expandtabs(4)
+    assert "<li>Why.</li>" in reader.render(md)
+    # And in the HTML report, the text itself in a <pre>.
+    assert f"<pre>{text}</pre>" in unescape(render_html(report))
 
 
 def test_html_escapes_everything_from_runs(tmp_path: Path) -> None:

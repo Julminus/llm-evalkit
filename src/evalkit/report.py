@@ -18,6 +18,7 @@ how many responses changed.
 from __future__ import annotations
 
 import json
+import re
 from collections import Counter
 from collections.abc import Mapping, Sequence
 from dataclasses import dataclass, field, replace
@@ -552,6 +553,8 @@ class Table:
     level: int = 2
     intro: str = ""
     notes: list[str] = field(default_factory=list)
+    quotes: list[tuple[str, str]] = field(default_factory=list)
+    """(label, text) pairs, printed after the rows exactly as given, line breaks kept."""
 
 
 @dataclass
@@ -830,6 +833,17 @@ def _md(text: object) -> str:
     )
 
 
+def _md_quote(text: str) -> str:
+    """A Markdown block quote that shows every character as it is, line breaks kept."""
+    # ASCII punctuation may always be backslash-escaped; unescaped, it could be formatting.
+    escaped = re.sub(r"([!-/:-@\[-`{-~])", r"\\\1", "\n".join(text.splitlines()))
+    # Leading spaces would vanish or start a code block.
+    indented = re.sub(r"(?m)^[ \t]+", lambda m: "&nbsp;" * len(m[0].expandtabs(4)), escaped)
+    # A backslash before a line break keeps it (two trailing spaces would be trimmed).
+    broken = re.sub(r"(?<=[^\n])\n(?=[^\n])", "\\\\\n", indented)
+    return re.sub(r"(?m)^(.*)$", lambda m: f"> {m[1]}".rstrip(), broken)
+
+
 def _environment() -> Any:
     import jinja2  # here, not at the top: `evalkit --help` shouldn't pay for it
 
@@ -842,6 +856,7 @@ def _environment() -> Any:
         keep_trailing_newline=True,
     )
     env.filters["md"] = _md
+    env.filters["md_quote"] = _md_quote
     return env
 
 

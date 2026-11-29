@@ -51,6 +51,10 @@
 {% endfor %}
 </table>
 {% endif %}
+{% for label, text in table.quotes %}
+<p class="intro">{{ label }}:</p>
+<pre>{{ text }}</pre>
+{% endfor %}
 {% if table.notes %}
 <ul class="notes">
 {% for note in table.notes %}

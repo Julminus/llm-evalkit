@@ -21,6 +21,12 @@
 
 {% endfor %}
 {% endif %}
+{% for label, text in table.quotes %}
+
+{{ label|md }}:
+
+{{ text|md_quote }}
+{% endfor %}
 {% if table.notes %}
 
 {% for note in table.notes %}
