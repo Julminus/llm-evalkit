@@ -548,6 +548,8 @@ def test_quotes_show_every_character_as_it_is(text: str) -> None:
     quote = md.split("Answer:\n\n")[1].split("\n\n- Why.")[0]
     # No address may be read as a link, also by renderers that link bare ones.
     assert not re.search(r"://|\bwww\.", quote)
+    # Browsers collapse a run of plain spaces, so there may be none.
+    assert not any("  " in line[2:] for line in quote.split("\n"))
     if not text:
         assert quote == ">"
         return
@@ -591,9 +593,11 @@ NASTY = [
 def test_text_in_cells_and_notes_is_not_markdown(text: str) -> None:
     report = build_report(SUITE, load_runs([SMOKE_RESPONSES], SUITE), now=NOW)
     report.tables = [Table("T", ["A"], [[Cell(text)]], notes=[text])]
-    html = (
-        MarkdownIt("commonmark").enable(["table", "strikethrough"]).render(render_markdown(report))
-    )
+    md = render_markdown(report)
+    html = MarkdownIt("commonmark").enable(["table", "strikethrough"]).render(md)
+    # Renderers that add math, or link bare addresses, see nothing to act on.
+    body = md.split("## T\n")[1]
+    assert not re.search(r"(?<!\\)\$|(?<!\\)://|(?<![^\W_\\])www\.", body)
     cell, note = re.findall(r"<td>(.*?)</td>|<li>(.*?)</li>", html, flags=re.S)[-2:]
     shown = {"cell": cell[0], "note": note[1]}
     for where, fragment in shown.items():
