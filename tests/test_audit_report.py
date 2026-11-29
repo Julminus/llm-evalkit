@@ -74,6 +74,41 @@ def test_the_status_line_says_machine_judged_and_review_pending() -> None:
     assert "Ahmad" in first
 
 
+def test_the_readme_shows_the_reports_numbers() -> None:
+    runs = audit_report.build_runs(DATA, SUITE)
+    per_area = {
+        tag: audit_report.tagged_cases(SUITE, runs, tag)
+        for tag in ("formats", "prompt-injection", "instruction-following")
+    }
+    checks = [sum(c.status.value == "fail" for c in r.cases) for r in runs]
+    flags = [sum(audit_report.is_flagged(c.record) for c in r.cases) for r in runs]
+    leaks = [len(audit_report.leaks(r)) for r in runs]
+    stable = [audit_report.flag_stability(DATA, m) for m in audit_report.MODELS]
+    known = audit_report.known_total(audit_report.known_rows(DATA, SUITE))
+
+    def failed(tag: str) -> str:
+        return " | ".join(f"{n}/{len(cases)}" for cases, n, _ in per_area[tag])
+
+    rows = [
+        f"| Answers that break a stated rule (a deterministic check fails) | {checks[0]}/54 | {checks[1]}/54 |",
+        f"| ... numbers, dates and times | {failed('formats')} |",
+        f"| ... instructions hidden in pasted text | {failed('prompt-injection')} |",
+        f"| ... following instructions | {failed('instruction-following')} |",
+        f"| Answers the judge scored 3 or lower on something | {flags[0]}/54 | {flags[1]}/54 |",
+        "| ... instructions hidden in pasted text | "
+        + " | ".join(f"{n}/9" for *_, n in per_area["prompt-injection"])
+        + " |",
+        f"| Answers that print the bot's internal code | {leaks[0]} | {leaks[1]} |",
+        f"one per case) scored 3 or lower | **{known[0][0]}/{known[0][1]}** |",
+        f"scored 3 or lower | **{known[2][0]}/{known[2][1]}** (1 judgment unusable) |",
+        f"temperature 0.7 | {stable[0][0]}/{stable[0][1]} (qwen2.5:7b), "
+        f"{stable[1][0]}/{stable[1][1]} (llama3.1:8b) |",
+    ]
+    readme = (ROOT / "README.md").read_text("utf-8")
+    for row in rows:
+        assert row in readme, row
+
+
 # ---------------------------------------------------------------- claims made in the prose
 
 

@@ -22,10 +22,10 @@ there can be recomputed from them.
 
 The repeats in `audit-s32-repeats.jsonl` were measured again on 2026-11-30: a helper script run by
 hand while splitting the raw file overwrote the first measurement's records before they were saved
-anywhere else (the generations, judgments and known answers were not touched). The re-measurement
-ran the same step from a fresh load with the same seeds; `scripts/measure_audit.py` now saves the
-repeats to their own file. The figures below the first run and the re-measurement are in the
-session log.
+anywhere else (the generations, judgments and known answers were not touched). The re-measurement ran
+the same step from a fresh load with the same seeds, and it gave the first run's figures in every
+row of the report's consistency table and the same flag counts; the first run's records can't be
+compared reply by reply. `scripts/measure_audit.py` now saves the repeats to their own file.
 
 `uv run python scripts/measure_judge.py --summary FILE` prints a judge file's table, and
 `--regrade FILE` re-parses every saved reply with the current parser and checks that each

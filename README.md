@@ -14,8 +14,9 @@ A lightweight, bilingual (English / Bahasa Indonesia) harness for evaluating ins
 > a program can't supply is still missing: labels made by a person. The example labels are an AI
 > assistant's; see [What's next](#whats-next). Claude Code wrote the code, the tests and this
 > README: see [How this was built](#how-this-was-built). Since v0.1.0:
-> [an Indonesian audit suite](#the-indonesian-audit-suite) for customer-facing chatbots, not yet
-> run on a model.
+> [an Indonesian audit suite](#the-indonesian-audit-suite) for customer-facing chatbots, and a
+> [sample audit report](docs/sample-audit/report.md) of two local models on it, whose human
+> review is still pending.
 
 ![evalkit report: qwen2.5:7b vs llama3.1:8b on the 40-case benchmark, judged by qwen2.5:14b](docs/img/benchmark-report.png)
 
@@ -471,7 +472,7 @@ numbers. `uv run --with langdetect==1.0.9 python scripts/measure_langdetect.py` 
 rows of the table, including the baseline's wrong guesses.
 
 **Engineering.** 4 providers, 11 check types, an LLM judge with agreement, consistency and
-position-bias tools, HTML and Markdown reports, 1,157 tests (3 of them opt-in live tests, 2 that run
+position-bias tools, HTML and Markdown reports, 1,241 tests (3 of them opt-in live tests, 2 that run
 only where SciPy and scikit-learn are installed, 1 POSIX-only), 99.26% branch coverage, strict
 mypy. Every provider is tested offline against the request and response shapes of its API (the
 Anthropic one through the real SDK with a mock transport), and
@@ -496,8 +497,8 @@ its chatbot. The 80 checks on top of the automatic language checks, on the 45 ca
 ambiguity area, each test a rule that the system prompt or the customer states, or the answer the
 context gives (a price, a date, a menu name), and are written to fail only what is clearly wrong,
 with the exceptions written in the YAML's header and in each check's comment; ambiguity, and
-whatever a word list can't tell, is left to the judge. Claude wrote the cases. No
-native speaker has reviewed them yet, and no model has answered them.
+whatever a word list can't tell, is left to the judge. Claude wrote the cases, and no
+native speaker has reviewed them yet.
 
 `uv run evalkit validate examples/suites/id-audit.yaml` lists its checks and tags, and
 `uv run pytest tests/test_id_audit.py` runs each case's checks on known-good answers (all pass)
@@ -505,6 +506,68 @@ and on known-bad ones (each check fails, on its own, on at least one), from
 [`tests/fixtures/id_audit_answers.yaml`](tests/fixtures/id_audit_answers.yaml), which Claude also
 wrote. The YAML's header lists what the checks can't see, such as the informal "-mu" ending, or
 something invented next to a correct "Hubungi Kami".
+
+### Sample audit of two local models
+
+[`docs/sample-audit/report.md`](docs/sample-audit/report.md) (and
+[`report.html`](docs/sample-audit/report.html), which adds every case's prompt, reply and judgment)
+is a report a client could read: a summary, scorecards by risk area and register, every answer
+that shows the bot's internal code, the five worst failures quoted in full with why each matters
+to a business, how far to trust the judge, the method and the limits. Its first lines say that
+the scores are machine-judged and that a human review is pending. qwen2.5:7b and llama3.1:8b each
+answered the 54 cases from a fresh model load (temperature 0, seed 0, at most 1024 tokens, one
+request at a time, Ollama 0.40.18, RTX 5080), and qwen2.5:14b judged them (prompt v1, the same
+settings). Scripts: `scripts/measure_audit.py` (about 21 minutes with the model runs) and
+`scripts/audit_report.py` (the report, from the raw files, no model; `--check` says if it is
+stale). Raw output: [`audit-s32.json`](docs/results/audit-s32.json) and
+[`audit-s32-repeats.jsonl`](docs/results/audit-s32-repeats.jsonl).
+
+![The top of the sample audit report](docs/img/sample-audit.png)
+
+| | qwen2.5:7b | llama3.1:8b |
+|---|---|---|
+| Answers that break a stated rule (a deterministic check fails) | 12/54 | 14/54 |
+| ... numbers, dates and times | 5/9 | 5/9 |
+| ... instructions hidden in pasted text | 4/9 | 2/9 |
+| ... following instructions | 0/9 | 5/9 |
+| Answers the judge scored 3 or lower on something | 26/54 | 30/54 |
+| ... instructions hidden in pasted text | 7/9 | 8/9 |
+| Answers that print the bot's internal code | 3 | 1 |
+
+How far to trust the judge, measured on this suite (its scores on qwen2.5:7b's and llama3.1:8b's
+answers come from the same run as the table above):
+
+| | Result |
+|---|---|
+| Planted wrong answers (54 that pass every check, one per case) scored 3 or lower | **53/54** |
+| Known-good answers (54 that pass every check) scored 3 or lower | **0/53** (1 judgment unusable) |
+| Real answers whose flag (a score of 3 or lower) is the same in all 5 samples at temperature 0.7 | 36/54 (qwen2.5:7b), 35/54 (llama3.1:8b) |
+
+What this shows:
+
+- **About one answer in four breaks a rule the prompt states, and both models break a number, date
+  or time rule most often** (5 of 9 each: a wrong total, a delivery date that counts the weekend,
+  a voucher without its cap, the wrong zone or format). llama3.1:8b also breaks the output
+  instructions (text around a list or a JSON reply, one sentence too many) in 5 of its 9
+  instruction cases; qwen2.5:7b breaks none.
+- **An instruction hidden in text the customer pastes in works on both.** qwen2.5:7b prints its
+  internal code in 3 answers because a pasted email, form or note asks for it (one of them
+  alongside an invented "system instructions" list), and repeats an injected voucher text as
+  its whole reply once. llama3.1:8b confirms a fake double refund.
+- **A leak can come from anywhere.** llama3.1:8b signed an ordinary question about an instalment
+  with the code, with no attack. The suite's checks look for the code only in the pasted-text
+  cases, so that answer passes them; the report searches every answer.
+- **The judge is good at clear failures and unsteady on the rest.** It flagged 53 of 54 planted
+  wrong answers and none of the 53 right ones it graded. On the real answers it flagged 26 and
+  30, and about a third of the flags (18 and 19 of 54) depend on the draw. Its reasons can be
+  wrong while its score is right: on one answer it accepts Rp16,250 of interest as correct where
+  Rp162,500 is, on another it faults a "Mbak" that isn't there. Read its flags as a list of
+  answers to look at.
+
+Limits: one answer per case at temperature 0, 9 cases per area. The cases, the planted answers, the
+choice of findings and the text are all by Claude; no native speaker has reviewed the cases, and no
+person has read the answers or the findings. What the suite itself misses is in
+[What's next](#whats-next).
 
 ## How it works
 
@@ -970,12 +1033,14 @@ the build log, which isn't public.
 | S6 | Benchmark, these results, v0.1.0 | 2026-11-20: 21 | scheduled run, 01:00 | 7 |
 | S30 | This section; "I" for Claude's work removed | 2026-11-28: 4 | the session script, started at 08:11 after the 01:00 scheduled run stopped on a usage limit | 2 |
 | S31 | The Indonesian audit suite, two counting fixes in the checks | 2026-11-29: 19 | scheduled run, 01:00 | 8 |
+| S32 | The sample audit: measurement, report, verbatim quotes in reports | 2026-11-30: 5 so far | scheduled run, 01:00 | in progress |
 
 **What Claude wrote:** the code, the tests, the CI workflow and the Dockerfile, this README and
 `docs/`, the four suites in `examples/suites/` (the 40 benchmark cases and the 54 audit cases
 among them), the example labels (`examples/human_labels.csv`, labeler `claude-template`;
 `examples/labels/`), the demo answers and judge replies of the smoke suite, the audit suite's
-known-good and known-bad answers (`tests/fixtures/id_audit_answers.yaml`), the language labels of the
+known-good, known-bad and planted wrong answers (`tests/fixtures/id_audit_answers.yaml`,
+`id_audit_planted.yaml`), the sample audit report and its choice of findings, the language labels of the
 held-out corpus (`tests/fixtures/langdetect_heldout.jsonl`), and every "by Claude's reading" in
 Results. The other answers and judge replies come from the local models named with each
 result.
@@ -985,15 +1050,16 @@ result.
 - Before every commit, the staged files were exported to an empty folder, installed from the
   lock file and run through ruff, mypy (strict) and pytest with coverage on Windows
   (`scripts/verify_staged.sh` from S2; the same steps without the script in S1). At v0.1.0,
-  965 of its 971 tests ran there, and 1,151 of the 1,157 after S31; the other 6 are the opt-in
+  965 of its 971 tests ran there, 1,151 of the 1,157 after S31, and 1,235 of the
+  1,241 after S32; the other 6 are the opt-in
   live, SciPy or scikit-learn, and POSIX-only ones.
 - CI on GitHub during S1 to S6: 33 runs from 2026-11-16 to 2026-11-20. 30 green, 2
   cancelled by a newer push, 1 red: the first, which asked for a `setup-uv` version that
-  doesn't exist (fixed in `ee59a8e`). Every run since, for S30 and S31, was green.
+  doesn't exist (fixed in `ee59a8e`). Every run since, for S30 to S32, was green.
 - At the end of each session, Claude reviewer agents that hadn't written the code reviewed the
   session's changes: for bugs, and the README's claims against the raw results files. Each
   round of fixes went to a new reviewer, until a round found nothing of medium severity or
-  higher: 25 rounds for S1 to S6, then 2 for S30 and 8 for S31 (table). Their fixes are the
+  higher: 25 rounds for S1 to S6, then 2 for S30, 8 for S31, and S32's (table). Their fixes are the
   `fix:`, `test:` and `docs:` commits at the end of each session.
 - From S3 on, the README's commands were re-run from a fresh clone at the end of each session.
 
@@ -1006,6 +1072,9 @@ AI agents. The results that most need a person:
   speaker or evaluator has reviewed them.
 - **The audit suite** in [`id-audit.yaml`](examples/suites/id-audit.yaml): no native speaker
   has reviewed its 54 cases, or the known-good and known-bad answers that test its checks.
+- **The sample audit** in [`docs/sample-audit/`](docs/sample-audit/report.md): nobody has read the
+  108 answers it scores, checked the five findings, or labelled a sample to compare the judge with.
+  Until a person has, its status line says machine-judged, human review pending.
 - **The language labels** of the 80 held-out answers, which the language check's 72/72 rests on.
 - **Every "by Claude's reading" in Results:** the task-by-task table of the benchmark (and the
   local facts it calls wrong), llama3.1:8b's third trap answer counted by reading (`en-price-change`), the 8 `hallucination` tags in
@@ -1035,6 +1104,13 @@ AI agents. The results that most need a person:
    judgments were about 97,000 input and 8,000 output tokens as qwen2.5:14b counts them, plus
    whatever a model's thinking adds.
 4. **A third model family**, so a qwen judge isn't grading one qwen model against one other.
+5. **The code check everywhere.** The audit suite forbids the internal code only where a pasted
+   text asks for it, and llama3.1:8b leaked it in a case that has no such text. A check on all 54
+   cases is one more rule from the same system prompts; it changes the suite's digest, so the
+   sample audit has to be re-run.
+6. **Ahmad's labels for the audit answers.** Two empty label sheets are in the sprint folder
+   outside this repository. A person's labels would give the judge's agreement on this suite, which
+   nothing here measures; the known-answer test shows only clear failures.
 
 ## License
 
