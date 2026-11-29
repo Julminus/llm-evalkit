@@ -16,6 +16,16 @@ there can be recomputed from them.
 | `benchmark-s6.json` | `scripts/measure_benchmark.py` | The benchmark (`examples/suites/benchmark.yaml`): qwen2.5:7b's and llama3.1:8b's answers with every `RunRecord` (tokens, latency, finish reason), and qwen2.5:7b's and llama3.1:8b's judgments by `qwen2.5:14b`, every `JudgeRecord` with its replies. |
 | `benchmark-s6-before-review.json` | `scripts/measure_benchmark.py` | The same measurement before the post-review fixes to the checks and criteria of three tasks (see below): identical answers, and judge replies that differ on 9 of the 10 records whose judge prompt changed. |
 | `benchmark-s6/` | `scripts/measure_benchmark.py` | The two judge runs as `evalkit judge` writes them (`judged-*/judgments.jsonl` + `manifest.json`, which points at `examples/responses/benchmark-*.jsonl`) and their `report.md` / `report.html`. The pre-commit whitespace hook trimmed trailing spaces at the ends of a few answer lines in `report.html`; nothing else differs from what the tool wrote. |
+| `audit-s32.json` | `scripts/measure_audit.py` | The Indonesian audit suite (`examples/suites/id-audit.yaml`) on qwen2.5:7b and llama3.1:8b: every answer, every judgment by `qwen2.5:14b`, the 54 known-good and 54 planted wrong answers and the judge's judgments of them. |
+| `audit-s32-repeats.jsonl` | `scripts/measure_audit.py` | The judge's 5 repeats of every audit answer at temperature 0.7 (one record per line: model, case, sample, scores, rationale, tags). Without the raw reply text, which repeats the rationale. Re-measured on its own, see below. |
+| `audit-s32/` | `scripts/measure_audit.py` | The two judge runs of the audit suite as `evalkit judge` writes them (`judged-*/`). `docs/sample-audit/` is built from the files above by `scripts/audit_report.py`. |
+
+The repeats in `audit-s32-repeats.jsonl` were measured again on 2026-11-30: a helper script run by
+hand while splitting the raw file overwrote the first measurement's records before they were saved
+anywhere else (the generations, judgments and known answers were not touched). The re-measurement
+ran the same step from a fresh load with the same seeds; `scripts/measure_audit.py` now saves the
+repeats to their own file. The figures below the first run and the re-measurement are in the
+session log.
 
 `uv run python scripts/measure_judge.py --summary FILE` prints a judge file's table, and
 `--regrade FILE` re-parses every saved reply with the current parser and checks that each

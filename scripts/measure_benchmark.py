@@ -63,12 +63,12 @@ LANGS = ["en", "id"]
 ANSWER_LINE = re.compile(r"^[ \t*_#>]*(?:answer|jawaban)[ \t*_]*:(.*)$", re.I | re.M)
 
 
-def responses_path(model: str) -> Path:
-    return Path(f"examples/responses/benchmark-{slug(model)}.jsonl")
+def responses_path(model: str, suite: str = "benchmark") -> Path:
+    return Path(f"examples/responses/{suite}-{slug(model)}.jsonl")
 
 
-def judged_dir(model: str) -> Path:
-    return OUT / f"judged-{slug(model)}"
+def judged_dir(model: str, out: Path = OUT) -> Path:
+    return out / f"judged-{slug(model)}"
 
 
 async def fresh_load(provider: OllamaProvider, host: str) -> None:
@@ -78,12 +78,12 @@ async def fresh_load(provider: OllamaProvider, host: str) -> None:
     await provider.generate(Prompt(user="Hi"), PARAMS)  # load before timing, as in S2-S5
 
 
-async def generate(suite: Suite, host: str) -> dict[str, Any]:
+async def generate(suite: Suite, host: str, *, work: Path = WORK) -> dict[str, Any]:
     out = {}
     for model in MODELS:
         async with OllamaProvider(model, host=host) as provider:
             await fresh_load(provider, host)
-            cache = ResponseCache(WORK / "cache" / slug(model))
+            cache = ResponseCache(work / "cache" / slug(model))
             result = await run_suite(
                 suite, provider, params=PARAMS, concurrency=1, cache=cache, out_dir=None
             )
@@ -91,7 +91,7 @@ async def generate(suite: Suite, host: str) -> dict[str, Any]:
             raise SystemExit(f"{model}: {len(result.errors)} case(s) failed: {result.errors[0]}")
         rows = [{"id": r.id, "response": r.response} for r in result.records]
         text = "".join(json.dumps(r, ensure_ascii=False) + "\n" for r in rows)
-        write_text_atomic(responses_path(model), text)
+        write_text_atomic(responses_path(model, suite.name), text)
         print(f"  {model}: {result.counts()}, {result.duration_s:.1f} s", file=sys.stderr)
         out[model] = {
             "wall_s": result.duration_s,
@@ -101,21 +101,30 @@ async def generate(suite: Suite, host: str) -> dict[str, Any]:
     return out
 
 
-async def judge_all(suite: Suite, generated: dict[str, Any], host: str) -> dict[str, Any]:
+async def judge_all(
+    suite: Suite,
+    generated: dict[str, Any],
+    host: str,
+    *,
+    path: Path = SUITE,
+    work: Path = WORK,
+    out_dir: Path = OUT,
+) -> dict[str, Any]:
     out = {}
     async with OllamaProvider(JUDGE, host=host) as provider:
         await fresh_load(provider, host)
-        judge = Judge(provider, params=PARAMS, concurrency=1, cache=ResponseCache(WORK / "judge"))
+        judge = Judge(provider, params=PARAMS, concurrency=1, cache=ResponseCache(work / "judge"))
         for model in MODELS:
-            shutil.rmtree(judged_dir(model), ignore_errors=True)
+            run_dir = judged_dir(model, out_dir)
+            shutil.rmtree(run_dir, ignore_errors=True)
             result = await judge_suite(
                 suite,
                 responses(generated, model),
                 judge,
-                out_dir=OUT,
-                run_id=judged_dir(model).name,
-                suite_path=SUITE,
-                responses_path=responses_path(model),
+                out_dir=out_dir,
+                run_id=run_dir.name,
+                suite_path=path,
+                responses_path=responses_path(model, suite.name),
             )
             print(f"  judge {model}: {result.counts()}, {result.duration_s:.1f} s", file=sys.stderr)
             out[model] = {
@@ -318,27 +327,31 @@ def judged_ratings(data: dict[str, Any]) -> Ratings:
     return Ratings(f"{LABELLED} judgments", ratings, skipped, texts=texts)
 
 
+async def run_meta(host: str, path: Path = SUITE) -> dict[str, Any]:
+    async with httpx.AsyncClient(base_url=host, timeout=10) as client:
+        ollama = (await client.get("/api/version")).json().get("version")
+    return {
+        "date": datetime.now(UTC).isoformat(timespec="seconds"),
+        "evalkit_version": __version__,
+        "models": MODELS,
+        "judge": JUDGE,
+        "judge_prompt_version": JUDGE_PROMPT_VERSION,
+        "params": PARAMS.explicit(),
+        "ollama_version": ollama,
+        "gpu_at_start": gpu_info(),
+        "python": platform.python_version(),
+        "suite": path.as_posix(),
+    }
+
+
 async def measure(host: str) -> dict[str, Any]:
     suite = load_suite(SUITE)
     shutil.rmtree(WORK, ignore_errors=True)
-    gpu = gpu_info()
-    async with httpx.AsyncClient(base_url=host, timeout=10) as client:
-        ollama = (await client.get("/api/version")).json().get("version")
+    meta = await run_meta(host)
     generated = await generate(suite, host)
     judged = await judge_all(suite, generated, host)
     return {
-        "meta": {
-            "date": datetime.now(UTC).isoformat(timespec="seconds"),
-            "evalkit_version": __version__,
-            "models": MODELS,
-            "judge": JUDGE,
-            "judge_prompt_version": JUDGE_PROMPT_VERSION,
-            "params": PARAMS.explicit(),
-            "ollama_version": ollama,
-            "gpu_at_start": gpu,
-            "python": platform.python_version(),
-            "suite": SUITE.as_posix(),
-        },
+        "meta": meta,
         "generated": generated,
         "judged": judged,
         "report": write_report(suite),
