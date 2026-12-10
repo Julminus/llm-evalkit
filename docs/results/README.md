@@ -17,6 +17,7 @@ there can be recomputed from them.
 | `benchmark-s6-before-review.json` | `scripts/measure_benchmark.py` | The same measurement before the post-review fixes to the checks and criteria of three tasks (see below): identical answers, and judge replies that differ on 9 of the 10 records whose judge prompt changed. |
 | `benchmark-s6/` | `scripts/measure_benchmark.py` | The two judge runs as `evalkit judge` writes them (`judged-*/judgments.jsonl` + `manifest.json`, which points at `examples/responses/benchmark-*.jsonl`) and their `report.md` / `report.html`. The pre-commit whitespace hook trimmed trailing spaces at the ends of a few answer lines in `report.html`; nothing else differs from what the tool wrote. |
 | `benchmark-s6-gemma.json` | `scripts/measure_benchmark.py --models gemma3:12b qwen2.5:7b llama3.1:8b` | The same benchmark on 2026-12-11 with a third model family, `gemma3:12b`, and the two S6 models again, all on Ollama 0.40.18 (S6: 0.40.16), judged by `qwen2.5:14b` in one load: every `RunRecord` and `JudgeRecord`, and each model's Ollama digest in `meta.digests`. |
+| `benchmark-s6-gemma-alone.json` | `scripts/measure_benchmark.py --models gemma3:12b` | The first run of that day, `gemma3:12b` alone, a few minutes before the kept one (answers then went to `examples/responses/`, and were moved out before the commit). Kept to show that its answers and judge replies are byte-identical in the kept run. |
 | `benchmark-s6-gemma/` | `scripts/measure_benchmark.py` | That run's answers (`benchmark-*.jsonl`; the S6 ones in `examples/responses/` are untouched), its three judge runs (`judged-*/`) and their `report.md` / `report.html`; as in `benchmark-s6/`, the pre-commit whitespace hook trimmed trailing spaces at the ends of a few answer lines in `report.html`. |
 | `audit-s32.json` | `scripts/measure_audit.py` | The Indonesian audit suite (`examples/suites/id-audit.yaml`) on qwen2.5:7b and llama3.1:8b: every answer, every judgment by `qwen2.5:14b`, the 54 known-good and 54 planted wrong answers and the judge's judgments of them. |
 | `audit-s32-repeats.jsonl` | `scripts/measure_audit.py` | The judge's 5 repeats of every audit answer at temperature 0.7 (one record per line: model, case, sample, scores, rationale, tags). Without the raw reply text, which repeats the rationale. Re-measured on its own, see below. |
@@ -74,9 +75,8 @@ failed as before and only its wording changed; the verdict moved on 5 of those 7
 and llama3.1:8b, which answers and judge replies differ from S6's (the model files are the same
 as in S6; Ollama is not). Its judge-vs-labels section compares the judge with
 `examples/human_labels.csv` on qwen2.5:7b's new answers, 8 of which differ from the labelled
-ones, and says so. `gemma3:12b` was first run on its own a few minutes earlier with the same
-command and `--models gemma3:12b`; its answers and judge replies were byte-identical to the kept
-run's, and that run wasn't kept. The `gpu_at_start` in the kept file includes memory held by
+ones, and says so. `--against docs/results/benchmark-s6-gemma-alone.json` shows that
+`gemma3:12b`'s answers and judge replies are the same as in its first run. The `gpu_at_start` in the kept file includes memory held by
 `gemma3:12b` from an attempt that stopped on a missing folder before judging (fixed in the script);
 every step still starts from a fresh load.
 

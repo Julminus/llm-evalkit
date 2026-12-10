@@ -190,6 +190,21 @@ def test_measure_writes_beside_the_results_file(monkeypatch: pytest.MonkeyPatch)
     asyncio.run(measure_benchmark.measure("h", Path("docs/results/benchmark-s6.json")))
     assert calls["report"] == (measure_benchmark.MODELS, measure_benchmark.OUT)
     assert calls["generate"]["answers"] == Path("examples/responses")  # what the tests read
+    assert calls["generate"]["work"] == Path("runs/benchmark-s6")
+    # An absolute --out to the S6 file is still the S6 run.
+    asyncio.run(measure_benchmark.measure("h", (ROOT / "docs/results/benchmark-s6.json")))
+    assert calls["generate"]["answers"] == Path("examples/responses")
+
+
+def test_a_missing_against_file_is_an_error(
+    capsys: pytest.CaptureFixture[str], monkeypatch: pytest.MonkeyPatch
+) -> None:
+    monkeypatch.chdir(ROOT)
+    argv = ["measure_benchmark.py", "--summary", "docs/results/benchmark-s6.json"]
+    monkeypatch.setattr(sys, "argv", [*argv, "--against", "docs/results/no-such.json"])
+    with pytest.raises(SystemExit):
+        measure_benchmark.main()
+    assert "--against: no such file" in capsys.readouterr().err
 
 
 def test_run_meta_records_each_model_digest() -> None:
