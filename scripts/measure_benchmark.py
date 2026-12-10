@@ -60,7 +60,7 @@ SUITE = Path("examples/suites/benchmark.yaml")
 MODELS = ["qwen2.5:7b", "llama3.1:8b"]
 JUDGE = "qwen2.5:14b"
 PARAMS = GenerationParams(temperature=0, seed=0, max_tokens=1024)
-WORK = Path("runs/s6")  # caches only: the default of generate/judge_all, which measure_audit uses
+WORK = Path("runs/s6")  # caches only; generate/judge_all's default, every caller passes its own
 RESPONSES = Path("examples/responses")  # S6's answers, which the tests and examples read
 OUT = Path("docs/results/benchmark-s6")  # relative, so manifests and the report hold no local paths
 LABELS = Path("examples/human_labels.csv")
@@ -370,8 +370,9 @@ async def run_meta(host: str, path: Path = SUITE, models: list[str] = MODELS) ->
 async def measure(host: str, out: Path, models: list[str] = MODELS) -> dict[str, Any]:
     suite = load_suite(SUITE)
     out_dir = out.with_suffix("")  # benchmark-s6.json -> benchmark-s6/, the S6 run's OUT
-    s6 = out_dir.resolve() == OUT.resolve()
-    answers = RESPONSES if s6 else out_dir  # another run leaves S6's answers alone
+    if out_dir.resolve() == OUT.resolve():
+        out_dir = OUT  # relative, so an absolute --out puts no local path in the report
+    answers = RESPONSES if out_dir == OUT else out_dir  # another run leaves S6's answers alone
     work = Path("runs") / out_dir.name  # caches only
     shutil.rmtree(work, ignore_errors=True)
     meta = await run_meta(host, models=models)
@@ -398,8 +399,10 @@ def main() -> None:
     parser.add_argument("--models", nargs="+", default=MODELS, help="the models under test")
     parser.add_argument("--host", default="http://127.0.0.1:11434")
     args = parser.parse_args()
-    if args.against and not args.against.exists():
+    if args.against and not args.against.is_file():
         parser.error(f"--against: no such file: {args.against}")
+    if args.against and args.out and args.against.resolve() == args.out.resolve():
+        parser.error("--against is the file --out overwrites")
     against = args.against or BEFORE
     if args.summary:
         summary(json.loads(args.summary.read_text(encoding="utf-8")), against)

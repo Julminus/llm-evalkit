@@ -194,6 +194,7 @@ def test_measure_writes_beside_the_results_file(monkeypatch: pytest.MonkeyPatch)
     # An absolute --out to the S6 file is still the S6 run.
     asyncio.run(measure_benchmark.measure("h", (ROOT / "docs/results/benchmark-s6.json")))
     assert calls["generate"]["answers"] == Path("examples/responses")
+    assert calls["report"] == (measure_benchmark.MODELS, measure_benchmark.OUT)
 
 
 def test_a_missing_against_file_is_an_error(
@@ -205,6 +206,32 @@ def test_a_missing_against_file_is_an_error(
     with pytest.raises(SystemExit):
         measure_benchmark.main()
     assert "--against: no such file" in capsys.readouterr().err
+    monkeypatch.setattr(sys, "argv", [*argv, "--against", "docs/results"])  # a folder
+    with pytest.raises(SystemExit):
+        measure_benchmark.main()
+    assert "--against: no such file" in capsys.readouterr().err
+
+
+def test_a_run_diffs_against_the_file_it_is_given(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    got: dict[str, Any] = {}
+
+    async def measure(host: str, out: Path, models: list[str]) -> dict[str, Any]:
+        return {"meta": {"models": models}}
+
+    monkeypatch.setattr(measure_benchmark, "measure", measure)
+    monkeypatch.setattr(measure_benchmark, "summary", lambda data, against: got.update(a=against))
+    earlier, out = tmp_path / "earlier.json", tmp_path / "new.json"
+    earlier.write_text("{}", "utf-8")
+    argv = ["measure_benchmark.py", "--out", str(out), "--against", str(earlier)]
+    monkeypatch.setattr(sys, "argv", argv)
+    measure_benchmark.main()
+    assert got == {"a": earlier}
+    assert json.loads(out.read_text("utf-8")) == {"meta": {"models": measure_benchmark.MODELS}}
+    monkeypatch.setattr(sys, "argv", [*argv[:3], "--against", str(out)])  # its own output
+    with pytest.raises(SystemExit):
+        measure_benchmark.main()
 
 
 def test_run_meta_records_each_model_digest() -> None:
