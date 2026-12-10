@@ -10,6 +10,12 @@ Steps (needs Ollama with the models pulled and an idle GPU):
    settings), writing the judge runs to ``docs/results/benchmark-s6/judged-<model>/``.
 3. ``evalkit report`` of the two judged runs into ``docs/results/benchmark-s6/``.
 
+``--models`` runs other models the same way (same params, same judge, fresh loads)
+without touching the S6 files: the answers, the judge runs and the report go to the
+directory named after ``--out`` (``benchmark-s6-gemma.json`` -> ``benchmark-s6-gemma/``).
+``--summary FILE --against EARLIER`` diffs the answers and judge replies with an
+earlier run's (by default ``benchmark-s6-before-review.json``).
+
 Everything is saved in the results file, so ``--summary FILE`` rebuilds every
 table from it with no model: check pass rates and judge means by group and
 language, the reasoning-trap answers against the suite's reference answers, the
@@ -18,6 +24,8 @@ judge's failure modes, and agreement with ``examples/human_labels.csv``.
 Usage, from the repository root:
     uv run python scripts/measure_benchmark.py --out docs/results/benchmark-s6.json
     uv run python scripts/measure_benchmark.py --summary docs/results/benchmark-s6.json
+    uv run python scripts/measure_benchmark.py --models gemma3:12b qwen2.5:7b llama3.1:8b \
+        --out docs/results/benchmark-s6-gemma.json
 """
 
 from __future__ import annotations
@@ -53,6 +61,7 @@ MODELS = ["qwen2.5:7b", "llama3.1:8b"]
 JUDGE = "qwen2.5:14b"
 PARAMS = GenerationParams(temperature=0, seed=0, max_tokens=1024)
 WORK = Path("runs/s6")  # caches only
+RESPONSES = Path("examples/responses")  # S6's answers, which the tests and examples read
 OUT = Path("docs/results/benchmark-s6")  # relative, so manifests and the report hold no local paths
 LABELS = Path("examples/human_labels.csv")
 LABELLED = "qwen2.5:7b"  # the model whose answers the sheet labels
@@ -63,8 +72,8 @@ LANGS = ["en", "id"]
 ANSWER_LINE = re.compile(r"^[ \t*_#>]*(?:answer|jawaban)[ \t*_]*:(.*)$", re.I | re.M)
 
 
-def responses_path(model: str, suite: str = "benchmark") -> Path:
-    return Path(f"examples/responses/{suite}-{slug(model)}.jsonl")
+def responses_path(model: str, suite: str = "benchmark", folder: Path = RESPONSES) -> Path:
+    return folder / f"{suite}-{slug(model)}.jsonl"
 
 
 def judged_dir(model: str, out: Path = OUT) -> Path:
@@ -78,9 +87,16 @@ async def fresh_load(provider: OllamaProvider, host: str) -> None:
     await provider.generate(Prompt(user="Hi"), PARAMS)  # load before timing, as in S2-S5
 
 
-async def generate(suite: Suite, host: str, *, work: Path = WORK) -> dict[str, Any]:
+async def generate(
+    suite: Suite,
+    host: str,
+    *,
+    work: Path = WORK,
+    models: list[str] = MODELS,
+    answers: Path = RESPONSES,
+) -> dict[str, Any]:
     out = {}
-    for model in MODELS:
+    for model in models:
         async with OllamaProvider(model, host=host) as provider:
             await fresh_load(provider, host)
             cache = ResponseCache(work / "cache" / slug(model))
@@ -91,7 +107,8 @@ async def generate(suite: Suite, host: str, *, work: Path = WORK) -> dict[str, A
             raise SystemExit(f"{model}: {len(result.errors)} case(s) failed: {result.errors[0]}")
         rows = [{"id": r.id, "response": r.response} for r in result.records]
         text = "".join(json.dumps(r, ensure_ascii=False) + "\n" for r in rows)
-        write_text_atomic(responses_path(model, suite.name), text)
+        answers.mkdir(parents=True, exist_ok=True)  # a new run's folder
+        write_text_atomic(responses_path(model, suite.name, answers), text)
         print(f"  {model}: {result.counts()}, {result.duration_s:.1f} s", file=sys.stderr)
         out[model] = {
             "wall_s": result.duration_s,
@@ -109,12 +126,14 @@ async def judge_all(
     path: Path = SUITE,
     work: Path = WORK,
     out_dir: Path = OUT,
+    models: list[str] = MODELS,
+    answers: Path = RESPONSES,
 ) -> dict[str, Any]:
     out = {}
     async with OllamaProvider(JUDGE, host=host) as provider:
         await fresh_load(provider, host)
         judge = Judge(provider, params=PARAMS, concurrency=1, cache=ResponseCache(work / "judge"))
-        for model in MODELS:
+        for model in models:
             run_dir = judged_dir(model, out_dir)
             shutil.rmtree(run_dir, ignore_errors=True)
             result = await judge_suite(
@@ -124,7 +143,7 @@ async def judge_all(
                 out_dir=out_dir,
                 run_id=run_dir.name,
                 suite_path=path,
-                responses_path=responses_path(model, suite.name),
+                responses_path=responses_path(model, suite.name, answers),
             )
             print(f"  judge {model}: {result.counts()}, {result.duration_s:.1f} s", file=sys.stderr)
             out[model] = {
@@ -135,12 +154,12 @@ async def judge_all(
     return out
 
 
-def write_report(suite: Suite) -> dict[str, Any]:
-    runs = load_runs([judged_dir(m) for m in MODELS], suite, MODELS)
+def write_report(suite: Suite, models: list[str] = MODELS, out_dir: Path = OUT) -> dict[str, Any]:
+    runs = load_runs([judged_dir(m, out_dir) for m in models], suite, models)
     report = build_report(suite, runs)
     html = render_html(report)
-    write_text_atomic(OUT / "report.html", html)
-    write_text_atomic(OUT / "report.md", render_markdown(report))
+    write_text_atomic(out_dir / "report.html", html)
+    write_text_atomic(out_dir / "report.md", render_markdown(report))
     return {"html_bytes": len(html.encode()), "notes": [n for r in runs for n in r.notes]}
 
 
@@ -174,8 +193,9 @@ def pct(n: int, d: int) -> str:
     return f"{n}/{d} ({100 * n / d:.0f}%)" if d else "-"
 
 
-def summary(data: dict[str, Any]) -> None:
+def summary(data: dict[str, Any], against: Path = BEFORE) -> None:
     suite = load_suite(SUITE)
+    models: list[str] = data["meta"]["models"]
 
     def select(group: str | None, lang: str | None) -> list[EvalCase]:
         return [
@@ -185,10 +205,10 @@ def summary(data: dict[str, Any]) -> None:
         ]
 
     print("## Checks: cases passing every check")
-    print("| group | " + " | ".join(f"{m} {lang}" for m in MODELS for lang in LANGS) + " |")
+    print("| group | " + " | ".join(f"{m} {lang}" for m in models for lang in LANGS) + " |")
     for group in [*GROUPS, None]:
         cells = []
-        for model in MODELS:
+        for model in models:
             texts = responses(data["generated"], model)
             for lang in LANGS:
                 reports = [check_case(c, texts[c.id]) for c in select(group, lang)]
@@ -197,7 +217,7 @@ def summary(data: dict[str, Any]) -> None:
         print(f"| {group or 'all'} | " + " | ".join(cells) + " |")
 
     print("\n## Checks that failed")
-    for model in MODELS:
+    for model in models:
         texts = responses(data["generated"], model)
         for c in suite.cases:
             for r in check_case(c, texts[c.id]).results:
@@ -205,7 +225,7 @@ def summary(data: dict[str, Any]) -> None:
                     print(f"  {model} {c.id}: {r.check}: {r.message}")
 
     print("\n## Reasoning traps: final answer vs reference")
-    for model in MODELS:
+    for model in models:
         texts = responses(data["generated"], model)
         for lang in LANGS:
             traps = select("reasoning-trap", lang)
@@ -219,7 +239,7 @@ def summary(data: dict[str, Any]) -> None:
 
     print("\n## Judge means (1-5) by group and language")
     print("| model | group | lang | n | " + " | ".join(d.value for d in Dimension) + " |")
-    for model in MODELS:
+    for model in models:
         records = [JudgeRecord.model_validate(r) for r in data["judged"][model]["records"]]
         for group in [*GROUPS, None]:
             for lang in [*LANGS, None]:
@@ -236,7 +256,7 @@ def summary(data: dict[str, Any]) -> None:
                 print(row + " | ".join(cells) + " |")
 
     print("\n## Failure modes (checks decide the checkable three, the judge the rest)")
-    for model in MODELS:
+    for model in models:
         records = [JudgeRecord.model_validate(r) for r in data["judged"][model]["records"]]
         counts = JudgeSummary(records=records).failure_modes()
         print(f"  {model}: " + ", ".join(f"{m.value} {c}" for m, c in counts.items()))
@@ -246,17 +266,17 @@ def summary(data: dict[str, Any]) -> None:
                 print(f"    {r.id}: {modes}")
 
     print("\n## Judge mechanics")
-    for model in MODELS:
+    for model in models:
         j = data["judged"][model]
         print(f"  {model}: {j['counts']}, {j['wall_s']:.1f} s")
-    for model in MODELS:
+    for model in models:
         g = data["generated"][model]
         print(f"  generation {model}: {g['counts']}, {g['wall_s']:.1f} s")
 
-    if BEFORE.exists():
-        print(f"\n## Against {BEFORE.as_posix()}: answers, and judge replies that changed")
-        before = json.loads(BEFORE.read_text(encoding="utf-8"))
-        for model in MODELS:
+    before = json.loads(against.read_text(encoding="utf-8")) if against.exists() else None
+    if before and (shared_models := [m for m in models if m in before["generated"]]):
+        print(f"\n## Against {against.as_posix()}: answers, and judge replies that changed")
+        for model in shared_models:
             old, new = responses(before["generated"], model), responses(data["generated"], model)
             shared = [i for i in new if i in old]  # a case added since has nothing to compare
             same = sum(old[i] == new[i] for i in shared)
@@ -274,7 +294,7 @@ def summary(data: dict[str, Any]) -> None:
                         f"{sorted(m.value for m in b.judge_failure_modes)}"
                     )
 
-    if LABELS.exists():
+    if LABELS.exists() and LABELLED in models:
         # The sheet labels one model's answers; the other model's judgments share its ids.
         print(f"\n## Judge vs {LABELS.as_posix()} ({LABELLED}'s answers; labeler: see the sheet)")
         judged, labels = judged_ratings(data), load_labels(LABELS)
@@ -327,13 +347,16 @@ def judged_ratings(data: dict[str, Any]) -> Ratings:
     return Ratings(f"{LABELLED} judgments", ratings, skipped, texts=texts)
 
 
-async def run_meta(host: str, path: Path = SUITE) -> dict[str, Any]:
+async def run_meta(host: str, path: Path = SUITE, models: list[str] = MODELS) -> dict[str, Any]:
     async with httpx.AsyncClient(base_url=host, timeout=10) as client:
         ollama = (await client.get("/api/version")).json().get("version")
+        tags = (await client.get("/api/tags")).json().get("models") or []
+    digests = {t["name"]: t.get("digest") for t in tags}
     return {
         "date": datetime.now(UTC).isoformat(timespec="seconds"),
         "evalkit_version": __version__,
-        "models": MODELS,
+        "models": models,
+        "digests": {m: digests.get(m) for m in [*models, JUDGE]},
         "judge": JUDGE,
         "judge_prompt_version": JUDGE_PROMPT_VERSION,
         "params": PARAMS.explicit(),
@@ -344,18 +367,23 @@ async def run_meta(host: str, path: Path = SUITE) -> dict[str, Any]:
     }
 
 
-async def measure(host: str) -> dict[str, Any]:
+async def measure(host: str, out: Path, models: list[str] = MODELS) -> dict[str, Any]:
     suite = load_suite(SUITE)
-    shutil.rmtree(WORK, ignore_errors=True)
-    meta = await run_meta(host)
-    generated = await generate(suite, host)
-    judged = await judge_all(suite, generated, host)
+    out_dir = out.with_suffix("")  # benchmark-s6.json -> benchmark-s6/, the S6 run's OUT
+    answers = RESPONSES if out_dir == OUT else out_dir  # another run leaves S6's answers alone
+    work = Path("runs") / out_dir.name  # caches only
+    shutil.rmtree(work, ignore_errors=True)
+    meta = await run_meta(host, models=models)
+    generated = await generate(suite, host, work=work, models=models, answers=answers)
+    judged = await judge_all(
+        suite, generated, host, work=work, out_dir=out_dir, models=models, answers=answers
+    )
     meta["date"] = datetime.now(UTC).isoformat(timespec="seconds")  # the end of the run
     return {
         "meta": meta,
         "generated": generated,
         "judged": judged,
-        "report": write_report(suite),
+        "report": write_report(suite, models, out_dir),
     }
 
 
@@ -363,14 +391,18 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     parser.add_argument("--out", type=Path, help="write the results here")
     parser.add_argument("--summary", type=Path, help="recompute and print a results file")
+    parser.add_argument(
+        "--against", type=Path, default=BEFORE, help="with --summary: the earlier run to diff"
+    )
+    parser.add_argument("--models", nargs="+", default=MODELS, help="the models under test")
     parser.add_argument("--host", default="http://127.0.0.1:11434")
     args = parser.parse_args()
     if args.summary:
-        summary(json.loads(args.summary.read_text(encoding="utf-8")))
+        summary(json.loads(args.summary.read_text(encoding="utf-8")), args.against)
         return
     if not args.out:
         parser.error("--out or --summary is required")
-    data = asyncio.run(measure(args.host))
+    data = asyncio.run(measure(args.host, args.out, args.models))
     write_text_atomic(args.out, json.dumps(data, ensure_ascii=False, indent=1) + "\n")
     summary(data)
 

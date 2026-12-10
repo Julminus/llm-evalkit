@@ -111,7 +111,8 @@ def gpu_info() -> str | None:
 
 
 async def unload_all(client: httpx.AsyncClient) -> None:
-    for model in ALL_MODELS:
+    loaded = [m["name"] for m in (await client.get("/api/ps")).json().get("models") or []]
+    for model in dict.fromkeys([*ALL_MODELS, *loaded]):  # and any other model that is loaded
         await client.post("/api/generate", json={"model": model, "keep_alive": 0})
     for _ in range(150):
         if not (await client.get("/api/ps")).json().get("models"):

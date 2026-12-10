@@ -6,10 +6,13 @@ the checks, the suite or the answer parser moves these numbers, this test says s
 re-run ``measure_benchmark.py --summary`` and update the README with it.
 """
 
+import asyncio
 import json
 import sys
 from pathlib import Path
+from typing import Any
 
+import httpx
 import pytest
 
 from evalkit.checks import Status
@@ -20,6 +23,8 @@ ROOT = Path(__file__).resolve().parents[1]
 SUITE = load_suite(ROOT / "examples" / "suites" / "benchmark.yaml")
 sys.path.insert(0, str(ROOT / "scripts"))  # the script imports its sibling measure_report
 try:
+    import measure_benchmark
+    import measure_report
     from measure_benchmark import final_answer, is_correct, summary
 finally:
     sys.path.remove(str(ROOT / "scripts"))
@@ -120,3 +125,139 @@ def test_summary_prints_the_published_numbers(
     ]:
         assert line in out
     assert "note:" not in out  # the labels are about the labelled model's answers
+
+
+def test_summary_reads_the_models_from_the_file(
+    capsys: pytest.CaptureFixture[str], monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """A run of another model (``--models``) has no labels and no earlier run to compare."""
+    s6 = json.loads((ROOT / "docs" / "results" / "benchmark-s6.json").read_text("utf-8"))
+    data = {
+        "meta": {**s6["meta"], "models": ["other:9b"]},
+        "generated": {"other:9b": s6["generated"]["llama3.1:8b"]},
+        "judged": {"other:9b": s6["judged"]["llama3.1:8b"]},
+    }
+    monkeypatch.chdir(ROOT)
+    summary(data)
+    out = capsys.readouterr().out
+    assert "| group | other:9b en | other:9b id |" in out
+    assert "| other:9b | all | id | 20 | 3.00 | 3.23 | 4.21 | 2.93 |" in out
+    assert "llama3.1:8b" not in out
+    assert "qwen2.5:7b" not in out
+    assert "## Against" not in out  # benchmark-s6-before-review.json has no other:9b
+    assert "## Judge vs" not in out  # the labels are qwen2.5:7b's answers
+
+
+def test_measure_writes_beside_the_results_file(monkeypatch: pytest.MonkeyPatch) -> None:
+    calls: dict[str, Any] = {}
+
+    async def run_meta(host: str, models: list[str]) -> dict[str, Any]:
+        return {"models": models}
+
+    async def generate(suite: object, host: str, **kw: Any) -> str:
+        calls["generate"] = kw
+        return "generated"
+
+    async def judge_all(suite: object, generated: str, host: str, **kw: Any) -> str:
+        calls["judge"] = kw
+        return "judged"
+
+    def write_report(suite: object, models: list[str], out_dir: Path) -> str:
+        calls["report"] = (models, out_dir)
+        return "report"
+
+    for name, fake in [
+        ("run_meta", run_meta),
+        ("generate", generate),
+        ("judge_all", judge_all),
+        ("write_report", write_report),
+    ]:
+        monkeypatch.setattr(measure_benchmark, name, fake)
+    monkeypatch.setattr(measure_benchmark.shutil, "rmtree", lambda *a, **k: None)
+    monkeypatch.chdir(ROOT)
+    out = Path("docs/results/benchmark-s6-gemma.json")
+    data = asyncio.run(measure_benchmark.measure("h", out, ["gemma3:12b"]))
+    run_dir = Path("docs/results/benchmark-s6-gemma")
+    where = {"work": Path("runs/benchmark-s6-gemma"), "models": ["gemma3:12b"], "answers": run_dir}
+    assert calls == {
+        "generate": where,
+        "judge": {**where, "out_dir": run_dir},
+        "report": (["gemma3:12b"], run_dir),
+    }
+    assert data["meta"]["models"] == ["gemma3:12b"]
+    assert data["report"] == "report"
+    # The S6 run's own results file still maps to the S6 directory.
+    asyncio.run(measure_benchmark.measure("h", Path("docs/results/benchmark-s6.json")))
+    assert calls["report"] == (measure_benchmark.MODELS, measure_benchmark.OUT)
+    assert calls["generate"]["answers"] == Path("examples/responses")  # what the tests read
+
+
+def test_run_meta_records_each_model_digest() -> None:
+    def handler(request: httpx.Request) -> httpx.Response:
+        if request.url.path == "/api/version":
+            return httpx.Response(200, json={"version": "0.0.1"})
+        tags = [{"name": "gemma3:12b", "digest": "abc"}, {"name": "qwen2.5:14b", "digest": "def"}]
+        return httpx.Response(200, json={"models": tags})
+
+    real = httpx.AsyncClient
+
+    def client(**kw: Any) -> httpx.AsyncClient:
+        return real(transport=httpx.MockTransport(handler), **kw)
+
+    with pytest.MonkeyPatch.context() as mp:
+        mp.setattr(measure_benchmark.httpx, "AsyncClient", client)
+        mp.setattr(measure_benchmark, "gpu_info", lambda: "gpu")
+        meta = asyncio.run(measure_benchmark.run_meta("http://h", models=["gemma3:12b", "x:1b"]))
+    assert meta["models"] == ["gemma3:12b", "x:1b"]
+    assert meta["digests"] == {"gemma3:12b": "abc", "x:1b": None, "qwen2.5:14b": "def"}
+    assert meta["ollama_version"] == "0.0.1"
+
+
+def test_unload_all_also_unloads_a_model_it_does_not_name() -> None:
+    posted: list[str] = []
+    loaded = [{"name": "gemma3:12b"}]
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        if request.url.path == "/api/generate":
+            posted.append(json.loads(request.content)["model"])
+            loaded.clear()
+            return httpx.Response(200, json={})
+        return httpx.Response(200, json={"models": list(loaded)})
+
+    async def go() -> None:
+        transport = httpx.MockTransport(handler)
+        async with httpx.AsyncClient(base_url="http://h", transport=transport) as client:
+            await measure_report.unload_all(client)
+
+    asyncio.run(go())
+    assert posted == [*measure_report.ALL_MODELS, "gemma3:12b"]
+
+
+def test_summary_diffs_against_the_run_it_is_given(
+    capsys: pytest.CaptureFixture[str], monkeypatch: pytest.MonkeyPatch
+) -> None:
+    s6 = Path("docs/results/benchmark-s6.json")
+    monkeypatch.chdir(ROOT)
+    summary(json.loads(s6.read_text("utf-8")), against=s6)
+    diff = capsys.readouterr().out.split("## Against docs/results/benchmark-s6.json")[1]
+    assert "qwen2.5:7b: answers identical 40/40 (40 cases now)" in diff
+    assert "llama3.1:8b: answers identical 40/40 (40 cases now)" in diff
+    assert "scores" not in diff.split("## Judge vs")[0]  # no judge reply changed
+
+
+def test_generate_writes_a_new_runs_answers_into_its_own_folder(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    from evalkit.providers import MockProvider
+
+    async def no_load(provider: object, host: str) -> None:
+        return None
+
+    monkeypatch.setattr(measure_benchmark, "OllamaProvider", lambda model, host: MockProvider())
+    monkeypatch.setattr(measure_benchmark, "fresh_load", no_load)
+    folder = tmp_path / "benchmark-s6-new"  # doesn't exist yet
+    out = asyncio.run(
+        measure_benchmark.generate(SUITE, "h", work=tmp_path / "w", models=["m:1b"], answers=folder)
+    )
+    written = (folder / "benchmark-m-1b.jsonl").read_text("utf-8").splitlines()
+    assert len(written) == len(out["m:1b"]["records"]) == 40
