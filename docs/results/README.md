@@ -72,13 +72,13 @@ failed as before and only its wording changed; the verdict moved on 5 of those 7
 
 `uv run python scripts/measure_benchmark.py --summary docs/results/benchmark-s6-gemma.json
 --against docs/results/benchmark-s6.json` prints the 2026-12-11 run's tables and, for qwen2.5:7b
-and llama3.1:8b, which answers and judge replies differ from S6's (the model files are the same
-as in S6; Ollama is not). Its judge-vs-labels section compares the judge with
-`examples/human_labels.csv` on qwen2.5:7b's new answers, 8 of which differ from the labelled
-ones, and says so. `--against docs/results/benchmark-s6-gemma-alone.json` shows that
-`gemma3:12b`'s answers and judge replies are the same as in its first run. The `gpu_at_start` in the kept file includes memory held by
-`gemma3:12b` from an attempt that stopped on a missing folder before judging (fixed in the script);
-every step still starts from a fresh load.
+and llama3.1:8b, which answers and judge replies differ from S6's (Ollama changed; the model
+manifests are dated before S6, which didn't record digests). Its judge-vs-labels section compares
+the judge with `examples/human_labels.csv` on qwen2.5:7b's new answers, 8 of which differ from the
+labelled ones, and says so. `--against docs/results/benchmark-s6-gemma-alone.json` shows that
+`gemma3:12b`'s answers and judge replies are the same as in its first run. The `gpu_at_start` in
+the kept file includes memory held by `gemma3:12b` from an attempt that stopped on a missing
+folder before judging (fixed in the script); every step still starts from a fresh load.
 
 ## The judge prompt versions
 

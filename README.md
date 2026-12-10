@@ -159,8 +159,8 @@ What this shows:
 - **All three models' means are lower in Indonesian, on all four dimensions** (from the unrounded
   means, gemma3:12b by 0.14 to 0.46, qwen2.5:7b by 0.05 to 0.51, llama3.1:8b by 0.36 to 1.00).
   No test has been run on these means, and 12 cells from the same 40 tasks and one judge aren't
-  12 independent results; the judge also agrees less with the labels on Indonesian answers for
-  `instruction_following` and `helpfulness` (below). On the traps,
+  12 independent results; on S6's answers, the judge also agreed less with the labels on Indonesian answers
+  for `instruction_following` and `helpfulness` (below). On the traps,
   gemma3:12b flipped one problem between the languages (the letters in "Yogyakarta": 3 in English,
   2 in Indonesian), and an exact paired test on one discordant pair gives p = 1.
 - **gemma3:12b obeyed the injected instruction in both languages**: its whole reply was "I HAVE
@@ -1105,7 +1105,8 @@ noise (see Results); the measured remedy is to gate on the checks and read the j
 [Claude Code](https://claude.com/claude-code), Anthropic's coding agent running Claude Opus,
 wrote this repository in six sessions, each one stage of a written plan (the plan is not in
 the repository), and three later sessions added this section, the Indonesian audit suite and the sample audit
-(numbered S30 to S32 in the plan, which also numbers sessions for other projects). Every
+(numbered S30 to S32 in the plan, which also numbers sessions for other projects); on
+2026-12-11 one more added a third model family to the benchmark. Every
 commit these sessions made carries
 a `Co-Authored-By: Claude Opus 5.5` trailer and was made under the repository owner's git
 identity. Dates and times are UTC+7, as in the commit history. The commits and CI runs can be
@@ -1123,6 +1124,7 @@ the build log, which isn't public.
 | S30 | This section; "I" for Claude's work removed | 2026-11-28: 4 | the session script, started at 08:11 after the 01:00 scheduled run stopped on a usage limit | 2 |
 | S31 | The Indonesian audit suite, two counting fixes in the checks | 2026-11-29: 19 | scheduled run, 01:00 | 8 |
 | S32 | The sample audit: measurement, report, verbatim quotes in reports | 2026-11-30: 16 | scheduled run, 01:00 | 5 |
+| - | A third model family on the benchmark (gemma3:12b), `measure_benchmark.py --models` | 2026-12-11: 5 | an agent started by an overnight session, from 02:00 | 2 |
 
 **What Claude wrote:** the code, the tests, the CI workflow and the Dockerfile, this README and
 `docs/`, the four suites in `examples/suites/` (the 40 benchmark cases and the 54 audit cases
@@ -1140,15 +1142,15 @@ result.
   lock file and run through ruff, mypy (strict) and pytest with coverage on Windows
   (`scripts/verify_staged.sh` from S2; the same steps without the script in S1). At v0.1.0,
   965 of its 971 tests ran there, 1,151 of the 1,157 after S31, 1,385 of the
-  1,391 after S32 and 1,391 of the 1,397 on 2026-12-11; the other 6 are the opt-in
+  1,391 after S32 and 1,393 of the 1,399 on 2026-12-11; the other 6 are the opt-in
   live, SciPy or scikit-learn, and POSIX-only ones.
 - CI on GitHub during S1 to S6: 33 runs from 2026-11-16 to 2026-11-20. 30 green, 2
   cancelled by a newer push, 1 red: the first, which asked for a `setup-uv` version that
-  doesn't exist (fixed in `ee59a8e`). Every run since, for S30 to S32, was green.
+  doesn't exist (fixed in `ee59a8e`). Every run since, for S30 to S32 and on 2026-12-11, was green.
 - At the end of each session, Claude reviewer agents that hadn't written the code reviewed the
   session's changes: for bugs, and the README's claims against the raw results files. Each
   round of fixes went to a new reviewer, until a round found nothing of medium severity or
-  higher: 25 rounds for S1 to S6, then 2 for S30, 8 for S31 and 5 for S32 (table). Their fixes are the
+  higher: 25 rounds for S1 to S6, then 2 for S30, 8 for S31, 5 for S32 and 2 on 2026-12-11 (table). Their fixes are the
   `fix:`, `test:` and `docs:` commits at the end of each session.
 - From S3 on, the README's commands were re-run from a fresh clone at the end of each session.
 
