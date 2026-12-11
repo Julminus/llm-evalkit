@@ -22,6 +22,11 @@ there can be recomputed from them.
 | `audit-s32.json` | `scripts/measure_audit.py` | The Indonesian audit suite (`examples/suites/id-audit.yaml`) on qwen2.5:7b and llama3.1:8b: every answer, every judgment by `qwen2.5:14b`, the 54 known-good and 54 planted wrong answers and the judge's judgments of them. |
 | `audit-s32-repeats.jsonl` | `scripts/measure_audit.py` | The judge's 5 repeats of every audit answer at temperature 0.7 (one record per line: model, case, sample, scores, rationale, tags). Without the raw reply text, which repeats the rationale. Re-measured on its own, see below. |
 | `audit-s32/` | `scripts/measure_audit.py` | The two judge runs of the audit suite as `evalkit judge` writes them (`judged-*/`). `docs/sample-audit/` is built from the files above by `scripts/audit_report.py`. |
+| `crossjudge.json`, `benchmark-crossjudge/` | `scripts/measure_crossjudge.py` | 2026-12-11: gemma3:12b re-judging the 120 answers of `benchmark-s6-gemma/` (a judge from another family), self-preference and agreement; pre-registered in `docs/prereg-crossjudge.md`. |
+| `benchmark-sea.json`, `benchmark-sea/` | `scripts/measure_benchmark.py --models sailor2:8b qwen2.5:7b gemma3:12b llama3.1:8b` | 2026-12-11: the benchmark with Sailor2-8B; its judging had six mid-run judge reloads (README, `#sailor2`). |
+| `gap-sea.json` | `scripts/measure_gap.py` | The Indonesian gap per model and Sailor2 minus its base, as pre-registered in `docs/prereg-sailor2.md`. |
+| `judge-order.json`, `judge-order/` | `scripts/measure_judge_order.py` | 2026-12-12: the 160 Sailor2-run answers judged in nine conditions (order, resets, prompt cache), per-condition reply hashes and scores, `provenance.txt` (which server each ran on) and `isolate-cli-check.json` (`evalkit judge --isolate` end to end); pre-registered in `docs/prereg-judge-order.md`. |
+| `answer-drift.json`, `answer-drift/` | `scripts/measure_answer_drift.py` | 2026-12-12: qwen2.5:7b's benchmark answers fresh and warm, prompt cache on and off (the four runs as `evalkit run` wrote them); pre-registered in `docs/prereg-answer-drift.md`. |
 
 The repeats in `audit-s32-repeats.jsonl` were measured again on 2026-11-30: a helper script run by
 hand while splitting the raw file overwrote the first measurement's records before they were saved

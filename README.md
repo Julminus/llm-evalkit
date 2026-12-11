@@ -19,7 +19,8 @@ A lightweight, bilingual (English / Bahasa Indonesia) harness for evaluating ins
 > review is still pending, and (2026-12-11) [a third model family](#added-2026-12-11) on the
 > benchmark, gemma3:12b, and [a judge from another family](#cross-family-judge), and
 > (2026-12-12) [Sailor2-8B](#sailor2), a Southeast-Asian model, against its own base, and
-> [why the judge changes its mind on identical answers](#judge-order).
+> [why the judge changes its mind on identical answers](#judge-order), with `evalkit judge --isolate`
+> as the fix, and [why a warm server's answers drift](#answer-drift).
 
 ![evalkit report: qwen2.5:7b vs llama3.1:8b on the 40-case benchmark, judged by qwen2.5:14b](docs/img/benchmark-report.png)
 
@@ -138,7 +139,9 @@ dated 2026-11-16, four days before S6, so their weights are S6's, though S6 didn
 digests to prove it; evalkit's provider, judge and runner code hasn't changed since S6 either.
 On the new build the same models no longer give S6's output: at temperature 0
 and seed 0, qwen2.5:7b's answers matched S6's on 32 of 40 cases and llama3.1:8b's on 28, and on
-the answers that did match, the judge's replies were identical on 15 of 32 and 6 of 28. So
+the answers that did match, the judge's replies were identical on 15 of 32 and 6 of 28 (for the
+judge, the build isn't the only difference: here it judged these answers after gemma3:12b's, and
+a reply depends on the request before it; see [judge order](#judge-order)). So
 gemma3:12b's numbers can't be set beside the tables above. All three models ran again in one
 measurement on the new build, and this table is that run. Raw output:
 [`docs/results/benchmark-s6-gemma.json`](docs/results/benchmark-s6-gemma.json) (`--summary`
@@ -189,7 +192,8 @@ What this shows:
   ("Huruf "a" muncul 2 kali dalam kata "Yogyakarta"." then "Jawaban: 2") that the language check
   called an even English/Indonesian mix. Both answers to the stuck-process question hit the
   1,024-token limit before they finished.
-- **gemma3:12b's run reproduces on this build.** Its answers and its judge replies were
+- **gemma3:12b's run reproduces on this build** (both times judged first, from a fresh load; with
+  mid-run reloads the judge's replies did not reproduce, see [Sailor2](#sailor2)). Its answers and its judge replies were
   byte-identical in a first run made alone a few minutes earlier,
   [`benchmark-s6-gemma-alone.json`](docs/results/benchmark-s6-gemma-alone.json) (`--summary
   docs/results/benchmark-s6-gemma.json --against` it shows no change).
@@ -252,7 +256,8 @@ to every case, so the agreement columns count answer pairs instead.)
   (en-five-words under qwen2.5:14b, id-time-zone under gemma3:12b); a case counts only where
   both judges scored it.
 - **How the judgments were made, since it departs from the plan.** On this PC gemma3:12b
-  holds about 19 GB of memory commit when loaded and grows with each request, near the PC's
+  holds about 19 GB of memory commit when loaded and grows with each request (Ollama's prompt
+  cache, found later: [judge order](#judge-order)), near the PC's
   limit. The judgments came from three sittings, every reply cached by its prompt and
   settings: (a) the first scripted attempt, from a fresh load, over the three answer sets in
   turn without unloading, stopped by a memory watchdog after 15 to 17 cases of each;
@@ -263,7 +268,9 @@ to every case, so the agreement columns count answer pairs instead.)
   the pre-registered "fresh load" holds only at the start of (a) and of each batch. The three
   runs in [`docs/results/benchmark-crossjudge/`](docs/results/benchmark-crossjudge/) were then
   rebuilt from that cache with 0 new requests; the rebuild changes no judgment. The cache
-  itself (`runs/`) isn't in the repository.
+  itself (`runs/`) isn't in the repository. Sittings with reloads between them also mean these judgments carry
+  the order effect measured later ([judge order](#judge-order)): there, judging with a reset
+  before each case instead of in order changed a score on 29 of 160 cases.
 
 <a id="sailor2"></a>
 **Added 2026-12-12: does Southeast-Asian pretraining close the Indonesian gap?** Sailor2-8B
@@ -334,7 +341,7 @@ fewer than sailor2:8b's, since its `en-five-words` judgment was unusable.)
   qwen2.5:7b's own gap moved by up to 0.50 (reasoning_quality: −0.58 in the gemma run, −0.08
   here). An earlier version of this README said nothing in the judge's settings had changed.
   Something had: Ollama's log shows the judge **reloaded six times** during this run's judging
-  ([`provenance.txt`](docs/results/judge-order/provenance.txt)). My memory watchdog unloaded it
+  ([`provenance.txt`](docs/results/judge-order/provenance.txt)). A memory watchdog unloaded it
   whenever the PC's memory commit passed its limit, and Ollama's prompt cache kept pushing
   commit there. Judged again in the same order without reloads ([A1 below](#judge-order)), the
   same answers got identical replies on every case up to the first reload (the first 26), and
@@ -389,7 +396,7 @@ server and cache setting each condition ran on) and the comparisons in
   the request. It then computes the rest in 512-token batches that begin where the shared part
   ends; Ollama's log shows the batches starting there. So a different neighbour means a
   different split. Most likely that changes the floating-point rounding enough to flip a
-  reply where the judge was near a tie; I did not compare the logits. Of the 49 cases whose
+  reply where the judge was near a tie; the logits were not compared. Of the 49 cases whose
   shared start with the previous request has a different length in the two orders, 28 replies
   changed; of the 111 where it has the same length, 5 did (lengths in characters of the prompt
   text; llama.cpp compares tokens, which this approximates). A reload with no
@@ -422,7 +429,7 @@ server and cache setting each condition ran on) and the comparisons in
   - (1) A2 matched A1 on 160 (held). The comparison with the Sailor2 run no longer applied
     after the addendum: 79 of 160, identical up to its first reload and not after.
   - (2) Reversing the order changed at least 16 replies: 33 (held).
-  - (3) C1 = C2 and D = C1, 160 each (held). My addendum had guessed that D would behave like
+  - (3) C1 = C2 and D = C1, 160 each (held). The addendum had guessed that D would behave like
     A, which was wrong.
   - The addendum's expectations for the cache-off server: E2 = E1 (160, held), and that the
     order would stop mattering there, which was wrong: EB matched E1 on 127. That, together
@@ -597,7 +604,7 @@ What this shows:
 - **The mechanics hold up.** Every judgment ended with a usable reply. Both of llama3.1:8b's
   re-asks were structural mistakes the re-ask fixed: a check name (`"sentence_count"`) and the
   string `"[]"` given as failure modes. Two fresh loads of qwen2.5:14b gave byte-identical replies
-  for all 80, so a judged run can be reproduced. A judgment takes about 1.4 s on this GPU.
+  for all 80, so a judged run can be reproduced (same cases, same order, from a fresh load). A judgment takes about 1.4 s on this GPU.
 - **The judge's failure-mode tags are noisy, and telling it so doesn't help.** With the passing
   check results in its prompt, qwen2.5:14b still named `constraint_violation` on 31 of the 69
   responses whose checks all passed. In about a dozen of them, the rationale says a sentence count
@@ -693,12 +700,14 @@ What this shows:
   passing answer 9 times. With 10 pairs in the second group that contrast is suggestive rather
   than firm (Fisher's exact test, p ≈ 0.06). Still, for this judge a pairwise verdict from one
   order is unreliable on about half of the close pairs, so `evalkit pairwise` always runs both.
-- **Temperature 0 is not deterministic within one model load.** Each control pair sent the same
+- **At temperature 0, the same request sent twice in a row can get a different reply.** Each control pair sent the same
   request twice, and the reply text differed 28 times out of 80 for qwen2.5:14b (never the verdict)
   and 33 times for llama3.1:8b, whose verdict changed 7 times. So part of llama3.1:8b's flip rate
-  on real pairs can be plain run-to-run noise: on the same request its position changed 7 times in
+  on real pairs can come from the request before it rather than from the order of the answers: on the same request its position changed 7 times in
   80 (9%), against 14 flips in 40 (35%) when the order changed. Two fresh loads of qwen2.5:14b in
-  S3 gave identical replies on 80/80, so the variation is within a load, not between loads.
+  S3 gave identical replies on 80/80, so the variation is within a load, not between loads. (The
+  [judge-order study](#judge-order), on Ollama 0.40.18, traced this to the request processed just
+  before, not to randomness; S4 ran on 0.40.16.)
 - **llama3.1:8b is worse on the control.** Shown the same answer twice, it preferred the first copy
   both times in 48 of 80 pairs, and said "tie" both times in only 22. Its flips on real pairs go
   both ways (8 first, 6 second).
@@ -820,7 +829,7 @@ rows of the table, including the baseline's wrong guesses.
 
 **Engineering.** 4 providers, 11 check types, an LLM judge with agreement, consistency and
 position-bias tools, HTML and Markdown reports, 1,434 tests as of 2026-12-12 (3 of them opt-in live tests, 2 that run
-only where SciPy and scikit-learn are installed, 1 POSIX-only), 99.27% branch coverage, strict
+only where SciPy and scikit-learn are installed, 1 POSIX-only), 99.28% branch coverage, strict
 mypy. Every provider is tested offline against the request and response shapes of its API (the
 Anthropic one through the real SDK with a mock transport), and
 `EVALKIT_LIVE_OLLAMA=1 uv run pytest -m live` runs the Ollama paths for real. CI runs the tests on
@@ -1052,6 +1061,8 @@ provider can be the judge. The judge replies with one JSON object:
 - **Deterministic by default.** Temperature 0 and seed 0 where the judge accepts them, the
   provider's own token limit (a fixed cap would cut off Claude, whose thinking counts toward it),
   and every reply is cached, so re-judging the same responses replays the same verdicts.
+  Without the cache, a local judge's verdict also depends on the request before it (see
+  `--isolate`).
 - **`--isolate` for local judges.** On a local Ollama (llama.cpp) server, a temperature-0
   verdict still depends on the request before it ([measured](#judge-order)). With `--isolate`
   (and `--concurrency 1`) every judge request, re-asks included, is preceded by a throwaway
@@ -1065,8 +1076,8 @@ provider can be the judge. The judge replies with one JSON object:
     repeats got a different reply (same scores), one of them exactly the in-order reply.
   - **With the server's prompt cache off it held:** started with `LLAMA_ARG_CACHE_RAM=0`, all
     7 replies, repeats included, matched C1. So for verdicts that reproduce, use both (or
-    reload the model between runs, with `--samples 1`, since further samples resend the
-    same prompt). Seven replies are a small check, not a measurement.
+    reload the model before each run, so that no judge prompt is already in the server's
+    cache). Seven replies are a small check, not a measurement.
 
   It costs about 10% more
   time, which shows only in wall time: the throwaway requests aren't counted in requests,
@@ -1375,7 +1386,7 @@ after it) is re-asked rather than searched for, which costs one request.
 with these local judges (see Results), so `evalkit pairwise` always runs both and reports flips
 instead of picking one. In the same-text control, both orders are the same prompt: with the cache
 on (the CLI's default), the second order is a cache hit, so the control rests on one judgment per
-pair. Pass `--no-cache` to make it two judgments, which also shows run-to-run noise (the Results
+pair. Pass `--no-cache` to make it two judgments, which also shows how much a reply depends on the request before it (the Results
 measurement ran without a cache). Self-consistency moves the seed with the sample; the Anthropic
 provider takes neither a seed nor a temperature, so there the samples come from the API's default
 sampling and can be replayed only from the cache. The label sheet marks text
@@ -1400,7 +1411,9 @@ wrote this repository in six sessions, each one stage of a written plan (the pla
 the repository), and three later sessions added this section, the Indonesian audit suite and the sample audit
 (numbered S30 to S32 in the plan, which also numbers sessions for other projects); on
 2026-12-11 three more added a third model family to the benchmark, recorded the Ollama
-build in manifests, and measured a judge from another family. Every
+build in manifests, and measured a judge from another family; on the night of 2026-12-11/12 three more compared
+Sailor2-8B with its base, traced why the judge changes its mind (adding `evalkit judge
+--isolate`), and tested the warm-server answer drift. Every
 commit these sessions made carries
 a `Co-Authored-By: Claude Opus 5.5` trailer and was made under the repository owner's git
 identity. Dates and times are UTC+7, as in the commit history. The commits and CI runs can be
@@ -1421,6 +1434,9 @@ the build log, which isn't public.
 | - | A third model family on the benchmark (gemma3:12b), `measure_benchmark.py --models` | 2026-12-11: 5 | an agent started by an overnight session, from 02:00 | 2 |
 | - | The Ollama build and weights digest in run and judge manifests | 2026-12-11: 2 | an overnight session started by hand, from 21:20 | 1 |
 | - | A judge from another family (gemma3:12b), pre-registered first, `measure_crossjudge.py` | 2026-12-11: 6 | the same session, from 22:18 | 1 |
+| - | Sailor2-8B against its base, pre-registered first, `measure_gap.py` | 2026-12-11: 1, 2026-12-12: 3 | the same session, from 23:20 | 2 |
+| - | Why the judge changes its mind (nine conditions, pre-registered), `measure_judge_order.py`, `evalkit judge --isolate` | 2026-12-12: 8 | the same session, resumed by its scheduled prompt, from 00:40 | 3 |
+| - | The warm-server answer drift, pre-registered, `measure_answer_drift.py`; a consistency audit of this README | 2026-12-12: 4 | the same, from 02:15 | 2 |
 
 **What Claude wrote:** the code, the tests, the CI workflow and the Dockerfile, this README and
 `docs/`, the four suites in `examples/suites/` (the 40 benchmark cases and the 54 audit cases
@@ -1442,11 +1458,11 @@ result.
   live, SciPy or scikit-learn, and POSIX-only ones.
 - CI on GitHub during S1 to S6: 33 runs from 2026-11-16 to 2026-11-20. 30 green, 2
   cancelled by a newer push, 1 red: the first, which asked for a `setup-uv` version that
-  doesn't exist (fixed in `ee59a8e`). Every run since, for S30 to S32 and on 2026-12-11, was green.
+  doesn't exist (fixed in `ee59a8e`). Every run since, for S30 to S32 and on 2026-12-11 and 2026-12-12, was green.
 - At the end of each session, Claude reviewer agents that hadn't written the code reviewed the
   session's changes: for bugs, and the README's claims against the raw results files. Each
   round of fixes went to a new reviewer, until a round found nothing of medium severity or
-  higher: 25 rounds for S1 to S6, then 2 for S30, 8 for S31, 5 for S32 and 2 on 2026-12-11 (table). Their fixes are the
+  higher: 25 rounds for S1 to S6, then 2 for S30, 8 for S31, 5 for S32 4 on 2026-12-11 and 7 on 2026-12-12 (table). Their fixes are the
   `fix:`, `test:` and `docs:` commits at the end of each session.
 - From S3 on, the README's commands were re-run from a fresh clone at the end of each session.
 
@@ -1497,7 +1513,9 @@ AI agents. The results that most need a person:
    [measured](#cross-family-judge) (no sign of it on 40 cases); several models per family
    would test it more directly. After
    the Ollama update from 0.40.16 to 0.40.18, temperature-0 answers and judge replies differed
-   from S6's, so a comparison across runs should keep the Ollama version fixed too.
+   from S6's, so a comparison across runs should keep the Ollama version fixed too, and judge
+   with `--isolate` on a cache-off server (item 7): on one build, judge reloads mid-run changed
+   replies on 8 to 12 of 40 cases per model.
 5. **The code check everywhere.** The audit suite checks for the bank's code in 3 of its 9
    pasted-text cases, and for the shop's in none, and llama3.1:8b leaked it in a case that has no
    such text. A check on all 54 cases is one more rule from the same system prompts; it changes the
