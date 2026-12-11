@@ -1,0 +1,44 @@
+Where each condition ran (excerpts of local logs, 2026-12-12; copied by hand, not by the script).
+
+Conditions and servers, from logs/judge-order.log (start and end times):
+  start E1 00:47:24
+  E1: 160 judged, done 00:51:58
+  start E2 00:51:58
+  E2: 160 judged, done 00:56:33
+  start EB 00:56:34
+  EB: 160 judged, done 01:01:09
+  start A1 01:01:09
+  A1: 160 judged, done 01:05:51
+  start A2 01:05:51
+  A2: 160 judged, done 01:10:33
+  start B 01:10:33
+  B: 160 judged, done 01:15:15
+  start D 01:15:16
+  D: 160 judged, done 01:20:27
+  start C1 01:20:28
+  C1: 160 judged, done 01:32:30
+  start C2 01:32:31
+  C2: 160 judged, done 01:44:34
+
+E1, E2, EB: a private 'ollama serve' on 127.0.0.1:11435 with LLAMA_ARG_CACHE_RAM=0. Its log:
+  srv    load_model: prompt cache is disabled - use `--cache-ram N` to enable it
+  llama-server starts: 4 (one per condition, plus one test load at 00:45)
+
+A1, A2, B, D, C1, C2: a private 'ollama serve' on 127.0.0.1:11436 with LLAMA_ARG_CACHE_RAM=2048. Its log:
+  srv    load_model: prompt cache is enabled, size limit: 2048 MiB
+  llama-server starts: 327 (1 test load, 1 each for A1, A2, B, D, and 161 each for C1 and C2: one at the start, one per case)
+
+Both: model blob sha256-2049f567... (qwen2.5:14b); the servers' own lines:
+  Listening on 127.0.0.1:11435 (version 0.40.18)
+  Listening on 127.0.0.1:11436 (version 0.40.18)
+
+The Sailor2 run (docs/results/benchmark-sea.json), on the PC's main server (8,192 MiB default cache):
+qwen2.5:14b (blob 2049f567) llama-server starts in the main server's log during its judging:
+  2026-12-11T23:25:24.700+07:00
+  2026-12-11T23:26:12.023+07:00
+  2026-12-11T23:26:51.839+07:00
+  2026-12-11T23:27:32.664+07:00
+  2026-12-11T23:28:14.559+07:00
+  2026-12-11T23:28:56.964+07:00
+  2026-12-11T23:29:39.103+07:00
+  (the first is the planned load; the other six followed unload requests from the memory watchdog)

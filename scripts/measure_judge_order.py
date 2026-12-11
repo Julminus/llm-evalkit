@@ -66,6 +66,7 @@ PAIRS = [
     ("E1", "EB"),
     ("A1", "E1"),
     ("C1", "E1"),
+    ("B", "EB"),
 ]
 
 
@@ -194,6 +195,22 @@ def prefix_effect(
     return out
 
 
+def leading_agreement(
+    a: list[dict[str, Any]], b: list[dict[str, Any]], seq: list[tuple[str, str]]
+) -> dict[str, int]:
+    """Post hoc: in `seq`'s order, how many cases from the start have identical replies,
+    and how many of the rest differ (where a run was disturbed partway, say)."""
+    ra = {(r["model"], r["id"]): r["reply"] for r in a}
+    rb = {(r["model"], r["id"]): r["reply"] for r in b}
+    same = [ra[k] == rb[k] for k in seq if k in ra and k in rb]
+    lead = next((i for i, x in enumerate(same) if not x), len(same))
+    return {
+        "identical from the start": lead,
+        "rest": len(same) - lead,
+        "rest differing": sum(not x for x in same[lead:]),
+    }
+
+
 def prompt_texts() -> tuple[dict[tuple[str, str], str], list[tuple[str, str]]]:
     """Each judge prompt as the server sees it (system, then user), in A's order."""
     suite, answers = load_suite(SUITE), load_answers()
@@ -220,19 +237,20 @@ def load(condition: str) -> list[dict[str, Any]]:
 def analyse() -> dict[str, Any]:
     have = {c for c in CONDITIONS if (OUT / f"{c}.jsonl").exists()} | {"sea"}
     data = {c: load(c) for c in sorted(have)}
-    return {
+    out: dict[str, Any] = {
         "pairs": {f"{a} vs {b}": compare(data[a], data[b]) for a, b in PAIRS if {a, b} <= have},
         "sailor2 minus qwen, per condition": {c: sailor_result(r) for c, r in data.items()},
-        **(
-            {
-                "post hoc: E1 vs EB by shared start with the previous request": prefix_effect(
-                    data["E1"], data["EB"], *prompt_texts()
-                )
-            }
-            if {"E1", "EB"} <= have
-            else {}
-        ),
     }
+    texts, seq = prompt_texts()
+    if "A1" in have:
+        out["post hoc: the Sailor2 run vs A1, in A's order"] = leading_agreement(
+            data["sea"], data["A1"], seq
+        )
+    if {"E1", "EB"} <= have:
+        out["post hoc: E1 vs EB by shared start with the previous request"] = prefix_effect(
+            data["E1"], data["EB"], texts, seq
+        )
+    return out
 
 
 def main() -> None:

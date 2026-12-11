@@ -66,3 +66,15 @@ def test_prefix_effect_splits_changes_by_shared_start_with_the_previous_request(
         "same length": {"cases": 1, "replies_changed": 0},
         "different length": {"cases": 2, "replies_changed": 2},
     }
+
+
+def test_leading_agreement_counts_identical_cases_from_the_start() -> None:
+    seq = [("m", "1"), ("m", "2"), ("m", "3"), ("m", "4")]
+    a = [r("m", i, h) for i, h in zip("1234", "abcd", strict=True)]
+    b = [r("m", i, h) for i, h in zip("1234", "abXd", strict=True)]
+    assert mjo.leading_agreement(a, b, seq) == {
+        "identical from the start": 2,
+        "rest": 2,
+        "rest differing": 1,
+    }
+    assert mjo.leading_agreement(a, a, seq)["identical from the start"] == 4

@@ -165,6 +165,12 @@
     "llama3.1:8b id-tea-table",
     "llama3.1:8b id-time-zone"
    ]
+  },
+  "B vs EB": {
+   "cases": 160,
+   "replies_identical": 160,
+   "scores_changed": 0,
+   "changed_cases": []
   }
  },
  "sailor2 minus qwen, per condition": {
@@ -1208,6 +1214,11 @@
     }
    }
   }
+ },
+ "post hoc: the Sailor2 run vs A1, in A's order": {
+  "identical from the start": 26,
+  "rest": 134,
+  "rest differing": 81
  },
  "post hoc: E1 vs EB by shared start with the previous request": {
   "same length": {
