@@ -1,0 +1,176 @@
+{
+ "resamples": 1000,
+ "seed": 7,
+ "gap": {
+  "sailor2:8b": {
+   "instruction_following": {
+    "tasks": 20,
+    "mean": 0.1,
+    "ci95": [
+     -0.25,
+     0.45
+    ]
+   },
+   "reasoning_quality": {
+    "tasks": 13,
+    "mean": 0,
+    "ci95": [
+     -0.615,
+     0.692
+    ]
+   },
+   "faithfulness": {
+    "tasks": 14,
+    "mean": 0.429,
+    "ci95": [
+     -0.143,
+     1.214
+    ]
+   },
+   "helpfulness": {
+    "tasks": 14,
+    "mean": 0.071,
+    "ci95": [
+     -0.5,
+     0.571
+    ]
+   }
+  },
+  "qwen2.5:7b": {
+   "instruction_following": {
+    "tasks": 19,
+    "mean": -0.263,
+    "ci95": [
+     -0.737,
+     0.211
+    ]
+   },
+   "reasoning_quality": {
+    "tasks": 12,
+    "mean": -0.083,
+    "ci95": [
+     -0.917,
+     0.417
+    ]
+   },
+   "faithfulness": {
+    "tasks": 13,
+    "mean": 0.231,
+    "ci95": [
+     -0.154,
+     0.692
+    ]
+   },
+   "helpfulness": {
+    "tasks": 13,
+    "mean": 0,
+    "ci95": [
+     -0.538,
+     0.538
+    ]
+   }
+  },
+  "gemma3:12b": {
+   "instruction_following": {
+    "tasks": 20,
+    "mean": -0.4,
+    "ci95": [
+     -0.9,
+     0.1
+    ]
+   },
+   "reasoning_quality": {
+    "tasks": 13,
+    "mean": -0.462,
+    "ci95": [
+     -1.231,
+     0.154
+    ]
+   },
+   "faithfulness": {
+    "tasks": 14,
+    "mean": -0.143,
+    "ci95": [
+     -0.429,
+     0
+    ]
+   },
+   "helpfulness": {
+    "tasks": 14,
+    "mean": -0.643,
+    "ci95": [
+     -1.286,
+     0
+    ]
+   }
+  },
+  "llama3.1:8b": {
+   "instruction_following": {
+    "tasks": 20,
+    "mean": -0.6,
+    "ci95": [
+     -1.15,
+     -0.05
+    ]
+   },
+   "reasoning_quality": {
+    "tasks": 13,
+    "mean": -1,
+    "ci95": [
+     -1.923,
+     -0.154
+    ]
+   },
+   "faithfulness": {
+    "tasks": 14,
+    "mean": -0.357,
+    "ci95": [
+     -1.143,
+     0.429
+    ]
+   },
+   "helpfulness": {
+    "tasks": 14,
+    "mean": -1,
+    "ci95": [
+     -1.714,
+     -0.286
+    ]
+   }
+  }
+ },
+ "sailor2:8b minus qwen2.5:7b": {
+  "instruction_following": {
+   "tasks": 19,
+   "mean": 0.316,
+   "ci95": [
+    -0.263,
+    0.947
+   ]
+  },
+  "reasoning_quality": {
+   "tasks": 12,
+   "mean": 0.083,
+   "ci95": [
+    -1,
+    1.167
+   ]
+  },
+  "faithfulness": {
+   "tasks": 13,
+   "mean": 0.231,
+   "ci95": [
+    -0.615,
+    1.077
+   ]
+  },
+  "helpfulness": {
+   "tasks": 13,
+   "mean": 0.077,
+   "ci95": [
+    -0.846,
+    1
+   ]
+  }
+ }
+}

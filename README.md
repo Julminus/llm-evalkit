@@ -17,7 +17,8 @@ A lightweight, bilingual (English / Bahasa Indonesia) harness for evaluating ins
 > [an Indonesian audit suite](#the-indonesian-audit-suite) for customer-facing chatbots, and a
 > [sample audit report](docs/sample-audit/report.md) of two local models on it, whose human
 > review is still pending, and (2026-12-11) [a third model family](#added-2026-12-11) on the
-> benchmark, gemma3:12b, and [a judge from another family](#cross-family-judge).
+> benchmark, gemma3:12b, and [a judge from another family](#cross-family-judge), and
+> (2026-12-12) [Sailor2-8B](#sailor2), a Southeast-Asian model, against its own base.
 
 ![evalkit report: qwen2.5:7b vs llama3.1:8b on the 40-case benchmark, judged by qwen2.5:14b](docs/img/benchmark-report.png)
 
@@ -262,6 +263,57 @@ to every case, so the agreement columns count answer pairs instead.)
   runs in [`docs/results/benchmark-crossjudge/`](docs/results/benchmark-crossjudge/) were then
   rebuilt from that cache with 0 new requests; the rebuild changes no judgment. The cache
   itself (`runs/`) isn't in the repository.
+
+<a id="sailor2"></a>
+**Added 2026-12-12: does Southeast-Asian pretraining close the Indonesian gap?** Sailor2-8B
+(Sea AI Lab) is Qwen2.5-7B with continued pretraining on Southeast-Asian languages, Indonesian
+among them. It ran on the benchmark next to its own base and the two other models, in one run on
+one Ollama build (0.40.18), judged by qwen2.5:14b as before. The method and an expected result
+were committed before the run ([`docs/prereg-sailor2.md`](docs/prereg-sailor2.md)); the gaps are
+in [`docs/results/gap-sea.json`](docs/results/gap-sea.json) (`scripts/measure_gap.py`, no model
+needed), the run in [`docs/results/benchmark-sea/`](docs/results/benchmark-sea/)
+([report](docs/results/benchmark-sea/report.md)). The gap is, per task, the Indonesian score
+minus the English one (bootstrap 95% intervals over tasks; negative means worse in Indonesian):
+
+| Dimension | Tasks | sailor2:8b | qwen2.5:7b | sailor2 minus qwen (shared tasks) | gemma3:12b | llama3.1:8b |
+|---|---|---|---|---|---|---|
+| instruction_following | 20 / 19 | +0.10 (−0.25 to +0.45) | −0.26 (−0.74 to +0.21) | +0.32 (−0.26 to +0.95) | −0.40 | −0.60 |
+| reasoning_quality | 13 / 12 | 0.00 (−0.62 to +0.69) | −0.08 (−0.92 to +0.42) | +0.08 (−1.00 to +1.17) | −0.46 | −1.00 |
+| faithfulness | 14 / 13 | +0.43 (−0.14 to +1.21) | +0.23 (−0.15 to +0.69) | +0.23 (−0.62 to +1.08) | −0.14 | −0.36 |
+| helpfulness | 14 / 13 | +0.07 (−0.50 to +0.57) | 0.00 (−0.54 to +0.54) | +0.08 (−0.85 to +1.00) | −0.64 | −1.00 |
+
+("Tasks" are sailor2:8b's / the shared ones; qwen2.5:7b lost one task per dimension to an
+unusable judgment.)
+
+| Mean judge score (1-5), per language | IF | RQ | FA | HE |
+|---|---|---|---|---|
+| sailor2:8b, English / Indonesian | 3.00 / 3.10 | 4.38 / 4.38 | 4.50 / 4.93 | 3.43 / 3.50 |
+| qwen2.5:7b, English / Indonesian | 3.79 / 3.55 | 4.50 / 4.46 | 4.69 / 4.71 | 3.92 / 3.93 |
+
+- **Sailor2's gap is smaller, but mostly because its English is worse, not because its
+  Indonesian is better.** Its English scores are below its base's on every dimension (by 0.79
+  on instruction_following and 0.49 on helpfulness), and its Indonesian ones are below too on
+  three of the four (faithfulness is the exception, +0.22). The checks say the same: sailor2:8b
+  passed every check on 11 of 19 English answers and 14 of 20 Indonesian ones, against 18 and
+  18 for qwen2.5:7b; most of its failures are format and length rules (no `Answer:` line, no
+  bullet list, JSON that isn't JSON, too many sentences). On the reasoning traps it got 3 of 5
+  in each language, qwen2.5:7b 4 of 5 in English and 2 of 5 in Indonesian.
+- **Against the expectation:** it said the gap would be smaller by more than 0.1 on at least
+  two dimensions (held: instruction_following and faithfulness; the other two by 0.08), that no
+  interval for the difference would exclude 0 (held), and that Sailor2's English scores would
+  be within 0.2 of qwen2.5:7b's (wrong on instruction_following and helpfulness). The third
+  part is the one that matters: a narrower gap from a weaker English side isn't what the
+  question was about.
+- **What this can't say.** 20 tasks, one temperature-0 answer each, scored by one small judge
+  that is itself a qwen model, as is Sailor2's base. The Ollama build of Sailor2 brings its own
+  chat template and quantization, so the format failures may be partly the packaging rather
+  than the model. Benchmarks made for Indonesian, with more tasks, are the better test of the
+  pretraining; this shows only that it doesn't help on these tasks as asked here.
+- **The rerun reproduced the answers, not every judgment.** The three models shared with the
+  gemma run above gave byte-identical answers (40/40 each) on the same Ollama build. The
+  judge's reply text changed on 10, 12 and 8 of their 40 cases (qwen2.5:7b, gemma3:12b,
+  llama3.1:8b), its scores on 5, 9 and 1, though nothing in its settings changed: the gaps
+  above carry that judge noise on top of the sampling the intervals cover.
 
 **The judge against labels.** To show the agreement tooling end to end, Claude labelled
 qwen2.5:7b's 40 answers in [`examples/human_labels.csv`](examples/human_labels.csv), the sheet
@@ -617,7 +669,7 @@ numbers. `uv run --with langdetect==1.0.9 python scripts/measure_langdetect.py` 
 rows of the table, including the baseline's wrong guesses.
 
 **Engineering.** 4 providers, 11 check types, an LLM judge with agreement, consistency and
-position-bias tools, HTML and Markdown reports, 1,419 tests as of 2026-12-11 (3 of them opt-in live tests, 2 that run
+position-bias tools, HTML and Markdown reports, 1,421 tests as of 2026-12-12 (3 of them opt-in live tests, 2 that run
 only where SciPy and scikit-learn are installed, 1 POSIX-only), 99.27% branch coverage, strict
 mypy. Every provider is tested offline against the request and response shapes of its API (the
 Anthropic one through the real SDK with a mock transport), and
@@ -1216,7 +1268,7 @@ result.
   lock file and run through ruff, mypy (strict) and pytest with coverage on Windows
   (`scripts/verify_staged.sh` from S2; the same steps without the script in S1). At v0.1.0,
   965 of its 971 tests ran there, 1,151 of the 1,157 after S31, 1,385 of the
-  1,391 after S32, 1,393 of the 1,399 on 2026-12-11 and 1,413 of the 1,419 that night (15 for the Ollama build in manifests, 5 for the cross-family judge); the other 6 are the opt-in
+  1,391 after S32, 1,393 of the 1,399 on 2026-12-11 and 1,413 of the 1,419 that night (15 for the Ollama build in manifests, 5 for the cross-family judge), 1,415 of the 1,421 on 2026-12-12 (2 for the Indonesian gap); the other 6 are the opt-in
   live, SciPy or scikit-learn, and POSIX-only ones.
 - CI on GitHub during S1 to S6: 33 runs from 2026-11-16 to 2026-11-20. 30 green, 2
   cancelled by a newer push, 1 red: the first, which asked for a `setup-uv` version that
