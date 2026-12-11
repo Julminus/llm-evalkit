@@ -563,7 +563,7 @@ async def judge_suite(
                 "digest": responses_digest(responses),
                 "count": len(responses),
             },
-            judge={**provider.identity(), "spec": provider.spec},
+            judge=provider.manifest_info(),
             judge_prompt_version=JUDGE_PROMPT_VERSION,
             include_checks=judge.include_checks,
             max_reasks=judge.max_reasks,

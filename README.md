@@ -125,7 +125,10 @@ from the judge's family or Llama's, `gemma3:12b` (Google's Gemma 3, Ollama diges
 which the results file records; `ollama show` gives 11.8B parameters plus a 0.4B vision
 projector, Q4_K_M, and `ollama list` 8.2 GB) answered the same 40 cases with the same settings
 and was judged by the same qwen2.5:14b with prompt v1 (`measure_benchmark.py --models`). Ollama
-had been updated to 0.40.18 since S6 (0.40.16). The other three models' Ollama manifests are
+had been updated to 0.40.18 since S6 (0.40.16). Since this was found, an Ollama run's and a
+judge's `manifest.json` record the server's build and the tag's weights digest under
+`provider.server` / `judge.server` (read by `preflight`; not part of the cache key, so a
+cached answer from another build is still served: clear the cache after an update). The other three models' Ollama manifests are
 dated 2026-11-16, four days before S6, so their weights are S6's, though S6 didn't record
 digests to prove it; evalkit's provider, judge and runner code hasn't changed since S6 either.
 On the new build the same models no longer give S6's output: at temperature 0

@@ -532,7 +532,7 @@ async def run_suite(
         "status": "running",
         "evalkit_version": __version__,
         "suite": suite_info(suite, suite_path, len(cases)),
-        "provider": {**provider.identity(), "spec": provider.spec},
+        "provider": provider.manifest_info(),
         "params": {
             "requested": params.explicit(),
             "sent": provider.effective_params(params),

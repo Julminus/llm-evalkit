@@ -151,6 +151,9 @@ class Provider(ABC):
         if not model:
             raise ProviderConfigError(f"{self.name}: a model name is required")
         self.model = model
+        # What the server says about itself (build, weights digest), filled by preflight where
+        # the backend can tell. Recorded in manifests, not in the cache key.
+        self.server_info: dict[str, str] = {}
 
     @property
     def spec(self) -> str:
@@ -163,6 +166,14 @@ class Provider(ABC):
         Part of the cache key. Subclasses add fields such as an endpoint URL.
         """
         return {"provider": self.name, "model": self.model}
+
+    def manifest_info(self) -> dict[str, Any]:
+        """The provider block of a run or judge manifest: identity, spec and, once
+        preflight has run, ``server``."""
+        info: dict[str, Any] = {**self.identity(), "spec": self.spec}
+        if self.server_info:
+            info["server"] = dict(self.server_info)
+        return info
 
     def effective_params(self, params: GenerationParams) -> dict[str, Any]:
         """The settings this provider will send: explicit ones it supports."""

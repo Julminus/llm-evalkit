@@ -164,24 +164,75 @@ def test_error_detail_with_unexpected_json() -> None:
         generate(provider(lambda req: httpx.Response(500, json={"oops": 1})))
 
 
-class TestPreflight:
-    def run(self, handler: Handler) -> None:
-        async def go():
-            async with provider(handler) as p:
-                await p.preflight()
+TAGS = {
+    "models": [
+        {"name": "llama3.1:8b", "model": "llama3.1:8b", "digest": "46e0c10c"},
+        {"name": "qwen2.5:7b", "model": "qwen2.5:7b", "digest": "845dbda0"},
+        {"name": "bge-m3:latest", "model": "bge-m3:latest", "digest": "79076464"},
+    ]
+}
 
-        asyncio.run(go())
+
+def server(version: Any = None, tags: Any = None) -> Handler:
+    """/api/show succeeds; /api/version and /api/tags answer as given (None: 404)."""
+
+    def handler(req: httpx.Request) -> httpx.Response:
+        path = req.url.path
+        if path == "/api/show":
+            return httpx.Response(200, json={"details": {}})
+        body = {"/api/version": version, "/api/tags": tags}[path]
+        if isinstance(body, Exception):
+            raise body
+        if isinstance(body, httpx.Response):
+            return body
+        return httpx.Response(404) if body is None else httpx.Response(200, json=body)
+
+    return handler
+
+
+class TestPreflight:
+    def run(self, handler: Handler, model: str = "qwen2.5:7b") -> dict[str, str]:
+        async def go():
+            async with OllamaProvider(
+                model, host="http://ollama.test:11434", transport=httpx.MockTransport(handler)
+            ) as p:
+                await p.preflight()
+                return p.server_info
+
+        return asyncio.run(go())
 
     def test_ok(self) -> None:
-        seen: dict[str, Any] = {}
+        seen: list[tuple[str, str, Any]] = []
 
         def handler(req: httpx.Request) -> httpx.Response:
-            seen["path"] = req.url.path
-            seen["body"] = json.loads(req.content)
-            return httpx.Response(200, json={"details": {}})
+            seen.append((req.method, req.url.path, json.loads(req.content or b"null")))
+            return server(version={"version": "0.40.18"}, tags=TAGS)(req)
 
-        self.run(handler)
-        assert seen == {"path": "/api/show", "body": {"model": "qwen2.5:7b"}}
+        info = self.run(handler)
+        assert seen == [
+            ("POST", "/api/show", {"model": "qwen2.5:7b"}),
+            ("GET", "/api/version", None),
+            ("GET", "/api/tags", None),
+        ]
+        assert info == {"version": "0.40.18", "digest": "845dbda0"}
+
+    def test_untagged_model_matches_latest(self) -> None:
+        info = self.run(server(version={"version": "1"}, tags=TAGS), model="bge-m3")
+        assert info == {"version": "1", "digest": "79076464"}
+
+    @pytest.mark.parametrize(
+        ("version", "tags", "expected"),
+        [
+            (None, None, {}),  # a proxy without either endpoint
+            ({"version": "1"}, {"models": []}, {"version": "1"}),  # tag not listed
+            (["odd"], TAGS, {}),  # a reply of the wrong shape stops the lookup
+            ({"version": "1"}, {"models": [{"name": "qwen2.5:7b"}]}, {"version": "1"}),
+            (httpx.ConnectError("gone"), TAGS, {}),
+            ({"version": "1"}, httpx.Response(200, text="not json"), {"version": "1"}),
+        ],
+    )
+    def test_server_info_is_best_effort(self, version: Any, tags: Any, expected: dict) -> None:
+        assert self.run(server(version=version, tags=tags)) == expected
 
     def test_model_not_pulled(self) -> None:
         with pytest.raises(ProviderError, match=r"Run `ollama pull qwen2\.5:7b`"):

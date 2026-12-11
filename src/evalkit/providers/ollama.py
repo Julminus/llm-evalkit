@@ -107,7 +107,8 @@ class OllamaProvider(Provider):
         return {_OPTIONS[k]: v for k, v in self.effective_params(params).items()}
 
     async def preflight(self) -> None:
-        """Check that the server is up and the model is pulled."""
+        """Check that the server is up and the model is pulled, then note the server's
+        build and the tag's digest in :attr:`server_info`."""
         try:
             resp = await self._client.post("/api/show", json={"model": self.model})
         except httpx.TransportError as exc:
@@ -123,6 +124,27 @@ class OllamaProvider(Provider):
                 status=404,
             )
         parse_response(resp, provider=self.name)
+        self.server_info = await self._server_info()
+
+    async def _server_info(self) -> dict[str, str]:
+        """Best-effort: the same tag on another build answers differently at temperature 0
+        (llm-evalkit S6b), so manifests record both. A proxy without these endpoints, or an
+        odd reply, just leaves a field out."""
+        info: dict[str, str] = {}
+        tag = self.model if ":" in self.model else f"{self.model}:latest"
+        try:
+            resp = await self._client.get("/api/version")
+            if resp.status_code == 200:
+                info["version"] = str(resp.json()["version"])
+            resp = await self._client.get("/api/tags")
+            if resp.status_code == 200:
+                for m in resp.json()["models"]:
+                    if tag in (m.get("name"), m.get("model")):
+                        info["digest"] = str(m["digest"])
+                        break
+        except (httpx.HTTPError, ValueError, KeyError, TypeError):
+            pass
+        return info
 
     async def generate(self, prompt: Prompt, params: GenerationParams) -> Completion:
         body: dict[str, Any] = {

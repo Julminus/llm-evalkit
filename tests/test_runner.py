@@ -333,6 +333,15 @@ class TestRunSuite:
         assert manifest["counts"]["output_tokens"] == 12
         assert not list((tmp_path / "r1").glob("*.tmp"))
 
+    def test_server_info_goes_in_the_manifest_not_the_cache_key(self, tmp_path: Path) -> None:
+        provider = Scripted()
+        key_before = provider.identity()
+        provider.server_info = {"version": "0.40.18", "digest": "845dbda0"}
+        assert provider.identity() == key_before
+        run(run_suite(make_suite(1), provider, out_dir=tmp_path, run_id="r"))
+        manifest = json.loads((tmp_path / "r" / "manifest.json").read_text(encoding="utf-8"))
+        assert manifest["provider"]["server"] == {"version": "0.40.18", "digest": "845dbda0"}
+
     def test_log_is_valid_check_input(self, tmp_path: Path) -> None:
         provider = Scripted({"prompt 1": [ProviderError("x", retryable=False)]})
         result = run(run_suite(make_suite(3), provider, out_dir=tmp_path, run_id="r"))

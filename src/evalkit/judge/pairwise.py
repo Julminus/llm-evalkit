@@ -415,7 +415,7 @@ async def judge_pairs(
                 "a": {"name": names[0], "path": paths[0].as_posix() if paths[0] else None},
                 "b": {"name": names[1], "path": paths[1].as_posix() if paths[1] else None},
             },
-            judge={**provider.identity(), "spec": provider.spec},
+            judge=provider.manifest_info(),
             pairwise_prompt_version=PAIRWISE_PROMPT_VERSION,
             include_checks=judge.include_checks,
             max_reasks=judge.max_reasks,
