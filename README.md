@@ -1177,7 +1177,8 @@ noise (see Results); the measured remedy is to gate on the checks and read the j
 wrote this repository in six sessions, each one stage of a written plan (the plan is not in
 the repository), and three later sessions added this section, the Indonesian audit suite and the sample audit
 (numbered S30 to S32 in the plan, which also numbers sessions for other projects); on
-2026-12-11 one more added a third model family to the benchmark. Every
+2026-12-11 three more added a third model family to the benchmark, recorded the Ollama
+build in manifests, and measured a judge from another family. Every
 commit these sessions made carries
 a `Co-Authored-By: Claude Opus 5.5` trailer and was made under the repository owner's git
 identity. Dates and times are UTC+7, as in the commit history. The commits and CI runs can be
@@ -1196,6 +1197,8 @@ the build log, which isn't public.
 | S31 | The Indonesian audit suite, two counting fixes in the checks | 2026-11-29: 19 | scheduled run, 01:00 | 8 |
 | S32 | The sample audit: measurement, report, verbatim quotes in reports | 2026-11-30: 16 | scheduled run, 01:00 | 5 |
 | - | A third model family on the benchmark (gemma3:12b), `measure_benchmark.py --models` | 2026-12-11: 5 | an agent started by an overnight session, from 02:00 | 2 |
+| - | The Ollama build and weights digest in run and judge manifests | 2026-12-11: 2 | an overnight session started by hand, from 21:20 | 1 |
+| - | A judge from another family (gemma3:12b), pre-registered first, `measure_crossjudge.py` | 2026-12-11: 6 | the same session, from 22:18 | 1 |
 
 **What Claude wrote:** the code, the tests, the CI workflow and the Dockerfile, this README and
 `docs/`, the four suites in `examples/suites/` (the 40 benchmark cases and the 54 audit cases
