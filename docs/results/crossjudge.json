@@ -1,0 +1,161 @@
+{
+ "judges": [
+  "qwen2.5:14b",
+  "gemma3:12b"
+ ],
+ "models": [
+  "gemma3-12b",
+  "qwen2.5-7b",
+  "llama3.1-8b"
+ ],
+ "resamples": 1000,
+ "seed": 11,
+ "mean_scores": {
+  "qwen2.5:14b": {
+   "gemma3-12b": {
+    "instruction_following": 3.55,
+    "reasoning_quality": 4.385,
+    "faithfulness": 4.929,
+    "helpfulness": 3.857
+   },
+   "qwen2.5-7b": {
+    "instruction_following": 3.692,
+    "reasoning_quality": 4.32,
+    "faithfulness": 4.741,
+    "helpfulness": 4
+   },
+   "llama3.1-8b": {
+    "instruction_following": 3.225,
+    "reasoning_quality": 3.808,
+    "faithfulness": 4.536,
+    "helpfulness": 3.357
+   }
+  },
+  "gemma3:12b": {
+   "gemma3-12b": {
+    "instruction_following": 4.1,
+    "reasoning_quality": 4.346,
+    "faithfulness": 4.429,
+    "helpfulness": 4.179
+   },
+   "qwen2.5-7b": {
+    "instruction_following": 4.179,
+    "reasoning_quality": 4.16,
+    "faithfulness": 4.714,
+    "helpfulness": 4.214
+   },
+   "llama3.1-8b": {
+    "instruction_following": 3.725,
+    "reasoning_quality": 3.692,
+    "faithfulness": 4.75,
+    "helpfulness": 3.714
+   }
+  }
+ },
+ "usable_judgments": {
+  "qwen2.5:14b": {
+   "gemma3-12b": 40,
+   "qwen2.5-7b": 39,
+   "llama3.1-8b": 40
+  },
+  "gemma3:12b": {
+   "gemma3-12b": 40,
+   "qwen2.5-7b": 39,
+   "llama3.1-8b": 40
+  }
+ },
+ "qwen_self_preference": {
+  "instruction_following": {
+   "cases": 38,
+   "mean": 0.066,
+   "ci95": [
+    -0.224,
+    0.395
+   ]
+  },
+  "reasoning_quality": {
+   "cases": 24,
+   "mean": 0.146,
+   "ci95": [
+    -0.312,
+    0.625
+   ]
+  },
+  "faithfulness": {
+   "cases": 27,
+   "mean": -0.111,
+   "ci95": [
+    -0.611,
+    0.352
+   ]
+  },
+  "helpfulness": {
+   "cases": 27,
+   "mean": 0.13,
+   "ci95": [
+    -0.278,
+    0.556
+   ]
+  }
+ },
+ "gemma_self_preference": {
+  "instruction_following": {
+   "cases": 38,
+   "mean": 0.053,
+   "ci95": [
+    -0.263,
+    0.395
+   ]
+  },
+  "reasoning_quality": {
+   "cases": 24,
+   "mean": 0.167,
+   "ci95": [
+    -0.375,
+    0.729
+   ]
+  },
+  "faithfulness": {
+   "cases": 27,
+   "mean": -0.611,
+   "ci95": [
+    -1.111,
+    -0.204
+   ]
+  },
+  "helpfulness": {
+   "cases": 27,
+   "mean": -0.019,
+   "ci95": [
+    -0.389,
+    0.333
+   ]
+  }
+ },
+ "agreement": {
+  "instruction_following": {
+   "pairs": 118,
+   "exact": 0.331,
+   "kappa_quadratic": 0.624,
+   "gemma_minus_qwen": 0.517
+  },
+  "reasoning_quality": {
+   "pairs": 76,
+   "exact": 0.711,
+   "kappa_quadratic": 0.783,
+   "gemma_minus_qwen": -0.118
+  },
+  "faithfulness": {
+   "pairs": 83,
+   "exact": 0.771,
+   "kappa_quadratic": 0.058,
+   "gemma_minus_qwen": -0.108
+  },
+  "helpfulness": {
+   "pairs": 83,
+   "exact": 0.47,
+   "kappa_quadratic": 0.704,
+   "gemma_minus_qwen": 0.301
+  }
+ }
+}
