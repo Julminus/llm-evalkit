@@ -1,0 +1,56 @@
+{
+  "run_id": "F1",
+  "status": "complete",
+  "evalkit_version": "0.1.0",
+  "suite": {
+    "name": "benchmark",
+    "version": "1",
+    "path": "examples/suites/benchmark.yaml",
+    "digest": "d7307a04d58fb69d",
+    "cases_selected": 40,
+    "cases_total": 40
+  },
+  "provider": {
+    "provider": "ollama",
+    "model": "qwen2.5:7b",
+    "host": "http://127.0.0.1:11434",
+    "spec": "ollama:qwen2.5:7b",
+    "server": {
+      "version": "0.40.18",
+      "digest": "845dbda0ea48ed749caafd9e6037047aa19acfcfd82e704d7ca97d631a0b697e"
+    }
+  },
+  "params": {
+    "requested": {
+      "temperature": 0.0,
+      "max_tokens": 1024,
+      "seed": 0
+    },
+    "sent": {
+      "temperature": 0.0,
+      "max_tokens": 1024,
+      "seed": 0
+    },
+    "ignored": []
+  },
+  "concurrency": 1,
+  "retry": {
+    "max_retries": 3,
+    "base_delay": 1.0,
+    "max_delay": 30.0
+  },
+  "cache": null,
+  "started_at": "2026-12-11T19:17:55+00:00",
+  "finished_at": "2026-12-11T19:18:33+00:00",
+  "duration_s": 38.044,
+  "counts": {
+    "cases": 40,
+    "generated": 40,
+    "cached": 0,
+    "errors": 0,
+    "truncated": 0,
+    "refused": 0,
+    "input_tokens": 2934,
+    "output_tokens": 5576
+  }
+}

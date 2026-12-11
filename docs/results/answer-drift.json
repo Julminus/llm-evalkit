@@ -1,9 +1,5 @@
 {
- "what": "evalkit run examples/suites/benchmark.yaml -p ollama:qwen2.5:7b, temperature 0, seed 0, max 1,024 tokens, -c 1, --no-cache; as pre-registered in docs/prereg-answer-drift.md. F1 then W1 on the PC main Ollama 0.40.18 server (default 8,192 MiB prompt cache), F1 after unloading every model; F0 then W0 on a private server started with LLAMA_ARG_CACHE_RAM=0 (log: prompt cache is disabled), F0 after unloading. 2026-12-12 02:18-02:20.",
- "server": {
-  "version": "0.40.18",
-  "digest": "845dbda0ea48ed749caafd9e6037047aa19acfcfd82e704d7ca97d631a0b697e"
- },
+ "what": "evalkit run examples/suites/benchmark.yaml -p ollama:qwen2.5:7b, temperature 0, seed 0, max 1,024 tokens, -c 1, --no-cache, 2026-12-12 02:18-02:20; F1 then W1 on the main Ollama 0.40.18 server (default 8,192 MiB prompt cache), F1 after unloading every model; F0 then W0 on a private server with LLAMA_ARG_CACHE_RAM=0, F0 after unloading. Raw runs in docs/results/answer-drift/.",
  "pairs": {
   "F1 vs W1": {
    "cases": 40,
@@ -31,6 +27,28 @@
    "cases": 40,
    "identical": 40,
    "different": []
+  }
+ },
+ "server log, per run": {
+  "F1": {
+   "requests": 40,
+   "restores": 1,
+   "restores of an identical prompt (f_sim 1.000)": 0
+  },
+  "W1": {
+   "requests": 40,
+   "restores": 31,
+   "restores of an identical prompt (f_sim 1.000)": 30
+  },
+  "F0": {
+   "requests": 40,
+   "restores": 0,
+   "note": "prompt cache is disabled"
+  },
+  "W0": {
+   "requests": 40,
+   "restores": 0,
+   "note": "prompt cache is disabled"
   }
  },
  "answers (sha256, first 16)": {

@@ -432,13 +432,19 @@ server and cache setting each condition ran on) and the comparisons in
   none of them tested here.
 
 <a id="answer-drift"></a>
-**And the warm-server answer drift: the prompt cache, tested.** The runner measurement found
-that a second run on a warm server changed 12 of qwen2.5:7b's 40 answers while two fresh loads
-agreed ([Regression diffs on real runs](#regression-diffs), below). With the method and
-the expected result committed first ([`docs/prereg-answer-drift.md`](docs/prereg-answer-drift.md)),
-the 40 benchmark answers were generated four times with S6's settings (`--no-cache`): fresh then
-warm on the PC's own server (default cache), and fresh then warm on a private server with the
-cache off ([`docs/results/answer-drift.json`](docs/results/answer-drift.json)).
+**And the warm-server answer drift: the prompt cache, tested.** The cache didn't cause the order
+effect above, where no prompt repeats; a warm re-run is different, because every prompt repeats.
+The runner measurement found that a second run on a warm server changed 12 of qwen2.5:7b's 40
+answers while two fresh loads agreed ([Regression diffs on real runs](#regression-diffs),
+below). That ran the everyday suite (200 tokens) on Ollama 0.40.16; this test used the benchmark
+suite with S6's settings on 0.40.18, the build installed now, so it tests the mechanism rather
+than re-running that measurement. With the method and the expected result committed first
+([`docs/prereg-answer-drift.md`](docs/prereg-answer-drift.md)), the 40 benchmark answers were
+generated four times (`--no-cache`): fresh then warm on the PC's own server (default cache), and
+fresh then warm on a private server with the cache off. The runs are in
+[`docs/results/answer-drift/`](docs/results/answer-drift/), the comparison in
+[`docs/results/answer-drift.json`](docs/results/answer-drift.json)
+(`scripts/measure_answer_drift.py`, no model needed).
 
 | Runs compared | Answers identical |
 |---|---|
@@ -446,12 +452,16 @@ cache off ([`docs/results/answer-drift.json`](docs/results/answer-drift.json)).
 | fresh vs warm, prompt cache off | 40 / 40 |
 | fresh, cache on vs cache off | 40 / 40 |
 
-All three expectations held (at least 4 differing; at least 39 and 39 identical). During the
-warm run the server's log shows 28 requests restored from an identical saved prompt (f_sim
-1.000), against 1 during the fresh run. So that drift wasn't the model or the GPU being
-random: a warm server answered repeated prompts from a different starting point. For answers
-that reproduce across runs on Ollama 0.40, start the server with `LLAMA_ARG_CACHE_RAM=0` (or
-reload the model before each run); within one fresh pass the cache made no difference.
+All three expectations held (at least 4 differing; at least 39 and 39 identical). The server's
+log shows the warm run restoring 30 of its 40 requests from an identical saved prompt (f_sim
+1.000); the fresh run had none (one partial restore, f_sim 0.275). A restore changes where the
+computation starts for that request and for the ones after it, so the link isn't case by case:
+11 answers changed, and 20 of the 30 restored requests kept their answer. So on this build the
+warm-run drift isn't the model or the GPU being random; that the same cause explains the
+0.40.16 drift is likely but can't be checked (no log of that build survives). For answers that
+reproduce across runs of the same cases in the same order (tested on Ollama 0.40.18, qwen2.5:7b),
+start the server with `LLAMA_ARG_CACHE_RAM=0` (or reload the model before each run); in a pass
+where no prompt repeats, the cache made no difference (fresh with and without it: 40/40).
 
 **The judge against labels.** To show the agreement tooling end to end, Claude labelled
 qwen2.5:7b's 40 answers in [`examples/human_labels.csv`](examples/human_labels.csv), the sheet
@@ -761,9 +771,9 @@ What this shows:
   "[Nama Anda]"), and 9 say something different (see the regression diffs above). When the
   warm run was repeated (three times for qwen2.5:7b, twice for llama3.1:8b), the same cases changed each time,
   which points to what the server processed since the model was loaded rather than to chance; only
-  one warm run per model is saved in the results file. Tested on 2026-12-12 ([answer drift](#answer-drift)):
-  a warm server restores repeated prompts from its prompt cache; with the cache off, a warm run
-  gave the fresh run's 40 answers exactly. On this suite no change flipped a check, but a pass-rate difference smaller
+  one warm run per model is saved in the results file. Tested on 2026-12-12 on Ollama 0.40.18, the benchmark suite and
+  qwen2.5:7b only ([answer drift](#answer-drift)): a warm server restores repeated prompts from its
+  prompt cache; with the cache off, a warm run matched its fresh run on all 40 answers. On this suite no change flipped a check, but a pass-rate difference smaller
   than the disagreement between two "identical" runs is not evidence of anything. This is why the
   runner caches responses: a cached re-run returns exactly what was graded.
 - **More requests in flight did not help locally.** This Ollama server runs with
@@ -1504,7 +1514,8 @@ AI agents. The results that most need a person:
    off (checked on 7 replies). A version that needs no server setting would reload the model
    before each request (C: about 2.3 times slower than `--isolate`). It is off by default, and neither `evalkit run`
    nor `consistency` or `pairwise` has such an option yet. For answers, a server with the cache
-   off was enough to make a warm run match a fresh one ([measured](#answer-drift)).
+   off was enough to make a warm run match a fresh one ([measured](#answer-drift):
+   qwen2.5:7b, the benchmark suite, 0.40.18).
 
 ## License
 

@@ -31,6 +31,7 @@ Compared: answers byte-identical, per pair.
 If 1 fails, the drift doesn't reproduce today and this says nothing. If 1 holds and 2 fails,
 the cache isn't (all of) the cause.
 
-*Erratum, added after the run (2026-12-12): "S6b" above is wrong; the warm-server drift was
-found by the earlier runner measurement (README, "Regression diffs on real runs"). The method
-and the expectation are unchanged.*
+*Erratum, added after the run (2026-12-12): the drift was found by the earlier runner
+measurement (README, "Regression diffs on real runs"), not S6b, and on the everyday suite
+(200 tokens, Ollama 0.40.16), not the benchmark. The method and the expectation are unchanged;
+this run tests the mechanism on the benchmark suite and 0.40.18.*
