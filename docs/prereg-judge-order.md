@@ -41,3 +41,31 @@ way as A1.
 If 2 fails, the history guess is wrong and the earlier differences need another explanation
 (what ran on the GPU before the judge loaded, say). If 1 fails, the server isn't even
 reproducible from the same start, and no reset will fix that.
+
+## Addendum, 2026-12-12 00:50, before any condition finished
+
+The first attempts at A1 and A2 stopped themselves after about 30 cases: the judge was unloaded
+mid-run, which the script refuses to keep. Nothing from them is used. Ollama's own log showed
+why: since 0.40, Ollama runs models in llama.cpp's `llama-server`, which keeps a **prompt
+cache in host memory** (up to 8,192 MiB by default; about 430 MiB saved per judge prompt here)
+and, for each new request, restores whichever saved prompt shares the longest start with it.
+That is a concrete candidate for "what the server processed since the model was loaded", and
+it also grew this PC's memory commit past the watchdog's reset point (which unloaded the
+judge, silently: the watchdog couldn't write its log while another program read it).
+
+Ollama has no setting for it, but `llama-server` reads `LLAMA_ARG_CACHE_RAM`, and a second
+`ollama serve` started with it (a private instance on another port, same build and model
+files; the main server is untouched) logs "prompt cache is disabled" for 0 and the cap for a
+number. So, changed before any result:
+
+- **A1, A2, B, C1, C2 and D run as written, but on a private server with the cache capped at
+  2,048 MiB** (`LLAMA_ARG_CACHE_RAM=2048`), so that memory stays under the watchdog's limit.
+  Expectation 1's first half (A1 reproduces the Sailor2 run, made with the 8,192 MiB default)
+  no longer applies; the comparison is still reported.
+- **New: E1, E2 and EB, on a private server with the cache off** (`LLAMA_ARG_CACHE_RAM=0`): E1
+  and E2 are A's order, each from a fresh load; EB is B's reversed order.
+- **Expectation for the new conditions:** with the cache off, order stops mattering: EB agrees
+  with E1 on at least 155 of 160 replies, and E2 with E1 on at least 155. If EB still differs
+  from E1 on 16 or more, the cache isn't the (only) mechanism.
+- D's "Hi" request was meant as a reset, but the cache keeps earlier prompts besides the last
+  one, so D is now expected to behave like A, not like C (no number set in advance).
