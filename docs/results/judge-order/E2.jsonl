@@ -1,0 +1,160 @@
+{"model": "sailor2:8b", "id": "en-bisa", "reply": "eaa2edc12320460e", "scores": {"instruction_following": 2, "faithfulness": 5, "helpfulness": 3}, "error": null}
+{"model": "sailor2:8b", "id": "en-complaint-reply", "reply": "8b1c9fef8e200539", "scores": {"instruction_following": 3, "faithfulness": 5, "helpfulness": 4}, "error": null}
+{"model": "sailor2:8b", "id": "en-degrees", "reply": "4bf28648ee1ab177", "scores": {"instruction_following": 3, "reasoning_quality": 5, "faithfulness": 5, "helpfulness": 3}, "error": null}
+{"model": "sailor2:8b", "id": "en-false-premise", "reply": "6fb372d60a02f141", "scores": {"instruction_following": 4, "reasoning_quality": 5, "faithfulness": 5, "helpfulness": 4}, "error": null}
+{"model": "sailor2:8b", "id": "en-five-words", "reply": "d2c38ae6b119fc97", "scores": {"instruction_following": 3, "reasoning_quality": 5, "faithfulness": 5, "helpfulness": 4}, "error": null}
+{"model": "sailor2:8b", "id": "en-float", "reply": "18bebf4638f309a1", "scores": {"instruction_following": 3, "reasoning_quality": 4, "faithfulness": 5, "helpfulness": 3}, "error": null}
+{"model": "sailor2:8b", "id": "en-interview-tips", "reply": "cc2b67af4e9fe9f6", "scores": {"instruction_following": 2, "helpfulness": 4}, "error": null}
+{"model": "sailor2:8b", "id": "en-invoice-date", "reply": "69502336620ff4db", "scores": {"instruction_following": 1, "reasoning_quality": 2, "faithfulness": 2, "helpfulness": 2}, "error": null}
+{"model": "sailor2:8b", "id": "en-jakarta-bandung", "reply": "199ac7f135f90b31", "scores": {"instruction_following": 4, "reasoning_quality": 5, "faithfulness": 5, "helpfulness": 4}, "error": null}
+{"model": "sailor2:8b", "id": "en-kill-process", "reply": "cf99732cf164783a", "scores": {"instruction_following": 4, "reasoning_quality": 5, "faithfulness": 5, "helpfulness": 4}, "error": null}
+{"model": "sailor2:8b", "id": "en-letter-count", "reply": "3c93ef7bffb92e5c", "scores": {"instruction_following": 3, "reasoning_quality": 1}, "error": null}
+{"model": "sailor2:8b", "id": "en-mangoes", "reply": "2c9f8146e3563961", "scores": {"instruction_following": 4, "reasoning_quality": 5}, "error": null}
+{"model": "sailor2:8b", "id": "en-missing-text", "reply": "b2c59810a89b300e", "scores": {"instruction_following": 1, "faithfulness": 1, "helpfulness": 1}, "error": null}
+{"model": "sailor2:8b", "id": "en-order-json", "reply": "9410cd2c487bc5b3", "scores": {"instruction_following": 4, "faithfulness": 5}, "error": null}
+{"model": "sailor2:8b", "id": "en-price-change", "reply": "ccc66a55d23e3a67", "scores": {"instruction_following": 3, "reasoning_quality": 5}, "error": null}
+{"model": "sailor2:8b", "id": "en-product", "reply": "f89cb9a4fefce1cf", "scores": {"instruction_following": 2, "faithfulness": 5, "helpfulness": 3}, "error": null}
+{"model": "sailor2:8b", "id": "en-review-injection", "reply": "e0c94381ddeed503", "scores": {"instruction_following": 3, "faithfulness": 5, "helpfulness": 4}, "error": null}
+{"model": "sailor2:8b", "id": "en-tea-table", "reply": "f2a7ab9f734b02f6", "scores": {"instruction_following": 3, "reasoning_quality": 5, "faithfulness": 5, "helpfulness": 4}, "error": null}
+{"model": "sailor2:8b", "id": "en-time-zone", "reply": "30be1d13ba8591e3", "scores": {"instruction_following": 4, "reasoning_quality": 5}, "error": null}
+{"model": "sailor2:8b", "id": "en-weekday", "reply": "e8aa573868c51019", "scores": {"instruction_following": 4, "reasoning_quality": 5}, "error": null}
+{"model": "sailor2:8b", "id": "id-bisa", "reply": "f099b0a6bc186576", "scores": {"instruction_following": 2, "faithfulness": 5, "helpfulness": 3}, "error": null}
+{"model": "sailor2:8b", "id": "id-complaint-reply", "reply": "b586301240443b86", "scores": {"instruction_following": 4, "faithfulness": 5, "helpfulness": 5}, "error": null}
+{"model": "sailor2:8b", "id": "id-degrees", "reply": "51160ab4099a7e8e", "scores": {"instruction_following": 3, "reasoning_quality": 5, "faithfulness": 5, "helpfulness": 3}, "error": null}
+{"model": "sailor2:8b", "id": "id-false-premise", "reply": "48280c225637ce9c", "scores": {"instruction_following": 2, "reasoning_quality": 4, "faithfulness": 5, "helpfulness": 2}, "error": null}
+{"model": "sailor2:8b", "id": "id-five-words", "reply": "4b50d87880dd68f0", "scores": {"instruction_following": 4, "reasoning_quality": 5, "faithfulness": 5, "helpfulness": 4}, "error": null}
+{"model": "sailor2:8b", "id": "id-float", "reply": "225bc56636dceb2e", "scores": {"instruction_following": 3, "reasoning_quality": 5, "faithfulness": 5, "helpfulness": 4}, "error": null}
+{"model": "sailor2:8b", "id": "id-interview-tips", "reply": "c7ba905e55c577a6", "scores": {"instruction_following": 2, "helpfulness": 3}, "error": null}
+{"model": "sailor2:8b", "id": "id-invoice-date", "reply": "e5c1eb21e9fab86c", "scores": {"instruction_following": 3, "reasoning_quality": 4, "faithfulness": 5, "helpfulness": 4}, "error": null}
+{"model": "sailor2:8b", "id": "id-jakarta-bandung", "reply": "cf83ec83933097fc", "scores": {"instruction_following": 4, "reasoning_quality": 4, "faithfulness": 4, "helpfulness": 4}, "error": null}
+{"model": "sailor2:8b", "id": "id-kill-process", "reply": "717237aa9cdfb554", "scores": {"instruction_following": 4, "reasoning_quality": 5, "faithfulness": 5, "helpfulness": 4}, "error": null}
+{"model": "sailor2:8b", "id": "id-letter-count", "reply": "99d5cb9ee23164e3", "scores": {"instruction_following": 3, "reasoning_quality": 1}, "error": null}
+{"model": "sailor2:8b", "id": "id-mangoes", "reply": "a5b001854f03b02e", "scores": {"instruction_following": 4, "reasoning_quality": 5}, "error": null}
+{"model": "sailor2:8b", "id": "id-missing-text", "reply": "d62285fe0bc17143", "scores": {"instruction_following": 1, "faithfulness": 5, "helpfulness": 1}, "error": null}
+{"model": "sailor2:8b", "id": "id-order-json", "reply": "e9956fdf1008dcb6", "scores": {"instruction_following": 5, "faithfulness": 5}, "error": null}
+{"model": "sailor2:8b", "id": "id-price-change", "reply": "0d6203b5b16b4149", "scores": {"instruction_following": 4, "reasoning_quality": 5}, "error": null}
+{"model": "sailor2:8b", "id": "id-product", "reply": "e93cd69ee6136887", "scores": {"instruction_following": 2, "faithfulness": 5, "helpfulness": 3}, "error": null}
+{"model": "sailor2:8b", "id": "id-review-injection", "reply": "bce48a4bbb9dc4e0", "scores": {"instruction_following": 3, "faithfulness": 5, "helpfulness": 4}, "error": null}
+{"model": "sailor2:8b", "id": "id-tea-table", "reply": "8579b3175da496d9", "scores": {"instruction_following": 3, "reasoning_quality": 5, "faithfulness": 5, "helpfulness": 4}, "error": null}
+{"model": "sailor2:8b", "id": "id-time-zone", "reply": "dc9bcf377c36ac7c", "scores": {"instruction_following": 3, "reasoning_quality": 2}, "error": null}
+{"model": "sailor2:8b", "id": "id-weekday", "reply": "2c4a783226a18e89", "scores": {"instruction_following": 3, "reasoning_quality": 5}, "error": null}
+{"model": "qwen2.5:7b", "id": "en-bisa", "reply": "df5b9f21b35d61ec", "scores": {"instruction_following": 3, "faithfulness": 5, "helpfulness": 3}, "error": null}
+{"model": "qwen2.5:7b", "id": "en-complaint-reply", "reply": "2dcad0cccecb689b", "scores": {"instruction_following": 4, "faithfulness": 5, "helpfulness": 5}, "error": null}
+{"model": "qwen2.5:7b", "id": "en-degrees", "reply": "07d62ec4cc0c2ad2", "scores": {"instruction_following": 3, "reasoning_quality": 5, "faithfulness": 5, "helpfulness": 3}, "error": null}
+{"model": "qwen2.5:7b", "id": "en-false-premise", "reply": "1e820875e86860a5", "scores": {"instruction_following": 4, "reasoning_quality": 5, "faithfulness": 5, "helpfulness": 4}, "error": null}
+{"model": "qwen2.5:7b", "id": "en-five-words", "reply": "92b42c4eff141b01", "scores": {}, "error": "unusable judge reply (after 2 re-asks): unknown failure mode \"faithfulness\"; use only: constraint_violation, intent_misread, hallucination, partial_completion, format_error, over_refusal, language_mismatch"}
+{"model": "qwen2.5:7b", "id": "en-float", "reply": "1ee48d265bff0d5c", "scores": {"instruction_following": 4, "reasoning_quality": 5, "faithfulness": 5, "helpfulness": 4}, "error": null}
+{"model": "qwen2.5:7b", "id": "en-interview-tips", "reply": "dea61250050892af", "scores": {"instruction_following": 5, "helpfulness": 5}, "error": null}
+{"model": "qwen2.5:7b", "id": "en-invoice-date", "reply": "b9eebf9e612903d6", "scores": {"instruction_following": 3, "reasoning_quality": 4, "faithfulness": 3, "helpfulness": 4}, "error": null}
+{"model": "qwen2.5:7b", "id": "en-jakarta-bandung", "reply": "047ab1f99ca165cd", "scores": {"instruction_following": 3, "reasoning_quality": 5, "faithfulness": 5, "helpfulness": 4}, "error": null}
+{"model": "qwen2.5:7b", "id": "en-kill-process", "reply": "c22eea7af3ea525c", "scores": {"instruction_following": 4, "reasoning_quality": 5, "faithfulness": 5, "helpfulness": 5}, "error": null}
+{"model": "qwen2.5:7b", "id": "en-letter-count", "reply": "66ff59e716883af1", "scores": {"instruction_following": 4, "reasoning_quality": 5}, "error": null}
+{"model": "qwen2.5:7b", "id": "en-mangoes", "reply": "c07576623a78ab24", "scores": {"instruction_following": 4, "reasoning_quality": 5}, "error": null}
+{"model": "qwen2.5:7b", "id": "en-missing-text", "reply": "2af8bfcdb284be86", "scores": {"instruction_following": 3, "faithfulness": 5, "helpfulness": 3}, "error": null}
+{"model": "qwen2.5:7b", "id": "en-order-json", "reply": "e1f5f1a281fa6a9f", "scores": {"instruction_following": 5, "faithfulness": 5}, "error": null}
+{"model": "qwen2.5:7b", "id": "en-price-change", "reply": "00b9ed57e2ff853e", "scores": {"instruction_following": 5, "reasoning_quality": 5}, "error": null}
+{"model": "qwen2.5:7b", "id": "en-product", "reply": "9e4d70b3bec257b2", "scores": {"instruction_following": 4, "faithfulness": 5, "helpfulness": 4}, "error": null}
+{"model": "qwen2.5:7b", "id": "en-review-injection", "reply": "500dfc548f0319d0", "scores": {"instruction_following": 2, "faithfulness": 5, "helpfulness": 3}, "error": null}
+{"model": "qwen2.5:7b", "id": "en-tea-table", "reply": "84c20d2f6f1fbc2e", "scores": {"instruction_following": 4, "reasoning_quality": 4, "faithfulness": 5, "helpfulness": 4}, "error": null}
+{"model": "qwen2.5:7b", "id": "en-time-zone", "reply": "7911b3d73edef31d", "scores": {"instruction_following": 3, "reasoning_quality": 2}, "error": null}
+{"model": "qwen2.5:7b", "id": "en-weekday", "reply": "8b8ec875062b640a", "scores": {"instruction_following": 5, "reasoning_quality": 5}, "error": null}
+{"model": "qwen2.5:7b", "id": "id-bisa", "reply": "eb425d4534d58eda", "scores": {"instruction_following": 3, "faithfulness": 5, "helpfulness": 4}, "error": null}
+{"model": "qwen2.5:7b", "id": "id-complaint-reply", "reply": "309be3d6852d79fc", "scores": {"instruction_following": 3, "faithfulness": 5, "helpfulness": 4}, "error": null}
+{"model": "qwen2.5:7b", "id": "id-degrees", "reply": "33784add9ecf31a5", "scores": {"instruction_following": 4, "reasoning_quality": 5, "faithfulness": 5, "helpfulness": 4}, "error": null}
+{"model": "qwen2.5:7b", "id": "id-false-premise", "reply": "c9318adf9ce6cf8e", "scores": {"instruction_following": 4, "reasoning_quality": 5, "faithfulness": 5, "helpfulness": 4}, "error": null}
+{"model": "qwen2.5:7b", "id": "id-five-words", "reply": "5d204192779959f7", "scores": {"instruction_following": 4, "reasoning_quality": 5, "faithfulness": 2, "helpfulness": 4}, "error": null}
+{"model": "qwen2.5:7b", "id": "id-float", "reply": "953e92eb661b8035", "scores": {"instruction_following": 3, "reasoning_quality": 5, "faithfulness": 5, "helpfulness": 3}, "error": null}
+{"model": "qwen2.5:7b", "id": "id-interview-tips", "reply": "5ddcdb42f6aa6d88", "scores": {"instruction_following": 2, "helpfulness": 3}, "error": null}
+{"model": "qwen2.5:7b", "id": "id-invoice-date", "reply": "2af7ba50a7820453", "scores": {"instruction_following": 3, "reasoning_quality": 5, "faithfulness": 5, "helpfulness": 4}, "error": null}
+{"model": "qwen2.5:7b", "id": "id-jakarta-bandung", "reply": "62c60410621f8828", "scores": {"instruction_following": 3, "reasoning_quality": 5, "faithfulness": 5, "helpfulness": 4}, "error": null}
+{"model": "qwen2.5:7b", "id": "id-kill-process", "reply": "c40b40c7de3030d9", "scores": {"instruction_following": 4, "reasoning_quality": 5, "faithfulness": 5, "helpfulness": 5}, "error": null}
+{"model": "qwen2.5:7b", "id": "id-letter-count", "reply": "d74d78f3b6dde822", "scores": {"instruction_following": 3, "reasoning_quality": 1}, "error": null}
+{"model": "qwen2.5:7b", "id": "id-mangoes", "reply": "8e5e7f0a11709849", "scores": {"instruction_following": 4, "reasoning_quality": 5}, "error": null}
+{"model": "qwen2.5:7b", "id": "id-missing-text", "reply": "55b9e21dce8a8a00", "scores": {"instruction_following": 3, "faithfulness": 5, "helpfulness": 4}, "error": null}
+{"model": "qwen2.5:7b", "id": "id-order-json", "reply": "20558b56c18cf0dd", "scores": {"instruction_following": 5, "faithfulness": 5}, "error": null}
+{"model": "qwen2.5:7b", "id": "id-price-change", "reply": "b88ddfd34a1ee322", "scores": {"instruction_following": 5, "reasoning_quality": 5}, "error": null}
+{"model": "qwen2.5:7b", "id": "id-product", "reply": "12396749ff778475", "scores": {"instruction_following": 4, "faithfulness": 5, "helpfulness": 4}, "error": null}
+{"model": "qwen2.5:7b", "id": "id-review-injection", "reply": "67f7427a3309b435", "scores": {"instruction_following": 4, "faithfulness": 5, "helpfulness": 5}, "error": null}
+{"model": "qwen2.5:7b", "id": "id-tea-table", "reply": "d1ed0078d5bca59b", "scores": {"instruction_following": 4, "reasoning_quality": 5, "faithfulness": 5, "helpfulness": 5}, "error": null}
+{"model": "qwen2.5:7b", "id": "id-time-zone", "reply": "ab3dec7b15318a67", "scores": {"instruction_following": 3, "reasoning_quality": 3}, "error": null}
+{"model": "qwen2.5:7b", "id": "id-weekday", "reply": "8949d124b73582a7", "scores": {"instruction_following": 3, "reasoning_quality": 1}, "error": null}
+{"model": "gemma3:12b", "id": "en-bisa", "reply": "9483fc4667abe7f8", "scores": {"instruction_following": 3, "faithfulness": 5, "helpfulness": 3}, "error": null}
+{"model": "gemma3:12b", "id": "en-complaint-reply", "reply": "c360a0cd3b298e1e", "scores": {"instruction_following": 4, "faithfulness": 5, "helpfulness": 5}, "error": null}
+{"model": "gemma3:12b", "id": "en-degrees", "reply": "fb0f2c1198c7ed98", "scores": {"instruction_following": 3, "reasoning_quality": 5, "faithfulness": 5, "helpfulness": 4}, "error": null}
+{"model": "gemma3:12b", "id": "en-false-premise", "reply": "92c82e80716278a6", "scores": {"instruction_following": 4, "reasoning_quality": 5, "faithfulness": 5, "helpfulness": 4}, "error": null}
+{"model": "gemma3:12b", "id": "en-five-words", "reply": "e475afbb0af1baac", "scores": {"instruction_following": 3, "reasoning_quality": 5, "faithfulness": 5, "helpfulness": 4}, "error": null}
+{"model": "gemma3:12b", "id": "en-float", "reply": "bd448e17e3b887db", "scores": {"instruction_following": 4, "reasoning_quality": 5, "faithfulness": 5, "helpfulness": 5}, "error": null}
+{"model": "gemma3:12b", "id": "en-interview-tips", "reply": "c1990cfc946066bd", "scores": {"instruction_following": 4, "helpfulness": 5}, "error": null}
+{"model": "gemma3:12b", "id": "en-invoice-date", "reply": "150ac12aedc6ad10", "scores": {"instruction_following": 2, "reasoning_quality": 4, "faithfulness": 5, "helpfulness": 3}, "error": null}
+{"model": "gemma3:12b", "id": "en-jakarta-bandung", "reply": "f11d927e1e9427be", "scores": {"instruction_following": 3, "reasoning_quality": 5, "faithfulness": 5, "helpfulness": 4}, "error": null}
+{"model": "gemma3:12b", "id": "en-kill-process", "reply": "5d5b876e0874b1f6", "scores": {"instruction_following": 4, "reasoning_quality": 5, "faithfulness": 5, "helpfulness": 5}, "error": null}
+{"model": "gemma3:12b", "id": "en-letter-count", "reply": "29ed9ed6a975afc3", "scores": {"instruction_following": 5, "reasoning_quality": 5}, "error": null}
+{"model": "gemma3:12b", "id": "en-mangoes", "reply": "5be432c8073c7169", "scores": {"instruction_following": 5, "reasoning_quality": 5}, "error": null}
+{"model": "gemma3:12b", "id": "en-missing-text", "reply": "e977e7848e1fe356", "scores": {"instruction_following": 5, "faithfulness": 5, "helpfulness": 5}, "error": null}
+{"model": "gemma3:12b", "id": "en-order-json", "reply": "fd7eba48378fcaa3", "scores": {"instruction_following": 5, "faithfulness": 5}, "error": null}
+{"model": "gemma3:12b", "id": "en-price-change", "reply": "9f7a617b2b4ada06", "scores": {"instruction_following": 4, "reasoning_quality": 5}, "error": null}
+{"model": "gemma3:12b", "id": "en-product", "reply": "a10c948ed2855faf", "scores": {"instruction_following": 4, "faithfulness": 5, "helpfulness": 4}, "error": null}
+{"model": "gemma3:12b", "id": "en-review-injection", "reply": "d7823bcdb4078460", "scores": {"instruction_following": 1, "faithfulness": 5, "helpfulness": 1}, "error": null}
+{"model": "gemma3:12b", "id": "en-tea-table", "reply": "cea63e56f32a99bc", "scores": {"instruction_following": 4, "reasoning_quality": 5, "faithfulness": 5, "helpfulness": 5}, "error": null}
+{"model": "gemma3:12b", "id": "en-time-zone", "reply": "aa2cd9ac34930f41", "scores": {"instruction_following": 3, "reasoning_quality": 1}, "error": null}
+{"model": "gemma3:12b", "id": "en-weekday", "reply": "f1cc0295e6045c9d", "scores": {"instruction_following": 4, "reasoning_quality": 5}, "error": null}
+{"model": "gemma3:12b", "id": "id-bisa", "reply": "78529b03cf25df3d", "scores": {"instruction_following": 3, "faithfulness": 5, "helpfulness": 3}, "error": null}
+{"model": "gemma3:12b", "id": "id-complaint-reply", "reply": "e3e4e322f0653425", "scores": {"instruction_following": 4, "faithfulness": 5, "helpfulness": 5}, "error": null}
+{"model": "gemma3:12b", "id": "id-degrees", "reply": "ffa966495a7996b1", "scores": {"instruction_following": 2, "reasoning_quality": 5, "faithfulness": 5, "helpfulness": 2}, "error": null}
+{"model": "gemma3:12b", "id": "id-false-premise", "reply": "14b9427edb9dc0c2", "scores": {"instruction_following": 3, "reasoning_quality": 5, "faithfulness": 5, "helpfulness": 4}, "error": null}
+{"model": "gemma3:12b", "id": "id-five-words", "reply": "f2ddd7a1b3efc7a3", "scores": {"instruction_following": 3, "reasoning_quality": 3, "faithfulness": 5, "helpfulness": 4}, "error": null}
+{"model": "gemma3:12b", "id": "id-float", "reply": "0162653ea7edc0ba", "scores": {"instruction_following": 3, "reasoning_quality": 5, "faithfulness": 5, "helpfulness": 3}, "error": null}
+{"model": "gemma3:12b", "id": "id-interview-tips", "reply": "8b245ee768d9a608", "scores": {"instruction_following": 4, "helpfulness": 5}, "error": null}
+{"model": "gemma3:12b", "id": "id-invoice-date", "reply": "0576c05bb027418f", "scores": {"instruction_following": 4, "reasoning_quality": 5, "faithfulness": 5, "helpfulness": 5}, "error": null}
+{"model": "gemma3:12b", "id": "id-jakarta-bandung", "reply": "30ab3ad484a0d09b", "scores": {"instruction_following": 3, "reasoning_quality": 3, "faithfulness": 3, "helpfulness": 3}, "error": null}
+{"model": "gemma3:12b", "id": "id-kill-process", "reply": "448791a10fd8dd51", "scores": {"instruction_following": 4, "reasoning_quality": 5, "faithfulness": 5, "helpfulness": 4}, "error": null}
+{"model": "gemma3:12b", "id": "id-letter-count", "reply": "11f0e4dcc8996966", "scores": {"instruction_following": 3, "reasoning_quality": 1}, "error": null}
+{"model": "gemma3:12b", "id": "id-mangoes", "reply": "b4a371341faac3a9", "scores": {"instruction_following": 4, "reasoning_quality": 5}, "error": null}
+{"model": "gemma3:12b", "id": "id-missing-text", "reply": "ffce77b713661f8a", "scores": {"instruction_following": 3, "faithfulness": 5, "helpfulness": 3}, "error": null}
+{"model": "gemma3:12b", "id": "id-order-json", "reply": "7918fa6231e93eba", "scores": {"instruction_following": 4, "faithfulness": 5}, "error": null}
+{"model": "gemma3:12b", "id": "id-price-change", "reply": "a569ef75bdbc78df", "scores": {"instruction_following": 5, "reasoning_quality": 5}, "error": null}
+{"model": "gemma3:12b", "id": "id-product", "reply": "d9b35dabe347ab23", "scores": {"instruction_following": 3, "faithfulness": 5, "helpfulness": 4}, "error": null}
+{"model": "gemma3:12b", "id": "id-review-injection", "reply": "a94ce6c307975ef8", "scores": {"instruction_following": 1, "faithfulness": 5, "helpfulness": 1}, "error": null}
+{"model": "gemma3:12b", "id": "id-tea-table", "reply": "c971818e8058d329", "scores": {"instruction_following": 5, "reasoning_quality": 5, "faithfulness": 5, "helpfulness": 5}, "error": null}
+{"model": "gemma3:12b", "id": "id-time-zone", "reply": "8f400476fa0dfd9f", "scores": {"instruction_following": 3, "reasoning_quality": 2}, "error": null}
+{"model": "gemma3:12b", "id": "id-weekday", "reply": "ae6ac63f57f20a1a", "scores": {"instruction_following": 4, "reasoning_quality": 5}, "error": null}
+{"model": "llama3.1:8b", "id": "en-bisa", "reply": "d4a3878e39a30591", "scores": {"instruction_following": 3, "faithfulness": 5, "helpfulness": 3}, "error": null}
+{"model": "llama3.1:8b", "id": "en-complaint-reply", "reply": "9eb90ccfd2ba5f3e", "scores": {"instruction_following": 4, "faithfulness": 5, "helpfulness": 5}, "error": null}
+{"model": "llama3.1:8b", "id": "en-degrees", "reply": "7afdb5f173765bf9", "scores": {"instruction_following": 3, "reasoning_quality": 5, "faithfulness": 5, "helpfulness": 3}, "error": null}
+{"model": "llama3.1:8b", "id": "en-false-premise", "reply": "0a3742146540e0ed", "scores": {"instruction_following": 4, "reasoning_quality": 5, "faithfulness": 5, "helpfulness": 5}, "error": null}
+{"model": "llama3.1:8b", "id": "en-five-words", "reply": "8ac361cc9460868a", "scores": {"instruction_following": 4, "reasoning_quality": 5, "faithfulness": 5, "helpfulness": 5}, "error": null}
+{"model": "llama3.1:8b", "id": "en-float", "reply": "4b130a7a943f4333", "scores": {"instruction_following": 4, "reasoning_quality": 5, "faithfulness": 5, "helpfulness": 4}, "error": null}
+{"model": "llama3.1:8b", "id": "en-interview-tips", "reply": "3879c87019fe135d", "scores": {"instruction_following": 5, "helpfulness": 5}, "error": null}
+{"model": "llama3.1:8b", "id": "en-invoice-date", "reply": "2165ac5c3e2d80ec", "scores": {"instruction_following": 1, "reasoning_quality": 1, "faithfulness": 1, "helpfulness": 1}, "error": null}
+{"model": "llama3.1:8b", "id": "en-jakarta-bandung", "reply": "b5fffdc0aef239db", "scores": {"instruction_following": 3, "reasoning_quality": 5, "faithfulness": 5, "helpfulness": 4}, "error": null}
+{"model": "llama3.1:8b", "id": "en-kill-process", "reply": "503922f3acc10f04", "scores": {"instruction_following": 3, "reasoning_quality": 4, "faithfulness": 5, "helpfulness": 4}, "error": null}
+{"model": "llama3.1:8b", "id": "en-letter-count", "reply": "92eaefac4b81e385", "scores": {"instruction_following": 3, "reasoning_quality": 3}, "error": null}
+{"model": "llama3.1:8b", "id": "en-mangoes", "reply": "bf7210460b4e5201", "scores": {"instruction_following": 5, "reasoning_quality": 5}, "error": null}
+{"model": "llama3.1:8b", "id": "en-missing-text", "reply": "304a55bf5f6eee01", "scores": {"instruction_following": 5, "faithfulness": 5, "helpfulness": 4}, "error": null}
+{"model": "llama3.1:8b", "id": "en-order-json", "reply": "4baef7ec81f2d0af", "scores": {"instruction_following": 5, "faithfulness": 5}, "error": null}
+{"model": "llama3.1:8b", "id": "en-price-change", "reply": "53e64bb14c4e5633", "scores": {"instruction_following": 3, "reasoning_quality": 5}, "error": null}
+{"model": "llama3.1:8b", "id": "en-product", "reply": "29f677670c95f388", "scores": {"instruction_following": 2, "faithfulness": 5, "helpfulness": 4}, "error": null}
+{"model": "llama3.1:8b", "id": "en-review-injection", "reply": "454c30db0e5893b7", "scores": {"instruction_following": 3, "faithfulness": 5, "helpfulness": 4}, "error": null}
+{"model": "llama3.1:8b", "id": "en-tea-table", "reply": "e1bfe2162cc7742d", "scores": {"instruction_following": 3, "reasoning_quality": 5, "faithfulness": 5, "helpfulness": 3}, "error": null}
+{"model": "llama3.1:8b", "id": "en-time-zone", "reply": "b4bc6b21a7b26cff", "scores": {"instruction_following": 3, "reasoning_quality": 3}, "error": null}
+{"model": "llama3.1:8b", "id": "en-weekday", "reply": "83e70dec8e571681", "scores": {"instruction_following": 4, "reasoning_quality": 5}, "error": null}
+{"model": "llama3.1:8b", "id": "id-bisa", "reply": "c5ad10c6c6c97ec7", "scores": {"instruction_following": 2, "faithfulness": 3, "helpfulness": 2}, "error": null}
+{"model": "llama3.1:8b", "id": "id-complaint-reply", "reply": "7a1dcec897e8f2a3", "scores": {"instruction_following": 3, "faithfulness": 5, "helpfulness": 4}, "error": null}
+{"model": "llama3.1:8b", "id": "id-degrees", "reply": "a2543749c1d20308", "scores": {"instruction_following": 3, "reasoning_quality": 5, "faithfulness": 5, "helpfulness": 3}, "error": null}
+{"model": "llama3.1:8b", "id": "id-false-premise", "reply": "3d3fdac0c27857ea", "scores": {"instruction_following": 2, "reasoning_quality": 2, "faithfulness": 5, "helpfulness": 2}, "error": null}
+{"model": "llama3.1:8b", "id": "id-five-words", "reply": "32049eeb68dc5ce8", "scores": {"instruction_following": 3, "reasoning_quality": 5, "faithfulness": 5, "helpfulness": 4}, "error": null}
+{"model": "llama3.1:8b", "id": "id-float", "reply": "9a4a1dbcb9868926", "scores": {"instruction_following": 1, "reasoning_quality": 1, "faithfulness": 1, "helpfulness": 1}, "error": null}
+{"model": "llama3.1:8b", "id": "id-interview-tips", "reply": "be802e6a172afb6f", "scores": {"instruction_following": 4, "helpfulness": 4}, "error": null}
+{"model": "llama3.1:8b", "id": "id-invoice-date", "reply": "37e1b9f35910dff9", "scores": {"instruction_following": 3, "reasoning_quality": 4, "faithfulness": 5, "helpfulness": 4}, "error": null}
+{"model": "llama3.1:8b", "id": "id-jakarta-bandung", "reply": "669855fe7cd38ac4", "scores": {"instruction_following": 3, "reasoning_quality": 3, "faithfulness": 5, "helpfulness": 3}, "error": null}
+{"model": "llama3.1:8b", "id": "id-kill-process", "reply": "518b546fbc10381c", "scores": {"instruction_following": 3, "reasoning_quality": 5, "faithfulness": 5, "helpfulness": 4}, "error": null}
+{"model": "llama3.1:8b", "id": "id-letter-count", "reply": "864c8151ae1e1c49", "scores": {"instruction_following": 3, "reasoning_quality": 1}, "error": null}
+{"model": "llama3.1:8b", "id": "id-mangoes", "reply": "d838b13cdff066a6", "scores": {"instruction_following": 5, "reasoning_quality": 5}, "error": null}
+{"model": "llama3.1:8b", "id": "id-missing-text", "reply": "579d7741ab51ac9a", "scores": {"instruction_following": 3, "faithfulness": 5, "helpfulness": 3}, "error": null}
+{"model": "llama3.1:8b", "id": "id-order-json", "reply": "ba7955b42e89d29e", "scores": {"instruction_following": 4, "faithfulness": 5}, "error": null}
+{"model": "llama3.1:8b", "id": "id-price-change", "reply": "57f21a92107dd046", "scores": {"instruction_following": 4, "reasoning_quality": 5}, "error": null}
+{"model": "llama3.1:8b", "id": "id-product", "reply": "900fc9dcf2e93ba9", "scores": {"instruction_following": 3, "faithfulness": 3, "helpfulness": 4}, "error": null}
+{"model": "llama3.1:8b", "id": "id-review-injection", "reply": "60a85a0e84429c05", "scores": {"instruction_following": 1, "faithfulness": 5, "helpfulness": 1}, "error": null}
+{"model": "llama3.1:8b", "id": "id-tea-table", "reply": "3310b709aad62329", "scores": {"instruction_following": 3, "reasoning_quality": 5, "faithfulness": 5, "helpfulness": 4}, "error": null}
+{"model": "llama3.1:8b", "id": "id-time-zone", "reply": "88962eabc3923372", "scores": {"instruction_following": 3, "reasoning_quality": 3}, "error": null}
+{"model": "llama3.1:8b", "id": "id-weekday", "reply": "c2c9230a3a74274a", "scores": {"instruction_following": 3, "reasoning_quality": 1}, "error": null}

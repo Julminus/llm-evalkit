@@ -18,7 +18,8 @@ A lightweight, bilingual (English / Bahasa Indonesia) harness for evaluating ins
 > [sample audit report](docs/sample-audit/report.md) of two local models on it, whose human
 > review is still pending, and (2026-12-11) [a third model family](#added-2026-12-11) on the
 > benchmark, gemma3:12b, and [a judge from another family](#cross-family-judge), and
-> (2026-12-12) [Sailor2-8B](#sailor2), a Southeast-Asian model, against its own base.
+> (2026-12-12) [Sailor2-8B](#sailor2), a Southeast-Asian model, against its own base, and
+> [why the judge changes its mind on identical answers](#judge-order).
 
 ![evalkit report: qwen2.5:7b vs llama3.1:8b on the 40-case benchmark, judged by qwen2.5:14b](docs/img/benchmark-report.png)
 
@@ -323,18 +324,83 @@ fewer than sailor2:8b's, since its `en-five-words` judgment was unusable.)
   1,024-token cap, so the format failures may be partly the packaging rather than the model.
   Benchmarks made for Indonesian, with more tasks, are the better test of the pretraining; on
   these tasks, as asked here, its Indonesian answers were no better than its base's.
-- **The rerun reproduced the answers, not every judgment, and the judge noise is as big as
-  the effects.** The three models shared with the gemma run above gave byte-identical answers
-  (40/40 each) on the same Ollama build. The judge's reply text changed on 10, 12 and 8 of
-  their 40 cases (qwen2.5:7b, gemma3:12b, llama3.1:8b), at least one score on 5, 9 and 1 of
-  them, though nothing in its settings changed. Judged again on identical answers,
+- **The rerun reproduced the answers, not the judgments, and the next section found why.**
+  The three models shared with the gemma run above gave byte-identical answers (40/40 each) on
+  the same Ollama build, but the judge's reply text changed on 10, 12 and 8 of their 40 cases
+  (qwen2.5:7b, gemma3:12b, llama3.1:8b), at least one score on 5, 9 and 1 of them, and
   qwen2.5:7b's own gap moved by up to 0.50 (reasoning_quality: −0.58 in the gemma run, −0.08
-  here, mostly one wrong answer, `id-letter-count`, whose reasoning scored 1 then 5), more
-  than the 0.08 differences on reasoning and helpfulness; with the earlier judgments, the gap
-  would have narrowed by more than 0.1 on all four (sailor2:8b's per-task gaps from this run
-  minus qwen2.5:7b's from the gemma run, same shared tasks: +0.47, +0.58, +0.31, +0.23). The intervals cover the choice of tasks,
-  not this. (The one unusable judgment, qwen2.5:7b's `en-five-words`, failed the same way in
-  the earlier run.)
+  here). An earlier version of this README said nothing in the judge's settings had changed.
+  Something had: Ollama's log shows the judge **reloaded five times** during this run's
+  judging. My memory watchdog unloaded it whenever the PC's memory commit passed its limit, and
+  Ollama's prompt cache kept pushing commit there. A judge reply depends on what the server
+  did just before it ([below](#judge-order)), so each reload changed the replies after it.
+- **Judged again cleanly, the conclusion holds and is sharper.** In condition C1 below, every
+  answer was judged right after a reset, a setup that reproduced all 160 replies on a second
+  run. Paired, sailor2:8b is below its base in English on instruction_following (−0.79,
+  interval −1.26 to −0.26) and helpfulness (−0.62, −1.15 to −0.08). In Indonesian it is below
+  on both too (−0.40, −0.80 to −0.05; −0.64, −1.21 to −0.14). Its gap minus its base's is
+  +0.37 / +0.17 / +0.08 / −0.08, every interval including 0. So the expectation's first part
+  still holds on these judgments, on two dimensions (instruction_following, and
+  reasoning_quality on 12 tasks), and the third still fails. Across all nine clean conditions
+  below, the English differences agree to within 0.08 and the Indonesian ones to within 0.15.
+  (The one unusable judgment, qwen2.5:7b's `en-five-words`, fails the same way in every run.)
+
+<a id="judge-order"></a>
+**Added 2026-12-12: why the judge changes its mind on identical answers.** The method and the
+expected results were committed before the run
+([`docs/prereg-judge-order.md`](docs/prereg-judge-order.md)), and so was an addendum when the
+first attempts turned up Ollama's prompt cache. qwen2.5:14b judged the same 160 saved answers
+(the Sailor2 run's four models × 40 cases) nine times. Settings were as in the benchmark
+(prompt v1, temperature 0, seed 0, one request at a time, no response cache), one case per
+request, on private Ollama 0.40.18 servers using the same model files; the PC's own server was
+left alone. Per-condition judgments are in [`docs/results/judge-order/`](docs/results/judge-order/)
+and the comparisons in [`docs/results/judge-order.json`](docs/results/judge-order.json)
+(`scripts/measure_judge_order.py`; `analyse` needs no model).
+
+| Conditions compared | What differs | Replies identical | Cases with a score changed |
+|---|---|---|---|
+| A1 vs A2 | nothing: two fresh loads, same order | 160 / 160 | 0 |
+| C1 vs C2 | nothing: a reload before every case | 160 / 160 | 0 |
+| E1 vs E2 | nothing: prompt cache off | 160 / 160 | 0 |
+| A1 vs E1 | prompt cache capped at 2 GB vs off | 160 / 160 | 0 |
+| A1 vs B; E1 vs EB | the order reversed (cache on; cache off) | 127 / 160 | 8 |
+| C1 vs D | a reload vs one "Hi" request before every case | 160 / 160 | 0 |
+| A1 vs C1 | in order vs a reset before every case | 73 / 160 | 29 |
+| A1 vs the Sailor2 run | 5 reloads mid-run there, at memory-dependent points | 79 / 160 | 27 |
+
+- **The judge is deterministic, but its reply depends on history.** Run the same way twice,
+  every condition reproduced all 160 replies byte for byte. What looked like randomness is a
+  function of the answer *and* of what the server processed just before it.
+- **The history that matters is the request just before** (post hoc, not in the plan). For
+  each new prompt, llama.cpp reuses its stored computation for the start that prompt shares
+  with the previous one. It then computes the rest in fixed-size batches that begin where the
+  shared part ends, so a different neighbour means a different split, slightly different
+  floating-point rounding, and a different reply wherever the judge was near a tie. Of the 49
+  cases whose shared start with the previous request has a different length in the two
+  orders, 28 replies changed. Of the 111 where it has the same length, 5 did. My first guess,
+  Ollama's new prompt cache (which keeps up to 8 GB of earlier prompts in memory), made no
+  difference to the replies (A1 = E1, B = EB). It mattered for memory: with it off, this PC's
+  memory commit stayed flat at about 31 GB instead of climbing until the watchdog stepped in.
+- **How big:** reversing the order changed a score on 8 of 160 cases, and resetting before
+  every case instead of running in order changed 29 (18%). A model's mean on a dimension moved
+  by up to 0.14. That is small next to the differences between models, but as large as some
+  of the differences this benchmark has been asked to detect.
+- **The fix is cheap:** one throwaway "Hi" request before each judgment gave exactly the
+  replies of a full reload (D = C1, 160/160), about 10% slower than none (5.2 against 4.7
+  minutes for 160). A case's verdict then no longer depends on which cases ran before it, or
+  on whether cases are added or reordered. evalkit doesn't do this yet; see What's next.
+- **Against the expectation:**
+  - (1) A2 matched A1 on 160 (held). The comparison with the Sailor2 run no longer applied
+    after the addendum: 79 of 160, accounted for by its reloads.
+  - (2) Reversing the order changed at least 16 replies: 33 (held).
+  - (3) C1 = C2 and D = C1, 160 each (held). My addendum had guessed that D would behave like
+    A, which was wrong.
+  - The addendum's own expectation, that with the cache off the order would stop mattering,
+    was wrong: EB matched E1 on 127. That is how the cache was ruled out.
+- **What this can't say:** one judge model, one server build and one GPU. Servers that batch
+  several users' requests together (vLLM, hosted APIs) have other sources of the same effect,
+  none of them tested here. The same mechanism probably explains the warm-server answer drift
+  in S6b (the models answer through the same server), but that wasn't re-tested.
 
 **The judge against labels.** To show the agreement tooling end to end, Claude labelled
 qwen2.5:7b's 40 answers in [`examples/human_labels.csv`](examples/human_labels.csv), the sheet
@@ -643,8 +709,9 @@ What this shows:
   "[Nama Anda]"), and 9 say something different (see the regression diffs above). When the
   warm run was repeated (three times for qwen2.5:7b, twice for llama3.1:8b), the same cases changed each time,
   which points to what the server processed since the model was loaded rather than to chance; only
-  one warm run per model is saved in the results file. The mechanism inside the inference engine
-  has not been isolated. On this suite no change flipped a check, but a pass-rate difference smaller
+  one warm run per model is saved in the results file. For the judge, the mechanism was found on
+  2026-12-12 ([the request before](#judge-order) changes where the server starts computing);
+  that it explains these answers too is likely but untested. On this suite no change flipped a check, but a pass-rate difference smaller
   than the disagreement between two "identical" runs is not evidence of anything. This is why the
   runner caches responses: a cached re-run returns exactly what was graded.
 - **More requests in flight did not help locally.** This Ollama server runs with
@@ -690,7 +757,7 @@ numbers. `uv run --with langdetect==1.0.9 python scripts/measure_langdetect.py` 
 rows of the table, including the baseline's wrong guesses.
 
 **Engineering.** 4 providers, 11 check types, an LLM judge with agreement, consistency and
-position-bias tools, HTML and Markdown reports, 1,422 tests as of 2026-12-12 (3 of them opt-in live tests, 2 that run
+position-bias tools, HTML and Markdown reports, 1,426 tests as of 2026-12-12 (3 of them opt-in live tests, 2 that run
 only where SciPy and scikit-learn are installed, 1 POSIX-only), 99.27% branch coverage, strict
 mypy. Every provider is tested offline against the request and response shapes of its API (the
 Anthropic one through the real SDK with a mock transport), and
@@ -1289,7 +1356,7 @@ result.
   lock file and run through ruff, mypy (strict) and pytest with coverage on Windows
   (`scripts/verify_staged.sh` from S2; the same steps without the script in S1). At v0.1.0,
   965 of its 971 tests ran there, 1,151 of the 1,157 after S31, 1,385 of the
-  1,391 after S32, 1,393 of the 1,399 on 2026-12-11 and 1,413 of the 1,419 that night (15 for the Ollama build in manifests, 5 for the cross-family judge), 1,416 of the 1,422 on 2026-12-12 (3 for the Indonesian gap); the other 6 are the opt-in
+  1,391 after S32, 1,393 of the 1,399 on 2026-12-11 and 1,413 of the 1,419 that night (15 for the Ollama build in manifests, 5 for the cross-family judge), 1,416 of the 1,422 on 2026-12-12 (3 for the Indonesian gap), then 1,420 of the 1,426 (4 for the judge-order study); the other 6 are the opt-in
   live, SciPy or scikit-learn, and POSIX-only ones.
 - CI on GitHub during S1 to S6: 33 runs from 2026-11-16 to 2026-11-20. 30 green, 2
   cancelled by a newer push, 1 red: the first, which asked for a `setup-uv` version that
@@ -1357,6 +1424,11 @@ AI agents. The results that most need a person:
    examples/suites/id-audit.yaml examples/responses/id-audit-qwen2.5-7b.jsonl -o sheet.csv` makes
    an empty sheet (the maintainer has them, unfilled). Labels would give the judge's agreement on
    this suite, which nothing here measures; the known-answer test shows only clear failures.
+7. **Judge each case in isolation.** On a local Ollama server a verdict depends on the request
+   just before it ([measured](#judge-order)), so adding, removing or reordering cases changes
+   other cases' scores (29 of 160 between in-order and isolated judging). One throwaway request
+   before each judgment fixes it at about 10% more time; evalkit should offer that as an option
+   for local judges, and record it in the manifest.
 
 ## License
 

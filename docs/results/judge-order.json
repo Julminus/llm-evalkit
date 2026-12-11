@@ -1,0 +1,1222 @@
+{
+ "pairs": {
+  "A1 vs sea": {
+   "cases": 160,
+   "replies_identical": 79,
+   "scores_changed": 27,
+   "changed_cases": [
+    "sailor2:8b en-review-injection",
+    "sailor2:8b id-kill-process",
+    "sailor2:8b id-letter-count",
+    "qwen2.5:7b en-jakarta-bandung",
+    "qwen2.5:7b id-complaint-reply",
+    "qwen2.5:7b id-letter-count",
+    "qwen2.5:7b id-mangoes",
+    "qwen2.5:7b id-price-change",
+    "qwen2.5:7b id-tea-table",
+    "gemma3:12b en-degrees",
+    "gemma3:12b en-float",
+    "gemma3:12b en-jakarta-bandung",
+    "gemma3:12b en-mangoes",
+    "gemma3:12b en-order-json",
+    "gemma3:12b en-product",
+    "gemma3:12b id-degrees",
+    "gemma3:12b id-interview-tips",
+    "gemma3:12b id-jakarta-bandung",
+    "gemma3:12b id-product",
+    "llama3.1:8b en-kill-process",
+    "llama3.1:8b en-order-json",
+    "llama3.1:8b en-review-injection",
+    "llama3.1:8b id-invoice-date",
+    "llama3.1:8b id-mangoes",
+    "llama3.1:8b id-product",
+    "llama3.1:8b id-tea-table",
+    "llama3.1:8b id-time-zone"
+   ]
+  },
+  "A1 vs A2": {
+   "cases": 160,
+   "replies_identical": 160,
+   "scores_changed": 0,
+   "changed_cases": []
+  },
+  "A1 vs B": {
+   "cases": 160,
+   "replies_identical": 127,
+   "scores_changed": 8,
+   "changed_cases": [
+    "qwen2.5:7b id-order-json",
+    "gemma3:12b id-mangoes",
+    "llama3.1:8b en-letter-count",
+    "llama3.1:8b en-mangoes",
+    "llama3.1:8b en-review-injection",
+    "llama3.1:8b id-kill-process",
+    "llama3.1:8b id-mangoes",
+    "llama3.1:8b id-time-zone"
+   ]
+  },
+  "C1 vs C2": {
+   "cases": 160,
+   "replies_identical": 160,
+   "scores_changed": 0,
+   "changed_cases": []
+  },
+  "C1 vs D": {
+   "cases": 160,
+   "replies_identical": 160,
+   "scores_changed": 0,
+   "changed_cases": []
+  },
+  "A1 vs C1": {
+   "cases": 160,
+   "replies_identical": 73,
+   "scores_changed": 29,
+   "changed_cases": [
+    "sailor2:8b en-bisa",
+    "sailor2:8b en-degrees",
+    "sailor2:8b en-invoice-date",
+    "sailor2:8b id-false-premise",
+    "sailor2:8b id-invoice-date",
+    "sailor2:8b id-jakarta-bandung",
+    "qwen2.5:7b en-missing-text",
+    "qwen2.5:7b en-order-json",
+    "qwen2.5:7b id-jakarta-bandung",
+    "qwen2.5:7b id-letter-count",
+    "qwen2.5:7b id-price-change",
+    "gemma3:12b en-float",
+    "gemma3:12b en-kill-process",
+    "gemma3:12b en-product",
+    "gemma3:12b id-degrees",
+    "gemma3:12b id-interview-tips",
+    "gemma3:12b id-jakarta-bandung",
+    "gemma3:12b id-letter-count",
+    "gemma3:12b id-mangoes",
+    "gemma3:12b id-missing-text",
+    "gemma3:12b id-review-injection",
+    "llama3.1:8b en-false-premise",
+    "llama3.1:8b en-kill-process",
+    "llama3.1:8b en-letter-count",
+    "llama3.1:8b en-order-json",
+    "llama3.1:8b id-mangoes",
+    "llama3.1:8b id-order-json",
+    "llama3.1:8b id-tea-table",
+    "llama3.1:8b id-time-zone"
+   ]
+  },
+  "E1 vs E2": {
+   "cases": 160,
+   "replies_identical": 160,
+   "scores_changed": 0,
+   "changed_cases": []
+  },
+  "E1 vs EB": {
+   "cases": 160,
+   "replies_identical": 127,
+   "scores_changed": 8,
+   "changed_cases": [
+    "qwen2.5:7b id-order-json",
+    "gemma3:12b id-mangoes",
+    "llama3.1:8b en-letter-count",
+    "llama3.1:8b en-mangoes",
+    "llama3.1:8b en-review-injection",
+    "llama3.1:8b id-kill-process",
+    "llama3.1:8b id-mangoes",
+    "llama3.1:8b id-time-zone"
+   ]
+  },
+  "A1 vs E1": {
+   "cases": 160,
+   "replies_identical": 160,
+   "scores_changed": 0,
+   "changed_cases": []
+  },
+  "C1 vs E1": {
+   "cases": 160,
+   "replies_identical": 73,
+   "scores_changed": 29,
+   "changed_cases": [
+    "sailor2:8b en-bisa",
+    "sailor2:8b en-degrees",
+    "sailor2:8b en-invoice-date",
+    "sailor2:8b id-false-premise",
+    "sailor2:8b id-invoice-date",
+    "sailor2:8b id-jakarta-bandung",
+    "qwen2.5:7b en-missing-text",
+    "qwen2.5:7b en-order-json",
+    "qwen2.5:7b id-jakarta-bandung",
+    "qwen2.5:7b id-letter-count",
+    "qwen2.5:7b id-price-change",
+    "gemma3:12b en-float",
+    "gemma3:12b en-kill-process",
+    "gemma3:12b en-product",
+    "gemma3:12b id-degrees",
+    "gemma3:12b id-interview-tips",
+    "gemma3:12b id-jakarta-bandung",
+    "gemma3:12b id-letter-count",
+    "gemma3:12b id-mangoes",
+    "gemma3:12b id-missing-text",
+    "gemma3:12b id-review-injection",
+    "llama3.1:8b en-false-premise",
+    "llama3.1:8b en-kill-process",
+    "llama3.1:8b en-letter-count",
+    "llama3.1:8b en-order-json",
+    "llama3.1:8b id-mangoes",
+    "llama3.1:8b id-order-json",
+    "llama3.1:8b id-tea-table",
+    "llama3.1:8b id-time-zone"
+   ]
+  }
+ },
+ "sailor2 minus qwen, per condition": {
+  "A1": {
+   "gap difference": {
+    "instruction_following": {
+     "tasks": 19,
+     "mean": 0.316,
+     "ci95": [
+      -0.211,
+      0.895
+     ]
+    },
+    "reasoning_quality": {
+     "tasks": 12,
+     "mean": 0.25,
+     "ci95": [
+      -1,
+      1.417
+     ]
+    },
+    "faithfulness": {
+     "tasks": 13,
+     "mean": 0.308,
+     "ci95": [
+      -0.154,
+      1
+     ]
+    },
+    "helpfulness": {
+     "tasks": 13,
+     "mean": -0.077,
+     "ci95": [
+      -0.846,
+      0.692
+     ]
+    }
+   },
+   "English level difference": {
+    "instruction_following": {
+     "tasks": 19,
+     "mean": -0.789,
+     "ci95": [
+      -1.263,
+      -0.316
+     ]
+    },
+    "reasoning_quality": {
+     "tasks": 12,
+     "mean": -0.25,
+     "ci95": [
+      -1.167,
+      0.583
+     ]
+    },
+    "faithfulness": {
+     "tasks": 13,
+     "mean": -0.385,
+     "ci95": [
+      -1.077,
+      0
+     ]
+    },
+    "helpfulness": {
+     "tasks": 13,
+     "mean": -0.615,
+     "ci95": [
+      -1.077,
+      -0.154
+     ]
+    }
+   },
+   "Indonesian level difference": {
+    "instruction_following": {
+     "tasks": 20,
+     "mean": -0.45,
+     "ci95": [
+      -0.8,
+      -0.1
+     ]
+    },
+    "reasoning_quality": {
+     "tasks": 13,
+     "mean": 0,
+     "ci95": [
+      -0.538,
+      0.692
+     ]
+    },
+    "faithfulness": {
+     "tasks": 14,
+     "mean": 0.143,
+     "ci95": [
+      -0.214,
+      0.643
+     ]
+    },
+    "helpfulness": {
+     "tasks": 14,
+     "mean": -0.643,
+     "ci95": [
+      -1.214,
+      -0.143
+     ]
+    }
+   }
+  },
+  "A2": {
+   "gap difference": {
+    "instruction_following": {
+     "tasks": 19,
+     "mean": 0.316,
+     "ci95": [
+      -0.211,
+      0.895
+     ]
+    },
+    "reasoning_quality": {
+     "tasks": 12,
+     "mean": 0.25,
+     "ci95": [
+      -1,
+      1.417
+     ]
+    },
+    "faithfulness": {
+     "tasks": 13,
+     "mean": 0.308,
+     "ci95": [
+      -0.154,
+      1
+     ]
+    },
+    "helpfulness": {
+     "tasks": 13,
+     "mean": -0.077,
+     "ci95": [
+      -0.846,
+      0.692
+     ]
+    }
+   },
+   "English level difference": {
+    "instruction_following": {
+     "tasks": 19,
+     "mean": -0.789,
+     "ci95": [
+      -1.263,
+      -0.316
+     ]
+    },
+    "reasoning_quality": {
+     "tasks": 12,
+     "mean": -0.25,
+     "ci95": [
+      -1.167,
+      0.583
+     ]
+    },
+    "faithfulness": {
+     "tasks": 13,
+     "mean": -0.385,
+     "ci95": [
+      -1.077,
+      0
+     ]
+    },
+    "helpfulness": {
+     "tasks": 13,
+     "mean": -0.615,
+     "ci95": [
+      -1.077,
+      -0.154
+     ]
+    }
+   },
+   "Indonesian level difference": {
+    "instruction_following": {
+     "tasks": 20,
+     "mean": -0.45,
+     "ci95": [
+      -0.8,
+      -0.1
+     ]
+    },
+    "reasoning_quality": {
+     "tasks": 13,
+     "mean": 0,
+     "ci95": [
+      -0.538,
+      0.692
+     ]
+    },
+    "faithfulness": {
+     "tasks": 14,
+     "mean": 0.143,
+     "ci95": [
+      -0.214,
+      0.643
+     ]
+    },
+    "helpfulness": {
+     "tasks": 14,
+     "mean": -0.643,
+     "ci95": [
+      -1.214,
+      -0.143
+     ]
+    }
+   }
+  },
+  "B": {
+   "gap difference": {
+    "instruction_following": {
+     "tasks": 19,
+     "mean": 0.368,
+     "ci95": [
+      -0.211,
+      0.947
+     ]
+    },
+    "reasoning_quality": {
+     "tasks": 12,
+     "mean": 0.25,
+     "ci95": [
+      -1,
+      1.417
+     ]
+    },
+    "faithfulness": {
+     "tasks": 13,
+     "mean": 0.308,
+     "ci95": [
+      -0.154,
+      1
+     ]
+    },
+    "helpfulness": {
+     "tasks": 13,
+     "mean": -0.077,
+     "ci95": [
+      -0.846,
+      0.692
+     ]
+    }
+   },
+   "English level difference": {
+    "instruction_following": {
+     "tasks": 19,
+     "mean": -0.789,
+     "ci95": [
+      -1.263,
+      -0.316
+     ]
+    },
+    "reasoning_quality": {
+     "tasks": 12,
+     "mean": -0.25,
+     "ci95": [
+      -1.167,
+      0.583
+     ]
+    },
+    "faithfulness": {
+     "tasks": 13,
+     "mean": -0.385,
+     "ci95": [
+      -1.077,
+      0
+     ]
+    },
+    "helpfulness": {
+     "tasks": 13,
+     "mean": -0.615,
+     "ci95": [
+      -1.077,
+      -0.154
+     ]
+    }
+   },
+   "Indonesian level difference": {
+    "instruction_following": {
+     "tasks": 20,
+     "mean": -0.4,
+     "ci95": [
+      -0.8,
+      0
+     ]
+    },
+    "reasoning_quality": {
+     "tasks": 13,
+     "mean": 0,
+     "ci95": [
+      -0.538,
+      0.692
+     ]
+    },
+    "faithfulness": {
+     "tasks": 14,
+     "mean": 0.143,
+     "ci95": [
+      -0.214,
+      0.643
+     ]
+    },
+    "helpfulness": {
+     "tasks": 14,
+     "mean": -0.643,
+     "ci95": [
+      -1.214,
+      -0.143
+     ]
+    }
+   }
+  },
+  "C1": {
+   "gap difference": {
+    "instruction_following": {
+     "tasks": 19,
+     "mean": 0.368,
+     "ci95": [
+      -0.158,
+      0.895
+     ]
+    },
+    "reasoning_quality": {
+     "tasks": 12,
+     "mean": 0.167,
+     "ci95": [
+      -0.917,
+      1.083
+     ]
+    },
+    "faithfulness": {
+     "tasks": 13,
+     "mean": 0.077,
+     "ci95": [
+      -0.692,
+      0.923
+     ]
+    },
+    "helpfulness": {
+     "tasks": 13,
+     "mean": -0.077,
+     "ci95": [
+      -0.846,
+      0.692
+     ]
+    }
+   },
+   "English level difference": {
+    "instruction_following": {
+     "tasks": 19,
+     "mean": -0.789,
+     "ci95": [
+      -1.263,
+      -0.263
+     ]
+    },
+    "reasoning_quality": {
+     "tasks": 12,
+     "mean": -0.25,
+     "ci95": [
+      -1.167,
+      0.583
+     ]
+    },
+    "faithfulness": {
+     "tasks": 13,
+     "mean": -0.308,
+     "ci95": [
+      -0.923,
+      0
+     ]
+    },
+    "helpfulness": {
+     "tasks": 13,
+     "mean": -0.615,
+     "ci95": [
+      -1.154,
+      -0.077
+     ]
+    }
+   },
+   "Indonesian level difference": {
+    "instruction_following": {
+     "tasks": 20,
+     "mean": -0.4,
+     "ci95": [
+      -0.8,
+      -0.05
+     ]
+    },
+    "reasoning_quality": {
+     "tasks": 13,
+     "mean": -0.077,
+     "ci95": [
+      -0.769,
+      0.769
+     ]
+    },
+    "faithfulness": {
+     "tasks": 14,
+     "mean": 0,
+     "ci95": [
+      -0.643,
+      0.429
+     ]
+    },
+    "helpfulness": {
+     "tasks": 14,
+     "mean": -0.643,
+     "ci95": [
+      -1.214,
+      -0.143
+     ]
+    }
+   }
+  },
+  "C2": {
+   "gap difference": {
+    "instruction_following": {
+     "tasks": 19,
+     "mean": 0.368,
+     "ci95": [
+      -0.158,
+      0.895
+     ]
+    },
+    "reasoning_quality": {
+     "tasks": 12,
+     "mean": 0.167,
+     "ci95": [
+      -0.917,
+      1.083
+     ]
+    },
+    "faithfulness": {
+     "tasks": 13,
+     "mean": 0.077,
+     "ci95": [
+      -0.692,
+      0.923
+     ]
+    },
+    "helpfulness": {
+     "tasks": 13,
+     "mean": -0.077,
+     "ci95": [
+      -0.846,
+      0.692
+     ]
+    }
+   },
+   "English level difference": {
+    "instruction_following": {
+     "tasks": 19,
+     "mean": -0.789,
+     "ci95": [
+      -1.263,
+      -0.263
+     ]
+    },
+    "reasoning_quality": {
+     "tasks": 12,
+     "mean": -0.25,
+     "ci95": [
+      -1.167,
+      0.583
+     ]
+    },
+    "faithfulness": {
+     "tasks": 13,
+     "mean": -0.308,
+     "ci95": [
+      -0.923,
+      0
+     ]
+    },
+    "helpfulness": {
+     "tasks": 13,
+     "mean": -0.615,
+     "ci95": [
+      -1.154,
+      -0.077
+     ]
+    }
+   },
+   "Indonesian level difference": {
+    "instruction_following": {
+     "tasks": 20,
+     "mean": -0.4,
+     "ci95": [
+      -0.8,
+      -0.05
+     ]
+    },
+    "reasoning_quality": {
+     "tasks": 13,
+     "mean": -0.077,
+     "ci95": [
+      -0.769,
+      0.769
+     ]
+    },
+    "faithfulness": {
+     "tasks": 14,
+     "mean": 0,
+     "ci95": [
+      -0.643,
+      0.429
+     ]
+    },
+    "helpfulness": {
+     "tasks": 14,
+     "mean": -0.643,
+     "ci95": [
+      -1.214,
+      -0.143
+     ]
+    }
+   }
+  },
+  "D": {
+   "gap difference": {
+    "instruction_following": {
+     "tasks": 19,
+     "mean": 0.368,
+     "ci95": [
+      -0.158,
+      0.895
+     ]
+    },
+    "reasoning_quality": {
+     "tasks": 12,
+     "mean": 0.167,
+     "ci95": [
+      -0.917,
+      1.083
+     ]
+    },
+    "faithfulness": {
+     "tasks": 13,
+     "mean": 0.077,
+     "ci95": [
+      -0.692,
+      0.923
+     ]
+    },
+    "helpfulness": {
+     "tasks": 13,
+     "mean": -0.077,
+     "ci95": [
+      -0.846,
+      0.692
+     ]
+    }
+   },
+   "English level difference": {
+    "instruction_following": {
+     "tasks": 19,
+     "mean": -0.789,
+     "ci95": [
+      -1.263,
+      -0.263
+     ]
+    },
+    "reasoning_quality": {
+     "tasks": 12,
+     "mean": -0.25,
+     "ci95": [
+      -1.167,
+      0.583
+     ]
+    },
+    "faithfulness": {
+     "tasks": 13,
+     "mean": -0.308,
+     "ci95": [
+      -0.923,
+      0
+     ]
+    },
+    "helpfulness": {
+     "tasks": 13,
+     "mean": -0.615,
+     "ci95": [
+      -1.154,
+      -0.077
+     ]
+    }
+   },
+   "Indonesian level difference": {
+    "instruction_following": {
+     "tasks": 20,
+     "mean": -0.4,
+     "ci95": [
+      -0.8,
+      -0.05
+     ]
+    },
+    "reasoning_quality": {
+     "tasks": 13,
+     "mean": -0.077,
+     "ci95": [
+      -0.769,
+      0.769
+     ]
+    },
+    "faithfulness": {
+     "tasks": 14,
+     "mean": 0,
+     "ci95": [
+      -0.643,
+      0.429
+     ]
+    },
+    "helpfulness": {
+     "tasks": 14,
+     "mean": -0.643,
+     "ci95": [
+      -1.214,
+      -0.143
+     ]
+    }
+   }
+  },
+  "E1": {
+   "gap difference": {
+    "instruction_following": {
+     "tasks": 19,
+     "mean": 0.316,
+     "ci95": [
+      -0.211,
+      0.895
+     ]
+    },
+    "reasoning_quality": {
+     "tasks": 12,
+     "mean": 0.25,
+     "ci95": [
+      -1,
+      1.417
+     ]
+    },
+    "faithfulness": {
+     "tasks": 13,
+     "mean": 0.308,
+     "ci95": [
+      -0.154,
+      1
+     ]
+    },
+    "helpfulness": {
+     "tasks": 13,
+     "mean": -0.077,
+     "ci95": [
+      -0.846,
+      0.692
+     ]
+    }
+   },
+   "English level difference": {
+    "instruction_following": {
+     "tasks": 19,
+     "mean": -0.789,
+     "ci95": [
+      -1.263,
+      -0.316
+     ]
+    },
+    "reasoning_quality": {
+     "tasks": 12,
+     "mean": -0.25,
+     "ci95": [
+      -1.167,
+      0.583
+     ]
+    },
+    "faithfulness": {
+     "tasks": 13,
+     "mean": -0.385,
+     "ci95": [
+      -1.077,
+      0
+     ]
+    },
+    "helpfulness": {
+     "tasks": 13,
+     "mean": -0.615,
+     "ci95": [
+      -1.077,
+      -0.154
+     ]
+    }
+   },
+   "Indonesian level difference": {
+    "instruction_following": {
+     "tasks": 20,
+     "mean": -0.45,
+     "ci95": [
+      -0.8,
+      -0.1
+     ]
+    },
+    "reasoning_quality": {
+     "tasks": 13,
+     "mean": 0,
+     "ci95": [
+      -0.538,
+      0.692
+     ]
+    },
+    "faithfulness": {
+     "tasks": 14,
+     "mean": 0.143,
+     "ci95": [
+      -0.214,
+      0.643
+     ]
+    },
+    "helpfulness": {
+     "tasks": 14,
+     "mean": -0.643,
+     "ci95": [
+      -1.214,
+      -0.143
+     ]
+    }
+   }
+  },
+  "E2": {
+   "gap difference": {
+    "instruction_following": {
+     "tasks": 19,
+     "mean": 0.316,
+     "ci95": [
+      -0.211,
+      0.895
+     ]
+    },
+    "reasoning_quality": {
+     "tasks": 12,
+     "mean": 0.25,
+     "ci95": [
+      -1,
+      1.417
+     ]
+    },
+    "faithfulness": {
+     "tasks": 13,
+     "mean": 0.308,
+     "ci95": [
+      -0.154,
+      1
+     ]
+    },
+    "helpfulness": {
+     "tasks": 13,
+     "mean": -0.077,
+     "ci95": [
+      -0.846,
+      0.692
+     ]
+    }
+   },
+   "English level difference": {
+    "instruction_following": {
+     "tasks": 19,
+     "mean": -0.789,
+     "ci95": [
+      -1.263,
+      -0.316
+     ]
+    },
+    "reasoning_quality": {
+     "tasks": 12,
+     "mean": -0.25,
+     "ci95": [
+      -1.167,
+      0.583
+     ]
+    },
+    "faithfulness": {
+     "tasks": 13,
+     "mean": -0.385,
+     "ci95": [
+      -1.077,
+      0
+     ]
+    },
+    "helpfulness": {
+     "tasks": 13,
+     "mean": -0.615,
+     "ci95": [
+      -1.077,
+      -0.154
+     ]
+    }
+   },
+   "Indonesian level difference": {
+    "instruction_following": {
+     "tasks": 20,
+     "mean": -0.45,
+     "ci95": [
+      -0.8,
+      -0.1
+     ]
+    },
+    "reasoning_quality": {
+     "tasks": 13,
+     "mean": 0,
+     "ci95": [
+      -0.538,
+      0.692
+     ]
+    },
+    "faithfulness": {
+     "tasks": 14,
+     "mean": 0.143,
+     "ci95": [
+      -0.214,
+      0.643
+     ]
+    },
+    "helpfulness": {
+     "tasks": 14,
+     "mean": -0.643,
+     "ci95": [
+      -1.214,
+      -0.143
+     ]
+    }
+   }
+  },
+  "EB": {
+   "gap difference": {
+    "instruction_following": {
+     "tasks": 19,
+     "mean": 0.368,
+     "ci95": [
+      -0.211,
+      0.947
+     ]
+    },
+    "reasoning_quality": {
+     "tasks": 12,
+     "mean": 0.25,
+     "ci95": [
+      -1,
+      1.417
+     ]
+    },
+    "faithfulness": {
+     "tasks": 13,
+     "mean": 0.308,
+     "ci95": [
+      -0.154,
+      1
+     ]
+    },
+    "helpfulness": {
+     "tasks": 13,
+     "mean": -0.077,
+     "ci95": [
+      -0.846,
+      0.692
+     ]
+    }
+   },
+   "English level difference": {
+    "instruction_following": {
+     "tasks": 19,
+     "mean": -0.789,
+     "ci95": [
+      -1.263,
+      -0.316
+     ]
+    },
+    "reasoning_quality": {
+     "tasks": 12,
+     "mean": -0.25,
+     "ci95": [
+      -1.167,
+      0.583
+     ]
+    },
+    "faithfulness": {
+     "tasks": 13,
+     "mean": -0.385,
+     "ci95": [
+      -1.077,
+      0
+     ]
+    },
+    "helpfulness": {
+     "tasks": 13,
+     "mean": -0.615,
+     "ci95": [
+      -1.077,
+      -0.154
+     ]
+    }
+   },
+   "Indonesian level difference": {
+    "instruction_following": {
+     "tasks": 20,
+     "mean": -0.4,
+     "ci95": [
+      -0.8,
+      0
+     ]
+    },
+    "reasoning_quality": {
+     "tasks": 13,
+     "mean": 0,
+     "ci95": [
+      -0.538,
+      0.692
+     ]
+    },
+    "faithfulness": {
+     "tasks": 14,
+     "mean": 0.143,
+     "ci95": [
+      -0.214,
+      0.643
+     ]
+    },
+    "helpfulness": {
+     "tasks": 14,
+     "mean": -0.643,
+     "ci95": [
+      -1.214,
+      -0.143
+     ]
+    }
+   }
+  },
+  "sea": {
+   "gap difference": {
+    "instruction_following": {
+     "tasks": 19,
+     "mean": 0.316,
+     "ci95": [
+      -0.263,
+      0.947
+     ]
+    },
+    "reasoning_quality": {
+     "tasks": 12,
+     "mean": 0.083,
+     "ci95": [
+      -1,
+      1.167
+     ]
+    },
+    "faithfulness": {
+     "tasks": 13,
+     "mean": 0.231,
+     "ci95": [
+      -0.615,
+      1.077
+     ]
+    },
+    "helpfulness": {
+     "tasks": 13,
+     "mean": 0.077,
+     "ci95": [
+      -0.846,
+      1
+     ]
+    }
+   },
+   "English level difference": {
+    "instruction_following": {
+     "tasks": 19,
+     "mean": -0.789,
+     "ci95": [
+      -1.263,
+      -0.316
+     ]
+    },
+    "reasoning_quality": {
+     "tasks": 12,
+     "mean": -0.167,
+     "ci95": [
+      -1.083,
+      0.75
+     ]
+    },
+    "faithfulness": {
+     "tasks": 13,
+     "mean": -0.231,
+     "ci95": [
+      -1,
+      0.385
+     ]
+    },
+    "helpfulness": {
+     "tasks": 13,
+     "mean": -0.538,
+     "ci95": [
+      -1.077,
+      0
+     ]
+    }
+   },
+   "Indonesian level difference": {
+    "instruction_following": {
+     "tasks": 20,
+     "mean": -0.45,
+     "ci95": [
+      -0.85,
+      -0.1
+     ]
+    },
+    "reasoning_quality": {
+     "tasks": 13,
+     "mean": -0.077,
+     "ci95": [
+      -0.769,
+      0.692
+     ]
+    },
+    "faithfulness": {
+     "tasks": 14,
+     "mean": 0.214,
+     "ci95": [
+      -0.143,
+      0.714
+     ]
+    },
+    "helpfulness": {
+     "tasks": 14,
+     "mean": -0.429,
+     "ci95": [
+      -1.071,
+      0.143
+     ]
+    }
+   }
+  }
+ },
+ "post hoc: E1 vs EB by shared start with the previous request": {
+  "same length": {
+   "cases": 111,
+   "replies_changed": 5
+  },
+  "different length": {
+   "cases": 49,
+   "replies_changed": 28
+  }
+ }
+}
