@@ -216,19 +216,37 @@ class TestPreflight:
         ]
         assert info == {"version": "0.40.18", "digest": "845dbda0"}
 
-    def test_untagged_model_matches_latest(self) -> None:
-        info = self.run(server(version={"version": "1"}, tags=TAGS), model="bge-m3")
-        assert info == {"version": "1", "digest": "79076464"}
+    @pytest.mark.parametrize(
+        ("model", "digest"),
+        [
+            ("bge-m3", "79076464"),  # untagged means :latest
+            ("library/qwen2.5:7b", "845dbda0"),
+            ("registry.ollama.ai/library/qwen2.5:7b", "845dbda0"),
+            ("QWEN2.5:7B", "845dbda0"),
+        ],
+    )
+    def test_model_names_match_the_listed_tag(self, model: str, digest: str) -> None:
+        info = self.run(server(version={"version": "1"}, tags=TAGS), model=model)
+        assert info == {"version": "1", "digest": digest}
+
+    def test_short_tag(self) -> None:
+        from evalkit.providers.ollama import _short_tag
+
+        assert _short_tag("host:5000/x") == "host:5000/x:latest"
+        assert _short_tag("user/x:tag") == "user/x:tag"
 
     @pytest.mark.parametrize(
         ("version", "tags", "expected"),
         [
             (None, None, {}),  # a proxy without either endpoint
             ({"version": "1"}, {"models": []}, {"version": "1"}),  # tag not listed
-            (["odd"], TAGS, {}),  # a reply of the wrong shape stops the lookup
+            (["odd"], TAGS, {"digest": "845dbda0"}),  # one bad endpoint doesn't hide the other
             ({"version": "1"}, {"models": [{"name": "qwen2.5:7b"}]}, {"version": "1"}),
-            (httpx.ConnectError("gone"), TAGS, {}),
+            (httpx.ConnectError("gone"), TAGS, {"digest": "845dbda0"}),
             ({"version": "1"}, httpx.Response(200, text="not json"), {"version": "1"}),
+            ({"version": 3}, {"models": ["x", None, {"a": 1}]}, {}),  # wrong types, no raise
+            (None, {"models": {"a": 1}}, {}),
+            (None, {"models": [{"name": "qwen2.5:7b", "digest": None}]}, {}),
         ],
     )
     def test_server_info_is_best_effort(self, version: Any, tags: Any, expected: dict) -> None:

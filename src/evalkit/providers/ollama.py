@@ -60,6 +60,13 @@ def normalize_host(host: str) -> str:
     return host
 
 
+def _short_tag(name: str) -> str:
+    """The name as `ollama list` shows it: lower case, no default registry or namespace,
+    `:latest` when untagged (a registry port, `host:5000/x`, is not a tag)."""
+    name = name.lower().removeprefix("registry.ollama.ai/").removeprefix("library/")
+    return name if ":" in name.rsplit("/", 1)[-1] else f"{name}:latest"
+
+
 class OllamaProvider(Provider):
     """A model served by a local (or remote) Ollama server.
 
@@ -129,22 +136,29 @@ class OllamaProvider(Provider):
     async def _server_info(self) -> dict[str, str]:
         """Best-effort: the same tag on another build answers differently at temperature 0
         (llm-evalkit S6b), so manifests record both. A proxy without these endpoints, or an
-        odd reply, just leaves a field out."""
+        odd reply, just leaves a field out; it never fails the preflight."""
         info: dict[str, str] = {}
-        tag = self.model if ":" in self.model else f"{self.model}:latest"
-        try:
-            resp = await self._client.get("/api/version")
-            if resp.status_code == 200:
-                info["version"] = str(resp.json()["version"])
-            resp = await self._client.get("/api/tags")
-            if resp.status_code == 200:
-                for m in resp.json()["models"]:
-                    if tag in (m.get("name"), m.get("model")):
-                        info["digest"] = str(m["digest"])
-                        break
-        except (httpx.HTTPError, ValueError, KeyError, TypeError):
-            pass
+        version = await self._get_json("/api/version")
+        if isinstance(version, dict) and isinstance(version.get("version"), str):
+            info["version"] = version["version"]
+        tags = await self._get_json("/api/tags")
+        models = tags.get("models") if isinstance(tags, dict) else None
+        want = _short_tag(self.model)
+        for m in models if isinstance(models, list) else []:
+            if not isinstance(m, dict) or not isinstance(m.get("digest"), str):
+                continue
+            if want in {_short_tag(str(m.get(k) or "")) for k in ("name", "model")}:
+                info["digest"] = m["digest"]
+                break
         return info
+
+    async def _get_json(self, path: str) -> Any:
+        """A small GET: its JSON, or None on any failure. 10 s, not the generation timeout."""
+        try:
+            resp = await self._client.get(path, timeout=10.0)
+            return resp.json() if resp.status_code == 200 else None
+        except (httpx.HTTPError, ValueError):
+            return None
 
     async def generate(self, prompt: Prompt, params: GenerationParams) -> Completion:
         body: dict[str, Any] = {

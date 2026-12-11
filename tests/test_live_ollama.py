@@ -61,9 +61,11 @@ def test_preflight_and_generate() -> None:
     async def go():
         async with OllamaProvider(MODEL, host=HOST) as p:
             await p.preflight()
-            return await p.generate(Prompt(user="Reply with the word: ok"), PARAMS)
+            return p.server_info, await p.generate(Prompt(user="Reply with the word: ok"), PARAMS)
 
-    out = asyncio.run(go())
+    info, out = asyncio.run(go())
+    assert info["version"]
+    assert len(info["digest"]) == 64  # sha256 hex
     assert out.text.strip()
     assert out.output_tokens
 

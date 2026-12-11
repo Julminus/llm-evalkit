@@ -471,6 +471,7 @@ class TestJudgeSuite:
         suite = make_suite(3)
         responses = {"c0": "a", "c2": "b", "zz": "stray"}
         provider = FakeJudge({"prompt 2": ["garbage", good()]})
+        provider.server_info = {"version": "9"}  # what an Ollama preflight would have found
         seen: list[str] = []
         result = run(
             judge_suite(
@@ -495,7 +496,12 @@ class TestJudgeSuite:
         manifest = json.loads((tmp_path / "j1" / "manifest.json").read_text(encoding="utf-8"))
         assert manifest["kind"] == "judge"
         assert manifest["status"] == "complete"
-        assert manifest["judge"] == {"provider": "fakejudge", "model": "j", "spec": "fakejudge:j"}
+        assert manifest["judge"] == {
+            "provider": "fakejudge",
+            "model": "j",
+            "spec": "fakejudge:j",
+            "server": {"version": "9"},
+        }
         assert manifest["include_checks"] is True
         assert manifest["max_reasks"] == 2
         assert manifest["params"]["sent"] == {"temperature": 0, "max_tokens": 99}

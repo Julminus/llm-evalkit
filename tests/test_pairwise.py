@@ -312,12 +312,14 @@ class TestJudgePairs:
         a = {"c0": "longer one", "c1": "x", "c2": "same"}
         b = {"c0": "short", "c1": "much longer", "c2": "same"}
         seen: list[str] = []
+        picker = Picker(fair)
+        picker.server_info = {"version": "9"}
         result = run(
             judge_pairs(
                 suite,
                 a,
                 b,
-                Judge(Picker(fair)),
+                Judge(picker),
                 names=("model-a", "model-b"),
                 out_dir=tmp_path,
                 paths=(Path("a.jsonl"), None),
@@ -333,6 +335,7 @@ class TestJudgePairs:
         manifest = json.loads((result.run_dir / "manifest.json").read_text(encoding="utf-8"))
         assert manifest["kind"] == "pairwise"
         assert manifest["status"] == "complete"
+        assert manifest["judge"]["server"] == {"version": "9"}
         assert manifest["pairwise_prompt_version"] == PAIRWISE_PROMPT_VERSION
         assert manifest["responses"] == {
             "a": {"name": "model-a", "path": "a.jsonl"},
