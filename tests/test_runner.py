@@ -269,12 +269,13 @@ class TestIsolate:
         runner = Runner(provider, concurrency=1, isolate=True, sleep=Sleeps())
         record = run(runner.run(make_suite(1).cases))[0]
         assert record.response == "answer to prompt 0"
+        assert record.attempts == 2
         assert provider.sent == [hi, hi, "prompt 0"]
         bad = ProviderError("fake: HTTP 400", retryable=False)
         crash = RuntimeError("odd")
         for error, message in [
             (bad, "isolate request: fake: HTTP 400"),
-            (crash, "fake: unexpected RuntimeError: isolate request: odd"),
+            (crash, "fake: unexpected RuntimeError: isolate request: RuntimeError: odd"),
         ]:
             failing = Scripted({hi: [error]})
             record = run(Runner(failing, concurrency=1, isolate=True).run(make_suite(1).cases))[0]

@@ -302,7 +302,7 @@ class Runner:
                 retry_after=exc.retry_after,
             ) from exc
         except Exception as exc:
-            raise RuntimeError(f"isolate request: {exc}") from exc
+            raise RuntimeError(f"isolate request: {type(exc).__name__}: {exc}") from exc
 
     async def _generate(
         self, prompt: Prompt, params: GenerationParams

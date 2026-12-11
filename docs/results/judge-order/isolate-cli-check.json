@@ -1,76 +1,168 @@
 {
- "what": "evalkit judge --isolate -c 1 --no-cache on the PC main Ollama 0.40.18 server (default 8,192 MiB prompt cache), qwen2.5:14b, temperature 0, seed 0, max 1,024 tokens, on qwen2.5:7b answers from docs/results/benchmark-sea/; run p1 then p2 on the same loaded server, 2026-12-12 ~02:30",
- "p1 (cases new to the server)": [
-  {
-   "id": "en-float",
-   "reply": "1ee48d265bff0d5c",
-   "scores": {
-    "instruction_following": 4,
-    "reasoning_quality": 5,
-    "faithfulness": 5,
-    "helpfulness": 4
+ "what": "evalkit judge --isolate -c 1 --no-cache, qwen2.5:14b, temperature 0, seed 0, max 1,024 tokens, on qwen2.5:7b answers from docs/results/benchmark-sea/, compared with conditions C1 (a reload before each case) and A1 (in order, no reset) of the judge-order study. 2026-12-12.",
+ "default server": "the PC main Ollama 0.40.18 server (default 8,192 MiB prompt cache); the judge was loaded fresh for p1 (llama-server start at 02:06:24 in its log), then p2 ran on the same loaded server.",
+ "default server log during p2": "for en-mangoes and id-mangoes the server logged found better prompt with f_sim = 1.000 for saved prompts of length 1169 and 1206 tokens (the same judge prompts from p1), i.e. it restored them after the throwaway request; for the rest only the 39-token throwaway prompt was restored.",
+ "cache-off server": "a private ollama serve on 127.0.0.1:11435 started with LLAMA_ARG_CACHE_RAM=0 (log: prompt cache is disabled), same build and model files, one llama-server start; q1 then q2 on it, same case sets as p1 and p2.",
+ "runs": {
+  "p1, default server": [
+   {
+    "id": "en-float",
+    "reply": "1ee48d265bff0d5c",
+    "scores": {
+     "instruction_following": 4,
+     "reasoning_quality": 5,
+     "faithfulness": 5,
+     "helpfulness": 4
+    },
+    "same reply as C1": true,
+    "same reply as A1": true
    },
-   "same reply as C1": true
-  },
-  {
-   "id": "id-float",
-   "reply": "953e92eb661b8035",
-   "scores": {
-    "instruction_following": 3,
-    "reasoning_quality": 5,
-    "faithfulness": 5,
-    "helpfulness": 3
+   {
+    "id": "id-float",
+    "reply": "953e92eb661b8035",
+    "scores": {
+     "instruction_following": 3,
+     "reasoning_quality": 5,
+     "faithfulness": 5,
+     "helpfulness": 3
+    },
+    "same reply as C1": true,
+    "same reply as A1": true
    },
-   "same reply as C1": true
-  },
-  {
-   "id": "en-mangoes",
-   "reply": "c07576623a78ab24",
-   "scores": {
-    "instruction_following": 4,
-    "reasoning_quality": 5
+   {
+    "id": "en-mangoes",
+    "reply": "c07576623a78ab24",
+    "scores": {
+     "instruction_following": 4,
+     "reasoning_quality": 5
+    },
+    "same reply as C1": true,
+    "same reply as A1": true
    },
-   "same reply as C1": true
-  },
-  {
-   "id": "id-mangoes",
-   "reply": "26f61ab3f5707587",
-   "scores": {
-    "instruction_following": 4,
-    "reasoning_quality": 5
+   {
+    "id": "id-mangoes",
+    "reply": "26f61ab3f5707587",
+    "scores": {
+     "instruction_following": 4,
+     "reasoning_quality": 5
+    },
+    "same reply as C1": true,
+    "same reply as A1": false
+   }
+  ],
+  "p2, default server (en-mangoes and id-mangoes repeated from p1)": [
+   {
+    "id": "en-tea-table",
+    "reply": "0c1d71b7e2374c82",
+    "scores": {
+     "instruction_following": 4,
+     "reasoning_quality": 4,
+     "faithfulness": 5,
+     "helpfulness": 4
+    },
+    "same reply as C1": true,
+    "same reply as A1": false
    },
-   "same reply as C1": true
-  }
- ],
- "p2 (en-tea-table new; id-mangoes and en-mangoes already judged in p1)": [
-  {
-   "id": "en-tea-table",
-   "reply": "0c1d71b7e2374c82",
-   "scores": {
-    "instruction_following": 4,
-    "reasoning_quality": 4,
-    "faithfulness": 5,
-    "helpfulness": 4
+   {
+    "id": "en-mangoes",
+    "reply": "adc2af17a6f951b7",
+    "scores": {
+     "instruction_following": 4,
+     "reasoning_quality": 5
+    },
+    "same reply as C1": false,
+    "same reply as A1": false
    },
-   "same reply as C1": true
-  },
-  {
-   "id": "en-mangoes",
-   "reply": "adc2af17a6f951b7",
-   "scores": {
-    "instruction_following": 4,
-    "reasoning_quality": 5
+   {
+    "id": "id-mangoes",
+    "reply": "8e5e7f0a11709849",
+    "scores": {
+     "instruction_following": 4,
+     "reasoning_quality": 5
+    },
+    "same reply as C1": false,
+    "same reply as A1": true
+   }
+  ],
+  "q1, cache off": [
+   {
+    "id": "en-float",
+    "reply": "1ee48d265bff0d5c",
+    "scores": {
+     "instruction_following": 4,
+     "reasoning_quality": 5,
+     "faithfulness": 5,
+     "helpfulness": 4
+    },
+    "same reply as C1": true,
+    "same reply as A1": true
    },
-   "same reply as C1": false
-  },
-  {
-   "id": "id-mangoes",
-   "reply": "8e5e7f0a11709849",
-   "scores": {
-    "instruction_following": 4,
-    "reasoning_quality": 5
+   {
+    "id": "id-float",
+    "reply": "953e92eb661b8035",
+    "scores": {
+     "instruction_following": 3,
+     "reasoning_quality": 5,
+     "faithfulness": 5,
+     "helpfulness": 3
+    },
+    "same reply as C1": true,
+    "same reply as A1": true
    },
-   "same reply as C1": false
-  }
- ]
+   {
+    "id": "en-mangoes",
+    "reply": "c07576623a78ab24",
+    "scores": {
+     "instruction_following": 4,
+     "reasoning_quality": 5
+    },
+    "same reply as C1": true,
+    "same reply as A1": true
+   },
+   {
+    "id": "id-mangoes",
+    "reply": "26f61ab3f5707587",
+    "scores": {
+     "instruction_following": 4,
+     "reasoning_quality": 5
+    },
+    "same reply as C1": true,
+    "same reply as A1": false
+   }
+  ],
+  "q2, cache off (en-mangoes and id-mangoes repeated from q1)": [
+   {
+    "id": "en-tea-table",
+    "reply": "0c1d71b7e2374c82",
+    "scores": {
+     "instruction_following": 4,
+     "reasoning_quality": 4,
+     "faithfulness": 5,
+     "helpfulness": 4
+    },
+    "same reply as C1": true,
+    "same reply as A1": false
+   },
+   {
+    "id": "en-mangoes",
+    "reply": "c07576623a78ab24",
+    "scores": {
+     "instruction_following": 4,
+     "reasoning_quality": 5
+    },
+    "same reply as C1": true,
+    "same reply as A1": true
+   },
+   {
+    "id": "id-mangoes",
+    "reply": "26f61ab3f5707587",
+    "scores": {
+     "instruction_following": 4,
+     "reasoning_quality": 5
+    },
+    "same reply as C1": true,
+    "same reply as A1": false
+   }
+  ]
+ }
 }
