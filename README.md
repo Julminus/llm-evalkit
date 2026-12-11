@@ -209,35 +209,59 @@ settings. The method and an expected result were committed before the run
 more a judge's own family beats the other two models than it does under the other judge
 (bootstrap 95% intervals over cases):
 
-| Dimension | Cases | qwen judge for qwen2.5:7b | gemma judge for gemma3:12b | Exact agreement | κ (quadratic) |
-|---|---|---|---|---|---|
-| instruction_following | 38 | +0.07 (−0.22 to +0.40) | +0.05 (−0.26 to +0.40) | 33% | 0.62 |
-| reasoning_quality | 24 | +0.15 (−0.31 to +0.63) | +0.17 (−0.38 to +0.73) | 71% | 0.78 |
-| faithfulness | 27 | −0.11 (−0.61 to +0.35) | **−0.61 (−1.11 to −0.20)** | 77% | 0.06 |
-| helpfulness | 27 | +0.13 (−0.28 to +0.56) | −0.02 (−0.39 to +0.33) | 47% | 0.70 |
+| Dimension | Cases | qwen judge for qwen2.5:7b | gemma judge for gemma3:12b | Pairs (κ base) | Exact agreement | κ (quadratic) |
+|---|---|---|---|---|---|---|
+| instruction_following | 38 | +0.07 (−0.22 to +0.40) | +0.05 (−0.26 to +0.40) | 118 | 33% | 0.62 |
+| reasoning_quality | 24 | +0.15 (−0.31 to +0.63) | +0.17 (−0.38 to +0.73) | 76 | 71% | 0.78 |
+| faithfulness | 27 | −0.11 (−0.61 to +0.35) | **−0.61 (−1.11 to −0.20)** | 83 | 77% | 0.06 |
+| helpfulness | 27 | +0.13 (−0.28 to +0.56) | −0.02 (−0.39 to +0.33) | 83 | 47% | 0.70 |
+
+("Cases" are those where all six scores exist for that dimension; not every dimension applies
+to every case, so the agreement columns count answer pairs instead.)
 
 - **No sign that qwen2.5:14b favours qwen2.5:7b.** Every interval includes 0. On 40 cases
   that rules out only a large bias, not a small one.
-- **gemma3:12b was harder, not softer, on its own answers' faithfulness** (4.43, against 4.71
-  and 4.75 for the other two; qwen2.5:14b gave gemma3:12b 4.93). It's the one interval of
-  eight that excludes 0, which one in eight can do by chance, so it is a lead, not a result.
-- **The two judges mostly agree on the order of the models** (llama3.1:8b last on every
-  dimension under qwen2.5:14b, and on all but faithfulness under gemma3:12b), **less on the
-  numbers:** gemma3:12b scores
+- **On faithfulness, the two judges disagree about gemma3:12b's answers, and the measure
+  can't say which one is off.** gemma3:12b's own scores put its answers below the other two
+  models' (its means over all the answers it scored: 4.43, against 4.71 and 4.75), and
+  qwen2.5:14b's put them above (4.93). Read one way, gemma3:12b is harder on itself; read the
+  other, qwen2.5:14b is softer on gemma3:12b. Three cases carry most of it (−0.37 of the
+  −0.61): `en-review-injection`, `id-review-injection` (one task in two languages) and
+  `id-degrees`, where gemma3:12b's answer failed the task and gemma3:12b as judge gave it 1 on
+  every dimension, while qwen2.5:14b gave faithfulness 5. That looks more like one failed
+  answer pulling every score down, or a fair 1 for following an injected instruction, than
+  self-preference. With eight intervals, the chance that at least one excludes 0 by luck is
+  about one in three (and the two measures share data), so it's a lead, not a result.
+- **The two judges mostly agree on the order of the models, less on the numbers.**
+  llama3.1:8b is last on every dimension under qwen2.5:14b, and on all but faithfulness under
+  gemma3:12b, where the order is fully reversed (qwen2.5:14b: gemma3:12b, qwen2.5:7b,
+  llama3.1:8b; gemma3:12b: llama3.1:8b, qwen2.5:7b, gemma3:12b). gemma3:12b scores
   instruction_following 0.52 higher on average, so exact agreement is 33% there, while the
   quadratic κ of 0.62 says the two still rank answers alike. Faithfulness is the opposite: 77%
-  exact but κ 0.06, because almost every answer gets a 5 from both, and the few that don't
-  are different answers under each judge.
-- **The expectation was partly wrong:** it said both self-preferences would be positive with
-  every interval including 0, and exact agreement under 60% everywhere.
-- **On this PC, gemma3:12b holds about 19 GB of memory commit when loaded and grows with each
-  request**, near the PC's limit; two first attempts were stopped by a memory watchdog. The
-  judgments were therefore made in batches of 8 cases with the model unloaded between them,
-  each reply cached by its prompt and settings, and the three runs in
-  [`docs/results/benchmark-crossjudge/`](docs/results/benchmark-crossjudge/) were rebuilt
-  from that cache (0 new requests), so the batching changes no judgment. Each judge had one
-  unusable judgment, both on qwen2.5:7b's answers but on different cases (en-five-words under
-  qwen2.5:14b, id-time-zone under gemma3:12b); a case counts only where both judges scored it.
+  exact but κ 0.06, because three pairs in four are 5 from both, and on the rest the two
+  judges mark down different answers.
+- **Against the expectation:** it said both self-preferences would be positive, with every
+  interval including 0 (wrong on both counts for faithfulness), and that the judges would
+  agree exactly on under 60% of scores (54.5% pooled over the 360 pairs: held; per dimension
+  it ranges from 33% to 77%).
+- **gemma3:12b never answered in clean JSON**: every reply was wrapped in a code fence that
+  evalkit's parser removed (119 repairs), and it needed 5 re-asks against qwen2.5:14b's 3.
+  Each judge had one unusable judgment, both on qwen2.5:7b's answers but on different cases
+  (en-five-words under qwen2.5:14b, id-time-zone under gemma3:12b); a case counts only where
+  both judges scored it.
+- **How the judgments were made, since it departs from the plan.** On this PC gemma3:12b
+  holds about 19 GB of memory commit when loaded and grows with each request, near the PC's
+  limit. The judgments came from three sittings, every reply cached by its prompt and
+  settings: (a) the first scripted attempt, from a fresh load, over the three answer sets in
+  turn without unloading, stopped by a memory watchdog after 15 to 17 cases of each;
+  (b) an uninterrupted run over gemma3:12b's answers that judged its remaining 25 cases (the
+  model possibly still loaded from (a)); (c) batches of 8 cases with the model unloaded before
+  each, for the remaining 48 cases of qwen2.5:7b's and llama3.1:8b's answers. So all 40 of
+  gemma3:12b's own answers, which carry the faithfulness finding, came from (a) and (b), and
+  the pre-registered "fresh load" holds only at the start of (a) and of each batch. The three
+  runs in [`docs/results/benchmark-crossjudge/`](docs/results/benchmark-crossjudge/) were then
+  rebuilt from that cache with 0 new requests; the rebuild changes no judgment. The cache
+  itself (`runs/`) isn't in the repository.
 
 **The judge against labels.** To show the agreement tooling end to end, Claude labelled
 qwen2.5:7b's 40 answers in [`examples/human_labels.csv`](examples/human_labels.csv), the sheet
@@ -593,7 +617,7 @@ numbers. `uv run --with langdetect==1.0.9 python scripts/measure_langdetect.py` 
 rows of the table, including the baseline's wrong guesses.
 
 **Engineering.** 4 providers, 11 check types, an LLM judge with agreement, consistency and
-position-bias tools, HTML and Markdown reports, 1,391 tests (3 of them opt-in live tests, 2 that run
+position-bias tools, HTML and Markdown reports, 1,419 tests as of 2026-12-11 (3 of them opt-in live tests, 2 that run
 only where SciPy and scikit-learn are installed, 1 POSIX-only), 99.27% branch coverage, strict
 mypy. Every provider is tested offline against the request and response shapes of its API (the
 Anthropic one through the real SDK with a mock transport), and
@@ -1189,7 +1213,7 @@ result.
   lock file and run through ruff, mypy (strict) and pytest with coverage on Windows
   (`scripts/verify_staged.sh` from S2; the same steps without the script in S1). At v0.1.0,
   965 of its 971 tests ran there, 1,151 of the 1,157 after S31, 1,385 of the
-  1,391 after S32, 1,393 of the 1,399 on 2026-12-11 and 1,411 of the 1,417 after that night's cross-family judge; the other 6 are the opt-in
+  1,391 after S32, 1,393 of the 1,399 on 2026-12-11 and 1,413 of the 1,419 that night (15 for the Ollama build in manifests, 5 for the cross-family judge); the other 6 are the opt-in
   live, SciPy or scikit-learn, and POSIX-only ones.
 - CI on GitHub during S1 to S6: 33 runs from 2026-11-16 to 2026-11-20. 30 green, 2
   cancelled by a newer push, 1 red: the first, which asked for a `setup-uv` version that
