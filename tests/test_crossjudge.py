@@ -63,3 +63,28 @@ def test_load_skips_errors_and_summarise_agrees_with_itself(tmp_path: Path) -> N
     res = mc.summarise(s)
     assert res["agreement"]["helpfulness"]["exact"] == 1.0
     assert res["usable_judgments"]["gemma3:12b"]["qwen2.5-7b"] == 1
+
+
+def test_varied_differences_give_their_mean_and_an_interval_around_it() -> None:
+    s = scores(0, 0)
+    for i, bonus in enumerate([0, 1, 2, 1]):  # the qwen judge's extra for qwen, per case
+        s["qwen2.5:14b"]["qwen2.5-7b"][f"c{i}"]["helpfulness"] = 3 + bonus
+    out = mc.self_preference(s, "helpfulness", "qwen2.5-7b", "qwen2.5:14b", "gemma3:12b")
+    assert out["mean"] == 1.0
+    assert out["ci95"][0] <= 1.0 <= out["ci95"][1]
+    assert out["ci95"][0] >= 0
+    assert out["ci95"][1] <= 2
+
+
+def test_agreement_kappa_on_known_scores() -> None:
+    s = scores(0, 0)
+    for m in mc.MODELS:  # qwen judge: 1..4 per case; gemma judge: the same, so kappa is 1
+        for i in range(4):
+            s["qwen2.5:14b"][m][f"c{i}"]["helpfulness"] = i + 1
+            s["gemma3:12b"][m][f"c{i}"]["helpfulness"] = i + 1
+    agreement = mc.summarise(s)["agreement"]["helpfulness"]
+    assert (agreement["pairs"], agreement["exact"], agreement["kappa_quadratic"]) == (12, 1.0, 1.0)
+    s["gemma3:12b"]["llama3.1-8b"]["c0"]["helpfulness"] = 2  # one disagreement by one step
+    agreement = mc.summarise(s)["agreement"]["helpfulness"]
+    assert agreement["exact"] == round(11 / 12, 3)
+    assert 0.9 < agreement["kappa_quadratic"] < 1
