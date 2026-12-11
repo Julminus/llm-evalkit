@@ -429,8 +429,29 @@ server and cache setting each condition ran on) and the comparisons in
     with A1 = E1, ruled the cache out.
 - **What this can't say:** one judge model, one server build and one GPU. Servers that batch
   several users' requests together (vLLM, hosted APIs) have other sources of the same effect,
-  none of them tested here. The same mechanism probably explains the warm-server answer drift
-  in S6b (the models answer through the same server), but that wasn't re-tested.
+  none of them tested here.
+
+<a id="answer-drift"></a>
+**And the warm-server answer drift: the prompt cache, tested.** The runner measurement found
+that a second run on a warm server changed 12 of qwen2.5:7b's 40 answers while two fresh loads
+agreed ([Regression diffs on real runs](#regression-diffs), below). With the method and
+the expected result committed first ([`docs/prereg-answer-drift.md`](docs/prereg-answer-drift.md)),
+the 40 benchmark answers were generated four times with S6's settings (`--no-cache`): fresh then
+warm on the PC's own server (default cache), and fresh then warm on a private server with the
+cache off ([`docs/results/answer-drift.json`](docs/results/answer-drift.json)).
+
+| Runs compared | Answers identical |
+|---|---|
+| fresh vs warm, default server | 29 / 40 |
+| fresh vs warm, prompt cache off | 40 / 40 |
+| fresh, cache on vs cache off | 40 / 40 |
+
+All three expectations held (at least 4 differing; at least 39 and 39 identical). During the
+warm run the server's log shows 28 requests restored from an identical saved prompt (f_sim
+1.000), against 1 during the fresh run. So that drift wasn't the model or the GPU being
+random: a warm server answered repeated prompts from a different starting point. For answers
+that reproduce across runs on Ollama 0.40, start the server with `LLAMA_ARG_CACHE_RAM=0` (or
+reload the model before each run); within one fresh pass the cache made no difference.
 
 **The judge against labels.** To show the agreement tooling end to end, Claude labelled
 qwen2.5:7b's 40 answers in [`examples/human_labels.csv`](examples/human_labels.csv), the sheet
@@ -480,6 +501,7 @@ labels and the per-task reading above all by an AI assistant, the labels on one 
 Every case's answer and judgment is in the [HTML report](docs/results/benchmark-s6/report.html)
 to check them against.
 
+<a id="regression-diffs"></a>
 **Regression diffs on real runs: what `compare` flags when nobody changed anything.** The
 runner measurement below ran each model twice at temperature 0 with the same seed: once from a
 fresh model load and once on the already-warm server. The second run changed 12 of qwen2.5:7b's
@@ -739,9 +761,9 @@ What this shows:
   "[Nama Anda]"), and 9 say something different (see the regression diffs above). When the
   warm run was repeated (three times for qwen2.5:7b, twice for llama3.1:8b), the same cases changed each time,
   which points to what the server processed since the model was loaded rather than to chance; only
-  one warm run per model is saved in the results file. For the judge, a likely mechanism was identified on
-  2026-12-12 ([the request before](#judge-order) changes where the server starts computing);
-  that it explains these answers too is likely but untested. On this suite no change flipped a check, but a pass-rate difference smaller
+  one warm run per model is saved in the results file. Tested on 2026-12-12 ([answer drift](#answer-drift)):
+  a warm server restores repeated prompts from its prompt cache; with the cache off, a warm run
+  gave the fresh run's 40 answers exactly. On this suite no change flipped a check, but a pass-rate difference smaller
   than the disagreement between two "identical" runs is not evidence of anything. This is why the
   runner caches responses: a cached re-run returns exactly what was graded.
 - **More requests in flight did not help locally.** This Ollama server runs with
@@ -1481,8 +1503,8 @@ AI agents. The results that most need a person:
    prompts (re-check D against C on another) together with a server whose prompt cache is
    off (checked on 7 replies). A version that needs no server setting would reload the model
    before each request (C: about 2.3 times slower than `--isolate`). It is off by default, and neither `evalkit run`
-   nor `consistency` or `pairwise` has such an option yet, though S6b's answer drift probably
-   has the same cause.
+   nor `consistency` or `pairwise` has such an option yet. For answers, a server with the cache
+   off was enough to make a warm run match a fresh one ([measured](#answer-drift)).
 
 ## License
 
