@@ -17,7 +17,7 @@ A lightweight, bilingual (English / Bahasa Indonesia) harness for evaluating ins
 > [an Indonesian audit suite](#the-indonesian-audit-suite) for customer-facing chatbots, and a
 > [sample audit report](docs/sample-audit/report.md) of two local models on it, whose human
 > review is still pending, and (2026-12-11) [a third model family](#added-2026-12-11) on the
-> benchmark, gemma3:12b.
+> benchmark, gemma3:12b, and [a judge from another family](#cross-family-judge).
 
 ![evalkit report: qwen2.5:7b vs llama3.1:8b on the 40-case benchmark, judged by qwen2.5:14b](docs/img/benchmark-report.png)
 
@@ -197,6 +197,47 @@ one small local judge, tasks written by Claude and not yet reviewed by a person,
 of the answers by Claude. The [report](docs/results/benchmark-s6-gemma/report.md) has the three
 models side by side ([HTML](docs/results/benchmark-s6-gemma/report.html), every answer and
 judgment).
+
+<a id="cross-family-judge"></a>
+**Added 2026-12-11: does the judge favour its own family?** Every judged score here comes from
+qwen2.5:14b, which also grades a qwen model. So the same 120 saved answers (the three models
+above) were judged again by gemma3:12b, from another family, with the same prompt and
+settings. The method and an expected result were committed before the run
+([`docs/prereg-crossjudge.md`](docs/prereg-crossjudge.md)); the numbers are in
+[`docs/results/crossjudge.json`](docs/results/crossjudge.json)
+(`scripts/measure_crossjudge.py`, no model needed). Self-preference is, per case, how much
+more a judge's own family beats the other two models than it does under the other judge
+(bootstrap 95% intervals over cases):
+
+| Dimension | Cases | qwen judge for qwen2.5:7b | gemma judge for gemma3:12b | Exact agreement | κ (quadratic) |
+|---|---|---|---|---|---|
+| instruction_following | 38 | +0.07 (−0.22 to +0.40) | +0.05 (−0.26 to +0.40) | 33% | 0.62 |
+| reasoning_quality | 24 | +0.15 (−0.31 to +0.63) | +0.17 (−0.38 to +0.73) | 71% | 0.78 |
+| faithfulness | 27 | −0.11 (−0.61 to +0.35) | **−0.61 (−1.11 to −0.20)** | 77% | 0.06 |
+| helpfulness | 27 | +0.13 (−0.28 to +0.56) | −0.02 (−0.39 to +0.33) | 47% | 0.70 |
+
+- **No sign that qwen2.5:14b favours qwen2.5:7b.** Every interval includes 0. On 40 cases
+  that rules out only a large bias, not a small one.
+- **gemma3:12b was harder, not softer, on its own answers' faithfulness** (4.43, against 4.71
+  and 4.75 for the other two; qwen2.5:14b gave gemma3:12b 4.93). It's the one interval of
+  eight that excludes 0, which one in eight can do by chance, so it is a lead, not a result.
+- **The two judges mostly agree on the order of the models** (llama3.1:8b last on every
+  dimension under qwen2.5:14b, and on all but faithfulness under gemma3:12b), **less on the
+  numbers:** gemma3:12b scores
+  instruction_following 0.52 higher on average, so exact agreement is 33% there, while the
+  quadratic κ of 0.62 says the two still rank answers alike. Faithfulness is the opposite: 77%
+  exact but κ 0.06, because almost every answer gets a 5 from both, and the few that don't
+  are different answers under each judge.
+- **The expectation was partly wrong:** it said both self-preferences would be positive with
+  every interval including 0, and exact agreement under 60% everywhere.
+- **On this PC, gemma3:12b holds about 19 GB of memory commit when loaded and grows with each
+  request**, near the PC's limit; two first attempts were stopped by a memory watchdog. The
+  judgments were therefore made in batches of 8 cases with the model unloaded between them,
+  each reply cached by its prompt and settings, and the three runs in
+  [`docs/results/benchmark-crossjudge/`](docs/results/benchmark-crossjudge/) were rebuilt
+  from that cache (0 new requests), so the batching changes no judgment. Each judge had one
+  unusable judgment, both on qwen2.5:7b's answers but on different cases (en-five-words under
+  qwen2.5:14b, id-time-zone under gemma3:12b); a case counts only where both judges scored it.
 
 **The judge against labels.** To show the agreement tooling end to end, Claude labelled
 qwen2.5:7b's 40 answers in [`examples/human_labels.csv`](examples/human_labels.csv), the sheet
@@ -1148,7 +1189,7 @@ result.
   lock file and run through ruff, mypy (strict) and pytest with coverage on Windows
   (`scripts/verify_staged.sh` from S2; the same steps without the script in S1). At v0.1.0,
   965 of its 971 tests ran there, 1,151 of the 1,157 after S31, 1,385 of the
-  1,391 after S32 and 1,393 of the 1,399 on 2026-12-11; the other 6 are the opt-in
+  1,391 after S32, 1,393 of the 1,399 on 2026-12-11 and 1,411 of the 1,417 after that night's cross-family judge; the other 6 are the opt-in
   live, SciPy or scikit-learn, and POSIX-only ones.
 - CI on GitHub during S1 to S6: 33 runs from 2026-11-16 to 2026-11-20. 30 green, 2
   cancelled by a newer push, 1 red: the first, which asked for a `setup-uv` version that
@@ -1203,8 +1244,9 @@ AI agents. The results that most need a person:
 4. **More model families, and a judge from another one.** Since 2026-12-11 the benchmark has a
    third family ([gemma3:12b](#added-2026-12-11)), so the qwen judge isn't grading one qwen model
    against one other; it scored gemma3:12b about as high as qwen2.5:7b. What that can't show is
-   whether the judge favours its own family: that needs several models per family, or the same
-   answers judged by a judge from another family (gemma3:12b would fit on the same GPU). After
+   whether the judge favours its own family. A judge from another family is now
+   [measured](#cross-family-judge) (no sign of it on 40 cases); several models per family
+   would test it more directly. After
    the Ollama update from 0.40.16 to 0.40.18, temperature-0 answers and judge replies differed
    from S6's, so a comparison across runs should keep the Ollama version fixed too.
 5. **The code check everywhere.** The audit suite checks for the bank's code in 3 of its 9
