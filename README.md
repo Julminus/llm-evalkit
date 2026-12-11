@@ -290,32 +290,36 @@ unusable judgment.)
 | sailor2:8b, English / Indonesian | 3.00 / 3.10 | 4.38 / 4.38 | 4.50 / 4.93 | 3.43 / 3.50 |
 | qwen2.5:7b, English / Indonesian | 3.79 / 3.55 | 4.50 / 4.46 | 4.69 / 4.71 | 3.92 / 3.93 |
 
-(Over all scored answers, not paired; qwen2.5:7b's English means are over 19.)
+(Over all scored answers, not paired; each of qwen2.5:7b's English means is over one answer
+fewer than sailor2:8b's, since its `en-five-words` judgment was unusable.)
 
 - **Sailor2's gap is a little smaller (no interval excludes 0), but mostly because its English
-  is worse, not because its Indonesian is better.** Paired on the shared tasks, its English
-  scores are clearly below its base's on instruction_following (−0.79, interval −1.26 to
-  −0.32), probably on helpfulness (−0.54, −1.08 to +0.08), and within noise on the other two.
+  is worse, not because its Indonesian is better.** Paired on the tasks both models were
+  scored on in that language (`gap-sea.json`, "per language"), its English scores are clearly
+  below its base's on instruction_following (−0.79, interval −1.26 to −0.32), probably on
+  helpfulness (−0.54, −1.08 to 0.00), and within noise on the other two.
   Its Indonesian instruction_following is also lower (−0.45, −0.85 to −0.10); the other three
   Indonesian dimensions are within noise. The checks say the same: sailor2:8b passed every
   check on 11 of 19 English answers and 14 of 20 Indonesian ones, against 18 of 19 and 18 of
   20 for qwen2.5:7b; most of its failures are format and length rules (no `Answer:` line, no
   bullet list, JSON that isn't JSON, too many sentences). On the reasoning traps it got 3 of 5
-  in each language, qwen2.5:7b 4 of 5 in English and 2 of 5 in Indonesian.
+  in each language (4 of 5 in English counting `en-price-change`, right but without its
+  `Answer:` line), qwen2.5:7b 4 of 5 in English and 2 of 5 in Indonesian.
 - **Against the expectation:** it said the gap would be smaller by more than 0.1 on at least
   two dimensions (held: instruction_following and faithfulness; the other two by 0.08, but on
-  instruction_following that came from a larger drop in English than in Indonesian, and on
+  instruction_following that came from sailor2:8b being further below its base in English
+  (−0.79) than in Indonesian (−0.45), and on
   faithfulness neither model was worse in Indonesian to begin with), that no interval for the
   difference would exclude 0 (held), and that Sailor2's English scores would be within 0.2 of
   qwen2.5:7b's (wrong on instruction_following and helpfulness; faithfulness is 0.19 on these
   means but 0.23 on the 13 shared tasks). The third part is the one that matters: a narrower
   gap from a weaker English side isn't what the question was about. The premise was shaky too:
-  in this run qwen2.5:7b was clearly lower in Indonesian only on instruction_following (its
-  other gaps −0.08, +0.23 and 0.00).
+  in this run qwen2.5:7b's Indonesian gap was noticeably negative only on instruction_following
+  (−0.26, interval −0.74 to +0.21; its other gaps −0.08, +0.23 and 0.00).
 - **What this can't say.** 20 tasks, one temperature-0 answer each, scored by one small judge
   that is itself a qwen model, as is Sailor2's base. The Ollama build of Sailor2 brings its own
-  chat template, with a longer built-in system prompt than qwen2.5:7b's (5,974 prompt tokens
-  over the 40 cases against 2,934), and one of its answers (`id-kill-process`) hit the
+  chat template, longer than qwen2.5:7b's (76 more prompt tokens on every case: 5,974 over the
+  40 against 2,934), and one of its answers (`id-kill-process`) hit the
   1,024-token cap, so the format failures may be partly the packaging rather than the model.
   Benchmarks made for Indonesian, with more tasks, are the better test of the pretraining; on
   these tasks, as asked here, its Indonesian answers were no better than its base's.
@@ -327,7 +331,8 @@ unusable judgment.)
   qwen2.5:7b's own gap moved by up to 0.50 (reasoning_quality: −0.58 in the gemma run, −0.08
   here, mostly one wrong answer, `id-letter-count`, whose reasoning scored 1 then 5), more
   than the 0.08 differences on reasoning and helpfulness; with the earlier judgments, the gap
-  would have narrowed by more than 0.1 on all four. The intervals cover the choice of tasks,
+  would have narrowed by more than 0.1 on all four (sailor2:8b's per-task gaps from this run
+  minus qwen2.5:7b's from the gemma run, same shared tasks: +0.47, +0.58, +0.31, +0.23). The intervals cover the choice of tasks,
   not this. (The one unusable judgment, qwen2.5:7b's `en-five-words`, failed the same way in
   the earlier run.)
 

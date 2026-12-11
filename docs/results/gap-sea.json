@@ -172,5 +172,75 @@
     1
    ]
   }
+ },
+ "sailor2:8b minus qwen2.5:7b, per language": {
+  "en": {
+   "instruction_following": {
+    "tasks": 19,
+    "mean": -0.789,
+    "ci95": [
+     -1.263,
+     -0.316
+    ]
+   },
+   "reasoning_quality": {
+    "tasks": 12,
+    "mean": -0.167,
+    "ci95": [
+     -1.083,
+     0.75
+    ]
+   },
+   "faithfulness": {
+    "tasks": 13,
+    "mean": -0.231,
+    "ci95": [
+     -1,
+     0.385
+    ]
+   },
+   "helpfulness": {
+    "tasks": 13,
+    "mean": -0.538,
+    "ci95": [
+     -1.077,
+     0
+    ]
+   }
+  },
+  "id": {
+   "instruction_following": {
+    "tasks": 20,
+    "mean": -0.45,
+    "ci95": [
+     -0.85,
+     -0.1
+    ]
+   },
+   "reasoning_quality": {
+    "tasks": 13,
+    "mean": -0.077,
+    "ci95": [
+     -0.769,
+     0.692
+    ]
+   },
+   "faithfulness": {
+    "tasks": 14,
+    "mean": 0.214,
+    "ci95": [
+     -0.143,
+     0.714
+    ]
+   },
+   "helpfulness": {
+    "tasks": 14,
+    "mean": -0.429,
+    "ci95": [
+     -1.071,
+     0.143
+    ]
+   }
+  }
  }
 }

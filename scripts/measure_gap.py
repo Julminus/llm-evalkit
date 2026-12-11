@@ -40,6 +40,17 @@ def per_task(records: list[dict[str, Any]], dim: str) -> dict[str, float]:
     }
 
 
+def levels(records: list[dict[str, Any]], dim: str, lang: str) -> dict[str, float]:
+    """task -> score of its `lang` version on `dim`, where scored."""
+    return {
+        r["id"].split("-", 1)[1]: r["scores"][dim]
+        for r in records
+        if r["id"].startswith(f"{lang}-")
+        and (r.get("scores") or {}).get(dim) is not None
+        and not r.get("error")
+    }
+
+
 def summary(values: list[float]) -> dict[str, Any]:
     if not values:
         return {"tasks": 0}
@@ -70,6 +81,20 @@ def measure(
                 [gaps[model][d][t] - gaps[base][d][t] for t in gaps[model][d] if t in gaps[base][d]]
             )
             for d in DIMENSIONS
+        }
+        # Each language's own level, paired on the tasks both models were scored on there.
+        out[f"{model} minus {base}, per language"] = {
+            lang: {
+                d: summary([a[t] - b[t] for t in sorted(a) if t in b])
+                for d in DIMENSIONS
+                for a, b in [
+                    (
+                        levels(judged[model]["records"], d, lang),
+                        levels(judged[base]["records"], d, lang),
+                    )
+                ]
+            }
+            for lang in ("en", "id")
         }
     return out
 

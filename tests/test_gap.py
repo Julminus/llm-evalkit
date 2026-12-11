@@ -56,3 +56,6 @@ def test_model_minus_base_uses_shared_tasks() -> None:
     assert diff["tasks"] == 1
     assert diff["mean"] == 2.0
     assert out["sailor2:8b minus qwen2.5:7b"]["reasoning_quality"] == {"tasks": 0}
+    levels = out["sailor2:8b minus qwen2.5:7b, per language"]
+    assert levels["en"]["helpfulness"]["mean"] == -1.0  # task a only: 4 - 5
+    assert levels["id"]["helpfulness"]["mean"] == 1.0  # 4 - 3
