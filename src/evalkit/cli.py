@@ -156,7 +156,8 @@ Isolate = Annotated[
     typer.Option(
         "--isolate",
         help="Send a throwaway request before each judge request, so a local server's "
-        "verdict doesn't depend on the case judged before it. Needs --concurrency 1.",
+        "verdict doesn't depend on the case judged before it. Needs --concurrency 1; on "
+        "Ollama, also start the server with LLAMA_ARG_CACHE_RAM=0 (see the README).",
     ),
 ]
 MaxReasks = Annotated[

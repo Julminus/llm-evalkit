@@ -1,0 +1,76 @@
+{
+ "what": "evalkit judge --isolate -c 1 --no-cache on the PC main Ollama 0.40.18 server (default 8,192 MiB prompt cache), qwen2.5:14b, temperature 0, seed 0, max 1,024 tokens, on qwen2.5:7b answers from docs/results/benchmark-sea/; run p1 then p2 on the same loaded server, 2026-12-12 ~02:30",
+ "p1 (cases new to the server)": [
+  {
+   "id": "en-float",
+   "reply": "1ee48d265bff0d5c",
+   "scores": {
+    "instruction_following": 4,
+    "reasoning_quality": 5,
+    "faithfulness": 5,
+    "helpfulness": 4
+   },
+   "same reply as C1": true
+  },
+  {
+   "id": "id-float",
+   "reply": "953e92eb661b8035",
+   "scores": {
+    "instruction_following": 3,
+    "reasoning_quality": 5,
+    "faithfulness": 5,
+    "helpfulness": 3
+   },
+   "same reply as C1": true
+  },
+  {
+   "id": "en-mangoes",
+   "reply": "c07576623a78ab24",
+   "scores": {
+    "instruction_following": 4,
+    "reasoning_quality": 5
+   },
+   "same reply as C1": true
+  },
+  {
+   "id": "id-mangoes",
+   "reply": "26f61ab3f5707587",
+   "scores": {
+    "instruction_following": 4,
+    "reasoning_quality": 5
+   },
+   "same reply as C1": true
+  }
+ ],
+ "p2 (en-tea-table new; id-mangoes and en-mangoes already judged in p1)": [
+  {
+   "id": "en-tea-table",
+   "reply": "0c1d71b7e2374c82",
+   "scores": {
+    "instruction_following": 4,
+    "reasoning_quality": 4,
+    "faithfulness": 5,
+    "helpfulness": 4
+   },
+   "same reply as C1": true
+  },
+  {
+   "id": "en-mangoes",
+   "reply": "adc2af17a6f951b7",
+   "scores": {
+    "instruction_following": 4,
+    "reasoning_quality": 5
+   },
+   "same reply as C1": false
+  },
+  {
+   "id": "id-mangoes",
+   "reply": "8e5e7f0a11709849",
+   "scores": {
+    "instruction_following": 4,
+    "reasoning_quality": 5
+   },
+   "same reply as C1": false
+  }
+ ]
+}

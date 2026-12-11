@@ -412,7 +412,10 @@ server and cache setting each condition ran on) and the comparisons in
   this build and these prompts: it works because the server then reuses only the few tokens
   the "Hi" prompt shares with the judge's, and never restored an earlier judge prompt from
   its cache. Worth re-checking D against C on a new build or suite. `evalkit judge --isolate`
-  (with `--concurrency 1`) now does this, and records it in the run's manifest.
+  (with `--concurrency 1`) now does this, and records it in the run's manifest. A check
+  through it on the PC's own server found the limit: once the server has judged a prompt,
+  its prompt cache can restore it and the reset no longer isolates (2 of 2 repeated cases
+  changed), so pair it with a server started with `LLAMA_ARG_CACHE_RAM=0`.
 - **Against the expectation:**
   - (1) A2 matched A1 on 160 (held). The comparison with the Sailor2 run no longer applied
     after the addendum: 79 of 160, identical up to its first reload and not after.
@@ -1018,8 +1021,15 @@ provider can be the judge. The judge replies with one JSON object:
 - **`--isolate` for local judges.** On a local Ollama (llama.cpp) server, a temperature-0
   verdict still depends on the request before it ([measured](#judge-order)). With `--isolate`
   (and `--concurrency 1`) every judge request, re-asks included, is preceded by a throwaway
-  one, so a case's verdict no longer depends on the cases before it, on a server that hasn't
-  seen the same judge prompt since it loaded (otherwise untested). It costs about 10% more
+  one, so a case's verdict no longer depends on the cases before it. Checked through this
+  command on the PC's own server: on a fresh load, all 4 isolated replies matched the
+  reload-isolated ones (C1 below). But with Ollama's default settings the server also keeps
+  earlier prompts (up to 8 GB) and restores an identical one when it comes again: judged a
+  second time on the same loaded server, 2 of those cases got different replies, while a case
+  new to it still matched C1
+  ([`isolate-cli-check.json`](docs/results/judge-order/isolate-cli-check.json)). For verdicts
+  that reproduce, start the server with `LLAMA_ARG_CACHE_RAM=0` (or reload the model between
+  runs) as well. It costs about 10% more
   time, which shows only in wall time: the throwaway requests aren't counted in requests,
   tokens or latency. The manifest records it, and isolated and plain verdicts are cached
   apart. Off by default, and pointless for hosted APIs.
@@ -1461,7 +1471,9 @@ AI agents. The results that most need a person:
    Ollama server a verdict depends on the request before it ([measured](#judge-order)), so
    adding, removing or reordering cases changes other cases' scores (29 of 160 between
    in-order and isolated judging). `evalkit judge --isolate` fixes it for this build and these
-   prompts (re-check D against C on another); it is off by default, and neither `evalkit run`
+   prompts (re-check D against C on another) only together with a server whose prompt cache
+   is off; a stronger version would reload the model before each request (C: 2.5 times
+   slower, but needs no server setting). It is off by default, and neither `evalkit run`
    nor `consistency` or `pairwise` has such an option yet, though S6b's answer drift probably
    has the same cause.
 
