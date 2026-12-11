@@ -503,6 +503,7 @@ class TestJudgeSuite:
             "server": {"version": "9"},
         }
         assert manifest["include_checks"] is True
+        assert manifest["isolate"] is False
         assert manifest["max_reasks"] == 2
         assert manifest["params"]["sent"] == {"temperature": 0, "max_tokens": 99}
         assert manifest["responses"] == {

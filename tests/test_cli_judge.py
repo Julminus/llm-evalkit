@@ -150,6 +150,18 @@ def test_bad_options(dirs: list[str], args: list[str], message: str) -> None:
     assert message in result.output
 
 
+def test_isolate_needs_concurrency_1_and_is_recorded(dirs: list[str], tmp_path: Path) -> None:
+    refused = mock_judge(dirs, "--isolate")
+    assert refused.exit_code == 1
+    assert "--isolate needs --concurrency 1" in refused.output
+    result = mock_judge(dirs, "--isolate", "-c", "1", "--no-cache")
+    assert result.exit_code == 0, result.output
+    assert "mean scores (1-5): IF 4.10, RQ 5.00, FA 5.00, HE 4.43" in result.output
+    [run_dir] = (tmp_path / "runs").iterdir()
+    manifest = json.loads((run_dir / "manifest.json").read_text(encoding="utf-8"))
+    assert manifest["isolate"] is True
+
+
 def test_bad_responses_file(dirs: list[str], tmp_path: Path) -> None:
     bad = tmp_path / "r.jsonl"
     bad.write_text("not json\n", encoding="utf-8")

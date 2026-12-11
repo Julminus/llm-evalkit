@@ -51,6 +51,9 @@ from evalkit.providers.base import (
 from evalkit.schema import EvalCase, Suite
 from evalkit.text import scrub_surrogates
 
+ISOLATE_PROMPT = Prompt(user="Hi")
+"""What ``isolate`` sends before each request (the README's judge-order study used this)."""
+
 __all__ = [
     "Outcome",
     "RetryPolicy",
@@ -166,9 +169,14 @@ class Runner:
         sleep: Sleep = asyncio.sleep,
         rng: random.Random | None = None,
         clock: Callable[[], float] = time.perf_counter,
+        isolate: bool = False,
     ) -> None:
         if concurrency < 1:
             raise ValueError("concurrency must be at least 1")
+        if isolate and concurrency != 1:
+            raise ValueError(
+                "isolate needs concurrency 1: requests in flight together would interleave"
+            )
         self.provider = provider
         self.params = params or GenerationParams()
         self.concurrency = concurrency
@@ -177,6 +185,9 @@ class Runner:
         self._sleep = sleep
         self._rng = rng or random.Random()
         self._clock = clock
+        self.isolate = isolate
+        """Send :data:`ISOLATE_PROMPT` before every request, so that a local server's reply
+        can't depend on the request before it (on llama.cpp-based servers it does)."""
         self._key_locks: dict[str, asyncio.Lock] = {}
         self.cache_write_errors: list[str] = []
         """Responses that could not be written to the cache (they are still logged)."""
@@ -289,8 +300,10 @@ class Runner:
         attempts = 0
         while True:
             attempts += 1
-            start = self._clock()
             try:
+                if self.isolate:
+                    await self.provider.generate(ISOLATE_PROMPT, params)
+                start = self._clock()
                 completion = await self.provider.generate(prompt, params)
             except ProviderError as exc:
                 retries_used = attempts - 1

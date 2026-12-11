@@ -13,7 +13,16 @@ from evalkit.cache import ResponseCache
 from evalkit.evaluate import load_responses
 from evalkit.prompts import Prompt
 from evalkit.providers import Completion, GenerationParams, MockProvider, Provider, ProviderError
-from evalkit.runner import RetryPolicy, RunLog, Runner, RunRecord, RunResult, make_run_id, run_suite
+from evalkit.runner import (
+    ISOLATE_PROMPT,
+    RetryPolicy,
+    RunLog,
+    Runner,
+    RunRecord,
+    RunResult,
+    make_run_id,
+    run_suite,
+)
 from evalkit.schema import Suite, parse_suite
 
 
@@ -44,11 +53,13 @@ class Scripted(Provider):
         self.delay = delay or {}
         self.finish = finish
         self.calls: defaultdict[str, int] = defaultdict(int)
+        self.sent: list[str] = []
         self.in_flight = 0
         self.max_in_flight = 0
 
     async def generate(self, prompt: Prompt, params: GenerationParams) -> Completion:
         self.calls[prompt.user] += 1
+        self.sent.append(prompt.user)
         self.in_flight += 1
         self.max_in_flight = max(self.max_in_flight, self.in_flight)
         try:
@@ -217,6 +228,32 @@ class TestRunner:
     def test_rejects_zero_concurrency(self) -> None:
         with pytest.raises(ValueError, match="at least 1"):
             Runner(Scripted(), concurrency=0)
+
+
+class TestIsolate:
+    def test_a_throwaway_request_goes_before_every_attempt(self) -> None:
+        provider = Scripted({"prompt 0": [transient(), "ok"]})
+        runner = Runner(provider, concurrency=1, isolate=True, sleep=Sleeps())
+        records = run(runner.run(make_suite(2).cases))
+        assert [r.response for r in records] == ["ok", "answer to prompt 1"]
+        hi = ISOLATE_PROMPT.user
+        assert provider.sent == [hi, "prompt 0", hi, "prompt 0", hi, "prompt 1"]
+
+    def test_cached_replies_send_nothing(self, tmp_path: Path) -> None:
+        cases = make_suite(2).cases
+        run(
+            Runner(Scripted(), concurrency=1, isolate=True, cache=ResponseCache(tmp_path)).run(
+                cases
+            )
+        )
+        again = Scripted()
+        run(Runner(again, concurrency=1, isolate=True, cache=ResponseCache(tmp_path)).run(cases))
+        assert again.sent == []
+
+    def test_needs_one_request_in_flight(self) -> None:
+        with pytest.raises(ValueError, match="isolate needs concurrency 1"):
+            Runner(Scripted(), concurrency=2, isolate=True)
+        assert Runner(Scripted()).isolate is False
 
 
 class TestCaching:

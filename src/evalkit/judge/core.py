@@ -196,7 +196,8 @@ class Judge:
     an unusable reply (0 = never re-ask). ``max_response_chars`` cuts longer
     responses in the judge's prompt (``None`` = never cut); the checks still
     see the whole response. The other settings are the :class:`Runner`'s and
-    apply to every judge request, re-asks included.
+    apply to every judge request, re-asks included; ``isolate`` (with concurrency 1)
+    makes each verdict independent of the one before it on a local server.
     """
 
     def __init__(
@@ -212,6 +213,7 @@ class Judge:
         max_response_chars: int | None = DEFAULT_MAX_RESPONSE_CHARS,
         sleep: Sleep = asyncio.sleep,
         rng: random.Random | None = None,
+        isolate: bool = False,
     ) -> None:
         if max_reasks < 0:
             raise ValueError("max_reasks must not be negative")
@@ -225,6 +227,7 @@ class Judge:
             cache=cache,
             sleep=sleep,
             rng=rng,
+            isolate=isolate,
         )
         self.include_checks = include_checks
         self.max_reasks = max_reasks
@@ -575,6 +578,7 @@ async def judge_suite(
                 "ignored": provider.ignored_params(runner.params),
             },
             concurrency=runner.concurrency,
+            isolate=runner.isolate,
             cache=runner.cache.root.as_posix() if runner.cache is not None else None,
             started_at=started.isoformat(timespec="seconds"),
         )

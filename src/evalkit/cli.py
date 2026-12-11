@@ -151,6 +151,14 @@ NoChecks = Annotated[
     bool,
     typer.Option("--no-checks", help="Don't show the judge the deterministic check results."),
 ]
+Isolate = Annotated[
+    bool,
+    typer.Option(
+        "--isolate",
+        help="Send a throwaway request before each judge request, so a local server's "
+        "verdict can't depend on the case judged before it. Needs --concurrency 1.",
+    ),
+]
 MaxReasks = Annotated[
     int, typer.Option(min=0, help="Times to re-ask the judge after an unusable reply.")
 ]
@@ -613,6 +621,7 @@ def _make_judge(
     include_checks: bool,
     max_reasks: int,
     max_response_chars: int | None,
+    isolate: bool = False,
 ) -> Judge:
     params = _params_for(provider, temperature=temperature, seed=seed, max_tokens=max_tokens)
     return Judge(
@@ -624,6 +633,7 @@ def _make_judge(
         include_checks=include_checks,
         max_reasks=max_reasks,
         max_response_chars=max_response_chars,
+        isolate=isolate,
     )
 
 
@@ -727,6 +737,7 @@ def judge(
     responses_path: ResponsesPath,
     judge_spec: JudgeSpec,
     no_checks: NoChecks = False,
+    isolate: Isolate = False,
     max_reasks: MaxReasks = 2,
     temperature: Temperature = None,
     seed: Seed = None,
@@ -758,6 +769,8 @@ def judge(
     suite = _load_or_exit(suite_path)
     selected = _selected_or_exit(suite, suite_path, case)
     responses = _responses_or_exit(responses_path)
+    if isolate and concurrency != 1:
+        raise _exit_error("--isolate needs --concurrency 1")
     cut_at = max_response_chars or None
     provider = _build_judge(
         judge_spec,
@@ -780,6 +793,7 @@ def judge(
         include_checks=not no_checks,
         max_reasks=max_reasks,
         max_response_chars=cut_at,
+        isolate=isolate,
     )
     progress = _progress()
     task = progress.add_task(
