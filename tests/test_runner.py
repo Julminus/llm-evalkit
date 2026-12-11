@@ -250,6 +250,43 @@ class TestIsolate:
         run(Runner(again, concurrency=1, isolate=True, cache=ResponseCache(tmp_path)).run(cases))
         assert again.sent == []
 
+    def test_isolated_and_plain_runs_never_share_cached_replies(self, tmp_path: Path) -> None:
+        cases = make_suite(1).cases
+        run(Runner(Scripted(), cache=ResponseCache(tmp_path)).run(cases))
+        isolated = Scripted()
+        record = run(
+            Runner(isolated, concurrency=1, isolate=True, cache=ResponseCache(tmp_path)).run(cases)
+        )[0]
+        assert not record.cached
+        assert isolated.sent == [ISOLATE_PROMPT.user, "prompt 0"]
+        plain = Scripted()
+        run(Runner(plain, cache=ResponseCache(tmp_path)).run(cases))
+        assert plain.sent == []  # its own entry from the first run
+
+    def test_a_failed_throwaway_request_says_so_and_is_retried(self) -> None:
+        hi = ISOLATE_PROMPT.user
+        provider = Scripted({hi: [transient(), "hello"]})
+        runner = Runner(provider, concurrency=1, isolate=True, sleep=Sleeps())
+        record = run(runner.run(make_suite(1).cases))[0]
+        assert record.response == "answer to prompt 0"
+        assert provider.sent == [hi, hi, "prompt 0"]
+        bad = ProviderError("fake: HTTP 400", retryable=False)
+        crash = RuntimeError("odd")
+        for error, message in [
+            (bad, "isolate request: fake: HTTP 400"),
+            (crash, "fake: unexpected RuntimeError: isolate request: odd"),
+        ]:
+            failing = Scripted({hi: [error]})
+            record = run(Runner(failing, concurrency=1, isolate=True).run(make_suite(1).cases))[0]
+            assert record.error == message
+            assert failing.sent == [hi]
+
+    def test_latency_leaves_out_the_throwaway_request(self) -> None:
+        ticks = iter([10.0, 10.5])
+        runner = Runner(Scripted(), concurrency=1, isolate=True, clock=lambda: next(ticks))
+        record = run(runner.run(make_suite(1).cases))[0]
+        assert record.latency_s == 0.5
+
     def test_needs_one_request_in_flight(self) -> None:
         with pytest.raises(ValueError, match="isolate needs concurrency 1"):
             Runner(Scripted(), concurrency=2, isolate=True)

@@ -286,7 +286,8 @@ minus the English one (bootstrap 95% intervals over tasks; negative means worse 
 ("Tasks" are sailor2:8b's / the shared ones; qwen2.5:7b lost one task per dimension to an
 unusable judgment. These tables and the next three bullets use the run's own judgments, made
 with six mid-run judge reloads; the clean re-judgment at the end of this section changes the
-Indonesian helpfulness reading.)
+Indonesian helpfulness reading, and which second dimension passes the 0.1 bar (reasoning_quality
+instead of faithfulness).)
 
 | Mean judge score (1-5), per language | IF | RQ | FA | HE |
 |---|---|---|---|---|
@@ -349,8 +350,9 @@ fewer than sailor2:8b's, since its `en-five-words` judgment was unusable.)
   (instruction_following, and reasoning_quality on 12 tasks), and the third still fails.
   Across all nine clean conditions below, the English differences agree to within 0.08 and the
   Indonesian ones to within 0.15. The gap difference moves more, by up to 0.23 (faithfulness,
-  +0.08 to +0.31), so which dimensions pass the 0.1 bar depends on how the judge was run; only
-  instruction_following passes in every condition. (The one unusable judgment, qwen2.5:7b's
+  +0.08 to +0.31), so which dimensions pass the 0.1 bar depends on how the judge was run:
+  instruction_following and reasoning_quality pass in every condition, faithfulness only in the
+  in-order ones (A, B, E: +0.31; with a reset before each case, C and D, +0.08). (The one unusable judgment, qwen2.5:7b's
   `en-five-words`, fails the same way in every run.)
 
 <a id="judge-order"></a>
@@ -383,16 +385,16 @@ server and cache setting each condition ran on) and the comparisons in
   is a function of the answer *and* of what the server did before it.
 - **What matters is where the server starts computing** (post hoc, not in the plan). For each
   new prompt, llama.cpp reuses its stored computation for the start that prompt shares with
-  the previous one: here only 194 to 197 tokens, the judge's system prompt and the line before
+  the previous one: here only 194 to 199 tokens, the judge's system prompt and the line before
   the request. It then computes the rest in 512-token batches that begin where the shared part
   ends; Ollama's log shows the batches starting there. So a different neighbour means a
   different split. Most likely that changes the floating-point rounding enough to flip a
   reply where the judge was near a tie; I did not compare the logits. Of the 49 cases whose
   shared start with the previous request has a different length in the two orders, 28 replies
   changed; of the 111 where it has the same length, 5 did (lengths in characters of the prompt
-  text; llama.cpp compares tokens, which would only sharpen the split). A reload with no
+  text; llama.cpp compares tokens, which this approximates). A reload with no
   warm-up request also changes how the shared start itself is computed, and every later case
-  inherits it: that is why the Sailor2 run's replies kept differing after its first reload,
+  inherits it: most likely that is why the Sailor2 run's replies kept differing after its first reload,
   not just on the next case.
 - **The prompt cache was not the cause.** The addendum's candidate, Ollama's new prompt cache,
   made no difference to the replies when capped at 2 GB (A1 = E1, B = EB). At its 8 GB
@@ -780,7 +782,7 @@ numbers. `uv run --with langdetect==1.0.9 python scripts/measure_langdetect.py` 
 rows of the table, including the baseline's wrong guesses.
 
 **Engineering.** 4 providers, 11 check types, an LLM judge with agreement, consistency and
-position-bias tools, HTML and Markdown reports, 1,431 tests as of 2026-12-12 (3 of them opt-in live tests, 2 that run
+position-bias tools, HTML and Markdown reports, 1,434 tests as of 2026-12-12 (3 of them opt-in live tests, 2 that run
 only where SciPy and scikit-learn are installed, 1 POSIX-only), 99.27% branch coverage, strict
 mypy. Every provider is tested offline against the request and response shapes of its API (the
 Anthropic one through the real SDK with a mock transport), and
@@ -1015,9 +1017,12 @@ provider can be the judge. The judge replies with one JSON object:
   and every reply is cached, so re-judging the same responses replays the same verdicts.
 - **`--isolate` for local judges.** On a local Ollama (llama.cpp) server, a temperature-0
   verdict still depends on the request before it ([measured](#judge-order)). With `--isolate`
-  (and `--concurrency 1`) every judge request is preceded by a throwaway one, so a case's
-  verdict no longer changes when other cases are added or reordered; it costs about 10% more
-  time, and the manifest records it. Off by default, and pointless for hosted APIs.
+  (and `--concurrency 1`) every judge request, re-asks included, is preceded by a throwaway
+  one, so a case's verdict no longer depends on the cases before it, on a server that hasn't
+  seen the same judge prompt since it loaded (otherwise untested). It costs about 10% more
+  time, which shows only in wall time: the throwaway requests aren't counted in requests,
+  tokens or latency. The manifest records it, and isolated and plain verdicts are cached
+  apart. Off by default, and pointless for hosted APIs.
 
 Each judge run writes `runs/<run_id>/judgments.jsonl` (per case: scores, rationale, both
 failure-mode lists, the check verdict, repairs, re-asks, tokens, latency and every raw reply) and a
@@ -1384,7 +1389,7 @@ result.
   lock file and run through ruff, mypy (strict) and pytest with coverage on Windows
   (`scripts/verify_staged.sh` from S2; the same steps without the script in S1). At v0.1.0,
   965 of its 971 tests ran there, 1,151 of the 1,157 after S31, 1,385 of the
-  1,391 after S32, 1,393 of the 1,399 on 2026-12-11 and 1,413 of the 1,419 that night (15 for the Ollama build in manifests, 5 for the cross-family judge), 1,416 of the 1,422 on 2026-12-12 (3 for the Indonesian gap), then 1,420 of the 1,426 (4 for the judge-order study) and 1,425 of the 1,431 (4 for `--isolate`, 1 more for the study); the other 6 are the opt-in
+  1,391 after S32, 1,393 of the 1,399 on 2026-12-11 and 1,413 of the 1,419 that night (15 for the Ollama build in manifests, 5 for the cross-family judge), 1,416 of the 1,422 on 2026-12-12 (3 for the Indonesian gap), then 1,420 of the 1,426 (4 for the judge-order study) 1,425 of the 1,431 (4 for `--isolate`, 1 more for the study) and 1,428 of the 1,434 (3 more for `--isolate` after its review); the other 6 are the opt-in
   live, SciPy or scikit-learn, and POSIX-only ones.
 - CI on GitHub during S1 to S6: 33 runs from 2026-11-16 to 2026-11-20. 30 green, 2
   cancelled by a newer push, 1 red: the first, which asked for a `setup-uv` version that
@@ -1456,8 +1461,9 @@ AI agents. The results that most need a person:
    Ollama server a verdict depends on the request before it ([measured](#judge-order)), so
    adding, removing or reordering cases changes other cases' scores (29 of 160 between
    in-order and isolated judging). `evalkit judge --isolate` fixes it for this build and these
-   prompts (re-check D against C on another); it is off by default, and `evalkit run` has no
-   such option yet, though S6b's answer drift probably has the same cause.
+   prompts (re-check D against C on another); it is off by default, and neither `evalkit run`
+   nor `consistency` or `pairwise` has such an option yet, though S6b's answer drift probably
+   has the same cause.
 
 ## License
 

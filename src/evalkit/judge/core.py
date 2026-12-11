@@ -197,7 +197,8 @@ class Judge:
     responses in the judge's prompt (``None`` = never cut); the checks still
     see the whole response. The other settings are the :class:`Runner`'s and
     apply to every judge request, re-asks included; ``isolate`` (with concurrency 1)
-    makes each verdict independent of the one before it on a local server.
+    sends a throwaway request before each one, which on a local llama.cpp server made
+    verdicts independent of the case judged before (measured on one build; see README).
     """
 
     def __init__(

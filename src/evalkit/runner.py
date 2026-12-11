@@ -244,6 +244,8 @@ class Runner:
         params = params or self.params
         sent = self.provider.effective_params(params)
         identity = self.provider.identity()
+        if self.isolate:  # an isolated verdict can differ from an in-order one: never mix them
+            identity = {**identity, "isolate": "1"}
         key = cache_key(identity, prompt, sent, sample=sample)
         if self.cache is None:
             return await self._fresh(prompt, params, key, slots, label=label)
@@ -288,6 +290,20 @@ class Runner:
                 self.cache_write_errors.append(f"{label or key[:12]}: {exc}")
         return Outcome(key, outcome, latency_s=latency, attempts=attempts)
 
+    async def _isolate(self, params: GenerationParams) -> None:
+        """The throwaway request; its failures say so (and are retried like the real one's)."""
+        try:
+            await self.provider.generate(ISOLATE_PROMPT, params)
+        except ProviderError as exc:
+            raise ProviderError(
+                f"isolate request: {exc}",
+                retryable=exc.retryable,
+                status=exc.status,
+                retry_after=exc.retry_after,
+            ) from exc
+        except Exception as exc:
+            raise RuntimeError(f"isolate request: {exc}") from exc
+
     async def _generate(
         self, prompt: Prompt, params: GenerationParams
     ) -> tuple[Completion | str, float, int]:
@@ -302,7 +318,7 @@ class Runner:
             attempts += 1
             try:
                 if self.isolate:
-                    await self.provider.generate(ISOLATE_PROMPT, params)
+                    await self._isolate(params)
                 start = self._clock()
                 completion = await self.provider.generate(prompt, params)
             except ProviderError as exc:

@@ -156,7 +156,7 @@ Isolate = Annotated[
     typer.Option(
         "--isolate",
         help="Send a throwaway request before each judge request, so a local server's "
-        "verdict can't depend on the case judged before it. Needs --concurrency 1.",
+        "verdict doesn't depend on the case judged before it. Needs --concurrency 1.",
     ),
 ]
 MaxReasks = Annotated[
