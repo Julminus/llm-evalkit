@@ -3,6 +3,8 @@
 import sys
 from pathlib import Path
 
+import pytest
+
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 try:
@@ -29,6 +31,11 @@ def test_gap_is_indonesian_minus_english_per_task() -> None:
     assert s["tasks"] == 2
     assert s["mean"] == -1.0
     assert s["ci95"][0] <= -1.0 <= s["ci95"][1]
+
+
+def test_several_samples_per_case_are_refused() -> None:
+    with pytest.raises(ValueError, match="one sample per case"):
+        mg.per_task([rec("en-a", helpfulness=5), rec("en-a", helpfulness=1)], "helpfulness")
 
 
 def test_model_minus_base_uses_shared_tasks() -> None:

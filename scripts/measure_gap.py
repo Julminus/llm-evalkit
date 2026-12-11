@@ -24,6 +24,9 @@ RESAMPLES, SEED = 1000, 7
 
 def per_task(records: list[dict[str, Any]], dim: str) -> dict[str, float]:
     """task -> Indonesian minus English score, where both versions were scored on `dim`."""
+    ids = [r["id"] for r in records]
+    if len(ids) != len(set(ids)):
+        raise ValueError("one sample per case expected; several would overwrite each other")
     scores = {
         r["id"]: r["scores"][dim]
         for r in records

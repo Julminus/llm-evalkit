@@ -290,30 +290,46 @@ unusable judgment.)
 | sailor2:8b, English / Indonesian | 3.00 / 3.10 | 4.38 / 4.38 | 4.50 / 4.93 | 3.43 / 3.50 |
 | qwen2.5:7b, English / Indonesian | 3.79 / 3.55 | 4.50 / 4.46 | 4.69 / 4.71 | 3.92 / 3.93 |
 
-- **Sailor2's gap is smaller, but mostly because its English is worse, not because its
-  Indonesian is better.** Its English scores are below its base's on every dimension (by 0.79
-  on instruction_following and 0.49 on helpfulness), and its Indonesian ones are below too on
-  three of the four (faithfulness is the exception, +0.22). The checks say the same: sailor2:8b
-  passed every check on 11 of 19 English answers and 14 of 20 Indonesian ones, against 18 and
-  18 for qwen2.5:7b; most of its failures are format and length rules (no `Answer:` line, no
+(Over all scored answers, not paired; qwen2.5:7b's English means are over 19.)
+
+- **Sailor2's gap is a little smaller (no interval excludes 0), but mostly because its English
+  is worse, not because its Indonesian is better.** Paired on the shared tasks, its English
+  scores are clearly below its base's on instruction_following (−0.79, interval −1.26 to
+  −0.32), probably on helpfulness (−0.54, −1.08 to +0.08), and within noise on the other two.
+  Its Indonesian instruction_following is also lower (−0.45, −0.85 to −0.10); the other three
+  Indonesian dimensions are within noise. The checks say the same: sailor2:8b passed every
+  check on 11 of 19 English answers and 14 of 20 Indonesian ones, against 18 of 19 and 18 of
+  20 for qwen2.5:7b; most of its failures are format and length rules (no `Answer:` line, no
   bullet list, JSON that isn't JSON, too many sentences). On the reasoning traps it got 3 of 5
   in each language, qwen2.5:7b 4 of 5 in English and 2 of 5 in Indonesian.
 - **Against the expectation:** it said the gap would be smaller by more than 0.1 on at least
-  two dimensions (held: instruction_following and faithfulness; the other two by 0.08), that no
-  interval for the difference would exclude 0 (held), and that Sailor2's English scores would
-  be within 0.2 of qwen2.5:7b's (wrong on instruction_following and helpfulness). The third
-  part is the one that matters: a narrower gap from a weaker English side isn't what the
-  question was about.
+  two dimensions (held: instruction_following and faithfulness; the other two by 0.08, but on
+  instruction_following that came from a larger drop in English than in Indonesian, and on
+  faithfulness neither model was worse in Indonesian to begin with), that no interval for the
+  difference would exclude 0 (held), and that Sailor2's English scores would be within 0.2 of
+  qwen2.5:7b's (wrong on instruction_following and helpfulness; faithfulness is 0.19 on these
+  means but 0.23 on the 13 shared tasks). The third part is the one that matters: a narrower
+  gap from a weaker English side isn't what the question was about. The premise was shaky too:
+  in this run qwen2.5:7b was clearly lower in Indonesian only on instruction_following (its
+  other gaps −0.08, +0.23 and 0.00).
 - **What this can't say.** 20 tasks, one temperature-0 answer each, scored by one small judge
   that is itself a qwen model, as is Sailor2's base. The Ollama build of Sailor2 brings its own
-  chat template and quantization, so the format failures may be partly the packaging rather
-  than the model. Benchmarks made for Indonesian, with more tasks, are the better test of the
-  pretraining; this shows only that it doesn't help on these tasks as asked here.
-- **The rerun reproduced the answers, not every judgment.** The three models shared with the
-  gemma run above gave byte-identical answers (40/40 each) on the same Ollama build. The
-  judge's reply text changed on 10, 12 and 8 of their 40 cases (qwen2.5:7b, gemma3:12b,
-  llama3.1:8b), its scores on 5, 9 and 1, though nothing in its settings changed: the gaps
-  above carry that judge noise on top of the sampling the intervals cover.
+  chat template, with a longer built-in system prompt than qwen2.5:7b's (5,974 prompt tokens
+  over the 40 cases against 2,934), and one of its answers (`id-kill-process`) hit the
+  1,024-token cap, so the format failures may be partly the packaging rather than the model.
+  Benchmarks made for Indonesian, with more tasks, are the better test of the pretraining; on
+  these tasks, as asked here, its Indonesian answers were no better than its base's.
+- **The rerun reproduced the answers, not every judgment, and the judge noise is as big as
+  the effects.** The three models shared with the gemma run above gave byte-identical answers
+  (40/40 each) on the same Ollama build. The judge's reply text changed on 10, 12 and 8 of
+  their 40 cases (qwen2.5:7b, gemma3:12b, llama3.1:8b), at least one score on 5, 9 and 1 of
+  them, though nothing in its settings changed. Judged again on identical answers,
+  qwen2.5:7b's own gap moved by up to 0.50 (reasoning_quality: −0.58 in the gemma run, −0.08
+  here, mostly one wrong answer, `id-letter-count`, whose reasoning scored 1 then 5), more
+  than the 0.08 differences on reasoning and helpfulness; with the earlier judgments, the gap
+  would have narrowed by more than 0.1 on all four. The intervals cover the choice of tasks,
+  not this. (The one unusable judgment, qwen2.5:7b's `en-five-words`, failed the same way in
+  the earlier run.)
 
 **The judge against labels.** To show the agreement tooling end to end, Claude labelled
 qwen2.5:7b's 40 answers in [`examples/human_labels.csv`](examples/human_labels.csv), the sheet
@@ -669,7 +685,7 @@ numbers. `uv run --with langdetect==1.0.9 python scripts/measure_langdetect.py` 
 rows of the table, including the baseline's wrong guesses.
 
 **Engineering.** 4 providers, 11 check types, an LLM judge with agreement, consistency and
-position-bias tools, HTML and Markdown reports, 1,421 tests as of 2026-12-12 (3 of them opt-in live tests, 2 that run
+position-bias tools, HTML and Markdown reports, 1,422 tests as of 2026-12-12 (3 of them opt-in live tests, 2 that run
 only where SciPy and scikit-learn are installed, 1 POSIX-only), 99.27% branch coverage, strict
 mypy. Every provider is tested offline against the request and response shapes of its API (the
 Anthropic one through the real SDK with a mock transport), and
@@ -1268,7 +1284,7 @@ result.
   lock file and run through ruff, mypy (strict) and pytest with coverage on Windows
   (`scripts/verify_staged.sh` from S2; the same steps without the script in S1). At v0.1.0,
   965 of its 971 tests ran there, 1,151 of the 1,157 after S31, 1,385 of the
-  1,391 after S32, 1,393 of the 1,399 on 2026-12-11 and 1,413 of the 1,419 that night (15 for the Ollama build in manifests, 5 for the cross-family judge), 1,415 of the 1,421 on 2026-12-12 (2 for the Indonesian gap); the other 6 are the opt-in
+  1,391 after S32, 1,393 of the 1,399 on 2026-12-11 and 1,413 of the 1,419 that night (15 for the Ollama build in manifests, 5 for the cross-family judge), 1,416 of the 1,422 on 2026-12-12 (3 for the Indonesian gap); the other 6 are the opt-in
   live, SciPy or scikit-learn, and POSIX-only ones.
 - CI on GitHub during S1 to S6: 33 runs from 2026-11-16 to 2026-11-20. 30 green, 2
   cancelled by a newer push, 1 red: the first, which asked for a `setup-uv` version that
