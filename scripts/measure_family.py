@@ -49,6 +49,7 @@ OUT = Path("docs/results/benchmark-family")  # relative, so manifests hold no lo
 OLD = Path("docs/results/benchmark-s6-gemma")
 WATCHDOG_LOG = Path(__file__).resolve().parents[2] / "logs" / "ram-watchdog.log"
 RESAMPLES, SEED = 10_000, 11
+PRIMARY_LEVEL = 0.975  # 95% with a Bonferroni split over the two judges
 MAX_RAM_GB = 18.0  # the owner's rule: below this before each load
 
 Scores = dict[str, dict[str, dict[str, dict[str, int]]]]  # judge -> model -> case -> dim -> score
@@ -234,15 +235,16 @@ def bootstrap(per_case: list[float], level: float) -> dict[str, Any]:
         return {"cases": 0}
     rng = random.Random(SEED)
     boots = sorted(mean(rng.choices(per_case, k=len(per_case))) for _ in range(RESAMPLES))
-    lo, hi = (1 - level) / 2, (1 + level) / 2
-    return {
+    lo = boots[int((1 - level) / 2 * RESAMPLES)]
+    hi = boots[int((1 + level) / 2 * RESAMPLES) - 1]
+    res = {
         "cases": len(per_case),
         "mean": round(mean(per_case), 3),
-        f"ci{round(level * 1000) / 10:g}": [
-            round(boots[int(lo * RESAMPLES)], 3),
-            round(boots[int(hi * RESAMPLES) - 1], 3),
-        ],
+        f"ci{round(level * 1000) / 10:g}": [round(lo, 3), round(hi, 3)],
     }
+    if level == PRIMARY_LEVEL:  # the evidence rule, on the unrounded ends
+        res["verdict"] = verdict(lo, hi)
+    return res
 
 
 def pooled(c: dict[str, dict[str, float]], level: float) -> dict[str, Any]:
@@ -253,8 +255,7 @@ def per_dim(c: dict[str, dict[str, float]], level: float) -> dict[str, Any]:
     return {d: bootstrap([v[d] for v in c.values() if d in v], level) for d in DIMENSIONS}
 
 
-def verdict(stat: dict[str, Any]) -> str:
-    lo, hi = stat["ci97.5"]
+def verdict(lo: float, hi: float) -> str:
     if lo > 0:
         return "evidence of self-preference"
     if hi < 0:
@@ -286,8 +287,7 @@ def summarise(scores: Scores) -> dict[str, Any]:
         fam = JUDGES[j]
         others = [list(p) for f, p in FAMILIES.items() if f != fam]
         c = cells(scores, j, k, list(FAMILIES[fam]), others, MODELS)
-        stat = pooled(c, 0.975)
-        primary[j] = {**stat, "verdict": verdict(stat) if stat["cases"] else "no cases"}
+        primary[j] = pooled(c, PRIMARY_LEVEL)
         secondary[j] = {"per_dimension": per_dim(c, 0.95)}
         # addendum: own family vs llama only, which no judge's own-family bias moves
         llama = cells(scores, j, k, list(FAMILIES[fam]), [list(FAMILIES["llama"])], MODELS)

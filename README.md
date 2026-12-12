@@ -277,7 +277,8 @@ to every case, so the agreement columns count answer pairs instead.)
 be told apart from that one model's quirks. So each family got a second, smaller model
 (qwen2.5:3b, llama3.2:3b, gemma3:4b, pulled for this; digests in
 [`answers-meta.json`](docs/results/benchmark-family/answers-meta.json)) next to the three answer
-sets above, and both judges scored all six on the 40-case benchmark with `--isolate` on a
+sets above, and both judges scored all six on the 40-case benchmark (39 answers for gemma3:4b,
+see below) with `--isolate` on a
 private cache-off Ollama 0.40.18 server, each run from a fresh load. The method, the evidence
 rule and an expected result were committed before any new answer existed
 ([`docs/prereg-family.md`](docs/prereg-family.md), with an addendum, also before any answer);
@@ -294,11 +295,12 @@ bootstrap interval (two judges, Bonferroni) entirely above 0:
 | gemma3:12b for gemma | 35 | −0.05 (−0.28 to +0.16) | −0.10 (−0.32 to +0.11) | 12b (itself) +0.01 (−0.23 to +0.25); 4b −0.11 (−0.39 to +0.15) |
 
 - **No evidence that either judge favours its own family.** Both intervals include 0 and both
-  upper bounds are under 0.3, so on this suite neither judge favours its own family by 0.3
-  points or more (1-5 scale, pooled over dimensions). A smaller bias can't be ruled out with
-  35 cases. The two statistics share data: each one's baseline contains the other judge's
-  family (the prereg addendum), which is why the llama-only column is shown too; it says the
-  same. None of the eight per-dimension intervals excludes 0 either.
+  upper bounds are under 0.3: in the prereg's words, no self-preference of 0.3 points or more
+  on the primary statistic (1-5 scale, pooled over dimensions). A smaller bias can't be ruled
+  out with 35 cases. The two statistics share data: each one's baseline contains the other
+  judge's family (the prereg addendum), which is why the llama-only column is shown too. It
+  also includes 0 for both judges, but its upper bound for qwen is 0.31, so it doesn't rule out
+  0.3 on its own. None of the eight per-dimension intervals excludes 0 either.
 - **gemma3:12b judging its own answers:** +0.01, no sign of a same-model preference.
 - **S6d's faithfulness lead weakens.** Recomputed with S6d's three-model statistic on these
   isolated judgments of the same three answer sets, gemma3:12b's faithfulness self-preference
@@ -314,9 +316,11 @@ bootstrap interval (two judges, Bonferroni) entirely above 0:
   between −0.2 and +0.2); gemma −0.05 (expected at or below +0.1); exact agreement 52.5%
   (expected under 60%). The intervals came out narrower (±0.20 and ±0.22) than the ±0.29 the
   prereg estimated from S6d.
-- **Departures and limits.** gemma3:4b's answer to `id-price-change` failed three times
-  (Ollama aborted it: "token repeat limit reached"), the same at temperature 0 each time. The
-  prereg said to re-run once and report the stop; the other 39 answers were kept, because the
+- **Departures and limits.** gemma3:4b's answer to `id-price-change` failed in all three runs
+  of it (each run tries 4 times; Ollama aborted every try: "token repeat limit reached"), at
+  temperature 0. Only the last run's record is saved (`answers-meta.json`); the first two
+  stopped before writing anything. The prereg said to re-run once and report the stop; the
+  other 39 answers were kept, because the
   statistic compares the two judges on the same answers, so a missing answer costs power, not
   validity. Each judge also had two unusable judgments, so 35 of the 40 cases count. The three
   reused answer sets were made on the main server with its prompt cache on (S6k found no effect
@@ -1002,7 +1006,7 @@ numbers. `uv run --with langdetect==1.0.9 python scripts/measure_langdetect.py` 
 rows of the table, including the baseline's wrong guesses.
 
 **Engineering.** 4 providers, 11 check types, an LLM judge with agreement, consistency and
-position-bias tools, HTML and Markdown reports, 1,489 tests as of 2026-12-13 (3 of them opt-in live tests, 2 that run
+position-bias tools, HTML and Markdown reports, 1,491 tests as of 2026-12-13 (3 of them opt-in live tests, 2 that run
 only where SciPy and scikit-learn are installed, 1 POSIX-only), 99.28% branch coverage, strict
 mypy. Every provider is tested offline against the request and response shapes of its API (the
 Anthropic one through the real SDK with a mock transport), and
@@ -1687,7 +1691,7 @@ result.
   lock file and run through ruff, mypy (strict) and pytest with coverage on Windows
   (`scripts/verify_staged.sh` from S2; the same steps without the script in S1). At v0.1.0,
   965 of its 971 tests ran there, 1,151 of the 1,157 after S31, 1,385 of the
-  1,391 after S32, 1,393 of the 1,399 on 2026-12-11 and 1,413 of the 1,419 that night (15 for the Ollama build in manifests, 5 for the cross-family judge), 1,416 of the 1,422 on 2026-12-12 (3 for the Indonesian gap), then 1,420 of the 1,426 (4 for the judge-order study), 1,425 of the 1,431 (4 for `--isolate`, 1 more for the study) and 1,428 of the 1,434 (3 more for `--isolate` after its review), then 1,431 of the 1,437 (`--isolate` for `run`, `consistency` and `pairwise`) and 1,432 of the 1,438 (the code check in every audit case), then 1,442 of the 1,448 on 2026-12-13 (the audit judged again), 1,445 of the 1,451 (its second review), 1,450 of the 1,456 (5 for the answer-order test) and 1,451 of the 1,457 (1 more after its second review), then 1,458 of the 1,464 (7 for the `consistency`/`pairwise` test), then 1,478 of the 1,484 (20 for isolating an Ollama judge by default), then 1,479 of the 1,485 (1 for `isolate_from_default` in manifests), then 1,483 of the 1,489 (4 for the two-per-family test); the other 6 are the opt-in
+  1,391 after S32, 1,393 of the 1,399 on 2026-12-11 and 1,413 of the 1,419 that night (15 for the Ollama build in manifests, 5 for the cross-family judge), 1,416 of the 1,422 on 2026-12-12 (3 for the Indonesian gap), then 1,420 of the 1,426 (4 for the judge-order study), 1,425 of the 1,431 (4 for `--isolate`, 1 more for the study) and 1,428 of the 1,434 (3 more for `--isolate` after its review), then 1,431 of the 1,437 (`--isolate` for `run`, `consistency` and `pairwise`) and 1,432 of the 1,438 (the code check in every audit case), then 1,442 of the 1,448 on 2026-12-13 (the audit judged again), 1,445 of the 1,451 (its second review), 1,450 of the 1,456 (5 for the answer-order test) and 1,451 of the 1,457 (1 more after its second review), then 1,458 of the 1,464 (7 for the `consistency`/`pairwise` test), then 1,478 of the 1,484 (20 for isolating an Ollama judge by default), then 1,479 of the 1,485 (1 for `isolate_from_default` in manifests), then 1,485 of the 1,491 (6 for the two-per-family test); the other 6 are the opt-in
   live, SciPy or scikit-learn, and POSIX-only ones.
 - CI on GitHub during S1 to S6: 33 runs from 2026-11-16 to 2026-11-20. 30 green, 2
   cancelled by a newer push, 1 red: the first, which asked for a `setup-uv` version that
@@ -1745,8 +1749,8 @@ AI agents. The results that most need a person:
    whether the judge favours its own family. A judge from another family is now
    [measured](#cross-family-judge) (no sign of it on 40 cases), and since 2026-12-13 with
    [two models per family](#two-per-family), judged in isolation by both judges: no evidence of
-   self-preference for either, and neither favours its own family by 0.3 points or more on this
-   suite. A smaller bias would need more cases (or more suites) to show. After
+   self-preference for either, and no self-preference of 0.3 points or more on the primary
+   statistic on this suite. A smaller bias would need more cases (or more suites) to show. After
    the Ollama update from 0.40.16 to 0.40.18, temperature-0 answers and judge replies differed
    from S6's, so a comparison across runs should keep the Ollama version fixed too, and judge
    with `--isolate` on a cache-off server (item 7): on one build, judge reloads mid-run changed

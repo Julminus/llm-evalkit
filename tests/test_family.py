@@ -65,3 +65,18 @@ def test_a_cell_missing_any_of_the_twelve_scores_is_left_out() -> None:
 def test_watchdog_events_ignore_peak_readings() -> None:
     text = "2026-12-13T01:00 peak RAM 19.4 GB, commit 34.1 GB\n2026-12-13T01:01 killed evalkit\n"
     assert mf.watchdog_events(text) == ["2026-12-13T01:01 killed evalkit"]
+
+
+def test_verdict_thresholds_use_the_unrounded_interval() -> None:
+    assert mf.verdict(0.0004, 0.5) == "evidence of self-preference"
+    assert mf.verdict(-0.5, -0.0004).startswith("evidence of the opposite")
+    assert mf.verdict(-0.2, 0.2996).endswith("no self-preference of 0.3 points or more")
+    assert mf.verdict(-0.2, 0.3) == "no evidence either way"
+
+
+def test_percentile_interval_on_varying_data() -> None:
+    stat = mf.bootstrap([float(i) for i in range(40)], mf.PRIMARY_LEVEL)
+    lo, hi = stat["ci97.5"]
+    assert lo < stat["mean"] == 19.5 < hi
+    assert stat["verdict"] == "evidence of self-preference"
+    assert "verdict" not in mf.bootstrap([1.0, 2.0], 0.95)
