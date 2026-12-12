@@ -948,7 +948,7 @@ numbers. `uv run --with langdetect==1.0.9 python scripts/measure_langdetect.py` 
 rows of the table, including the baseline's wrong guesses.
 
 **Engineering.** 4 providers, 11 check types, an LLM judge with agreement, consistency and
-position-bias tools, HTML and Markdown reports, 1,464 tests as of 2026-12-13 (3 of them opt-in live tests, 2 that run
+position-bias tools, HTML and Markdown reports, 1,483 tests as of 2026-12-13 (3 of them opt-in live tests, 2 that run
 only where SciPy and scikit-learn are installed, 1 POSIX-only), 99.28% branch coverage, strict
 mypy. Every provider is tested offline against the request and response shapes of its API (the
 Anthropic one through the real SDK with a mock transport), and
@@ -1226,7 +1226,14 @@ provider can be the judge. The judge replies with one JSON object:
   It costs about 10% more
   time, which shows only in wall time: the throwaway requests aren't counted in requests,
   tokens or latency. The manifest records it, and isolated and plain verdicts are cached
-  apart. Off by default, and pointless for hosted APIs.
+  apart. Since 2026-12-13 it is on by default for an `ollama:` judge in `judge`, `consistency`
+  and `pairwise`: unless you pass `--isolate` or `--no-isolate`, those commands isolate an
+  Ollama judge, send one request at a time (`-c` above 1 then needs `--no-isolate`) and print a
+  one-line note saying so. Other judges are isolated only when asked: hosted APIs gain nothing
+  and would pay for the throwaways, and an `openai:` spec pointing at a local server (llama.cpp,
+  vLLM, LM Studio) takes `--isolate` by hand. `run` is not isolated unless asked. A judge run
+  made earlier with an Ollama judge reproduces with `--no-isolate` added (its manifest says
+  `"isolate": false` or has no `isolate` field).
 
   Since 2026-12-12 (later that morning) `evalkit run`, `consistency` and `pairwise` take
   `--isolate` too, with the same rules: `--concurrency 1`, a throwaway before every request,
@@ -1620,7 +1627,7 @@ result.
   lock file and run through ruff, mypy (strict) and pytest with coverage on Windows
   (`scripts/verify_staged.sh` from S2; the same steps without the script in S1). At v0.1.0,
   965 of its 971 tests ran there, 1,151 of the 1,157 after S31, 1,385 of the
-  1,391 after S32, 1,393 of the 1,399 on 2026-12-11 and 1,413 of the 1,419 that night (15 for the Ollama build in manifests, 5 for the cross-family judge), 1,416 of the 1,422 on 2026-12-12 (3 for the Indonesian gap), then 1,420 of the 1,426 (4 for the judge-order study), 1,425 of the 1,431 (4 for `--isolate`, 1 more for the study) and 1,428 of the 1,434 (3 more for `--isolate` after its review), then 1,431 of the 1,437 (`--isolate` for `run`, `consistency` and `pairwise`) and 1,432 of the 1,438 (the code check in every audit case), then 1,442 of the 1,448 on 2026-12-13 (the audit judged again), 1,445 of the 1,451 (its second review), 1,450 of the 1,456 (5 for the answer-order test) and 1,451 of the 1,457 (1 more after its second review), then 1,458 of the 1,464 (7 for the `consistency`/`pairwise` test); the other 6 are the opt-in
+  1,391 after S32, 1,393 of the 1,399 on 2026-12-11 and 1,413 of the 1,419 that night (15 for the Ollama build in manifests, 5 for the cross-family judge), 1,416 of the 1,422 on 2026-12-12 (3 for the Indonesian gap), then 1,420 of the 1,426 (4 for the judge-order study), 1,425 of the 1,431 (4 for `--isolate`, 1 more for the study) and 1,428 of the 1,434 (3 more for `--isolate` after its review), then 1,431 of the 1,437 (`--isolate` for `run`, `consistency` and `pairwise`) and 1,432 of the 1,438 (the code check in every audit case), then 1,442 of the 1,448 on 2026-12-13 (the audit judged again), 1,445 of the 1,451 (its second review), 1,450 of the 1,456 (5 for the answer-order test) and 1,451 of the 1,457 (1 more after its second review), then 1,458 of the 1,464 (7 for the `consistency`/`pairwise` test), then 1,477 of the 1,483 (19 for isolating an Ollama judge by default); the other 6 are the opt-in
   live, SciPy or scikit-learn, and POSIX-only ones.
 - CI on GitHub during S1 to S6: 33 runs from 2026-11-16 to 2026-11-20. 30 green, 2
   cancelled by a newer push, 1 red: the first, which asked for a `setup-uv` version that
@@ -1693,14 +1700,14 @@ AI agents. The results that most need a person:
    examples/suites/id-audit.yaml examples/responses/id-audit-qwen2.5-7b.jsonl -o sheet.csv` makes
    an empty sheet (the maintainer has them, unfilled). Labels would give the judge's agreement on
    this suite, which nothing here measures; the known-answer test shows only clear failures.
-7. **Isolated judging by default for local judges, and the same for answers.** On a local
+7. **Isolated judging by default for local judges: done for Ollama judges (2026-12-13).** On a local
    Ollama server a verdict depends on the request before it ([measured](#judge-order)), so
    adding, removing or reordering cases changes other cases' scores (29 of 160 between
    in-order and isolated judging). `evalkit judge --isolate` fixes it for this build and these
    prompts (re-check D against C on another) together with a server whose prompt cache is
    off (checked on 7 replies). A version that needs no server setting would reload the model
-   before each request (C: about 2.3 times slower than `--isolate`). It is off by default;
-   since 2026-12-12 `evalkit run`, `consistency` and `pairwise` take it too. For answers, a
+   before each request (C: about 2.3 times slower than `--isolate`). It was off by default
+   until 2026-12-13 (below); since 2026-12-12 `evalkit run`, `consistency` and `pairwise` take it too. For answers, a
    server with the cache off was enough to make a warm run match a fresh one
    ([measured](#answer-drift)), and on such a server neither reversing the order nor
    `run --isolate` changed any of the 40 answers ([measured](#answer-order): qwen2.5:7b, the
@@ -1712,8 +1719,16 @@ AI agents. The results that most need a person:
    request after a load), and with `--isolate` none
    ([measured](#isolate-live): qwen2.5:14b, 20 responses x 5 samples and 40 pairs, 0.40.18); no
    `pairwise` verdict changed, while 66 of 100 `consistency` scores-and-tags differed between
-   in-order and isolated runs. Still open: longer answer prompts, other models and builds, and
-   whether `--isolate` should be the default for local judges.
+   in-order and isolated runs. So since 2026-12-13 `judge`, `consistency` and `pairwise` isolate
+   an `ollama:` judge by default, one request at a time (in the runner measurement under
+   Results, 4 requests at once were no faster than 1: 18.4 s against 18.6 s for qwen2.5:7b's 40
+   answers), with a one-line note; `-c` above 1 without `--no-isolate` is an error rather than a
+   silent switch back to order-dependent replies, and an explicit `--isolate` or `--no-isolate`
+   always wins. `openai:` judges (possibly a paid hosted API), `anthropic:` judges and `run` are
+   unchanged (for answers the cache-off server was enough). Judge runs made before then with an
+   Ollama judge reproduce with `--no-isolate`. Still open: longer answer prompts, other models
+   and builds, local servers behind `openai:`, and the server's prompt cache, which `--isolate`
+   needs off and evalkit can't see.
 
 ## License
 

@@ -95,3 +95,7 @@ back, and in order each judgment shares only the template's start (208 tokens) w
 before it, so expectation 5's reason for P was wrong (it held: 45 of 80). A re-ask likewise goes
 out after everything already waiting. The method, the expectations and what they lead to are
 unchanged.*
+
+*Note, added 2026-12-13 after the run (S6m): `consistency` and `pairwise` now isolate an
+`ollama:` judge by default, so the in-order conditions (O1, R, O2, H1, H2) need `--no-isolate`
+added to the commands above to run as they did; `scripts/measure_isolate_live.py` passes it.*

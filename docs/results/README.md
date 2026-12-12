@@ -31,6 +31,12 @@ there can be recomputed from them.
 | `answer-drift.json`, `answer-drift/` | `scripts/measure_answer_drift.py` | 2026-12-12: qwen2.5:7b's benchmark answers fresh and warm, prompt cache on and off (the four runs as `evalkit run` wrote them); pre-registered in `docs/prereg-answer-drift.md`. |
 | `answer-order.json`, `answer-order/` | `scripts/measure_answer_order.py` | 2026-12-13: qwen2.5:7b's benchmark answers in order, reversed and with `--isolate` on a cache-off server, and fresh then warm on a cache-on one (the seven runs as `evalkit run` wrote them, each with `server-log.json`, what the server's log says happened during it; `benchmark-reversed.yaml`, the reversed suite); pre-registered in `docs/prereg-answer-order.md`. |
 
+Reproducing a judge run with the CLI: since 2026-12-13 `evalkit judge`, `consistency` and
+`pairwise` isolate an `ollama:` judge by default (README, What's next 7). The judge runs here
+whose manifest says `"isolate": false`, or has no `isolate` field, were made before that; add
+`--no-isolate` (and the manifest's `concurrency`) to reproduce one. The scripts call the
+library, whose default is unchanged, or pass the flag themselves.
+
 The repeats in `audit-s32-repeats.jsonl` were measured again on 2026-11-30: a helper script run by
 hand while splitting the raw file overwrote the first measurement's records before they were saved
 anywhere else (the generations, judgments and known answers were not touched). The re-measurement ran
