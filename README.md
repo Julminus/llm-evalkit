@@ -1238,7 +1238,8 @@ provider can be the judge. The judge replies with one JSON object:
   re-run asks the model again instead of replaying its cached replies, since isolated and plain
   replies are cached apart. Judge, consistency and pairwise manifests also record `isolate_from_default`:
   `true` when neither `--isolate` nor `--no-isolate` was passed (so `isolate` is the default's),
-  `false` when one was; manifests from before it have no such field and still load and compare.
+  `false` when one was, `null` when a script built the `Judge` itself without saying; manifests
+  from before it have no such field and still load and compare.
 
   Since 2026-12-12 (later that morning) `evalkit run`, `consistency` and `pairwise` take
   `--isolate` too, with the same rules (one request at a time; for `run`, pass `-c 1`), a throwaway before every request,

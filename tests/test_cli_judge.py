@@ -185,7 +185,7 @@ def test_a_manifest_from_before_isolate_from_default_still_loads(
         assert mock_judge(dirs, "--run-id", run_id).exit_code == 0
     path = runs / "old" / "manifest.json"
     manifest = json.loads(path.read_text("utf-8"))
-    del manifest["isolate_from_default"]
+    del manifest["isolate_from_default"]  # guards any reader that later uses the field
     path.write_text(json.dumps(manifest), encoding="utf-8")
     old, new = str(runs / "old"), str(runs / "new")
     compared = runner.invoke(app, ["compare", str(SMOKE_SUITE), old, new, "--strict"])
