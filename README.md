@@ -307,7 +307,9 @@ bootstrap interval (two judges, Bonferroni) entirely above 0:
   is −0.41 (−0.93 to +0.04), against −0.61 (−1.11 to −0.20) in S6d; with two models per family,
   −0.37 (−0.86 to +0.07). Same direction, but the interval now includes 0. S6d's judgments were
   made in order, on a cache-on server, across reloads; which of those differences moved it
-  wasn't separated.
+  wasn't separated. (Both are 95% percentile intervals, but S6d's used 1,000 bootstrap
+  resamples (`measure_crossjudge.py`) and these 10,000, so their ends also differ by
+  resampling noise.)
 - **Agreement** is like S6d's: exact 52.5% over 720 score pairs, quadratic κ 0.67; gemma3:12b
   scores instruction_following 0.55 higher and reasoning_quality 0.28 lower. qwen2.5:14b's
   pooled scores are below gemma3:12b's for all six models (by 0.06 to 0.24), an offset between
@@ -319,7 +321,11 @@ bootstrap interval (two judges, Bonferroni) entirely above 0:
 - **Departures and limits.** gemma3:4b's answer to `id-price-change` failed in all three runs
   of it (each run tries 4 times; Ollama aborted every try: "token repeat limit reached"), at
   temperature 0. Only the last run's record is saved (`answers-meta.json`); the first two
-  stopped before writing anything. The prereg said to re-run once and report the stop; the
+  stopped before writing anything. The prereg named `measure_benchmark.generate` for the new
+  answers, which stops at a failed case; for the third run it was replaced by
+  `measure_family.py answer` (in `1db0ca0`), which makes the answers the same way (fresh load,
+  S6's settings, one request at a time) but leaves a failed case out and records it, and uses
+  no answer cache. The prereg said to re-run once and report the stop; the
   other 39 answers were kept, because the
   statistic compares the two judges on the same answers, so a missing answer costs power, not
   validity. Each judge also had two unusable judgments, so 35 of the 40 cases count. The three
@@ -1691,7 +1697,7 @@ result.
   lock file and run through ruff, mypy (strict) and pytest with coverage on Windows
   (`scripts/verify_staged.sh` from S2; the same steps without the script in S1). At v0.1.0,
   965 of its 971 tests ran there, 1,151 of the 1,157 after S31, 1,385 of the
-  1,391 after S32, 1,393 of the 1,399 on 2026-12-11 and 1,413 of the 1,419 that night (15 for the Ollama build in manifests, 5 for the cross-family judge), 1,416 of the 1,422 on 2026-12-12 (3 for the Indonesian gap), then 1,420 of the 1,426 (4 for the judge-order study), 1,425 of the 1,431 (4 for `--isolate`, 1 more for the study) and 1,428 of the 1,434 (3 more for `--isolate` after its review), then 1,431 of the 1,437 (`--isolate` for `run`, `consistency` and `pairwise`) and 1,432 of the 1,438 (the code check in every audit case), then 1,442 of the 1,448 on 2026-12-13 (the audit judged again), 1,445 of the 1,451 (its second review), 1,450 of the 1,456 (5 for the answer-order test) and 1,451 of the 1,457 (1 more after its second review), then 1,458 of the 1,464 (7 for the `consistency`/`pairwise` test), then 1,478 of the 1,484 (20 for isolating an Ollama judge by default), then 1,479 of the 1,485 (1 for `isolate_from_default` in manifests), then 1,485 of the 1,491 (6 for the two-per-family test); the other 6 are the opt-in
+  1,391 after S32, 1,393 of the 1,399 on 2026-12-11 and 1,413 of the 1,419 that night (15 for the Ollama build in manifests, 5 for the cross-family judge), 1,416 of the 1,422 on 2026-12-12 (3 for the Indonesian gap), then 1,420 of the 1,426 (4 for the judge-order study), 1,425 of the 1,431 (4 for `--isolate`, 1 more for the study) and 1,428 of the 1,434 (3 more for `--isolate` after its review), then 1,431 of the 1,437 (`--isolate` for `run`, `consistency` and `pairwise`) and 1,432 of the 1,438 (the code check in every audit case), then 1,442 of the 1,448 on 2026-12-13 (the audit judged again), 1,445 of the 1,451 (its second review), 1,450 of the 1,456 (5 for the answer-order test) and 1,451 of the 1,457 (1 more after its second review), then 1,458 of the 1,464 (7 for the `consistency`/`pairwise` test), then 1,478 of the 1,484 (20 for isolating an Ollama judge by default), then 1,479 of the 1,485 (1 for `isolate_from_default` in manifests), then 1,485 of the 1,491 (6 for the two-per-family test) and 1,486 of the 1,492 (1 more after its second review); the other 6 are the opt-in
   live, SciPy or scikit-learn, and POSIX-only ones.
 - CI on GitHub during S1 to S6: 33 runs from 2026-11-16 to 2026-11-20. 30 green, 2
   cancelled by a newer push, 1 red: the first, which asked for a `setup-uv` version that

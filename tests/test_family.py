@@ -52,6 +52,28 @@ def test_equal_judges_give_zero_and_no_evidence() -> None:
     assert res["agreement"]["pooled"]["exact"] == 1.0
 
 
+def test_dimensions_are_averaged_per_case_before_cases() -> None:
+    """A bonus on one dimension only, and a case scored on that dimension alone: averaging
+    dimensions first gives (0.5 + 2) / 2 = 1.25; all five cells at once would give 0.8."""
+    own = mf.FAMILIES["qwen"]
+    s: dict = {
+        j: {
+            m: {
+                c: {
+                    d: 3 + (2 if j == "qwen2.5:14b" and m in own and d == mf.DIMENSIONS[0] else 0)
+                    for d in mf.DIMENSIONS
+                }
+                for c in ("c0", "c1")
+            }
+            for m in mf.MODELS
+        }
+        for j in mf.JUDGES
+    }
+    for d in mf.DIMENSIONS[1:]:
+        del s["gemma3:12b"]["llama3.2:3b"]["c1"][d]
+    assert mf.summarise(s)["self_preference"]["qwen2.5:14b"]["mean"] == 1.25
+
+
 def test_a_cell_missing_any_of_the_twelve_scores_is_left_out() -> None:
     s = scores(1, 0)
     del s["gemma3:12b"]["llama3.2:3b"]["c0"]["faithfulness"]
