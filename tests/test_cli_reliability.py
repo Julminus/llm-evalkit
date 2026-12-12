@@ -720,3 +720,20 @@ class TestRoundFiveFindings:
         assert result.exit_code == 1
         assert "scores: not compared" not in result.output
         assert "no case is rated in both files" in result.output
+
+
+@pytest.mark.parametrize("command", ["consistency", "pairwise"])
+def test_isolate_needs_concurrency_1_and_is_recorded(
+    command: str, dirs: list[str], tmp_path: Path
+) -> None:
+    if command == "consistency":
+        args = [command, SUITE, RESPONSES, "-j", "mock", "--mock-judgments", JUDGMENTS, "-n", "2"]
+    else:
+        args = [command, SUITE, RESPONSES, RESPONSES_B, "-j", "mock", "--mock-judgments", PAIRWISE]
+    refused = invoke(*args, *dirs, "--isolate")
+    assert refused.exit_code == 1
+    assert "--isolate needs --concurrency 1" in refused.output
+    result = invoke(*args, *dirs, "--isolate", "-c", "1", "--run-id", "iso")
+    assert result.exit_code == 0, result.output
+    manifest = json.loads((tmp_path / "runs" / "iso" / "manifest.json").read_text("utf-8"))
+    assert manifest["isolate"] is True

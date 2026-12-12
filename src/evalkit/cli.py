@@ -155,9 +155,9 @@ Isolate = Annotated[
     bool,
     typer.Option(
         "--isolate",
-        help="Send a throwaway request before each judge request, so a local server's "
-        "verdict doesn't depend on the case judged before it. Needs --concurrency 1; on "
-        "Ollama, also start the server with LLAMA_ARG_CACHE_RAM=0 (see the README).",
+        help="Send a throwaway request before each request, so a local server's reply "
+        "doesn't depend on the case sent before it. Needs --concurrency 1; on Ollama, also "
+        "start the server with LLAMA_ARG_CACHE_RAM=0 (see the README).",
     ),
 ]
 MaxReasks = Annotated[
@@ -484,6 +484,7 @@ def run(
         int | None, typer.Option(min=1, help="Output token limit. Default: the provider's.")
     ] = None,
     concurrency: Concurrency = 4,
+    isolate: Isolate = False,
     retries: Retries = 3,
     timeout: Timeout = 300.0,
     base_url: BaseUrl = None,
@@ -511,6 +512,8 @@ def run(
     """Generate responses for a suite with a model, log them, and check them."""
     suite = _load_or_exit(suite_path)
     selected = _selected_or_exit(suite, suite_path, case)
+    if isolate and concurrency != 1:
+        raise _exit_error("--isolate needs --concurrency 1")
 
     provider = _build_provider(
         provider_spec,
@@ -536,6 +539,7 @@ def run(
                 provider,
                 params=params,
                 concurrency=concurrency,
+                isolate=isolate,
                 retry=RetryPolicy(max_retries=retries),
                 cache=cache,
                 out_dir=out,
@@ -1160,6 +1164,7 @@ def consistency(
     max_tokens: JudgeMaxTokens = None,
     max_response_chars: MaxResponseChars = DEFAULT_MAX_RESPONSE_CHARS,
     concurrency: Concurrency = 4,
+    isolate: Isolate = False,
     retries: Retries = 3,
     timeout: Timeout = 300.0,
     base_url: BaseUrl = None,
@@ -1185,6 +1190,8 @@ def consistency(
     suite = _load_or_exit(suite_path)
     selected = _selected_or_exit(suite, suite_path, case)
     responses = _responses_or_exit(responses_path)
+    if isolate and concurrency != 1:
+        raise _exit_error("--isolate needs --concurrency 1")
     cut_at = max_response_chars or None
     provider = _build_judge(
         judge_spec,
@@ -1212,6 +1219,7 @@ def consistency(
         include_checks=not no_checks,
         max_reasks=max_reasks,
         max_response_chars=cut_at,
+        isolate=isolate,
     )
     progress = _progress()
     total = sum(c.id in responses for c in selected) * samples
@@ -1417,6 +1425,7 @@ def pairwise(
     max_tokens: JudgeMaxTokens = None,
     max_response_chars: MaxResponseChars = DEFAULT_MAX_RESPONSE_CHARS,
     concurrency: Concurrency = 4,
+    isolate: Isolate = False,
     retries: Retries = 3,
     timeout: Timeout = 300.0,
     base_url: BaseUrl = None,
@@ -1442,6 +1451,8 @@ def pairwise(
     resp_a = _responses_or_exit(responses_a)
     resp_b = _responses_or_exit(responses_b)
     names = (name_a or default_name(responses_a), name_b or default_name(responses_b))
+    if isolate and concurrency != 1:
+        raise _exit_error("--isolate needs --concurrency 1")
     cut_at = max_response_chars or None
     provider = _build_pairwise_judge(
         judge_spec,
@@ -1464,6 +1475,7 @@ def pairwise(
         include_checks=not no_checks,
         max_reasks=max_reasks,
         max_response_chars=cut_at,
+        isolate=isolate,
     )
     progress = _progress()
     total = sum(c.id in resp_a and c.id in resp_b for c in selected)

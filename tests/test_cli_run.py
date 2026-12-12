@@ -10,6 +10,7 @@ from evalkit.cache import ResponseCache
 from evalkit.cli import app
 from evalkit.prompts import Prompt
 from evalkit.providers import Completion, GenerationParams, Provider, ProviderError
+from evalkit.runner import ISOLATE_PROMPT
 
 ROOT = Path(__file__).resolve().parents[1]
 SMOKE_SUITE = ROOT / "examples" / "suites" / "smoke.yaml"
@@ -226,3 +227,36 @@ def test_interrupt_exits_130(dirs: list[str], monkeypatch: pytest.MonkeyPatch) -
     result = mock_run(dirs)
     assert result.exit_code == 130
     assert "run the same command again" in result.output
+
+
+class _Recording(Fake):
+    def __init__(self) -> None:
+        super().__init__()
+        self.sent: list[str] = []
+
+    async def generate(self, prompt: Prompt, params: GenerationParams) -> Completion:
+        self.sent.append(prompt.user)
+        return Completion(text="ok", model="m", finish_reason="stop")
+
+
+def test_isolate_sends_a_throwaway_before_each_case_and_is_recorded(
+    dirs: list[str], monkeypatch: pytest.MonkeyPatch, tmp_path: Path
+) -> None:
+    refused = mock_run(dirs, "--isolate")
+    assert refused.exit_code == 1
+    assert "--isolate needs --concurrency 1" in refused.output
+    provider = _Recording()
+    monkeypatch.setattr(cli, "make_provider", lambda spec, **kw: provider)
+    args = ["run", str(SMOKE_SUITE), "-p", "ollama:m", "--no-cache", *dirs]
+    result = runner.invoke(app, [*args, "--isolate", "-c", "1", "--run-id", "iso"])
+    assert result.exit_code == 0, result.output
+    assert provider.sent[0::2] == [ISOLATE_PROMPT.user] * 10
+    assert ISOLATE_PROMPT.user not in provider.sent[1::2]
+    assert runner.invoke(app, [*args, "--run-id", "plain"]).exit_code == 0
+    assert len(provider.sent) == 30  # the plain run sent no throwaways
+    manifests = {
+        r: json.loads((tmp_path / "runs" / r / "manifest.json").read_text("utf-8"))
+        for r in ("iso", "plain")
+    }
+    assert manifests["iso"]["isolate"] is True
+    assert manifests["plain"]["isolate"] is False

@@ -531,6 +531,7 @@ async def run_suite(
     *,
     params: GenerationParams | None = None,
     concurrency: int = 4,
+    isolate: bool = False,
     retry: RetryPolicy | None = None,
     cache: ResponseCache | None = None,
     out_dir: Path | None = Path("runs"),
@@ -550,7 +551,13 @@ async def run_suite(
     started = datetime.now(UTC)
     run_id = run_id or make_run_id(provider, started)
     runner = Runner(
-        provider, params=params, concurrency=concurrency, retry=retry, cache=cache, sleep=sleep
+        provider,
+        params=params,
+        concurrency=concurrency,
+        isolate=isolate,
+        retry=retry,
+        cache=cache,
+        sleep=sleep,
     )
 
     rundir = RunDir(out_dir, run_id, "responses.jsonl") if out_dir is not None else None
@@ -568,6 +575,7 @@ async def run_suite(
             "ignored": provider.ignored_params(params),
         },
         "concurrency": concurrency,
+        "isolate": isolate,
         "retry": {
             "max_retries": retry.max_retries,
             "base_delay": retry.base_delay,

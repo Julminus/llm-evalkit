@@ -828,7 +828,7 @@ numbers. `uv run --with langdetect==1.0.9 python scripts/measure_langdetect.py` 
 rows of the table, including the baseline's wrong guesses.
 
 **Engineering.** 4 providers, 11 check types, an LLM judge with agreement, consistency and
-position-bias tools, HTML and Markdown reports, 1,434 tests as of 2026-12-12 (3 of them opt-in live tests, 2 that run
+position-bias tools, HTML and Markdown reports, 1,437 tests as of 2026-12-12 (3 of them opt-in live tests, 2 that run
 only where SciPy and scikit-learn are installed, 1 POSIX-only), 99.28% branch coverage, strict
 mypy. Every provider is tested offline against the request and response shapes of its API (the
 Anthropic one through the real SDK with a mock transport), and
@@ -1083,6 +1083,13 @@ provider can be the judge. The judge replies with one JSON object:
   time, which shows only in wall time: the throwaway requests aren't counted in requests,
   tokens or latency. The manifest records it, and isolated and plain verdicts are cached
   apart. Off by default, and pointless for hosted APIs.
+
+  Since 2026-12-12 (later that morning) `evalkit run`, `consistency` and `pairwise` take
+  `--isolate` too, with the same rules: `--concurrency 1`, a throwaway before every request,
+  recorded in the manifest, cached apart. Tested offline only (the throwaway goes before each
+  case, a plain run sends none); no live server has been run with it. For answers, the measured
+  fix is the server's cache off ([answer drift](#answer-drift)); whether `run --isolate` adds
+  anything on top of that is not measured.
 
 Each judge run writes `runs/<run_id>/judgments.jsonl` (per case: scores, rationale, both
 failure-mode lists, the check verdict, repairs, re-asks, tokens, latency and every raw reply) and a
@@ -1454,7 +1461,7 @@ result.
   lock file and run through ruff, mypy (strict) and pytest with coverage on Windows
   (`scripts/verify_staged.sh` from S2; the same steps without the script in S1). At v0.1.0,
   965 of its 971 tests ran there, 1,151 of the 1,157 after S31, 1,385 of the
-  1,391 after S32, 1,393 of the 1,399 on 2026-12-11 and 1,413 of the 1,419 that night (15 for the Ollama build in manifests, 5 for the cross-family judge), 1,416 of the 1,422 on 2026-12-12 (3 for the Indonesian gap), then 1,420 of the 1,426 (4 for the judge-order study), 1,425 of the 1,431 (4 for `--isolate`, 1 more for the study) and 1,428 of the 1,434 (3 more for `--isolate` after its review); the other 6 are the opt-in
+  1,391 after S32, 1,393 of the 1,399 on 2026-12-11 and 1,413 of the 1,419 that night (15 for the Ollama build in manifests, 5 for the cross-family judge), 1,416 of the 1,422 on 2026-12-12 (3 for the Indonesian gap), then 1,420 of the 1,426 (4 for the judge-order study), 1,425 of the 1,431 (4 for `--isolate`, 1 more for the study) and 1,428 of the 1,434 (3 more for `--isolate` after its review), then 1,431 of the 1,437 (`--isolate` for `run`, `consistency` and `pairwise`); the other 6 are the opt-in
   live, SciPy or scikit-learn, and POSIX-only ones.
 - CI on GitHub during S1 to S6: 33 runs from 2026-11-16 to 2026-11-20. 30 green, 2
   cancelled by a newer push, 1 red: the first, which asked for a `setup-uv` version that
@@ -1530,10 +1537,10 @@ AI agents. The results that most need a person:
    in-order and isolated judging). `evalkit judge --isolate` fixes it for this build and these
    prompts (re-check D against C on another) together with a server whose prompt cache is
    off (checked on 7 replies). A version that needs no server setting would reload the model
-   before each request (C: about 2.3 times slower than `--isolate`). It is off by default, and neither `evalkit run`
-   nor `consistency` or `pairwise` has such an option yet. For answers, a server with the cache
-   off was enough to make a warm run match a fresh one ([measured](#answer-drift):
-   qwen2.5:7b, the benchmark suite, 0.40.18).
+   before each request (C: about 2.3 times slower than `--isolate`). It is off by default;
+   since 2026-12-12 `evalkit run`, `consistency` and `pairwise` take it too (tested offline, not
+   on a live server). For answers, a server with the cache off was enough to make a warm run
+   match a fresh one ([measured](#answer-drift): qwen2.5:7b, the benchmark suite, 0.40.18).
 
 ## License
 
