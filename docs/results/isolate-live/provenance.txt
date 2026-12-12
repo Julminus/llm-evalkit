@@ -1,6 +1,6 @@
 Server log lines behind docs/results/isolate-live/ (the logs themselves are not in the repository).
 Private Ollama 0.40.18 servers, 2026-12-13 (UTC+7). Port 11435: LLAMA_ARG_CACHE_RAM=0 (O1 R I1 IR O2 for consistency, then for pairwise). Port 11436: default (H1 H2 for each).
-Load 0 on 11435 (01:32) is a first consistency O1 attempt, stopped after about a minute to fix how the script reads 'cached n_tokens'; its replies were not kept or compared. scripts/measure_isolate_live.py reread took each saved condition's 'cached n_tokens' from loads 1-5 (consistency) and 6-10 (pairwise) after the runs.
+Load 0 on 11435 (01:32) is a first consistency O1 attempt, stopped after about a minute to fix how the script reads 'cached n_tokens'; its replies were not kept or compared. After the runs, scripts/measure_isolate_live.py reread took every condition's 'cached n_tokens' and prompt lengths from the logs: 11435 from load 1 (consistency) and load 6 (pairwise), 11436 from load 0 (consistency H1 H2) and load 1 (pairwise H1 H2).
 
 == logs/ollama-11435-s6l.log
 time=2026-12-13T01:32:07.351+07:00 level=INFO source=llama_server.go:494 msg="starting llama-server" ...

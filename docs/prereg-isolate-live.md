@@ -87,3 +87,11 @@ matches O1 but I1 doesn't, reversing didn't matter here but isolating changes re
 for `--isolate` then rests on the judge-order study, not on this. Whether a changed reply
 changes a score or a verdict, and the headline numbers, are reported, not predicted. Any
 result holds for this judge, these inputs, this build and this GPU only.
+
+*Erratum, added after the run (2026-12-13): the Question's premise for `pairwise` was wrong.
+Each request queues for the one concurrency slot, first come first served, so `pairwise` sends
+every pair's A-first order and then every B-first one; a pair's two orders don't go out back to
+back, and in order each judgment shares only the template's start (208 tokens) with the request
+before it, so expectation 5's reason for P was wrong (it held: 45 of 80). A re-ask likewise goes
+out after everything already waiting. The method, the expectations and what they lead to are
+unchanged.*

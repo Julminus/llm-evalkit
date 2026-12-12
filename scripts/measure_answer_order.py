@@ -95,6 +95,9 @@ def log_summary(text: str) -> dict[str, Any]:
                 r"task (\d+) \| new prompt.*?task \1 \| cached n_tokens = (\d+)", text, re.S
             )
         ],
+        "prompt tokens per request": [
+            int(n) for n in re.findall(r"new prompt, n_ctx_slot.*task\.n_tokens = (\d+)", text)
+        ],
         "restores from the prompt cache (found better prompt)": text.count("found better prompt"),
         "restores of an identical prompt (f_sim 1.000)": len(
             re.findall(r"found better prompt.*f_sim = 1\.000", text)

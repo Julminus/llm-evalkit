@@ -520,9 +520,10 @@ server with the default 8 GB cache. The runs are in
   model, one suite, one build and one GPU.
 
 <a id="isolate-live"></a>
-**And `consistency` and `pairwise` with `--isolate` (added 2026-12-13).** Both commands send
-the judge near-identical prompts back to back (a response's five samples; a pair's two orders),
-and `--isolate` had been tested for them offline only. With the method and the expected result
+**And `consistency` and `pairwise` with `--isolate` (added 2026-12-13).** `consistency` sends
+a response's five samples back to back, so samples 2 to 5 repeat the prompt just computed;
+`pairwise` sends every pair's A-first order, then every B-first one (each request queues for the
+one slot, first come first served). `--isolate` had been tested for them offline only. With the method and the expected result
 committed first ([`docs/prereg-isolate-live.md`](docs/prereg-isolate-live.md)), qwen2.5:14b
 judged S4's inputs (everyday suite) through the CLI (`-c 1`, `--no-cache`, Ollama 0.40.18):
 `consistency` on qwen2.5:7b's answers to the first 20 cases, 5 samples each at temperature 0.7
@@ -544,40 +545,49 @@ cache. The runs are in [`docs/results/isolate-live/`](docs/results/isolate-live/
 
 - **With the cache off, the order still changed replies, and `--isolate` removed that.** All
   runs on the cache-off server were valid and repeatable (O2 = O1). Reversing the order changed
-  8 `consistency` replies and 2 `pairwise` ones, and all of them in the two cases whose request
-  before them changed (the first case of each order, which shares 0 tokens with what came before
-  instead of the prompt template's 197 or 208): in `consistency`, a changed first sample carried
-  over to that response's later samples (en-01: 3 of 5, id-10: 5 of 5), as the
-  [judge-order study](#judge-order) found across cases. With `--isolate` every judgment shared
+  8 `consistency` replies and 2 `pairwise` ones, all in the two judgments whose shared start with
+  the request before them changed: the first request after the model load in either order
+  (0 tokens shared instead of the prompt template's 197 or 208). In `consistency`, a changed
+  first sample carried over to that response's later samples (en-01: 3 of 5, id-10: 5 of 5),
+  as the [judge-order study](#judge-order) found across cases. Everywhere else, in order, a
+  judgment shared 197 or 208 tokens with the request before it (`consistency`'s samples 2 to 5:
+  all but the last token). With `--isolate` every judgment shared
   the same 5 tokens with the request before it, and reversing changed nothing (I1 = IR).
 - **How much it matters differs between the two commands.** Isolated replies differ from in-order
   ones almost everywhere in `consistency` (94 of 100; in order, a response's samples 2 to 5 reuse
   all but the last token of the prompt computed for its first), and 66 of the 100 parsed results
   changed with them. Its summary moved too: the cases with the same reasoning-quality score in
-  all 5 samples went from 16 of 20 in order to 11 isolated, helpfulness from 7 to 3 (instruction
-  following from 5 to 8). So a self-consistency number from a local server measures the
-  server's history as well as the sampler. In `pairwise`, 45 of 80 replies changed but no
-  preferred position and no verdict did, here or in any other comparison: all seven runs give
+  all 5 samples went from 16 of 20 in order to 11 isolated, helpfulness from 7 to 3,
+  faithfulness from 16 to 15, instruction following from 5 to 8. So on this subset, how stable
+  the judge looked depended on how the server computed the prompt, not only on the sampling;
+  20 responses and one judge can't say which way that goes in general. In `pairwise`, 45 of 80 replies changed (in order each
+  judgment reuses the 208-token template start, isolated 5 tokens) but no preferred position
+  and no verdict did, here or in any other comparison: all seven runs give
   A a win rate of 0.637 and flip 15 of 40 pairs (S4 had 0.64 and 15 of 40 on 0.40.16).
 - **Against the expectation:** all five parts held for both commands (O2 = O1; H2 differed from
   H1 on 18 and 29, at least 4 expected; I1 = IR; R differed from O1 on 8 and 2, at least 2
   expected, `pairwise` exactly at it; I1 differed from O1 on 94 and 45, at least 10 and 8
   expected). As the plan said for this branch: on a cache-off server the order still changes
   these commands' replies, and `--isolate` removes the dependence, so it is worth using there as
-  for `judge`.
+  for `judge`. The order effect itself is small here: 2 judgments per command (the first request
+  after a load), and in `pairwise` it changed no position or verdict. The plan's reason for
+  part 5 was half wrong: it assumed a pair's two orders go out back to back (see the erratum in
+  the pre-registration); part 5 held anyway.
 - **Cost:** one run each, `--isolate` took 164 s against 127 s in order for `consistency` (+30%:
   in order, samples 2 to 5 hardly process their prompt) and 90 s against 77 s for `pairwise`
   (+16%).
 - **Also seen, not planned:** with the cache on, `pairwise` differed even on a fresh load: H1
   matched O1 on 65 of 80 replies (positions all the same), and its log shows 37 partial restores
   from the prompt cache in that first pass; `consistency`'s H1 had none and matched O1 on 100.
-  The script's log reader first counted one "cached n_tokens" line per 512-token batch; the
-  cache-off runs' values were re-read from the server log after the fix (`reread`, which refuses
-  a stretch of the log that doesn't match the saved run), and one O1 attempt stopped for the fix
-  was not kept.
+  The script's log reader first counted one "cached n_tokens" line per 512-token batch; every
+  run's values were re-read from the server log after the fix (`reread`, which refuses a
+  stretch of the log that doesn't match the saved run), with each request's prompt length, and
+  `analyse` checks that those add up to every judgment's input tokens in the order requests
+  were sent (a first version of the script assumed the wrong order; the review caught it). One
+  O1 attempt stopped for the reader fix was not kept.
 - **What this can't say:** one judge model, one build, one GPU, 20 responses x 5 samples and 40
-  pairs. Reversing the order changed the history of only 2 judgments per command (the first
-  case of each order), so the order effect rests on those; adding or removing cases, and
+  pairs. Reversing the order changed the shared start of only 2 judgments per command (the
+  first request after a load), so the order effect rests on those; adding or removing cases, and
   other judges, are not tested.
 
 **The judge against labels.** To show the agreement tooling end to end, Claude labelled
@@ -1228,8 +1238,10 @@ provider can be the judge. The judge replies with one JSON object:
   whose shared start with the request before them changed, by at most 26 tokens; the other 33
   reused the same start in every condition. For `consistency` and `pairwise` on a live server
   ([measured](#isolate-live), qwen2.5:14b, 20 responses x 5 samples and 40 pairs), the cache-off
-  server was not enough: reversing the order changed 8 of 100 and 2 of 80 replies, all in the
-  first case of each order, and with `--isolate` reversing changed none.
+  server alone did not make the replies order-independent: reversing the order changed 8 of
+  100 and 2 of 80 replies (no `pairwise` position or verdict), all on the first request after a
+  load and, for `consistency`, that response's later samples; with `--isolate` reversing
+  changed none.
 
 Each judge run writes `runs/<run_id>/judgments.jsonl` (per case: scores, rationale, both
 failure-mode lists, the check verdict, repairs, re-asks, tokens, latency and every raw reply) and a
@@ -1695,8 +1707,9 @@ AI agents. The results that most need a person:
    benchmark suite, 0.40.18), so on that suite the server setting was enough (`--isolate` with
    the cache on was not run for answers). That 40/40 rests in effect on the 7 cases (4 with
    `--isolate`) whose shared start changed, by at most 26 tokens. For `consistency` and
-   `pairwise` the server setting was not enough: on the cache-off server reversing the order
-   changed 8 of 100 and 2 of 80 judge replies, and with `--isolate` none
+   `pairwise` the server setting alone did not make replies order-independent: on the cache-off
+   server reversing the order changed 8 of 100 and 2 of 80 judge replies (all from the first
+   request after a load), and with `--isolate` none
    ([measured](#isolate-live): qwen2.5:14b, 20 responses x 5 samples and 40 pairs, 0.40.18); no
    `pairwise` verdict changed, while 66 of 100 `consistency` scores-and-tags differed between
    in-order and isolated runs. Still open: longer answer prompts, other models and builds, and

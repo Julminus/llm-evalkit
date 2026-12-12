@@ -23,6 +23,7 @@ import json
 import re
 import subprocess
 import sys
+from collections import deque
 from pathlib import Path
 from typing import Any
 
@@ -57,6 +58,9 @@ ARGS = {
     "pairwise": [QWEN, LLAMA, "--temperature", "0", "--seed", "0"],
 }
 RECORDS = {"consistency": "judgments.jsonl", "pairwise": "pairs.jsonl"}
+CACHED = "cached n_tokens per request"
+PROMPT_TOKENS = "prompt tokens per request"
+REREAD = "cached n_tokens re-read from the server log after the run"
 PAIRS = [("O1", "O2"), ("O1", "R"), ("O1", "I1"), ("I1", "IR"), ("H1", "H2")]
 PAIRS += [("O1", "H1"), ("R", "IR"), ("O1", "IR")]  # not in the plan
 
@@ -78,6 +82,7 @@ def judgments(command: str, run_dir: Path) -> dict[str, dict[str, Any]]:
                 "parsed": parsed,
                 "failed": failed,
                 "requests": r.requests,
+                "input_tokens": r.input_tokens,
             }
         return out
     for p in map(PairRecord.model_validate_json, lines):
@@ -88,6 +93,7 @@ def judgments(command: str, run_dir: Path) -> dict[str, dict[str, Any]]:
                 "parsed": o.position,
                 "failed": failed,
                 "requests": o.requests,
+                "input_tokens": o.input_tokens,
             }
     return out
 
@@ -121,30 +127,54 @@ def headline(command: str, run_dir: Path) -> dict[str, Any]:
     return {d: {k: v[k] for k in ("all_same", "mean_sd")} for d, v in dims.items()}
 
 
-def sent_order(command: str, condition: str, keys: set[str]) -> list[str]:
-    """The judgments in the order the condition sent them: cases in suite order (reversed for
-    R and IR); a case's samples (C) or its two orders, A first then B first (P), in order."""
+def sent_order(command: str, condition: str, requests: dict[str, int]) -> list[str]:
+    """Which judgment each request belonged to, in the order the server got them. One task per
+    judgment (C) or per pair (P, its A-first order then its B-first one) starts in suite order
+    (reversed for R and IR), and every request takes the concurrency slot anew, first come
+    first served: so a re-ask, or a pair's second order, queues behind all that is waiting
+    (in P every A-first order goes out before any B-first one). requests: per judgment."""
     ids = [c.id for c in load_suite(SUITE).cases]
     ids = ids[::-1] if CONDITIONS[condition][1] else ids
-    within = [f"#{s}" for s in range(5)] if command == "consistency" else ["/a", "/b"]
-    order = [i + w for i in ids for w in within if i + w in keys]
-    if set(order) != keys:
-        raise ValueError(f"{condition}: judgments not in the suite: {sorted(keys - set(order))}")
+    within = [[f"#{s}"] for s in range(5)] if command == "consistency" else [["/a", "/b"]]
+    tasks = [[i + w for w in ws if i + w in requests] for i in ids for ws in within]
+    queue = deque((t, 0, 0) for t in tasks if t)  # (task, its judgment, that one's request)
+    order = []
+    while queue:
+        task, j, r = queue.popleft()
+        order.append(task[j])
+        if r + 1 < requests[task[j]]:
+            queue.append((task, j, r + 1))
+        elif j + 1 < len(task):
+            queue.append((task, j + 1, 0))
+    if len(order) != sum(requests.values()):
+        missing = sorted(set(requests) - set(order))
+        raise ValueError(f"{condition}: judgments not in the suite: {missing}")
     return order
 
 
 def shared_start(
-    command: str, condition: str, requests: dict[str, int], cached: list[int]
+    command: str, condition: str, runs: dict[str, dict[str, Any]], log: dict[str, Any]
 ) -> dict[str, int] | None:
     """Each judgment's "cached n_tokens" on its first request (the start it shared with what
-    the server last computed), from the log's list; requests: per judgment, re-asks included.
-    None if the log's list doesn't add up to them."""
-    per_request = cached[1::2] if CONDITIONS[condition][2] else cached  # --isolate: throwaway 1st
-    if len(per_request) != sum(requests.values()):
+    the server last computed), mapped through sent_order; None if the log's list doesn't add
+    up to the run's requests. Where the log has each request's prompt length, every
+    judgment's must add up to the input tokens its record counts, or the order is wrong."""
+    isolate = CONDITIONS[condition][2]
+    per_request = log[CACHED][1::2] if isolate else log[CACHED]  # --isolate: throwaway first
+    order = sent_order(command, condition, {k: j["requests"] for k, j in runs.items()})
+    if len(per_request) != len(order):
         return None
-    out, at = {}, 0
-    for key in sent_order(command, condition, set(requests)):
-        out[key], at = per_request[at], at + requests[key]
+    if PROMPT_TOKENS in log:
+        tokens = log[PROMPT_TOKENS][1::2] if isolate else log[PROMPT_TOKENS]
+        total: dict[str, int] = {}
+        for key, n in zip(order, tokens, strict=True):
+            total[key] = total.get(key, 0) + n
+        wrong = [k for k, j in runs.items() if total[k] != j["input_tokens"]]
+        if wrong:
+            raise ValueError(f"{condition}: the log's prompt lengths don't match {wrong[:5]}")
+    out: dict[str, int] = {}
+    for key, n in zip(order, per_request, strict=True):
+        out.setdefault(key, n)
     return out
 
 
@@ -214,10 +244,7 @@ def analyse_command(command: str, out: Path) -> dict[str, Any]:
         raise SystemExit(f"invalid or unchecked runs in {out}: {invalid}")
     runs = {c: judgments(command, out / c) for c in conds}
     pairs = {f"{a} vs {b}": compare(runs[a], runs[b]) for a, b in PAIRS if a in runs and b in runs}
-    starts = {
-        c: shared_start(command, c, {k: j["requests"] for k, j in runs[c].items()}, logs[c][CACHED])
-        for c in conds
-    }
+    starts = {c: shared_start(command, c, runs[c], logs[c]) for c in conds}
     result: dict[str, Any] = {"pairs": pairs}
     if command == "pairwise":
         v = {c: verdicts(out / c) for c in conds}
@@ -242,29 +269,38 @@ def analyse_command(command: str, out: Path) -> dict[str, Any]:
     return result
 
 
-CACHED = "cached n_tokens per request"
-REREAD = "cached n_tokens re-read from the server log after the run"
-
-
 def reread(
     command: str, conditions: list[str], log: Path, first_load: int, out: Path = OUT
 ) -> None:
-    """Replace saved "cached n_tokens per request" lists with what the current log_summary
-    reads (its parser counted one per 512-token batch and missed repeated prompts when the
-    cache-off conditions of 2026-12-13 ran). Condition i's stretch of the log runs from model
-    load first_load + i to the next load; refused unless every other field read from it
-    equals what was saved, so a wrong stretch can't pass."""
+    """Replace each saved condition's "cached n_tokens per request" with what the current
+    log_summary reads, and add each request's prompt length (the parser counted one "cached
+    n_tokens" per 512-token batch and missed repeated prompts when the cache-off runs of
+    2026-12-13 were made). The conditions ran back to back from model load first_load:
+    each takes as many requests as it saved, and its stretch of the log ends with its last
+    request's "stop processing" line (or at the next load; the next request's cache restore
+    is logged before its prompt). Refused unless every saved field read again from the
+    stretch is equal; analyse then checks the prompt lengths against the run's records,
+    which a stretch from another condition (another order) fails."""
     text = log.read_text(encoding="utf-8", errors="replace")
-    loads = [m.start() for m in re.finditer('msg="starting llama-server"', text)] + [len(text)]
-    for i, c in enumerate(conditions):
+    loads = [m.start() for m in re.finditer('msg="starting llama-server"', text)]
+    begin = loads[first_load]
+    requests = [m.start() for m in re.finditer("new prompt, n_ctx_slot", text) if m.start() > begin]
+    k = 0
+    for c in conditions:
         path = out / command / c / "server-log.json"
         saved = json.loads(path.read_text(encoding="utf-8"))
-        new = log_summary(text[loads[first_load + i] : loads[first_load + i + 1]])
-        key = CACHED
-        diff = [k for k in new if k != key and new[k] != saved[k]]
-        if diff or len(new[key]) != new["requests"]:
+        k += saved["requests"]
+        last = requests[k - 1]
+        done = text.find("stop processing", last)
+        done = text.find("\n", done) + 1 if done >= 0 else len(text)
+        end = min([x for x in loads if x > last] + [done])
+        new = log_summary(text[begin:end])
+        diff = [x for x in saved if x in new and x != CACHED and new[x] != saved[x]]
+        if diff or len(new[CACHED]) != new["requests"]:
             raise SystemExit(f"{command} {c}: the log stretch doesn't match the saved run: {diff}")
-        write_text_atomic(path, json.dumps({**saved, key: new[key], REREAD: True}, indent=1) + "\n")
+        fixed = {**saved, CACHED: new[CACHED], PROMPT_TOKENS: new[PROMPT_TOKENS], REREAD: True}
+        write_text_atomic(path, json.dumps(fixed, indent=1) + "\n")
+        begin = end
 
 
 def analyse(out: Path = OUT) -> dict[str, Any]:

@@ -30,27 +30,38 @@ def mock_run(command: str, out: Path, condition: str, problems: list[str] | None
     (out / condition / "server-log.json").write_text(json.dumps(log), encoding="utf-8")
 
 
-def test_sent_order_reverses_cases_but_not_samples_or_pair_orders() -> None:
-    c = {"en-01#0", "en-01#1", "id-01#0", "id-01#1"}
-    assert mil.sent_order("consistency", "O1", c) == ["en-01#0", "en-01#1", "id-01#0", "id-01#1"]
-    assert mil.sent_order("consistency", "R", c) == ["id-01#0", "id-01#1", "en-01#0", "en-01#1"]
-    p = {"en-01/a", "en-01/b", "id-01/a", "id-01/b"}
-    assert mil.sent_order("pairwise", "IR", p) == ["id-01/a", "id-01/b", "en-01/a", "en-01/b"]
+def test_sent_order_queues_re_asks_and_second_orders_behind_everything_waiting() -> None:
+    c = {"en-01#0": 1, "en-01#1": 2, "id-01#0": 1}
+    assert mil.sent_order("consistency", "O1", c) == ["en-01#0", "en-01#1", "id-01#0", "en-01#1"]
+    assert mil.sent_order("consistency", "R", c) == ["id-01#0", "en-01#0", "en-01#1", "en-01#1"]
+    p = {"en-01/a": 1, "en-01/b": 1, "id-01/a": 2, "id-01/b": 1}
+    # every A-first order goes out before any B-first one; a re-ask of id-01/a delays id-01/b
+    assert mil.sent_order("pairwise", "O1", p) == [
+        "en-01/a",
+        "id-01/a",
+        "en-01/b",
+        "id-01/a",
+        "id-01/b",
+    ]
+    assert mil.sent_order("pairwise", "IR", p)[:3] == ["id-01/a", "en-01/a", "id-01/a"]
     with pytest.raises(ValueError, match="not in the suite"):
-        mil.sent_order("pairwise", "O1", {"xx-99/a"})
+        mil.sent_order("pairwise", "O1", {"xx-99/a": 1})
 
 
-def test_shared_start_skips_throwaways_and_re_asks() -> None:
-    one = {"en-01/a": 1, "en-01/b": 1}
-    assert mil.shared_start("pairwise", "O1", one, [0, 900]) == {"en-01/a": 0, "en-01/b": 900}
-    assert mil.shared_start("pairwise", "I1", one, [0, 4, 4, 4]) == {"en-01/a": 4, "en-01/b": 4}
-    assert mil.shared_start("pairwise", "O1", one, [0, 900, 950]) is None  # more than sent
-    # a re-ask: its second request is skipped; the next judgment's first one counts
-    reask = {"en-01/a": 2, "en-01/b": 1}
-    assert mil.shared_start("pairwise", "O1", reask, [0, 950, 900]) == {
-        "en-01/a": 0,
-        "en-01/b": 900,
-    }
+def test_shared_start_skips_throwaways_and_re_asks_and_checks_prompt_lengths() -> None:
+    runs = {"en-01/a": {"requests": 1, "input_tokens": 900}}
+    runs["en-01/b"] = {"requests": 1, "input_tokens": 950}
+    log = {mil.CACHED: [0, 208], mil.PROMPT_TOKENS: [900, 950]}
+    assert mil.shared_start("pairwise", "O1", runs, log) == {"en-01/a": 0, "en-01/b": 208}
+    isolated = {mil.CACHED: [0, 5, 5, 5], mil.PROMPT_TOKENS: [20, 900, 20, 950]}
+    assert mil.shared_start("pairwise", "I1", runs, isolated) == {"en-01/a": 5, "en-01/b": 5}
+    assert mil.shared_start("pairwise", "O1", runs, {mil.CACHED: [0, 208, 9]}) is None
+    with pytest.raises(ValueError, match="prompt lengths don't match"):  # sent B first: wrong
+        mil.shared_start("pairwise", "O1", runs, {**log, mil.PROMPT_TOKENS: [950, 900]})
+    # a re-ask: only its first request's shared start counts; its prompt lengths add up
+    runs["en-01/a"] = {"requests": 2, "input_tokens": 1810}
+    reask = {mil.CACHED: [0, 900, 208], mil.PROMPT_TOKENS: [900, 910, 950]}  # a, a again, b
+    assert mil.shared_start("pairwise", "O1", runs, reask) == {"en-01/a": 0, "en-01/b": 208}
 
 
 def test_check_counts_the_manifest_requests_twice_with_isolate() -> None:
@@ -91,26 +102,32 @@ def test_compare_counts_replies_and_parsed_results_apart() -> None:
         mil.compare(a, {"x#0": a["x#0"]})
 
 
-def test_reread_replaces_the_shared_starts_only_when_the_log_stretch_matches(
-    tmp_path: Path,
-) -> None:
-    load = 'msg="starting llama-server"\nprompt cache is disabled\n'
-    req = "task {t} | new prompt, n_ctx_slot = 4096\ntask {t} | cached n_tokens = {n}\n"
-    log = tmp_path / "server.log"
-    log.write_text(
-        "noise\n" + load + req.format(t=1, n=0) + load + req.format(t=2, n=7), encoding="utf-8"
+def test_reread_splits_the_log_by_saved_request_counts(tmp_path: Path) -> None:
+    load = 'msg="starting llama-server"\nprompt cache is enabled\n'
+    req = (
+        "task {t} | new prompt, n_ctx_slot = 4096, task.n_tokens = 99\n"
+        "task {t} | cached n_tokens = {n}\ntask {t} | cached n_tokens = {m}\n"
+        "task {t} | stop processing\n"
     )
-    for c, cached in (("O1", [0, 512]), ("R", [9])):
+    restore = "load:  - found better prompt with f_keep = 0.9, f_sim = 1.000\n"
+    log = tmp_path / "server.log"
+    text = "noise\n" + load + req.format(t=1, n=0, m=512) + req.format(t=2, n=7, m=519)
+    log.write_text(text + restore + req.format(t=3, n=98, m=98), encoding="utf-8")
+    on = {"prompt cache is disabled": 0, "prompt cache is enabled": 1, "problems": []}
+    zero = {k: 0 for k in mil.log_summary("") if k not in on and k != mil.PROMPT_TOKENS}
+    for c, loads, n, restores in (("H1", 1, 2, 0), ("H2", 0, 1, 1)):
         (tmp_path / "pairwise" / c).mkdir(parents=True)
-        saved = {"model loads": 1, "prompt cache is disabled": 1, "prompt cache is enabled": 0}
-        saved |= {"requests": 1, "cached n_tokens per request": cached, "problems": []}
-        saved |= {k: 0 for k in mil.log_summary("") if k not in saved}
+        saved = {**zero, **on, "model loads": loads, "prompt cache is enabled": loads}
+        saved |= {"requests": n, mil.CACHED: [0, 512, 7, 519][: 2 * n]}
+        saved["restores from the prompt cache (found better prompt)"] = restores
+        saved["restores of an identical prompt (f_sim 1.000)"] = restores
         (tmp_path / "pairwise" / c / "server-log.json").write_text(json.dumps(saved))
-    mil.reread("pairwise", ["O1", "R"], log, 0, out=tmp_path)
-    o1 = json.loads((tmp_path / "pairwise" / "O1" / "server-log.json").read_text())
-    r = json.loads((tmp_path / "pairwise" / "R" / "server-log.json").read_text())
-    assert (o1[mil.CACHED], r[mil.CACHED], r[mil.REREAD]) == ([0], [7], True)
-    path = tmp_path / "pairwise" / "R" / "server-log.json"
-    path.write_text(json.dumps({**r, "requests": 2}))  # the saved run sent 2: wrong stretch
-    with pytest.raises(SystemExit, match=r"doesn't match the saved run: \['requests'\]"):
-        mil.reread("pairwise", ["R"], log, 1, out=tmp_path)
+    mil.reread("pairwise", ["H1", "H2"], log, 0, out=tmp_path)
+    h1 = json.loads((tmp_path / "pairwise" / "H1" / "server-log.json").read_text())
+    h2 = json.loads((tmp_path / "pairwise" / "H2" / "server-log.json").read_text())
+    assert (h1[mil.CACHED], h2[mil.CACHED], h2[mil.PROMPT_TOKENS]) == ([0, 7], [98], [99])
+    assert h2[mil.REREAD]
+    path = tmp_path / "pairwise" / "H1" / "server-log.json"
+    path.write_text(json.dumps({**h1, "requests": 1}))  # one request less: H1 loses a restore
+    with pytest.raises(SystemExit, match="doesn't match the saved run"):
+        mil.reread("pairwise", ["H1", "H2"], log, 0, out=tmp_path)
