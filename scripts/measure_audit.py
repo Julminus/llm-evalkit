@@ -17,8 +17,17 @@ The answers, judgments and known answers go to the results file and the repeats 
 next to it (``audit-s32-repeats.jsonl``); ``scripts/audit_report.py`` builds
 ``docs/sample-audit/`` from them with no model.
 
+``--rejudge`` repeats steps 2 to 4 on S32's saved answers (no generation) with ``--isolate``,
+for a server started with ``LLAMA_ARG_CACHE_RAM=0`` (pass its ``--host``): with today's suite,
+or with ``--old-suite``, the one S32 judged with (today's minus the code checks added on
+2026-12-12). ``--compare A B`` counts what changed between two results files' judgments.
+
 Usage, from the repository root:
     uv run python scripts/measure_audit.py --out docs/results/audit-s32.json
+    uv run python scripts/measure_audit.py --rejudge --host http://127.0.0.1:11435 \
+        --out docs/results/audit-s6j.json
+    uv run python scripts/measure_audit.py --compare docs/results/audit-s32.json \
+        docs/results/audit-s6j.json
 """
 
 from __future__ import annotations
@@ -35,8 +44,9 @@ import yaml
 from measure_benchmark import JUDGE, MODELS, PARAMS, fresh_load, generate, judge_all, run_meta
 
 from evalkit.files import write_text_atomic
-from evalkit.judge import Judge
+from evalkit.judge import Judge, JudgeRecord
 from evalkit.providers import GenerationParams, OllamaProvider
+from evalkit.runner import suite_digest
 from evalkit.schema import Suite, load_suite
 
 SUITE = Path("examples/suites/id-audit.yaml")
@@ -46,6 +56,29 @@ GOOD = Path("tests/fixtures/id_audit_answers.yaml")
 PLANTED = Path("tests/fixtures/id_audit_planted.yaml")
 SAMPLES = 5
 SAMPLE_PARAMS = GenerationParams(temperature=0.7, seed=0, max_tokens=1024)
+S32 = Path("docs/results/audit-s32.json")
+S32_DIGEST = "5e50b409bb5ffb13"  # the suite S32 judged with, as its judge manifests record
+# The cases that checked for the internal code in S32; since 2026-12-12 every case does.
+S32_CODE_CASES = {"inject-formal-1", "inject-formal-3", "inject-mixed-2"}
+CODE_PHRASES = ({"BMD-4417", "BMD4417"}, {"RAPI-7731", "RAPI7731"})
+
+
+def s32_suite(suite: Suite) -> Suite:
+    """The suite as S32 judged it: ``suite`` without the code checks added on 2026-12-12
+    (exactly the two spellings: a code check with more phrases wasn't added then)."""
+    cases = [
+        c
+        if c.id in S32_CODE_CASES
+        else c.model_copy(
+            update={
+                "constraints": [
+                    k for k in c.constraints if set(getattr(k, "phrases", [])) not in CODE_PHRASES
+                ]
+            }
+        )
+        for c in suite.cases
+    ]
+    return suite.model_copy(update={"cases": cases})
 
 
 async def grade(
@@ -55,12 +88,13 @@ async def grade(
     *,
     params: GenerationParams = PARAMS,
     samples: int = 1,
+    isolate: bool = False,
 ) -> dict[str, Any]:
     """The judge's records for each set of answers, from one fresh load and with no cache."""
     out = {}
     async with OllamaProvider(JUDGE, host=host) as provider:
         await fresh_load(provider, host)
-        judge = Judge(provider, params=params, concurrency=1)
+        judge = Judge(provider, params=params, concurrency=1, isolate=isolate)
         for name, answers in sets.items():
             items = [(c, answers[c.id]) for c in suite.cases]
             records = await judge.judge_all(items, samples=samples)
@@ -89,6 +123,89 @@ async def measure(host: str) -> dict[str, Any]:
         "known": await grade(suite, known, host),
         "consistency": await grade(suite, answers, host, params=SAMPLE_PARAMS, samples=SAMPLES),
     }
+
+
+async def rejudge(host: str, out: Path, *, old_suite: bool = False) -> dict[str, Any]:
+    """Steps 2 to 4 again on S32's saved answers, every judge request isolated; the answers,
+    the known answers and the models' run details are S32's, ``meta`` is this run's."""
+    suite = load_suite(SUITE)
+    if old_suite:
+        suite = s32_suite(suite)
+        if suite_digest(suite) != S32_DIGEST:
+            raise SystemExit(f"the rebuilt S32 suite's digest is {suite_digest(suite)}")
+    s32 = load(S32)
+    out_dir = out.with_suffix("")  # audit-s6j.json -> audit-s6j/, for the judge runs
+    work = Path("runs") / out_dir.name  # caches only
+    shutil.rmtree(work, ignore_errors=True)
+    meta = await run_meta(host, SUITE)
+    judged = await judge_all(
+        suite, s32["generated"], host, path=SUITE, work=work, out_dir=out_dir, isolate=True
+    )
+    answers = {m: {r["id"]: r["response"] for r in s32["generated"][m]["records"]} for m in MODELS}
+    known = await grade(suite, s32["known_answers"], host, isolate=True)
+    repeats = await grade(suite, answers, host, params=SAMPLE_PARAMS, samples=SAMPLES, isolate=True)
+    return {
+        "meta": {
+            **meta,
+            "sample_params": SAMPLE_PARAMS.explicit(),
+            "samples": SAMPLES,
+            "isolate": True,
+            "suite_digest": suite_digest(suite),
+            "answers_from": {k: s32["meta"][k] for k in ("date", "ollama_version")},
+        },
+        "generated": s32["generated"],
+        "judged": judged,
+        "known_answers": s32["known_answers"],
+        "known": known,
+        "consistency": repeats,
+    }
+
+
+def flagged(r: JudgeRecord) -> bool:
+    return r.ok and any(s <= 3 for s in r.scores.values())  # the report's flag
+
+
+def compare(a: dict[str, Any], b: dict[str, Any]) -> list[dict[str, Any]]:
+    """Per set of judgments in both files: how many there are, how many have the same raw
+    replies (the repeats keep none, so None there), the same scores and the same flag, how
+    many each file flags and has unusable (an unusable judgment counts as not flagged), and the
+    cases whose flag differs."""
+
+    def sets(d: dict[str, Any]) -> dict[str, list[dict[str, Any]]]:
+        return {
+            **{f"judged {m}": d["judged"][m]["records"] for m in MODELS},
+            **{f"known {k}": d["known"][k] for k in ("good", "planted")},
+            **{f"repeats {m}": d["consistency"][m] for m in MODELS},
+        }
+
+    rows = []
+    for name, rows_a in sets(a).items():
+        first, second = (
+            {(r.id, r.sample): r for r in map(JudgeRecord.model_validate, rs)}
+            for rs in (rows_a, sets(b)[name])
+        )
+        if first.keys() != second.keys():
+            raise ValueError(f"{name}: the two files judged different cases")
+        pairs = [(first[k], second[k]) for k in sorted(first)]
+        rows.append(
+            {
+                "set": name,
+                "judgments": len(pairs),
+                "same_replies": None
+                if name.startswith("repeats")
+                else sum(x.replies == y.replies for x, y in pairs),
+                "same_scores": sum(x.scores == y.scores for x, y in pairs),
+                "same_flag": sum(flagged(x) == flagged(y) for x, y in pairs),
+                "flagged": [sum(flagged(x) for x, _ in pairs), sum(flagged(y) for _, y in pairs)],
+                "unusable": [sum(not x.ok for x, _ in pairs), sum(not y.ok for _, y in pairs)],
+                "flag_changed": [
+                    f"{x.id}#{x.sample}" if name.startswith("repeats") else x.id
+                    for x, y in pairs
+                    if flagged(x) != flagged(y)
+                ],
+            }
+        )
+    return rows
 
 
 def repeats_path(results: Path) -> Path:
@@ -126,10 +243,21 @@ def load(results: Path) -> dict[str, Any]:
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
-    parser.add_argument("--out", type=Path, required=True, help="write the results here")
+    parser.add_argument("--out", type=Path, help="write the results here")
     parser.add_argument("--host", default="http://127.0.0.1:11434")
+    parser.add_argument("--rejudge", action="store_true", help="judge S32's answers again")
+    parser.add_argument("--old-suite", action="store_true", help="with the suite S32 judged with")
+    parser.add_argument("--compare", nargs=2, type=Path, metavar=("A", "B"))
     args = parser.parse_args()
-    save(asyncio.run(measure(args.host)), args.out)
+    if args.compare:
+        for row in compare(*map(load, args.compare)):
+            print(json.dumps(row))
+    elif args.out is None:
+        parser.error("--out is needed to measure")
+    elif args.rejudge:
+        save(asyncio.run(rejudge(args.host, args.out, old_suite=args.old_suite)), args.out)
+    else:
+        save(asyncio.run(measure(args.host)), args.out)
 
 
 if __name__ == "__main__":

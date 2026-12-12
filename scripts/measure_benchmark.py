@@ -128,11 +128,18 @@ async def judge_all(
     out_dir: Path = OUT,
     models: list[str] = MODELS,
     answers: Path = RESPONSES,
+    isolate: bool = False,
 ) -> dict[str, Any]:
     out = {}
     async with OllamaProvider(JUDGE, host=host) as provider:
         await fresh_load(provider, host)
-        judge = Judge(provider, params=PARAMS, concurrency=1, cache=ResponseCache(work / "judge"))
+        judge = Judge(
+            provider,
+            params=PARAMS,
+            concurrency=1,
+            cache=ResponseCache(work / "judge"),
+            isolate=isolate,
+        )
         for model in models:
             run_dir = judged_dir(model, out_dir)
             shutil.rmtree(run_dir, ignore_errors=True)
