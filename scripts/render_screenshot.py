@@ -84,8 +84,20 @@ def render_run(provider: str, out_dir: Path) -> None:
 
 
 def render_judge(judge: str, out_dir: Path) -> None:
-    args = ["judge", SUITE, RESPONSES, "-j", judge, "--out", str(out_dir), "--no-cache"]
-    _record_cli(args, f"evalkit judge {SUITE} {RESPONSES} -j {judge}", IMG / "judge-output.svg")
+    # --no-isolate: the committed picture was made before Ollama judges were isolated by default.
+    args = [
+        "judge",
+        SUITE,
+        RESPONSES,
+        "-j",
+        judge,
+        "--out",
+        str(out_dir),
+        "--no-cache",
+        "--no-isolate",
+    ]
+    shown = f"evalkit judge {SUITE} {RESPONSES} -j {judge} --no-isolate"
+    _record_cli(args, shown, IMG / "judge-output.svg")
 
 
 def main() -> None:
