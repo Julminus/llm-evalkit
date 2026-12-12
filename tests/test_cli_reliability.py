@@ -723,7 +723,7 @@ class TestRoundFiveFindings:
 
 
 @pytest.mark.parametrize("command", ["consistency", "pairwise"])
-def test_isolate_needs_concurrency_1_and_is_recorded(
+def test_isolate_refuses_concurrency_above_1_and_is_recorded(
     command: str, dirs: list[str], tmp_path: Path
 ) -> None:
     if command == "consistency":

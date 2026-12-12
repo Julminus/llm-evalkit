@@ -165,10 +165,9 @@ JudgeIsolate = Annotated[
     typer.Option(
         "--isolate/--no-isolate",
         help="Send a throwaway request before each judge request, so a local server's reply "
-        "doesn't depend on the request before it. Needs --concurrency 1; on Ollama, also "
-        "start the server with LLAMA_ARG_CACHE_RAM=0 (see the README). Default: on for an "
-        "ollama: judge (one request at a time; --concurrency above 1 needs --no-isolate), "
-        "off for any other.",
+        "doesn't depend on the request before it. Sends one request at a time (--concurrency "
+        "above 1 is an error); on Ollama, also start the server with LLAMA_ARG_CACHE_RAM=0 "
+        "(see the README). Default: on for an ollama: judge, off for any other.",
         show_default=False,
     ),
 ]
@@ -821,7 +820,6 @@ def judge(
     suite = _load_or_exit(suite_path)
     selected = _selected_or_exit(suite, suite_path, case)
     responses = _responses_or_exit(responses_path)
-    isolate, concurrency = _judge_isolation(judge_spec, isolate, concurrency)
     cut_at = max_response_chars or None
     provider = _build_judge(
         judge_spec,
@@ -833,6 +831,7 @@ def judge(
         timeout=timeout,
         base_url=base_url,
     )
+    isolate, concurrency = _judge_isolation(judge_spec, isolate, concurrency)
     judge_ = _make_judge(
         provider,
         temperature=temperature,
@@ -1236,7 +1235,6 @@ def consistency(
     suite = _load_or_exit(suite_path)
     selected = _selected_or_exit(suite, suite_path, case)
     responses = _responses_or_exit(responses_path)
-    isolate, concurrency = _judge_isolation(judge_spec, isolate, concurrency)
     cut_at = max_response_chars or None
     provider = _build_judge(
         judge_spec,
@@ -1248,6 +1246,7 @@ def consistency(
         timeout=timeout,
         base_url=base_url,
     )
+    isolate, concurrency = _judge_isolation(judge_spec, isolate, concurrency)
     if temperature == 0 and "temperature" in provider.supported_params:
         err_console.print(
             "[yellow]note:[/] at temperature 0 the samples are expected to be identical; "
@@ -1496,7 +1495,6 @@ def pairwise(
     resp_a = _responses_or_exit(responses_a)
     resp_b = _responses_or_exit(responses_b)
     names = (name_a or default_name(responses_a), name_b or default_name(responses_b))
-    isolate, concurrency = _judge_isolation(judge_spec, isolate, concurrency)
     cut_at = max_response_chars or None
     provider = _build_pairwise_judge(
         judge_spec,
@@ -1508,6 +1506,7 @@ def pairwise(
         timeout=timeout,
         base_url=base_url,
     )
+    isolate, concurrency = _judge_isolation(judge_spec, isolate, concurrency)
     judge_ = _make_judge(
         provider,
         temperature=temperature,

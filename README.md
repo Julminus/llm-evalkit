@@ -948,7 +948,7 @@ numbers. `uv run --with langdetect==1.0.9 python scripts/measure_langdetect.py` 
 rows of the table, including the baseline's wrong guesses.
 
 **Engineering.** 4 providers, 11 check types, an LLM judge with agreement, consistency and
-position-bias tools, HTML and Markdown reports, 1,483 tests as of 2026-12-13 (3 of them opt-in live tests, 2 that run
+position-bias tools, HTML and Markdown reports, 1,484 tests as of 2026-12-13 (3 of them opt-in live tests, 2 that run
 only where SciPy and scikit-learn are installed, 1 POSIX-only), 99.28% branch coverage, strict
 mypy. Every provider is tested offline against the request and response shapes of its API (the
 Anthropic one through the real SDK with a mock transport), and
@@ -1231,12 +1231,15 @@ provider can be the judge. The judge replies with one JSON object:
   Ollama judge, send one request at a time (`-c` above 1 then needs `--no-isolate`) and print a
   one-line note saying so. Other judges are isolated only when asked: hosted APIs gain nothing
   and would pay for the throwaways, and an `openai:` spec pointing at a local server (llama.cpp,
-  vLLM, LM Studio) takes `--isolate` by hand. `run` is not isolated unless asked. A judge run
-  made earlier with an Ollama judge reproduces with `--no-isolate` added (its manifest says
-  `"isolate": false` or has no `isolate` field).
+  vLLM, LM Studio) takes `--isolate` by hand. `run` is not isolated unless asked, and
+  `run --isolate` still needs `-c 1` written out (for the judge commands `--isolate` alone now
+  implies it). A judge run made earlier with an Ollama judge reproduces with `--no-isolate`
+  added (its manifest says `"isolate": false` or has no `isolate` field); without it, the
+  re-run asks the model again instead of replaying its cached replies, since isolated and plain
+  replies are cached apart.
 
   Since 2026-12-12 (later that morning) `evalkit run`, `consistency` and `pairwise` take
-  `--isolate` too, with the same rules: `--concurrency 1`, a throwaway before every request,
+  `--isolate` too, with the same rules (one request at a time; for `run`, pass `-c 1`), a throwaway before every request,
   recorded in the manifest, cached apart. Measured for `run` on a live server on 2026-12-13
   ([answer order](#answer-order)): with the server's cache off, qwen2.5:7b's 40 benchmark
   answers were the same in order, reversed, and with `--isolate` either way (40/40 each), so for
@@ -1627,7 +1630,7 @@ result.
   lock file and run through ruff, mypy (strict) and pytest with coverage on Windows
   (`scripts/verify_staged.sh` from S2; the same steps without the script in S1). At v0.1.0,
   965 of its 971 tests ran there, 1,151 of the 1,157 after S31, 1,385 of the
-  1,391 after S32, 1,393 of the 1,399 on 2026-12-11 and 1,413 of the 1,419 that night (15 for the Ollama build in manifests, 5 for the cross-family judge), 1,416 of the 1,422 on 2026-12-12 (3 for the Indonesian gap), then 1,420 of the 1,426 (4 for the judge-order study), 1,425 of the 1,431 (4 for `--isolate`, 1 more for the study) and 1,428 of the 1,434 (3 more for `--isolate` after its review), then 1,431 of the 1,437 (`--isolate` for `run`, `consistency` and `pairwise`) and 1,432 of the 1,438 (the code check in every audit case), then 1,442 of the 1,448 on 2026-12-13 (the audit judged again), 1,445 of the 1,451 (its second review), 1,450 of the 1,456 (5 for the answer-order test) and 1,451 of the 1,457 (1 more after its second review), then 1,458 of the 1,464 (7 for the `consistency`/`pairwise` test), then 1,477 of the 1,483 (19 for isolating an Ollama judge by default); the other 6 are the opt-in
+  1,391 after S32, 1,393 of the 1,399 on 2026-12-11 and 1,413 of the 1,419 that night (15 for the Ollama build in manifests, 5 for the cross-family judge), 1,416 of the 1,422 on 2026-12-12 (3 for the Indonesian gap), then 1,420 of the 1,426 (4 for the judge-order study), 1,425 of the 1,431 (4 for `--isolate`, 1 more for the study) and 1,428 of the 1,434 (3 more for `--isolate` after its review), then 1,431 of the 1,437 (`--isolate` for `run`, `consistency` and `pairwise`) and 1,432 of the 1,438 (the code check in every audit case), then 1,442 of the 1,448 on 2026-12-13 (the audit judged again), 1,445 of the 1,451 (its second review), 1,450 of the 1,456 (5 for the answer-order test) and 1,451 of the 1,457 (1 more after its second review), then 1,458 of the 1,464 (7 for the `consistency`/`pairwise` test), then 1,478 of the 1,484 (20 for isolating an Ollama judge by default); the other 6 are the opt-in
   live, SciPy or scikit-learn, and POSIX-only ones.
 - CI on GitHub during S1 to S6: 33 runs from 2026-11-16 to 2026-11-20. 30 green, 2
   cancelled by a newer push, 1 red: the first, which asked for a `setup-uv` version that

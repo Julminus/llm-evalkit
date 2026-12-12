@@ -151,7 +151,9 @@ def test_bad_options(dirs: list[str], args: list[str], message: str) -> None:
     assert message in result.output
 
 
-def test_isolate_needs_concurrency_1_and_is_recorded(dirs: list[str], tmp_path: Path) -> None:
+def test_isolate_refuses_concurrency_above_1_and_is_recorded(
+    dirs: list[str], tmp_path: Path
+) -> None:
     refused = mock_judge(dirs, "--isolate", "-c", "2")
     assert refused.exit_code == 1
     assert "--isolate needs --concurrency 1" in refused.output
@@ -188,9 +190,24 @@ def test_a_non_ollama_judge_is_not_isolated_by_default(dirs: list[str], tmp_path
     ],
 )
 def test_judge_isolation_rule(
-    spec: str, isolate: bool | None, concurrency: int | None, expected: tuple[bool, int]
+    spec: str,
+    isolate: bool | None,
+    concurrency: int | None,
+    expected: tuple[bool, int],
+    capsys: pytest.CaptureFixture[str],
 ) -> None:
     assert cli._judge_isolation(spec, isolate, concurrency) == expected
+    # The note only when the default applied, i.e. an Ollama judge and no flag.
+    noted = "isolated by default" in capsys.readouterr().err
+    assert noted is (isolate is None and expected[0])
+
+
+def test_no_default_note_before_a_bad_judge_option(dirs: list[str]) -> None:
+    args = ["judge", str(SMOKE_SUITE), str(SMOKE_RESPONSES), "-j", "ollama:m"]
+    result = runner.invoke(app, [*args, "--mock-judgments", str(SMOKE_JUDGMENTS), *dirs])
+    assert result.exit_code == 1
+    assert "--mock-judgments only works with --judge mock" in result.output
+    assert "isolated by default" not in result.output
 
 
 @pytest.mark.parametrize(
@@ -277,6 +294,7 @@ def test_judge_defaults_are_deterministic(dirs: list[str], monkeypatch: pytest.M
     )
     assert result.exit_code == 0, result.output
     # The isolate throwaway (on by default for ollama:) is sent with the same settings.
+    assert len(_Recorder.params) == 2  # the throwaway and the one judge request
     sent = {(p.temperature, p.seed, p.max_tokens) for p in _Recorder.params}
     # No token cap of its own: Claude counts thinking toward max_tokens.
     assert sent == {(0.0, 0, None)}
@@ -315,7 +333,7 @@ def test_an_ollama_judge_is_isolated_by_default(
     args = [command, str(SMOKE_SUITE), *inputs, "-j", "ollama:m", "--case", "en-bullets-001"]
     result = runner.invoke(app, [*args, *dirs, "--run-id", "x", *extra])
     # pairwise can't use this judge's reply (exit 1), but its manifest is written all the same.
-    assert result.exit_code in (0, 1), result.output
+    assert result.exit_code == (1 if command == "pairwise" else 0), result.output
     assert ("isolated by default" in result.output) is isolated
     manifest = json.loads((tmp_path / "runs" / "x" / "manifest.json").read_text("utf-8"))
     assert (manifest["isolate"], manifest["concurrency"]) == (isolated, concurrency)
