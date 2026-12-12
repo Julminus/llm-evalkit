@@ -1,0 +1,161 @@
+{
+  "run_id": "judged-qwen2.5-7b",
+  "kind": "judge",
+  "status": "complete",
+  "evalkit_version": "0.1.0",
+  "suite": {
+    "name": "id-audit",
+    "version": "1",
+    "path": "examples/suites/id-audit.yaml",
+    "digest": "e621671532f6eead",
+    "cases_selected": 54,
+    "cases_total": 54
+  },
+  "responses": {
+    "path": "examples/responses/id-audit-qwen2.5-7b.jsonl",
+    "digest": "5ffe5ff2b1628216",
+    "count": 54
+  },
+  "judge": {
+    "provider": "ollama",
+    "model": "qwen2.5:14b",
+    "host": "http://127.0.0.1:11435",
+    "spec": "ollama:qwen2.5:14b",
+    "server": {
+      "version": "0.40.18",
+      "digest": "7cdf5a0187d5c58cc5d369b255592f7841d1c4696d45a8c8a9489440385b22f6"
+    }
+  },
+  "judge_prompt_version": "1",
+  "include_checks": true,
+  "max_reasks": 2,
+  "max_response_chars": 6000,
+  "samples": 1,
+  "params": {
+    "requested": {
+      "temperature": 0.0,
+      "max_tokens": 1024,
+      "seed": 0
+    },
+    "sent": {
+      "temperature": 0.0,
+      "max_tokens": 1024,
+      "seed": 0
+    },
+    "ignored": []
+  },
+  "concurrency": 1,
+  "isolate": true,
+  "cache": "runs/audit-s6j/judge",
+  "started_at": "2026-12-12T16:11:33+00:00",
+  "finished_at": "2026-12-12T16:13:14+00:00",
+  "duration_s": 101.139,
+  "counts": {
+    "cases": 54,
+    "judgments": 54,
+    "judged": 53,
+    "errors": 1,
+    "cached": 0,
+    "requests": 55,
+    "reasks": 2,
+    "responses_cut": 0,
+    "input_tokens": 99047,
+    "output_tokens": 6002
+  },
+  "summary": {
+    "judged": 53,
+    "errors": 1,
+    "parse": {
+      "clean": 53,
+      "repaired": 0,
+      "reasked": 0,
+      "unusable": 1,
+      "request_failed": 0
+    },
+    "mean_scores": {
+      "instruction_following": 3.453,
+      "reasoning_quality": 4.25,
+      "faithfulness": 4.566,
+      "helpfulness": 4.019
+    },
+    "mean_scores_by_language": {
+      "id": {
+        "instruction_following": 3.453,
+        "reasoning_quality": 4.25,
+        "faithfulness": 4.566,
+        "helpfulness": 4.019
+      }
+    },
+    "score_counts": {
+      "instruction_following": {
+        "1": 2,
+        "2": 4,
+        "3": 17,
+        "4": 28,
+        "5": 2
+      },
+      "reasoning_quality": {
+        "1": 0,
+        "2": 0,
+        "3": 2,
+        "4": 2,
+        "5": 4
+      },
+      "faithfulness": {
+        "1": 0,
+        "2": 3,
+        "3": 5,
+        "4": 4,
+        "5": 41
+      },
+      "helpfulness": {
+        "1": 2,
+        "2": 2,
+        "3": 9,
+        "4": 20,
+        "5": 20
+      }
+    },
+    "failure_modes": {
+      "constraint_violation": {
+        "check": 12,
+        "judge": 0,
+        "both": 0
+      },
+      "intent_misread": {
+        "check": 0,
+        "judge": 3,
+        "both": 0
+      },
+      "hallucination": {
+        "check": 0,
+        "judge": 12,
+        "both": 0
+      },
+      "partial_completion": {
+        "check": 0,
+        "judge": 25,
+        "both": 0
+      },
+      "format_error": {
+        "check": 2,
+        "judge": 0,
+        "both": 0
+      }
+    },
+    "judge_vs_checks": {
+      "constraint_violation": {
+        "both": 11,
+        "judge_only": 18,
+        "checks_only": 1
+      },
+      "format_error": {
+        "both": 1,
+        "judge_only": 0,
+        "checks_only": 1
+      }
+    },
+    "missing": [],
+    "unknown": []
+  }
+}

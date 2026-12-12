@@ -1,5 +1,6 @@
 """The audit measurement's files: what ``save`` writes, ``load`` gives back."""
 
+import copy
 import json
 import sys
 from collections import Counter
@@ -69,3 +70,70 @@ def test_the_committed_files_hold_every_sample() -> None:
         assert len(records) == 54 * 5
         assert {r["sample"] for r in records} == set(range(5))
         assert set(Counter(r["id"] for r in records).values()) == {5}
+
+
+def test_compare_counts_what_changed_between_two_files() -> None:
+    a = measure_audit.load(ROOT / "docs" / "results" / "audit-s32.json")
+    b = copy.deepcopy(a)
+    record = next(
+        r
+        for r in b["judged"]["llama3.1:8b"]["records"]
+        if min(r["scores"].values()) > 3  # an unflagged one
+    )
+    record["scores"] = {**record["scores"], "helpfulness": 1}
+    b["consistency"]["qwen2.5:7b"][0]["scores"] = {}  # unusable: no longer flagged, if it was
+    rows = {row["set"]: row for row in measure_audit.compare(a, b)}
+    assert list(rows) == [
+        "judged qwen2.5:7b",
+        "judged llama3.1:8b",
+        "known good",
+        "known planted",
+        "repeats qwen2.5:7b",
+        "repeats llama3.1:8b",
+    ]
+    changed = rows["judged llama3.1:8b"]
+    assert (changed["judgments"], changed["same_replies"], changed["same_scores"]) == (54, 54, 53)
+    assert changed["flag_changed"] == [record["id"]]
+    assert changed["flagged"][1] == changed["flagged"][0] + 1
+    assert changed["unusable"] == [0, 0]
+    assert rows["judged qwen2.5:7b"]["flag_changed"] == []
+    assert rows["repeats qwen2.5:7b"]["same_replies"] is None
+    assert rows["repeats qwen2.5:7b"]["same_scores"] == 54 * 5 - 1
+
+
+def test_compare_refuses_files_that_judged_different_cases() -> None:
+    a = measure_audit.load(ROOT / "docs" / "results" / "audit-s32.json")
+    b = copy.deepcopy(a)
+    b["known"]["good"].pop()
+    with pytest.raises(ValueError, match="known good"):
+        measure_audit.compare(a, b)
+
+
+@pytest.mark.parametrize(
+    ("name", "digest"),
+    [("audit-s6j", "e621671532f6eead"), ("audit-s6j-old-suite", measure_audit.S32_DIGEST)],
+)
+def test_the_rejudged_files_are_s32s_answers_judged_isolated(name: str, digest: str) -> None:
+    results = ROOT / "docs" / "results"
+    s32 = measure_audit.load(results / "audit-s32.json")
+    data = measure_audit.load(results / f"{name}.json")
+    assert data["generated"] == s32["generated"]
+    assert data["known_answers"] == s32["known_answers"]
+    assert data["meta"]["isolate"] is True
+    assert data["meta"]["suite_digest"] == digest
+    assert data["meta"]["answers_from"]["date"] == s32["meta"]["date"]
+    suite = measure_audit.load_suite(ROOT / measure_audit.SUITE)
+    if name == "audit-s6j":
+        assert measure_audit.suite_digest(suite) == digest  # today's suite
+    else:
+        assert measure_audit.suite_digest(measure_audit.s32_suite(suite)) == digest
+    for model in measure_audit.MODELS:
+        run = results / name / f"judged-{model.replace(':', '-')}"
+        manifest = json.loads((run / "manifest.json").read_text("utf-8"))
+        assert manifest["isolate"] is True
+        assert manifest["concurrency"] == 1
+        assert manifest["judge"]["host"] == "http://127.0.0.1:11435"  # the private server
+        assert manifest["judge"]["server"]["version"] == data["meta"]["ollama_version"]
+        assert manifest["suite"]["digest"] == digest
+        lines = (run / "judgments.jsonl").read_text("utf-8").splitlines()
+        assert [json.loads(line) for line in lines] == data["judged"][model]["records"]
