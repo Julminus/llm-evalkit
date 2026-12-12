@@ -730,10 +730,10 @@ def test_isolate_needs_concurrency_1_and_is_recorded(
         args = [command, SUITE, RESPONSES, "-j", "mock", "--mock-judgments", JUDGMENTS, "-n", "2"]
     else:
         args = [command, SUITE, RESPONSES, RESPONSES_B, "-j", "mock", "--mock-judgments", PAIRWISE]
-    refused = invoke(*args, *dirs, "--isolate")
+    refused = invoke(*args, *dirs, "--isolate", "-c", "2")
     assert refused.exit_code == 1
     assert "--isolate needs --concurrency 1" in refused.output
-    result = invoke(*args, *dirs, "--isolate", "-c", "1", "--run-id", "iso")
+    result = invoke(*args, *dirs, "--isolate", "--run-id", "iso")
     assert result.exit_code == 0, result.output
     manifest = json.loads((tmp_path / "runs" / "iso" / "manifest.json").read_text("utf-8"))
-    assert manifest["isolate"] is True
+    assert (manifest["isolate"], manifest["concurrency"]) == (True, 1)

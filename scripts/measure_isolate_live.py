@@ -201,7 +201,7 @@ def run(command: str, condition: str, host: str, log: Path) -> None:
     cmd = [sys.executable, "-m", "evalkit", command, suite.as_posix(), *ARGS[command]]
     cmd += ["-j", f"ollama:{JUDGE}", "--base-url", host, "--max-tokens", "1024", "-c", "1"]
     cmd += ["--no-cache", "--out", out.as_posix(), "--run-id", condition, "--json"]
-    cmd += ["--isolate"] if isolate else []
+    cmd += ["--isolate"] if isolate else ["--no-isolate"]  # Ollama judges isolate by default
     done = subprocess.run(cmd, capture_output=True, text=True, encoding="utf-8", check=False)
     if done.returncode not in (0, 1):  # 1: some judgment unusable or failed (checked below)
         raise SystemExit(f"{condition}: evalkit exited {done.returncode}\n{done.stderr[-2000:]}")

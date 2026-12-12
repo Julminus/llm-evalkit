@@ -160,6 +160,28 @@ Isolate = Annotated[
         "start the server with LLAMA_ARG_CACHE_RAM=0 (see the README).",
     ),
 ]
+JudgeIsolate = Annotated[
+    bool | None,
+    typer.Option(
+        "--isolate/--no-isolate",
+        help="Send a throwaway request before each judge request, so a local server's reply "
+        "doesn't depend on the request before it. Needs --concurrency 1; on Ollama, also "
+        "start the server with LLAMA_ARG_CACHE_RAM=0 (see the README). Default: on for an "
+        "ollama: judge (one request at a time; --concurrency above 1 needs --no-isolate), "
+        "off for any other.",
+        show_default=False,
+    ),
+]
+JudgeConcurrency = Annotated[
+    int | None,
+    typer.Option(
+        "--concurrency",
+        "-c",
+        min=1,
+        help="Requests in flight at once. Default: 1 when judging is isolated, else 4.",
+        show_default=False,
+    ),
+]
 MaxReasks = Annotated[
     int, typer.Option(min=0, help="Times to re-ask the judge after an unusable reply.")
 ]
@@ -379,6 +401,31 @@ def _selected_or_exit(suite: Suite, suite_path: Path, case: list[str] | None) ->
     if unknown:
         raise _exit_error(f"no such case id(s) in {suite_path}: {', '.join(unknown)}")
     return [c for c in suite.cases if not case or c.id in case]
+
+
+def _judge_isolation(spec: str, isolate: bool | None, concurrency: int | None) -> tuple[bool, int]:
+    """``--isolate/--no-isolate`` and ``-c`` for a judge command, defaults filled in.
+
+    Unset, ``--isolate`` is on for an Ollama judge (its replies depend on the request
+    before them, see the README's judge-order and isolate-live results) and off for
+    any other; an isolated judge sends one request at a time, otherwise 4.
+    """
+    if isolate is None:
+        isolate = spec.strip().partition(":")[0].lower() == "ollama"
+        if isolate:
+            if concurrency not in (None, 1):
+                raise _exit_error(
+                    f"--concurrency {concurrency}: an Ollama judge is isolated by default, "
+                    "one request at a time; pass --no-isolate to send several at once "
+                    "(each reply may then depend on the requests before it)"
+                )
+            err_console.print(
+                "[yellow]note:[/] Ollama judge, so judging is isolated by default "
+                "(a throwaway request before each, one at a time); --no-isolate turns it off"
+            )
+    if isolate and concurrency not in (None, 1):
+        raise _exit_error("--isolate needs --concurrency 1")
+    return isolate, concurrency or (1 if isolate else 4)
 
 
 def _params_for(
@@ -742,13 +789,13 @@ def judge(
     responses_path: ResponsesPath,
     judge_spec: JudgeSpec,
     no_checks: NoChecks = False,
-    isolate: Isolate = False,
+    isolate: JudgeIsolate = None,
     max_reasks: MaxReasks = 2,
     temperature: Temperature = None,
     seed: Seed = None,
     max_tokens: JudgeMaxTokens = None,
     max_response_chars: MaxResponseChars = DEFAULT_MAX_RESPONSE_CHARS,
-    concurrency: Concurrency = 4,
+    concurrency: JudgeConcurrency = None,
     retries: Retries = 3,
     timeout: Timeout = 300.0,
     base_url: BaseUrl = None,
@@ -774,8 +821,7 @@ def judge(
     suite = _load_or_exit(suite_path)
     selected = _selected_or_exit(suite, suite_path, case)
     responses = _responses_or_exit(responses_path)
-    if isolate and concurrency != 1:
-        raise _exit_error("--isolate needs --concurrency 1")
+    isolate, concurrency = _judge_isolation(judge_spec, isolate, concurrency)
     cut_at = max_response_chars or None
     provider = _build_judge(
         judge_spec,
@@ -1163,8 +1209,8 @@ def consistency(
     max_reasks: MaxReasks = 2,
     max_tokens: JudgeMaxTokens = None,
     max_response_chars: MaxResponseChars = DEFAULT_MAX_RESPONSE_CHARS,
-    concurrency: Concurrency = 4,
-    isolate: Isolate = False,
+    concurrency: JudgeConcurrency = None,
+    isolate: JudgeIsolate = None,
     retries: Retries = 3,
     timeout: Timeout = 300.0,
     base_url: BaseUrl = None,
@@ -1190,8 +1236,7 @@ def consistency(
     suite = _load_or_exit(suite_path)
     selected = _selected_or_exit(suite, suite_path, case)
     responses = _responses_or_exit(responses_path)
-    if isolate and concurrency != 1:
-        raise _exit_error("--isolate needs --concurrency 1")
+    isolate, concurrency = _judge_isolation(judge_spec, isolate, concurrency)
     cut_at = max_response_chars or None
     provider = _build_judge(
         judge_spec,
@@ -1424,8 +1469,8 @@ def pairwise(
     seed: Seed = None,
     max_tokens: JudgeMaxTokens = None,
     max_response_chars: MaxResponseChars = DEFAULT_MAX_RESPONSE_CHARS,
-    concurrency: Concurrency = 4,
-    isolate: Isolate = False,
+    concurrency: JudgeConcurrency = None,
+    isolate: JudgeIsolate = None,
     retries: Retries = 3,
     timeout: Timeout = 300.0,
     base_url: BaseUrl = None,
@@ -1451,8 +1496,7 @@ def pairwise(
     resp_a = _responses_or_exit(responses_a)
     resp_b = _responses_or_exit(responses_b)
     names = (name_a or default_name(responses_a), name_b or default_name(responses_b))
-    if isolate and concurrency != 1:
-        raise _exit_error("--isolate needs --concurrency 1")
+    isolate, concurrency = _judge_isolation(judge_spec, isolate, concurrency)
     cut_at = max_response_chars or None
     provider = _build_pairwise_judge(
         judge_spec,

@@ -9,6 +9,7 @@ from evalkit import cli
 from evalkit.cli import app
 from evalkit.prompts import Prompt
 from evalkit.providers import Completion, GenerationParams, Provider, ProviderError
+from evalkit.runner import ISOLATE_PROMPT
 
 ROOT = Path(__file__).resolve().parents[1]
 SMOKE_SUITE = ROOT / "examples" / "suites" / "smoke.yaml"
@@ -151,15 +152,61 @@ def test_bad_options(dirs: list[str], args: list[str], message: str) -> None:
 
 
 def test_isolate_needs_concurrency_1_and_is_recorded(dirs: list[str], tmp_path: Path) -> None:
-    refused = mock_judge(dirs, "--isolate")
+    refused = mock_judge(dirs, "--isolate", "-c", "2")
     assert refused.exit_code == 1
     assert "--isolate needs --concurrency 1" in refused.output
-    result = mock_judge(dirs, "--isolate", "-c", "1", "--no-cache")
+    # Without -c, --isolate sends one request at a time (before 2026-12-13 it was refused).
+    result = mock_judge(dirs, "--isolate", "--no-cache")
     assert result.exit_code == 0, result.output
     assert "mean scores (1-5): IF 4.10, RQ 5.00, FA 5.00, HE 4.43" in result.output
+    assert "isolated by default" not in result.output
     [run_dir] = (tmp_path / "runs").iterdir()
     manifest = json.loads((run_dir / "manifest.json").read_text(encoding="utf-8"))
-    assert manifest["isolate"] is True
+    assert (manifest["isolate"], manifest["concurrency"]) == (True, 1)
+
+
+def test_a_non_ollama_judge_is_not_isolated_by_default(dirs: list[str], tmp_path: Path) -> None:
+    result = mock_judge(dirs, "--run-id", "plain")
+    assert result.exit_code == 0, result.output
+    assert "isolated by default" not in result.output
+    manifest = json.loads((tmp_path / "runs" / "plain" / "manifest.json").read_text("utf-8"))
+    assert (manifest["isolate"], manifest["concurrency"]) == (False, 4)
+
+
+@pytest.mark.parametrize(
+    ("spec", "isolate", "concurrency", "expected"),
+    [
+        ("ollama:m", None, None, (True, 1)),
+        ("ollama:m", None, 1, (True, 1)),
+        (" OLLAMA:m", None, None, (True, 1)),
+        ("ollama:m", False, None, (False, 4)),
+        ("ollama:m", False, 3, (False, 3)),
+        ("ollama:m", True, None, (True, 1)),
+        ("anthropic:claude", None, None, (False, 4)),
+        ("openai:gpt", None, 2, (False, 2)),
+        ("mock", True, 1, (True, 1)),
+    ],
+)
+def test_judge_isolation_rule(
+    spec: str, isolate: bool | None, concurrency: int | None, expected: tuple[bool, int]
+) -> None:
+    assert cli._judge_isolation(spec, isolate, concurrency) == expected
+
+
+@pytest.mark.parametrize(
+    ("spec", "isolate", "message"),
+    [
+        ("ollama:m", None, "--concurrency 2: an Ollama judge is isolated by default"),
+        ("ollama:m", True, "--isolate needs --concurrency 1"),
+        ("anthropic:claude", True, "--isolate needs --concurrency 1"),
+    ],
+)
+def test_judge_isolation_refuses_concurrency(
+    spec: str, isolate: bool | None, message: str, capsys: pytest.CaptureFixture[str]
+) -> None:
+    with pytest.raises(cli.typer.Exit):
+        cli._judge_isolation(spec, isolate, 2)
+    assert message in capsys.readouterr().err
 
 
 def test_bad_responses_file(dirs: list[str], tmp_path: Path) -> None:
@@ -229,9 +276,64 @@ def test_judge_defaults_are_deterministic(dirs: list[str], monkeypatch: pytest.M
         ],
     )
     assert result.exit_code == 0, result.output
-    [params] = _Recorder.params
+    # The isolate throwaway (on by default for ollama:) is sent with the same settings.
+    sent = {(p.temperature, p.seed, p.max_tokens) for p in _Recorder.params}
     # No token cap of its own: Claude counts thinking toward max_tokens.
-    assert (params.temperature, params.seed, params.max_tokens) == (0.0, 0, None)
+    assert sent == {(0.0, 0, None)}
+
+
+class _PromptRecorder(_Recorder):
+    prompts: ClassVar[list[str]] = []
+
+    async def generate(self, prompt: Prompt, params: GenerationParams) -> Completion:
+        type(self).prompts.append(prompt.user)
+        return await super().generate(prompt, params)
+
+
+@pytest.mark.parametrize(
+    ("command", "extra", "isolated", "concurrency"),
+    [
+        ("judge", [], True, 1),
+        ("judge", ["--no-isolate"], False, 4),
+        ("judge", ["--no-isolate", "-c", "2"], False, 2),
+        ("consistency", ["-n", "2"], True, 1),
+        ("pairwise", [], True, 1),
+    ],
+)
+def test_an_ollama_judge_is_isolated_by_default(
+    command: str,
+    extra: list[str],
+    isolated: bool,
+    concurrency: int,
+    dirs: list[str],
+    tmp_path: Path,
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    _PromptRecorder.prompts = []
+    monkeypatch.setattr(cli, "make_provider", lambda spec, **kw: _PromptRecorder("m"))
+    inputs = [str(SMOKE_RESPONSES)] * (2 if command == "pairwise" else 1)
+    args = [command, str(SMOKE_SUITE), *inputs, "-j", "ollama:m", "--case", "en-bullets-001"]
+    result = runner.invoke(app, [*args, *dirs, "--run-id", "x", *extra])
+    # pairwise can't use this judge's reply (exit 1), but its manifest is written all the same.
+    assert result.exit_code in (0, 1), result.output
+    assert ("isolated by default" in result.output) is isolated
+    manifest = json.loads((tmp_path / "runs" / "x" / "manifest.json").read_text("utf-8"))
+    assert (manifest["isolate"], manifest["concurrency"]) == (isolated, concurrency)
+    throwaways = _PromptRecorder.prompts[::2]
+    assert (set(throwaways) == {ISOLATE_PROMPT.user}) is isolated
+    if isolated:  # a throwaway before every request, re-asks included
+        assert len(_PromptRecorder.prompts) % 2 == 0
+        assert ISOLATE_PROMPT.user not in _PromptRecorder.prompts[1::2]
+
+
+def test_concurrency_above_1_needs_no_isolate_for_an_ollama_judge(dirs: list[str]) -> None:
+    result = runner.invoke(
+        app,
+        ["judge", str(SMOKE_SUITE), str(SMOKE_RESPONSES), "-j", "ollama:m", "-c", "4", *dirs],
+    )
+    assert result.exit_code == 1
+    assert "--concurrency 4: an Ollama judge is isolated by default" in result.output
+    assert "pass --no-isolate" in result.output
 
 
 def test_taxonomy_lists_every_failure_mode() -> None:
