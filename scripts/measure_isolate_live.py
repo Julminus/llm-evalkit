@@ -132,7 +132,9 @@ def sent_order(command: str, condition: str, requests: dict[str, int]) -> list[s
     judgment (C) or per pair (P, its A-first order then its B-first one) starts in suite order
     (reversed for R and IR), and every request takes the concurrency slot anew, first come
     first served: so a re-ask, or a pair's second order, queues behind all that is waiting
-    (in P every A-first order goes out before any B-first one). requests: per judgment."""
+    (in P every A-first order goes out before any B-first one). requests: per judgment.
+    Limit: a transport retry keeps the slot and goes out at once, not at the back; none happened
+    in these runs, and one would most likely fail shared_start's prompt-length check."""
     ids = [c.id for c in load_suite(SUITE).cases]
     ids = ids[::-1] if CONDITIONS[condition][1] else ids
     within = [[f"#{s}"] for s in range(5)] if command == "consistency" else [["/a", "/b"]]
@@ -160,6 +162,8 @@ def shared_start(
     up to the run's requests. Where the log has each request's prompt length, every
     judgment's must add up to the input tokens its record counts, or the order is wrong."""
     isolate = CONDITIONS[condition][2]
+    if isolate and PROMPT_TOKENS in log:  # throwaways (one fixed prompt) alternate with real ones
+        assert len(set(log[PROMPT_TOKENS][0::2])) == 1, f"{condition}: throwaways not alternating"
     per_request = log[CACHED][1::2] if isolate else log[CACHED]  # --isolate: throwaway first
     order = sent_order(command, condition, {k: j["requests"] for k, j in runs.items()})
     if len(per_request) != len(order):

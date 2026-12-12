@@ -545,13 +545,13 @@ cache. The runs are in [`docs/results/isolate-live/`](docs/results/isolate-live/
 
 - **With the cache off, the order still changed replies, and `--isolate` removed that.** All
   runs on the cache-off server were valid and repeatable (O2 = O1). Reversing the order changed
-  8 `consistency` replies and 2 `pairwise` ones, all in the two judgments whose shared start with
-  the request before them changed: the first request after the model load in either order
-  (0 tokens shared instead of the prompt template's 197 or 208). In `consistency`, a changed
+  8 `consistency` replies and 2 `pairwise` ones, all in the two responses (pairs) whose first
+  request's shared start with the request before it changed: the first request after the model
+  load in either order (0 tokens shared instead of the prompt template's 197 or 208). In `consistency`, a changed
   first sample carried over to that response's later samples (en-01: 3 of 5, id-10: 5 of 5),
-  as the [judge-order study](#judge-order) found across cases. Everywhere else, in order, a
-  judgment shared 197 or 208 tokens with the request before it (`consistency`'s samples 2 to 5:
-  all but the last token). With `--isolate` every judgment shared
+  as the [judge-order study](#judge-order) found across cases. Everywhere else, in order,
+  first samples and `pairwise` judgments shared 197 or 208 tokens with the request before them,
+  and `consistency`'s samples 2 to 5 shared all but the last token. With `--isolate` every judgment shared
   the same 5 tokens with the request before it, and reversing changed nothing (I1 = IR).
 - **How much it matters differs between the two commands.** Isolated replies differ from in-order
   ones almost everywhere in `consistency` (94 of 100; in order, a response's samples 2 to 5 reuse
