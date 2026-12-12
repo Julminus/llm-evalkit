@@ -45,38 +45,48 @@ def test_log_summary_counts_loads_requests_reuse_and_restores() -> None:
     assert s["restores of an identical prompt (f_sim 1.000)"] == 1
 
 
-def test_check_wants_one_load_when_fresh_none_when_warm_and_a_quiet_watchdog() -> None:
+def test_check_wants_one_load_when_fresh_none_when_warm_the_right_cache_and_a_quiet_watchdog() -> (
+    None
+):
     ok = {"model loads": 1, "prompt cache is disabled": 1, "requests": 80}
-    assert mao.check("I1", ok, "peak RAM 15 GB", cache_off=True) == []
-    assert mao.check("O1", ok, "", cache_off=True) == ["80 requests in the log"]
-    warm = {"model loads": 1, "prompt cache is disabled": 0, "requests": 40}
-    assert mao.check("H2", warm, "", cache_off=False) == ["1 model loads, expected 0"]
-    assert mao.check("O1", warm, "", cache_off=True) == [
-        "a load without 'prompt cache is disabled'"
+    assert mao.check("I1", ok, "peak RAM 15 GB") == []
+    assert mao.check("O1", ok, "") == ["80 requests in the log"]
+    on = {"model loads": 1, "prompt cache is disabled": 0, "requests": 40}
+    assert mao.check("H1", on, "") == []
+    assert mao.check("H2", on, "") == ["1 model loads, expected 0"]
+    # a cache-off condition on a server whose cache is on, and the reverse, are both refused
+    assert mao.check("O1", on, "") == ["'prompt cache is disabled' on 0 loads"]
+    assert mao.check("H1", {**on, "prompt cache is disabled": 1}, "") == [
+        "'prompt cache is disabled' on 1 loads"
     ]
-    assert mao.check("H1", warm, "LIMIT: RAM 27.5 GB", cache_off=False) == [
-        "the memory watchdog acted"
-    ]
+    assert mao.check("H1", on, "LIMIT: RAM 27.5 GB") == ["the memory watchdog acted"]
 
 
 def test_compare_and_analyse_on_saved_runs(tmp_path: Path) -> None:
-    def save(run: str, **answers: str) -> None:
+    def save(run: str, problems: list[str] | None = None, **answers: str) -> None:
         (tmp_path / run).mkdir()
         rows = [{"id": i, "response": t} for i, t in answers.items()]
         (tmp_path / run / "responses.jsonl").write_text(
             "".join(json.dumps(r) + "\n" for r in rows), encoding="utf-8"
         )
+        if problems is not None:
+            log = {"cached n_tokens per request": [0] * 40, "problems": problems}
+            (tmp_path / run / "server-log.json").write_text(json.dumps(log), encoding="utf-8")
 
-    save("O1", a="x", b="y")
-    save("O2", a="x", b="z")
+    save("O1", [], a="x", b="y")
+    save("O2", [], a="x", b="z")
     save("F0", a="x", b="y")
     out = mao.analyse(out=tmp_path, f0=tmp_path / "F0")
     assert out["pairs"] == {
         "O1 vs O2": {"cases": 2, "identical": 1, "different": ["b"]},
         "F0 vs O1": {"cases": 2, "identical": 2, "different": []},
     }
+    assert out["cases whose shared start differs from O1's"] == {"O2": []}
     with pytest.raises(ValueError, match="different cases"):
         mao.compare({"a": "x"}, {"b": "x"})
+    save("R", ["the memory watchdog acted"], a="x", b="y")
+    with pytest.raises(SystemExit, match=r"\['R'\]"):
+        mao.analyse(out=tmp_path, f0=tmp_path / "F0")
 
 
 def test_shared_start_maps_log_entries_to_cases_in_the_order_sent() -> None:

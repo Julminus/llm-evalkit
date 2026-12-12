@@ -96,13 +96,17 @@ def log_summary(text: str) -> dict[str, Any]:
     }
 
 
-def check(condition: str, summary: dict[str, Any], watchdog: str, cache_off: bool) -> list[str]:
+def check(condition: str, summary: dict[str, Any], watchdog: str) -> list[str]:
     fresh, _, isolate = CONDITIONS[condition]
     problems = []
     if summary["model loads"] != int(fresh):
         problems.append(f"{summary['model loads']} model loads, expected {int(fresh)}")
-    if cache_off and summary["prompt cache is disabled"] != summary["model loads"]:
-        problems.append("a load without 'prompt cache is disabled'")
+    # the condition, not the server, says which cache setting it needs (H: cache on)
+    disabled = 0 if condition.startswith("H") else summary["model loads"]
+    if summary["prompt cache is disabled"] != disabled:
+        problems.append(
+            f"'prompt cache is disabled' on {summary['prompt cache is disabled']} loads"
+        )
     if summary["requests"] != 40 * (2 if isolate else 1):
         problems.append(f"{summary['requests']} requests in the log")
     if "LIMIT" in watchdog:
@@ -126,7 +130,7 @@ def run(condition: str, host: str, log: Path) -> None:
         raise SystemExit(f"{OUT / condition} exists: move it away to rerun {condition}")
     if fresh:
         asyncio.run(unload(host))
-    elif not asyncio.run(loaded(host)):
+    elif MODEL not in asyncio.run(loaded(host)):
         raise SystemExit(f"{condition}: needs the model still loaded from the run before")
     suite = write_reversed_suite() if reverse else SUITE
     log_at, dog_at = size(log), size(WATCHDOG_LOG)
@@ -140,9 +144,8 @@ def run(condition: str, host: str, log: Path) -> None:
     still = asyncio.run(loaded(host))
     summary = log_summary(read_from(log, log_at))
     summary["model still loaded after the run"] = still
-    cache_off = "prompt cache is disabled" in log.read_text(encoding="utf-8", errors="replace")
-    problems = check(condition, summary, read_from(WATCHDOG_LOG, dog_at), cache_off)
-    if not still:
+    problems = check(condition, summary, read_from(WATCHDOG_LOG, dog_at))
+    if MODEL not in still:
         problems.append("the model was not loaded after the run")
     summary["problems"] = problems
     write_text_atomic(OUT / condition / "server-log.json", json.dumps(summary, indent=1) + "\n")
@@ -185,6 +188,9 @@ def analyse(out: Path = OUT, f0: Path = DRIFT_F0, suite: Path = SUITE) -> dict[s
         for c in CONDITIONS
         if (out / c / "server-log.json").exists()
     }
+    invalid = [c for c in runs if c in CONDITIONS and (c not in logs or logs[c]["problems"])]
+    if invalid:  # a refused condition's run stays on disk until moved away: never compare it
+        raise SystemExit(f"invalid or unchecked runs in {out}: {invalid}")
     ids = [c.id for c in load_suite(suite).cases]
     starts = {c: shared_start(c, ids, s["cached n_tokens per request"]) for c, s in logs.items()}
     seconds = {

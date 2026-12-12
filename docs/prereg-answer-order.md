@@ -62,3 +62,10 @@ read. If 4 holds, with the cache off the order doesn't change answers on this su
 on more than 2 and 3 holds, the cache-off server isn't enough for answers and `--isolate`
 fixes what is left. If 3 fails, `run --isolate` doesn't make answers order-independent. Any
 result holds for this model, suite, build and GPU only.
+
+*Erratum, added after the run (2026-12-13): the premise above was wrong in its detail. The
+server log shows the en/id order-json and review-injection pairs also sharing 26 tokens (the
+template's 24 plus 2), and the shared start differing between orders on 7 cases (4 with the
+throwaway). The method, the expectations and what they lead to are unchanged; the README
+reports this as a post hoc finding. The comparisons R-IR, O1-IR and W1-H2 in the results file
+were not planned here.*

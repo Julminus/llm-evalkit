@@ -495,21 +495,27 @@ server with the default 8 GB cache. The runs are in
 - **With the cache off, neither the order nor `--isolate` changed an answer.** All five
   cache-off runs gave the same 40 answers, and they matched the answer-drift test's fresh
   cache-off run of the day before (40/40) and the fresh cache-on run H1 (40/40). The positive
-  control showed the setup can see a change: the warm run changed the same 11 answers as the
-  answer-drift test's warm run, byte for byte (40/40 against it), with 30 of its 40 requests
-  restored from an identical saved prompt.
-- **The shared start did change** (post hoc, from the server log's "cached n_tokens"):
-  reversed, 7 cases shared a different number of tokens with the request before them than in
-  order (the first case of each order, 0 against 24 or 26, and five others, 24 against 26);
-  with `--isolate`, 4 did, as every case then shared exactly 24, the chat template's start. No
-  answer moved. A likely reason, not tested: these prompts (36 to 162 tokens) fit in one
-  512-token batch however they are split, while the judge's prompts span several batches whose
-  boundaries move with the shared start.
+  control showed the setup can see a change: the warm run changed 11 answers, and (a
+  comparison not in the plan) the same 11 as the answer-drift test's warm run, byte for byte
+  (40/40 against it), with 30 of its 40 requests restored from an identical saved prompt.
+- **The shared start did change, against the plan's premise** (post hoc, from the server log's
+  "cached n_tokens"). The pre-registration expected it to be the same in every order and with
+  or without the throwaway, with only the mangoes pair sharing more than the template; the
+  order-json and review-injection pairs also share 26 tokens. Reversed, 7 cases shared a
+  different number of tokens with the request before them than in order (the first case of
+  each order, 0 against 24 or 26, and five others, 24 against 26); with `--isolate`, 4 did, as
+  every case then shared exactly 24, the chat template's start. No answer moved. Those 7 (and
+  4) are the cases where the history the server reused actually differed, so they carry this
+  test; in the other 33 the reused start was the same 24 tokens in every condition. A likely
+  reason nothing moved, not tested: these prompts (36 to 162 tokens) fit in one 512-token batch
+  however they are split, while the judge's prompts span several batches whose boundaries move
+  with the shared start.
 - **Against the expectation:** all four parts held (O2 = O1, 40; H2 differed from H1 on 11, at
   least 4 expected; I1 = IR, 40; R and I1 = O1, 40 each, at least 38 expected). So for answers
-  on this suite, the cache-off server was enough and `run --isolate` added nothing measurable
-  (its runs took 38 s against 35 to 37 s without). It may still matter for longer prompts, as
-  it does for the judge's. One model, one suite, one build and one GPU.
+  on this suite, the cache-off server was enough and `run --isolate` changed nothing. Its cost
+  didn't show either at one run per condition (38 s against 35 to 37 s without; within the
+  runs' own spread). It may still matter for longer prompts, as it does for the judge's. One
+  model, one suite, one build and one GPU.
 
 **The judge against labels.** To show the agreement tooling end to end, Claude labelled
 qwen2.5:7b's 40 answers in [`examples/human_labels.csv`](examples/human_labels.csv), the sheet
@@ -1517,7 +1523,7 @@ the build log, which isn't public.
 | - | The warm-server answer drift, pre-registered, `measure_answer_drift.py`; a consistency audit of this README | 2026-12-12: 4 | the same, from 02:15 | 2 |
 | - | The internal-code check in all 54 audit cases; the saved answers re-scored without a model, the sample audit's checks rebuilt | 2026-12-12: 2 | an agent started by an overnight session | 1 |
 | - | The sample audit judged again with those checks (and with S32's suite, to separate the server's effect), `measure_audit.py --rejudge` and `--compare` | 2026-12-13: 4 | another agent of that session | 1 |
-| - | Whether answers depend on the request before them with the cache off, and `run --isolate` on a live server (pre-registered), `measure_answer_order.py` | 2026-12-13: 3 | an agent started by an overnight session | 1 |
+| - | Whether answers depend on the request before them with the cache off, and `run --isolate` on a live server (pre-registered), `measure_answer_order.py` | 2026-12-13: 4 | an agent started by an overnight session | 1 |
 
 **What Claude wrote:** the code, the tests, the CI workflow and the Dockerfile, this README and
 `docs/`, the four suites in `examples/suites/` (the 40 benchmark cases and the 54 audit cases
@@ -1619,7 +1625,8 @@ AI agents. The results that most need a person:
    server with the cache off was enough to make a warm run match a fresh one
    ([measured](#answer-drift)), and on such a server neither reversing the order nor
    `run --isolate` changed any of the 40 answers ([measured](#answer-order): qwen2.5:7b, the
-   benchmark suite, 0.40.18), so answers need the server setting, not `--isolate`. Still open:
+   benchmark suite, 0.40.18), so on that suite answers needed the server setting, not
+   `--isolate`. Still open:
    longer prompts, other models, and `consistency` and `pairwise` on a live server.
 
 ## License
