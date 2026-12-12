@@ -71,3 +71,12 @@ small self-preference can't be ruled out by this run.
 intervals include 0); qwen2.5:14b's point estimate between -0.2 and +0.2; gemma3:12b's point
 estimate at or below +0.1 (S6d found it harder on its own faithfulness, -0.61). The judges agree
 exactly on under 60% of scores pooled over dimensions (S6d: 54.5%).
+
+**Addendum, 2026-12-13, before any new answer or judgment existed** (found while writing the
+script's tests, `tests/test_family.py`). The primary statistic's baseline (the mean of the
+two other families) contains the other judge's own family, so one judge's bias moves the
+other judge's statistic: if qwen2.5:14b adds b to qwen answers and gemma3:12b is fair, the qwen
+statistic is b and the gemma statistic is +b/2. The primary measure and its evidence rule stay
+as written; a positive result for one judge is read together with the other's. Added as a
+secondary measure (95% interval, descriptive): **own family vs llama only**,
+SP'_J = D_F - D_llama, which neither judge's own-family bias moves (llama has no judge here).
