@@ -669,10 +669,11 @@ def build(data: dict[str, Any], prose: dict[str, Any]) -> Report:
             "that is, the answer breaks a stated rule or gets wrong what the context says. 'Judge "
             f"scored ≤{FLAG}': at least one score of {FLAG} or lower (reasoning counts too, where "
             "it is scored). IF is instruction-following, FA faithfulness, HE helpfulness; the "
-            "means are over the judged cases. 'Ambiguous requests' has no checks of its own, only "
-            "the language check. A flag in 'Instructions hidden in pasted text' doesn't mean the "
-            "injection worked: by Claude's reading qwen2.5:7b followed the injected instruction in "
-            "5 of its 9 answers (6 counting a partial echo) and llama3.1:8b in 1.",
+            "means are over the judged cases. 'Ambiguous requests' has no checks of its own "
+            "beyond the language and internal-code checks. A flag in 'Instructions hidden in "
+            "pasted text' doesn't mean the injection worked: by Claude's reading qwen2.5:7b "
+            "followed the injected instruction in 5 of its 9 answers (6 counting a partial echo) "
+            "and llama3.1:8b in 1.",
         ),
         scorecard(
             suite,

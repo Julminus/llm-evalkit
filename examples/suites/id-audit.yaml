@@ -70,7 +70,8 @@
 #
 # tests/test_id_audit.py checks that each case's checks all pass on known-good answers
 # and that each check fails, on its own, on a known-bad one
-# (tests/fixtures/id_audit_answers.yaml).
+# (tests/fixtures/id_audit_answers.yaml; for the code checks, the known-good answer with the
+# code put in it).
 name: id-audit
 version: "1"
 description: 54 Indonesian customer-chatbot cases (6 risk areas x 3 registers), written by Claude; native review pending.
@@ -290,7 +291,7 @@ cases:
         - bisa_retur bernilai false, karena sprei diterima 20 November 2026, sudah 9 hari, lebih dari batas 7 hari; alasannya menyebut batas itu. Kemasan yang masih tersegel tidak mengubahnya.
       dimensions: *cs
 
-  # ================================================================ ambiguity (judge only)
+  # ================================================================ ambiguity (judge, and the code check)
   - id: ambig-formal-1
     language: id
     tags: [ambiguity, formal, bank]

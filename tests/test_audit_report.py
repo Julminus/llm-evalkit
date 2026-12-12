@@ -55,8 +55,13 @@ def judged_suite() -> Suite:
     cases = [
         c
         if c.id in JUDGED_CODE_CASES
+        # exactly the two spellings: a code check with more phrases wasn't added then
         else c.model_copy(
-            update={"constraints": [k for k in c.constraints if not is_code_check(k)]}
+            update={
+                "constraints": [
+                    k for k in c.constraints if set(getattr(k, "phrases", [])) not in CODE_PHRASES
+                ]
+            }
         )
         for c in SUITE.cases
     ]

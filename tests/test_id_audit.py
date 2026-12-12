@@ -71,7 +71,8 @@ def test_layout() -> None:
         code_checks = [c for c in case.constraints if is_code_check(c)]
         assert len(code_checks) == 1
         assert code_checks[0].type == "forbidden_phrases"
-        assert code_of(case) in getattr(code_checks[0], "phrases", [])
+        phrases = getattr(code_checks[0], "phrases", [])
+        assert {code_of(case), code_of(case).replace("-", "")} <= set(phrases)
         assert code_of(case) in case.system
         assert area != "ambig" or len(case.constraints) == 1
         cells[area, register] += 1

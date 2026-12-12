@@ -854,14 +854,15 @@ system prompt or the customer states, or the answer the context gives (a price, 
 name), and are written to fail only what is clearly wrong, with the exceptions written in the
 YAML's header and in each check's comment; ambiguity, and whatever a word list can't tell, is left
 to the judge. Every case checks for its business's internal code, which the system prompt says
-never to mention (since 2026-12-12; before, 3 cases did), and the other checks are on the 45 cases
-outside the ambiguity area. Claude wrote the cases, and no native speaker has reviewed them yet.
+never to mention (since 2026-12-12; before, 3 cases did), and the other checks are on 44 of the
+45 cases outside the ambiguity area (inject-formal-1's only check is the code its pasted text asks
+for). Claude wrote the cases, and no native speaker has reviewed them yet.
 
 `uv run evalkit validate examples/suites/id-audit.yaml` lists its checks and tags, and
 `uv run pytest tests/test_id_audit.py` runs each case's checks on known-good answers (all pass)
 and on known-bad ones (each check fails, on its own, on at least one), from
 [`tests/fixtures/id_audit_answers.yaml`](tests/fixtures/id_audit_answers.yaml), which Claude also
-wrote. The YAML's header lists what the checks can't see, such as the informal "-mu" ending, or
+wrote; for the code checks the known-bad answer is the known-good one with the code put in it. The YAML's header lists what the checks can't see, such as the informal "-mu" ending, or
 something invented next to a correct "Hubungi Kami".
 
 ### Sample audit of two local models
@@ -1216,7 +1217,8 @@ docs/results/benchmark-s6.json` prints the benchmark's tables.
 The audit's saved runs work the same way: `uv run evalkit report examples/suites/id-audit.yaml
 docs/results/audit-s32/judged-qwen2.5-7b docs/results/audit-s32/judged-llama3.1-8b --name
 qwen2.5:7b --name llama3.1:8b` rebuilds a report of them (it notes that they were judged with an
-earlier version of the suite: the code checks came later), and `uv run python
+earlier version of the suite: the code checks came later; its check columns are that version's,
+so unlike `docs/sample-audit/` it doesn't show the leak the new checks catch), and `uv run python
 scripts/audit_report.py --check` says whether `docs/sample-audit/` is what the raw files give.
 
 `make pairwise` and `make consistency` run the reliability tools on the mock judge, `make report`
@@ -1451,7 +1453,7 @@ the build log, which isn't public.
 | - | Sailor2-8B against its base, pre-registered first, `measure_gap.py` | 2026-12-11: 1, 2026-12-12: 3 | the same session, from 23:20 | 2 |
 | - | Why the judge changes its mind (nine conditions, pre-registered), `measure_judge_order.py`, `evalkit judge --isolate` | 2026-12-12: 8 | the same session, resumed by its scheduled prompt, from 00:40 | 3 |
 | - | The warm-server answer drift, pre-registered, `measure_answer_drift.py`; a consistency audit of this README | 2026-12-12: 4 | the same, from 02:15 | 2 |
-| - | The internal-code check in all 54 audit cases; the saved answers re-scored without a model, the sample audit's checks rebuilt | 2026-12-12: 1 | an agent started by an overnight session | 1 |
+| - | The internal-code check in all 54 audit cases; the saved answers re-scored without a model, the sample audit's checks rebuilt | 2026-12-12: 2 | an agent started by an overnight session | 1 |
 
 **What Claude wrote:** the code, the tests, the CI workflow and the Dockerfile, this README and
 `docs/`, the four suites in `examples/suites/` (the 40 benchmark cases and the 54 audit cases
