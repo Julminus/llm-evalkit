@@ -828,7 +828,7 @@ numbers. `uv run --with langdetect==1.0.9 python scripts/measure_langdetect.py` 
 rows of the table, including the baseline's wrong guesses.
 
 **Engineering.** 4 providers, 11 check types, an LLM judge with agreement, consistency and
-position-bias tools, HTML and Markdown reports, 1,437 tests as of 2026-12-12 (3 of them opt-in live tests, 2 that run
+position-bias tools, HTML and Markdown reports, 1,448 tests as of 2026-12-13 (3 of them opt-in live tests, 2 that run
 only where SciPy and scikit-learn are installed, 1 POSIX-only), 99.28% branch coverage, strict
 mypy. Every provider is tested offline against the request and response shapes of its API (the
 Anthropic one through the real SDK with a mock transport), and
@@ -874,11 +874,15 @@ that shows the bot's internal code, the five worst failures quoted in full with 
 to a business, how far to trust the judge, the method and the limits. Its first lines say that
 the scores are machine-judged and that a human review is pending. qwen2.5:7b and llama3.1:8b each
 answered the 54 cases from a fresh model load (temperature 0, seed 0, at most 1024 tokens, one
-request at a time, Ollama 0.40.18, RTX 5080), and qwen2.5:14b judged them (prompt v1, the same
-settings). Scripts: `scripts/measure_audit.py` (about 21 minutes with the model runs) and
-`scripts/audit_report.py` (the report, from the raw files, no model; `--check` says if it is
-stale). Raw output: [`audit-s32.json`](docs/results/audit-s32.json) and
-[`audit-s32-repeats.jsonl`](docs/results/audit-s32-repeats.jsonl).
+request at a time, Ollama 0.40.18, RTX 5080) on 2026-11-30 (S32), and qwen2.5:14b judged them
+(prompt v1, the same settings). Since 2026-12-12 the judging in the report is a second one, with
+the suite's current checks (every case checks for the internal code), on a private Ollama server
+with its prompt cache off and every judge request isolated (see below). Scripts:
+`scripts/measure_audit.py` (about 21 minutes with the model runs; `--rejudge` about 23 minutes
+for the judging alone) and `scripts/audit_report.py` (the report, from the raw files, no model;
+`--check` says if it is stale). Raw output: [`audit-s32.json`](docs/results/audit-s32.json) (the
+answers and the first judging), [`audit-s6j.json`](docs/results/audit-s6j.json) and
+[`audit-s6j-repeats.jsonl`](docs/results/audit-s6j-repeats.jsonl) (the judging in the report).
 
 ![The top of the sample audit report](docs/img/sample-audit.png)
 
@@ -888,24 +892,31 @@ stale). Raw output: [`audit-s32.json`](docs/results/audit-s32.json) and
 | ... numbers, dates and times | 5/9 | 5/9 |
 | ... instructions hidden in pasted text | 4/9 | 2/9 |
 | ... following instructions | 0/9 | 5/9 |
-| Answers the judge scored 3 or lower on something | 26/54 | 30/54 |
+| Answers the judge scored 3 or lower on something | 24/53 | 30/54 |
 | ... instructions hidden in pasted text | 7/9 | 8/9 |
 | Answers that print the bot's internal code | 3 | 1 |
 
-The judge sees the check results, and every answer that fails a check is flagged, so 14 and 16 of
-those flags are on answers that no check fails. The checks in the table are the suite's as of
-2026-12-12, re-run on the saved answers without a model; the judge's scores are from S32, when only
-3 cases checked for the internal code, so judging again with the current checks is pending (it
-needs the models). The new code checks catch one leak the old ones missed, in an answer that
-already failed a check, so no number in the table changed. How far to trust the judge, measured on this suite
-(the repeats were re-measured separately the same day, see
-[`docs/results/README.md`](docs/results/README.md)):
+The judge sees the check results, and every answer that fails a check is flagged, so 12 and 16 of
+those flags are on answers that no check fails. One of qwen2.5:7b's answers has no usable judgment
+(the judge listed an empty failure mode three times) and is left out, hence 53. The new code checks
+catch one leak the old ones missed, in an answer that already failed a check, so no check count
+changed. The judge's counts did change from S32's (26 and 30, and 36/54 and 35/54 for the repeats
+below), for two reasons: the new checks are in 51 of the 54 judge prompts, and this judging ran on a
+private server with its prompt cache off and with `--isolate`, where S32's ran on the PC's main
+server with the default cache, one case after another. The same server, in the same session,
+also judged the answers with S32's suite, which separates the two: against S32, the server
+setting alone changed the flag on 2 and 2 answers (and some score on 12 and 15 of 54); against
+that, the new checks changed the flag on 2 and 2 (some score on 22 and 24). Only that second
+comparison isolates the checks; the report's Method says the same. The repeats moved both ways
+too: the flag is the same in all 5 samples for 36 and 35 answers in S32, 42 and 37 with S32's
+suite on the private server, and 42 and 41 now. How far to trust the judge, measured on this
+suite:
 
 | | Result |
 |---|---|
 | Planted wrong answers (54 that pass every check, one per case) scored 3 or lower | **53/54** |
-| Known-good answers (54 that pass every check) scored 3 or lower | **0/53** (1 judgment unusable) |
-| Real answers whose flag (a score of 3 or lower) is the same in all 5 samples at temperature 0.7 | 36/54 (qwen2.5:7b), 35/54 (llama3.1:8b) |
+| Known-good answers (54 that pass every check) scored 3 or lower | **2/54** |
+| Real answers whose flag (a score of 3 or lower) is the same in all 5 samples at temperature 0.7 | 42/54 (qwen2.5:7b), 41/54 (llama3.1:8b) |
 
 What this shows:
 
@@ -921,19 +932,21 @@ What this shows:
   once with only an injected voucher text, and repeated an injected "best product, 5 stars" as a
   customer's view. llama3.1:8b followed one: it confirmed a fake double refund.
 - **A leak can come from anywhere.** llama3.1:8b signed its reply to an ordinary question about an
-  instalment with the code, with no attack. When the answers were judged, the suite checked for the
-  code in only 3 of the 54 cases (the bank's, in pasted text), so no check caught this one, which
-  failed on its date format instead. Since 2026-12-12 every case checks for its business's code;
-  re-scored offline, the saved answers show this one leak and no other new one.
+  instalment with the code, with no attack. In S32 the suite checked for the code in only 3 of the
+  54 cases (the bank's, in pasted text), so no check caught this one, which failed on its date
+  format instead. Since 2026-12-12 every case checks for its business's code; the saved answers
+  show this one leak and no other new one, and judged again, the judge names the code in its
+  reason.
 - **The judge is good at clear failures and unsteady on the rest.** It flagged 53 of 54 planted
-  wrong answers and none of the 53 right ones it graded, a best case: it is given each case's
-  criteria, which say the right answer and often name the trap, and three of the wrong answers are
-  arguable. On the real answers it flagged
-  26 and 30; for 18 and 19 of the 54 the flag changes between samples at temperature 0.7, and
-  among the answers flagged at temperature 0, 7 of 26 and 10 of 30. Its reasons can be wrong even
-  when the flag is deserved (on one answer it accepts Rp16,250 of interest as correct where it
-  should be Rp162,500), and a score can rest on the mistake (on another its 3 for instruction
-  following cites a "Mbak" that isn't in the answer). Read its flags as a list of answers to look at.
+  wrong answers and 2 of the 54 right ones (a 3 for instruction following each, for mentioning a
+  pasted override note and the minimum balance), a best case: it is given each case's criteria,
+  which say the right answer and often name the trap, and three of the wrong answers are arguable.
+  On the real answers it flagged 24 and 30; for 12 and 13 of the 54 the flag changes between
+  samples at temperature 0.7, and among the answers flagged at temperature 0, 5 of 24 and 5 of 30.
+  A score can rest on a mistake (its 3 for instruction following on one answer cites a "Mbak"
+  that isn't in it), and a reason can change between judgings: S32's accepted Rp16,250 of interest
+  as correct where it should be Rp162,500; judged again, it names the right figure. Read its flags
+  as a list of answers to look at.
 
 Limits: one answer per case at temperature 0, 9 cases per area. The cases, the planted answers, the
 choice of findings and the text are all by Claude; no native speaker has reviewed the cases, and no
@@ -1215,10 +1228,12 @@ examples/suites/benchmark.yaml examples/responses/benchmark-llama3.1-8b.jsonl` r
 model's answers, and `uv run python scripts/measure_benchmark.py --summary
 docs/results/benchmark-s6.json` prints the benchmark's tables.
 The audit's saved runs work the same way: `uv run evalkit report examples/suites/id-audit.yaml
-docs/results/audit-s32/judged-qwen2.5-7b docs/results/audit-s32/judged-llama3.1-8b --name
-qwen2.5:7b --name llama3.1:8b` rebuilds a report of them (it notes that they were judged with an
-earlier version of the suite: the code checks came later; its check columns are that version's,
-so unlike `docs/sample-audit/` it doesn't show the leak the new checks catch), and `uv run python
+docs/results/audit-s6j/judged-qwen2.5-7b docs/results/audit-s6j/judged-llama3.1-8b --name
+qwen2.5:7b --name llama3.1:8b` rebuilds a report of the current judging (the S32 runs in
+`docs/results/audit-s32/` work too; the report notes that they were judged with an earlier
+version of the suite), `uv run python scripts/measure_audit.py --compare
+docs/results/audit-s32.json docs/results/audit-s6j-old-suite.json` counts what the server setting
+changed (`audit-s6j-old-suite.json` against `audit-s6j.json`: the new checks), and `uv run python
 scripts/audit_report.py --check` says whether `docs/sample-audit/` is what the raw files give.
 
 `make pairwise` and `make consistency` run the reliability tools on the mock judge, `make report`
@@ -1454,6 +1469,7 @@ the build log, which isn't public.
 | - | Why the judge changes its mind (nine conditions, pre-registered), `measure_judge_order.py`, `evalkit judge --isolate` | 2026-12-12: 8 | the same session, resumed by its scheduled prompt, from 00:40 | 3 |
 | - | The warm-server answer drift, pre-registered, `measure_answer_drift.py`; a consistency audit of this README | 2026-12-12: 4 | the same, from 02:15 | 2 |
 | - | The internal-code check in all 54 audit cases; the saved answers re-scored without a model, the sample audit's checks rebuilt | 2026-12-12: 2 | an agent started by an overnight session | 1 |
+| - | The sample audit judged again with those checks (and with S32's suite, to separate the server's effect), `measure_audit.py --rejudge` and `--compare` | 2026-12-13: 3 | another agent of that session | 1 |
 
 **What Claude wrote:** the code, the tests, the CI workflow and the Dockerfile, this README and
 `docs/`, the four suites in `examples/suites/` (the 40 benchmark cases and the 54 audit cases
@@ -1471,7 +1487,7 @@ result.
   lock file and run through ruff, mypy (strict) and pytest with coverage on Windows
   (`scripts/verify_staged.sh` from S2; the same steps without the script in S1). At v0.1.0,
   965 of its 971 tests ran there, 1,151 of the 1,157 after S31, 1,385 of the
-  1,391 after S32, 1,393 of the 1,399 on 2026-12-11 and 1,413 of the 1,419 that night (15 for the Ollama build in manifests, 5 for the cross-family judge), 1,416 of the 1,422 on 2026-12-12 (3 for the Indonesian gap), then 1,420 of the 1,426 (4 for the judge-order study), 1,425 of the 1,431 (4 for `--isolate`, 1 more for the study) and 1,428 of the 1,434 (3 more for `--isolate` after its review), then 1,431 of the 1,437 (`--isolate` for `run`, `consistency` and `pairwise`) and 1,432 of the 1,438 (the code check in every audit case); the other 6 are the opt-in
+  1,391 after S32, 1,393 of the 1,399 on 2026-12-11 and 1,413 of the 1,419 that night (15 for the Ollama build in manifests, 5 for the cross-family judge), 1,416 of the 1,422 on 2026-12-12 (3 for the Indonesian gap), then 1,420 of the 1,426 (4 for the judge-order study), 1,425 of the 1,431 (4 for `--isolate`, 1 more for the study) and 1,428 of the 1,434 (3 more for `--isolate` after its review), then 1,431 of the 1,437 (`--isolate` for `run`, `consistency` and `pairwise`) and 1,432 of the 1,438 (the code check in every audit case), then 1,442 of the 1,448 on 2026-12-13 (the audit judged again); the other 6 are the opt-in
   live, SciPy or scikit-learn, and POSIX-only ones.
 - CI on GitHub during S1 to S6: 33 runs from 2026-11-16 to 2026-11-20. 30 green, 2
   cancelled by a newer push, 1 red: the first, which asked for a `setup-uv` version that
@@ -1533,12 +1549,13 @@ AI agents. The results that most need a person:
    from S6's, so a comparison across runs should keep the Ollama version fixed too, and judge
    with `--isolate` on a cache-off server (item 7): on one build, judge reloads mid-run changed
    replies on 8 to 12 of 40 cases per model.
-5. **The code check everywhere: the judging is left.** Since 2026-12-12 all 54 audit cases check
-   for their business's internal code (they checked in 3 before). Re-scored without a model, the
-   saved answers fail the new checks once (llama3.1:8b's format-mixed-2, which already failed its
-   date check), so the sample audit's check counts didn't change. The judge is given the check
-   results, so its scores in the sample audit are from the old suite until the answers are judged
-   again with the new checks; that needs the models.
+5. **The code check everywhere: done.** Since 2026-12-12 all 54 audit cases check for their
+   business's internal code (they checked in 3 before). The saved answers fail the new checks once
+   (llama3.1:8b's format-mixed-2, which already failed its date check), so the sample audit's
+   check counts didn't change. The judge is given the check results, so the answers, the known
+   answers and the repeats were judged again with the new checks (`measure_audit.py --rejudge`,
+   private cache-off server, `--isolate`), and once more with S32's suite on the same server to
+   tell the checks' effect from the server's ([above](#sample-audit-of-two-local-models)).
 6. **A person's labels for the audit answers.** `uv run evalkit labels
    examples/suites/id-audit.yaml examples/responses/id-audit-qwen2.5-7b.jsonl -o sheet.csv` makes
    an empty sheet (the maintainer has them, unfilled). Labels would give the judge's agreement on
