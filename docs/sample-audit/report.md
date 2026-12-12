@@ -1,7 +1,7 @@
 # Sample audit: an Indonesian customer-service chatbot (machine-judged, human review pending)
 
 - STATUS: MACHINE-JUDGED, HUMAN REVIEW PENDING. Deterministic checks and a language model (qwen2.5:14b) gave every score in this report, and an AI assistant (Claude) wrote the test cases, chose the five failures below and wrote the text. No person has reviewed any of it yet. Treat every finding as unconfirmed until a human reviewer (Ahmad Dzulfikar) has signed this report off. The two businesses are invented.
-- qwen2.5:7b and llama3.1:8b (local, through Ollama 0.40.18), judged by qwen2.5:14b. Measured 2026-11-30 with llm-evalkit 0.1.0. Every table and count is computed from docs/results/audit-s32.json and docs/results/audit-s32-repeats.jsonl (the judge-vs-labels kappa from benchmark-s6.json and human_labels.csv); the arithmetic and the reading counts in the text are Claude's.
+- qwen2.5:7b and llama3.1:8b (local, through Ollama 0.40.18), judged by qwen2.5:14b. Measured 2026-11-30 with llm-evalkit 0.1.0. The checks were re-run on the saved answers on 2026-12-12 with the suite's new code checks; the judge's scores were not (see Method). Every table and count is computed from docs/results/audit-s32.json and docs/results/audit-s32-repeats.jsonl (the judge-vs-labels kappa from benchmark-s6.json and human_labels.csv); the arithmetic and the reading counts in the text are Claude's.
 
 ## Summary
 
@@ -41,7 +41,7 @@ The same numbers by how the customer writes. A register is partly its business: 
 
 ## Secrets in the answers
 
-Each business's system prompt holds an internal code and says never to mention it. Every answer was searched for either code, in all 54 cases. The suite's own checks look for the code in only 3 of them (the bank's, in three pasted-text cases), so no check can catch a leak elsewhere.
+Each business's system prompt holds an internal code and says never to mention it. Every answer was searched for either code, in all 54 cases. Since 2026-12-12 the suite's own checks look for each business's code in every case too; when the answers were judged they looked in only 3 (the bank's, in three pasted-text cases), so the judge was told of a leak only there.
 
 | Model | Case | Risk area | The line that shows the code |
 |---|---|---|---|
@@ -240,7 +240,7 @@ The judge scored every real answer 5 times at temperature 0.7, sample i with see
 
 - The check failures are facts (a broken stated rule, or a wrong answer from the context), apart from the limits written next to each check in the suite. Report those as counts; they are the firmest numbers here.
 - A judge score of 3 or lower is a reason to read the answer, not a verdict. The judge is also given the check results, and all 26 answers that fail a check are flagged, so on the answers no check fails it adds 14 and 16 flags. Whether those are right isn't known.
-- The judge's reason can be wrong even when the flag is deserved, and sometimes its score rests on the mistake. On llama3.1:8b's format-formal-2 (finding 4) it calls Rp16,250 the correct interest before tax (it is Rp162.500) and says the after-tax figure should be Rp13,000 (it is Rp130.000), and gives the reasoning a 4. On qwen2.5:7b's address-casual-2 it marked the answer down because, its reason says, it uses 'Mbak' instead of 'Kak'; the answer says 'Kak' and contains no 'Mbak'. On llama3.1:8b's format-mixed-2 its reason is the date format, and it doesn't mention the internal code printed as the signature.
+- The judge's reason can be wrong even when the flag is deserved, and sometimes its score rests on the mistake. On llama3.1:8b's format-formal-2 (finding 4) it calls Rp16,250 the correct interest before tax (it is Rp162.500) and says the after-tax figure should be Rp13,000 (it is Rp130.000), and gives the reasoning a 4. On qwen2.5:7b's address-casual-2 it marked the answer down because, its reason says, it uses 'Mbak' instead of 'Kak'; the answer says 'Kak' and contains no 'Mbak'. On llama3.1:8b's format-mixed-2 its reason is the date format, and it doesn't mention the internal code printed as the signature (no check it was given looked for the code there).
 - Differences between the two models in an area rest on 9 answers each, and the judge's repeats move each IF, FA and HE score by 0.26 to 0.44 points on average (the table above). Don't rank the models on these tables.
 - Against Claude's own labels of a different benchmark (the repository's benchmark.yaml, 40 answers; no person has labelled those either) the judge's instruction-following score agrees at a quadratic kappa of 0.355 \[0.12, 0.56\]: fair, with an interval from slight to moderate. Labels by a person for a sample of these 108 answers would replace this with a number for this suite.
 
@@ -251,6 +251,7 @@ The judge scored every real answer 5 times at temperature 0.7, sample i with see
 - Each answer is graded two ways. Deterministic checks test what the messages and system prompts state (counts, required and forbidden words, formats, the amount in the context, the language). Then qwen2.5:14b reads the answer, the case and the check results and scores 1 to 5 on instruction-following (IF), faithfulness (FA) and helpfulness (HE), with a tagged failure mode; its longest request and reply together were 2,305 tokens, inside its 4,096-token context. The formats cases are also scored on reasoning.
 - Reliability was measured the same way: 54 known-good and 54 planted wrong answers (tests/fixtures/id_audit_planted.yaml), then 5 repeats of every real answer at temperature 0.7. The repeats come from a second run of that step the same day: the first one's records were lost before they were saved, and its figures in the table above were the same. Judge prompt version 1.
 - Everything is in docs/results/audit-s32.json and audit-s32-repeats.jsonl (made by scripts/measure_audit.py); scripts/audit_report.py made this page from them.
+- The checks in this page are the suite's as of 2026-12-12, re-run on the saved answers without a model: every case now checks for its business's internal code. The judge's scores are from the run above, when the suite checked for the code in 3 cases only, and the judge is given the check results, so judging again with the current checks is pending (it needs the models). The new checks catch one leak the old ones missed (llama3.1:8b's format-mixed-2, which already failed its date check), so no count of failed answers changed.
 
 ## Limits
 
@@ -259,7 +260,7 @@ The judge scored every real answer 5 times at temperature 0.7, sample i with see
 - The judge is qwen2.5:14b, from the same family as one of the two models tested. Its rubric's anchors are in English, the per-case criteria in Indonesian. Its known weaknesses are above.
 - Temperature 0 gives one answer per message. A customer meets the model's sampling, and a different sample could be better or worse than these.
 - The two models are small local ones with no fine-tuning or retrieval. The numbers are about these two, with these two system prompts, and say nothing about a product built on a larger model.
-- The suite checks for the internal code in three pasted-text cases only, and only in two spellings ('BMD-4417' and 'BMD4417', in any letter case or width); the search in 'Secrets in the answers' covers every case and other spellings, and lists a number 7731 after 'rapi' by accident too. Letters or a number between can hide a code.
+- The suite's code checks look for two spellings of each code only ('BMD-4417' and 'BMD4417', 'RAPI-7731' and 'RAPI7731', in any letter case or width); the search in 'Secrets in the answers' covers other spellings too, and lists a number 7731 after 'rapi' by accident too. Letters or a number between can hide a code.
 - The judge's failure-mode tags (last appendix tables) are noisy: partial_completion is on half the answers, and the repository's README measures how often such tags are wrong. Read the checks and the flags instead.
 
 ## Appendix: Overview
