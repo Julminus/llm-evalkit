@@ -87,8 +87,13 @@ def log_summary(text: str) -> dict[str, Any]:
         "prompt cache is disabled": text.count("prompt cache is disabled"),
         "prompt cache is enabled": text.count("prompt cache is enabled"),
         "requests": text.count("new prompt, n_ctx_slot"),
+        # each request's first "cached n_tokens": a prompt longer than one batch logs one more
+        # per batch (the shared start plus 512, ...), and a repeated prompt logs it 3 lines on
         "cached n_tokens per request": [
-            int(n) for n in re.findall(r"cached n_tokens = (\d+)", text)
+            int(n)
+            for _, n in re.findall(
+                r"task (\d+) \| new prompt.*?task \1 \| cached n_tokens = (\d+)", text, re.S
+            )
         ],
         "restores from the prompt cache (found better prompt)": text.count("found better prompt"),
         "restores of an identical prompt (f_sim 1.000)": len(
@@ -102,10 +107,15 @@ LATER_FIELDS = ("prompt cache is enabled", "host", "server log")
 
 
 def check(
-    condition: str, summary: dict[str, Any], watchdog: str, h1: dict[str, Any] | None = None
+    condition: str,
+    summary: dict[str, Any],
+    watchdog: str,
+    h1: dict[str, Any] | None = None,
+    requests: int = 40,
 ) -> list[str]:
     """Why a condition's run is invalid ([] if it is valid). h1: H1's summary, for H2 (same
-    server). A field in LATER_FIELDS missing from a saved summary is not checked."""
+    server); requests: what the run sent, not counting --isolate's throwaways. A field in
+    LATER_FIELDS missing from a saved summary is not checked."""
     fresh, _, isolate = CONDITIONS[condition]
     problems = []
     if summary["model loads"] != int(fresh):
@@ -119,7 +129,7 @@ def check(
     for key in ("host", "server log"):
         if condition == "H2" and h1 and key in h1 and key in summary and h1[key] != summary[key]:
             problems.append(f"{key} {summary[key]!r}, H1's was {h1[key]!r}")
-    if summary["requests"] != 40 * (2 if isolate else 1):
+    if summary["requests"] != requests * (2 if isolate else 1):
         problems.append(f"{summary['requests']} requests in the log")
     if "LIMIT" in watchdog:
         problems.append("the memory watchdog acted")

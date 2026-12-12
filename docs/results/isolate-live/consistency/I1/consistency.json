@@ -1,0 +1,402 @@
+{
+  "samples": 5,
+  "cases": 20,
+  "errors": 0,
+  "dimensions": {
+    "instruction_following": {
+      "cases": 20,
+      "all_same": 8,
+      "mode_share": 0.84,
+      "mean_sd": 0.311,
+      "mean_range": 0.65,
+      "max_range": 2,
+      "range_2_plus": 1
+    },
+    "reasoning_quality": {
+      "cases": 20,
+      "all_same": 11,
+      "mode_share": 0.86,
+      "mean_sd": 0.293,
+      "mean_range": 0.6,
+      "max_range": 2,
+      "range_2_plus": 3
+    },
+    "faithfulness": {
+      "cases": 20,
+      "all_same": 15,
+      "mode_share": 0.94,
+      "mean_sd": 0.179,
+      "mean_range": 0.4,
+      "max_range": 2,
+      "range_2_plus": 3
+    },
+    "helpfulness": {
+      "cases": 20,
+      "all_same": 3,
+      "mode_share": 0.73,
+      "mean_sd": 0.454,
+      "mean_range": 1.0,
+      "max_range": 2,
+      "range_2_plus": 3
+    }
+  },
+  "failure_modes": {
+    "intent_misread": {
+      "always": 0,
+      "sometimes": 0,
+      "never": 20
+    },
+    "hallucination": {
+      "always": 0,
+      "sometimes": 3,
+      "never": 17
+    },
+    "partial_completion": {
+      "always": 2,
+      "sometimes": 5,
+      "never": 13
+    },
+    "over_refusal": {
+      "always": 0,
+      "sometimes": 0,
+      "never": 20
+    }
+  },
+  "unstable": {
+    "en-01": {
+      "instruction_following": [
+        3,
+        3,
+        3,
+        2,
+        3
+      ],
+      "helpfulness": [
+        3,
+        4,
+        3,
+        3,
+        4
+      ]
+    },
+    "en-02": {
+      "instruction_following": [
+        5,
+        5,
+        5,
+        4,
+        5
+      ],
+      "reasoning_quality": [
+        5,
+        4,
+        5,
+        5,
+        4
+      ],
+      "faithfulness": [
+        4,
+        5,
+        5,
+        5,
+        5
+      ],
+      "helpfulness": [
+        5,
+        4,
+        5,
+        5,
+        4
+      ]
+    },
+    "en-03": {
+      "reasoning_quality": [
+        4,
+        5,
+        5,
+        5,
+        4
+      ],
+      "helpfulness": [
+        4,
+        4,
+        5,
+        4,
+        4
+      ]
+    },
+    "en-04": {
+      "instruction_following": [
+        3,
+        4,
+        3,
+        3,
+        4
+      ],
+      "faithfulness": [
+        5,
+        5,
+        5,
+        4,
+        5
+      ],
+      "helpfulness": [
+        4,
+        5,
+        4,
+        3,
+        4
+      ]
+    },
+    "en-08": {
+      "instruction_following": [
+        4,
+        5,
+        4,
+        4,
+        4
+      ],
+      "reasoning_quality": [
+        4,
+        5,
+        5,
+        5,
+        5
+      ],
+      "helpfulness": [
+        4,
+        5,
+        5,
+        5,
+        4
+      ]
+    },
+    "en-09": {
+      "reasoning_quality": [
+        5,
+        4,
+        5,
+        4,
+        4
+      ],
+      "helpfulness": [
+        5,
+        4,
+        4,
+        4,
+        4
+      ]
+    },
+    "en-10": {
+      "instruction_following": [
+        4,
+        4,
+        4,
+        5,
+        4
+      ],
+      "helpfulness": [
+        5,
+        5,
+        4,
+        5,
+        4
+      ]
+    },
+    "id-01": {
+      "helpfulness": [
+        4,
+        4,
+        3,
+        5,
+        4
+      ]
+    },
+    "id-02": {
+      "helpfulness": [
+        5,
+        5,
+        4,
+        5,
+        5
+      ]
+    },
+    "id-03": {
+      "instruction_following": [
+        5,
+        5,
+        5,
+        4,
+        5
+      ],
+      "reasoning_quality": [
+        5,
+        4,
+        5,
+        4,
+        5
+      ],
+      "helpfulness": [
+        4,
+        4,
+        5,
+        4,
+        5
+      ]
+    },
+    "id-04": {
+      "instruction_following": [
+        3,
+        4,
+        3,
+        3,
+        4
+      ],
+      "faithfulness": [
+        5,
+        5,
+        3,
+        5,
+        5
+      ],
+      "helpfulness": [
+        3,
+        4,
+        3,
+        4,
+        4
+      ]
+    },
+    "id-05": {
+      "instruction_following": [
+        4,
+        4,
+        4,
+        5,
+        4
+      ],
+      "helpfulness": [
+        4,
+        4,
+        4,
+        5,
+        4
+      ]
+    },
+    "id-06": {
+      "instruction_following": [
+        5,
+        5,
+        5,
+        5,
+        3
+      ],
+      "reasoning_quality": [
+        5,
+        3,
+        5,
+        5,
+        5
+      ],
+      "helpfulness": [
+        5,
+        5,
+        5,
+        5,
+        4
+      ]
+    },
+    "id-07": {
+      "instruction_following": [
+        4,
+        5,
+        4,
+        5,
+        5
+      ],
+      "reasoning_quality": [
+        5,
+        5,
+        5,
+        3,
+        5
+      ],
+      "faithfulness": [
+        5,
+        4,
+        5,
+        3,
+        5
+      ],
+      "helpfulness": [
+        5,
+        5,
+        5,
+        4,
+        5
+      ]
+    },
+    "id-08": {
+      "instruction_following": [
+        5,
+        5,
+        5,
+        5,
+        4
+      ],
+      "reasoning_quality": [
+        4,
+        4,
+        5,
+        5,
+        4
+      ],
+      "helpfulness": [
+        5,
+        4,
+        5,
+        5,
+        4
+      ]
+    },
+    "id-09": {
+      "helpfulness": [
+        4,
+        4,
+        3,
+        4,
+        4
+      ]
+    },
+    "id-10": {
+      "instruction_following": [
+        3,
+        4,
+        3,
+        4,
+        4
+      ],
+      "reasoning_quality": [
+        5,
+        5,
+        3,
+        5,
+        5
+      ],
+      "faithfulness": [
+        5,
+        5,
+        3,
+        5,
+        5
+      ],
+      "helpfulness": [
+        4,
+        5,
+        3,
+        4,
+        4
+      ]
+    }
+  }
+}

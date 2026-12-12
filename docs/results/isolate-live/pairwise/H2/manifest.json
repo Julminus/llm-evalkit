@@ -1,0 +1,114 @@
+{
+  "run_id": "H2",
+  "kind": "pairwise",
+  "status": "complete",
+  "evalkit_version": "0.1.0",
+  "suite": {
+    "name": "everyday",
+    "version": "1",
+    "path": "examples/suites/everyday.yaml",
+    "digest": "d7a367cb0df179bc",
+    "cases_selected": 40,
+    "cases_total": 40
+  },
+  "responses": {
+    "a": {
+      "name": "everyday-s2-qwen2.5-7b",
+      "path": "examples/responses/everyday-s2-qwen2.5-7b.jsonl"
+    },
+    "b": {
+      "name": "everyday-s2-llama3.1-8b",
+      "path": "examples/responses/everyday-s2-llama3.1-8b.jsonl"
+    }
+  },
+  "judge": {
+    "provider": "ollama",
+    "model": "qwen2.5:14b",
+    "host": "http://127.0.0.1:11436",
+    "spec": "ollama:qwen2.5:14b",
+    "server": {
+      "version": "0.40.18",
+      "digest": "7cdf5a0187d5c58cc5d369b255592f7841d1c4696d45a8c8a9489440385b22f6"
+    }
+  },
+  "pairwise_prompt_version": "1",
+  "include_checks": true,
+  "max_reasks": 2,
+  "max_response_chars": 6000,
+  "params": {
+    "requested": {
+      "temperature": 0.0,
+      "max_tokens": 1024,
+      "seed": 0
+    },
+    "sent": {
+      "temperature": 0.0,
+      "max_tokens": 1024,
+      "seed": 0
+    },
+    "ignored": []
+  },
+  "concurrency": 1,
+  "isolate": false,
+  "cache": null,
+  "started_at": "2026-12-12T18:57:52+00:00",
+  "finished_at": "2026-12-12T18:59:07+00:00",
+  "duration_s": 75.767,
+  "counts": {
+    "pairs": 40,
+    "usable": 40,
+    "judgments": 80,
+    "errors": 0,
+    "cached": 0,
+    "requests": 80,
+    "reasks": 0,
+    "input_tokens": 50122,
+    "output_tokens": 5955
+  },
+  "summary": {
+    "a": "everyday-s2-qwen2.5-7b",
+    "b": "everyday-s2-llama3.1-8b",
+    "pairs": 40,
+    "usable": 40,
+    "identical_pairs": 0,
+    "verdicts": {
+      "a": 18,
+      "b": 7,
+      "tie": 0,
+      "inconsistent": 15
+    },
+    "win_rate_a": 0.637,
+    "flip_rate": 0.375,
+    "flips": {
+      "first": 14,
+      "second": 0,
+      "tie_once": 1
+    },
+    "positions": {
+      "1": 54,
+      "2": 25,
+      "tie": 1
+    },
+    "by_language": {
+      "en": {
+        "verdicts": {
+          "a": 7,
+          "b": 3,
+          "tie": 0,
+          "inconsistent": 10
+        },
+        "win_rate_a": 0.6
+      },
+      "id": {
+        "verdicts": {
+          "a": 11,
+          "b": 4,
+          "tie": 0,
+          "inconsistent": 5
+        },
+        "win_rate_a": 0.675
+      }
+    },
+    "missing": []
+  }
+}

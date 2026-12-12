@@ -23,6 +23,11 @@ slot   operator(): id  0 | task 0 | new prompt, n_ctx_slot = 4096, n_keep = 4, t
 slot   operator(): id  0 | task 0 | cached n_tokens = 0, memory_seq_rm [0, end)
 slot   operator(): id  0 | task 68 | new prompt, n_ctx_slot = 4096, n_keep = 4, task.n_tokens = 113
 slot   operator(): id  0 | task 68 | cached n_tokens = 24, memory_seq_rm [24, end)
+slot   operator(): id  0 | task 68 | cached n_tokens = 536, memory_seq_rm [536, end)
+slot   operator(): id  0 | task 90 | new prompt, n_ctx_slot = 4096, n_keep = 4, task.n_tokens = 113
+slot   operator(): id  0 | task 90 | need to evaluate at least 1 token for each active slot
+slot   operator(): id  0 | task 90 | n_past was set to 112
+slot   operator(): id  0 | task 90 | cached n_tokens = 112, memory_seq_rm [112, end)
 srv  get_available: found better prompt with f_sim = 1.000 > f_sim_cur = 0.2
 srv  get_available: found better prompt with f_sim = 0.275 > f_sim_cur = 0.1
 """
@@ -41,8 +46,8 @@ def test_log_summary_counts_loads_requests_reuse_and_restores() -> None:
     assert s["model loads"] == 1
     assert s["prompt cache is disabled"] == 1
     assert s["prompt cache is enabled"] == 0
-    assert s["requests"] == 2
-    assert s["cached n_tokens per request"] == [0, 24]
+    assert s["requests"] == 3
+    assert s["cached n_tokens per request"] == [0, 24, 112]
     assert s["restores from the prompt cache (found better prompt)"] == 2
     assert s["restores of an identical prompt (f_sim 1.000)"] == 1
 
