@@ -402,13 +402,17 @@ def _selected_or_exit(suite: Suite, suite_path: Path, case: list[str] | None) ->
     return [c for c in suite.cases if not case or c.id in case]
 
 
-def _judge_isolation(spec: str, isolate: bool | None, concurrency: int | None) -> tuple[bool, int]:
-    """``--isolate/--no-isolate`` and ``-c`` for a judge command, defaults filled in.
+def _judge_isolation(
+    spec: str, isolate: bool | None, concurrency: int | None
+) -> tuple[bool, int, bool]:
+    """``--isolate/--no-isolate`` and ``-c`` for a judge command, defaults filled in,
+    and whether the isolate value came from the default (neither flag passed).
 
     Unset, ``--isolate`` is on for an Ollama judge (its replies depend on the request
     before them, see the README's judge-order and isolate-live results) and off for
     any other; an isolated judge sends one request at a time, otherwise 4.
     """
+    from_default = isolate is None
     if isolate is None:
         isolate = spec.strip().partition(":")[0].lower() == "ollama"
         if isolate:
@@ -424,7 +428,7 @@ def _judge_isolation(spec: str, isolate: bool | None, concurrency: int | None) -
             )
     if isolate and concurrency not in (None, 1):
         raise _exit_error("--isolate needs --concurrency 1")
-    return isolate, concurrency or (1 if isolate else 4)
+    return isolate, concurrency or (1 if isolate else 4), from_default
 
 
 def _params_for(
@@ -673,6 +677,7 @@ def _make_judge(
     max_reasks: int,
     max_response_chars: int | None,
     isolate: bool = False,
+    isolate_from_default: bool | None = None,
 ) -> Judge:
     params = _params_for(provider, temperature=temperature, seed=seed, max_tokens=max_tokens)
     return Judge(
@@ -685,6 +690,7 @@ def _make_judge(
         max_reasks=max_reasks,
         max_response_chars=max_response_chars,
         isolate=isolate,
+        isolate_from_default=isolate_from_default,
     )
 
 
@@ -831,7 +837,7 @@ def judge(
         timeout=timeout,
         base_url=base_url,
     )
-    isolate, concurrency = _judge_isolation(judge_spec, isolate, concurrency)
+    isolate, concurrency, isolate_from_default = _judge_isolation(judge_spec, isolate, concurrency)
     judge_ = _make_judge(
         provider,
         temperature=temperature,
@@ -844,6 +850,7 @@ def judge(
         max_reasks=max_reasks,
         max_response_chars=cut_at,
         isolate=isolate,
+        isolate_from_default=isolate_from_default,
     )
     progress = _progress()
     task = progress.add_task(
@@ -1246,7 +1253,7 @@ def consistency(
         timeout=timeout,
         base_url=base_url,
     )
-    isolate, concurrency = _judge_isolation(judge_spec, isolate, concurrency)
+    isolate, concurrency, isolate_from_default = _judge_isolation(judge_spec, isolate, concurrency)
     if temperature == 0 and "temperature" in provider.supported_params:
         err_console.print(
             "[yellow]note:[/] at temperature 0 the samples are expected to be identical; "
@@ -1264,6 +1271,7 @@ def consistency(
         max_reasks=max_reasks,
         max_response_chars=cut_at,
         isolate=isolate,
+        isolate_from_default=isolate_from_default,
     )
     progress = _progress()
     total = sum(c.id in responses for c in selected) * samples
@@ -1506,7 +1514,7 @@ def pairwise(
         timeout=timeout,
         base_url=base_url,
     )
-    isolate, concurrency = _judge_isolation(judge_spec, isolate, concurrency)
+    isolate, concurrency, isolate_from_default = _judge_isolation(judge_spec, isolate, concurrency)
     judge_ = _make_judge(
         provider,
         temperature=temperature,
@@ -1519,6 +1527,7 @@ def pairwise(
         max_reasks=max_reasks,
         max_response_chars=cut_at,
         isolate=isolate,
+        isolate_from_default=isolate_from_default,
     )
     progress = _progress()
     total = sum(c.id in resp_a and c.id in resp_b for c in selected)

@@ -504,6 +504,7 @@ class TestJudgeSuite:
         }
         assert manifest["include_checks"] is True
         assert manifest["isolate"] is False
+        assert manifest["isolate_from_default"] is None  # only the CLI knows
         assert manifest["max_reasks"] == 2
         assert manifest["params"]["sent"] == {"temperature": 0, "max_tokens": 99}
         assert manifest["responses"] == {

@@ -199,6 +199,8 @@ class Judge:
     apply to every judge request, re-asks included; ``isolate`` (with concurrency 1)
     sends a throwaway request before each one, which on a local llama.cpp server made
     verdicts independent of the case judged before (measured on one build; see README).
+    ``isolate_from_default`` only goes in the manifest: whether ``isolate`` was the CLI's
+    default rather than a flag (``None``: not said).
     """
 
     def __init__(
@@ -215,6 +217,7 @@ class Judge:
         sleep: Sleep = asyncio.sleep,
         rng: random.Random | None = None,
         isolate: bool = False,
+        isolate_from_default: bool | None = None,
     ) -> None:
         if max_reasks < 0:
             raise ValueError("max_reasks must not be negative")
@@ -233,6 +236,7 @@ class Judge:
         self.include_checks = include_checks
         self.max_reasks = max_reasks
         self.max_response_chars = max_response_chars
+        self.isolate_from_default = isolate_from_default
 
     @property
     def provider(self) -> Provider:
@@ -580,6 +584,7 @@ async def judge_suite(
             },
             concurrency=runner.concurrency,
             isolate=runner.isolate,
+            isolate_from_default=judge.isolate_from_default,
             cache=runner.cache.root.as_posix() if runner.cache is not None else None,
             started_at=started.isoformat(timespec="seconds"),
         )

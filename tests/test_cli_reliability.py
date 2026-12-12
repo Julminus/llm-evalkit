@@ -737,3 +737,4 @@ def test_isolate_refuses_concurrency_above_1_and_is_recorded(
     assert result.exit_code == 0, result.output
     manifest = json.loads((tmp_path / "runs" / "iso" / "manifest.json").read_text("utf-8"))
     assert (manifest["isolate"], manifest["concurrency"]) == (True, 1)
+    assert manifest["isolate_from_default"] is False

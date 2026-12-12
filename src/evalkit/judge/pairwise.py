@@ -427,6 +427,7 @@ async def judge_pairs(
             },
             concurrency=runner.concurrency,
             isolate=runner.isolate,
+            isolate_from_default=judge.isolate_from_default,
             cache=runner.cache.root.as_posix() if runner.cache is not None else None,
             started_at=started.isoformat(timespec="seconds"),
         )

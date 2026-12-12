@@ -165,6 +165,7 @@ def test_isolate_refuses_concurrency_above_1_and_is_recorded(
     [run_dir] = (tmp_path / "runs").iterdir()
     manifest = json.loads((run_dir / "manifest.json").read_text(encoding="utf-8"))
     assert (manifest["isolate"], manifest["concurrency"]) == (True, 1)
+    assert manifest["isolate_from_default"] is False
 
 
 def test_a_non_ollama_judge_is_not_isolated_by_default(dirs: list[str], tmp_path: Path) -> None:
@@ -173,6 +174,24 @@ def test_a_non_ollama_judge_is_not_isolated_by_default(dirs: list[str], tmp_path
     assert "isolated by default" not in result.output
     manifest = json.loads((tmp_path / "runs" / "plain" / "manifest.json").read_text("utf-8"))
     assert (manifest["isolate"], manifest["concurrency"]) == (False, 4)
+    assert manifest["isolate_from_default"] is True
+
+
+def test_a_manifest_from_before_isolate_from_default_still_loads(
+    dirs: list[str], tmp_path: Path
+) -> None:
+    runs = tmp_path / "runs"
+    for run_id in ("old", "new"):
+        assert mock_judge(dirs, "--run-id", run_id).exit_code == 0
+    path = runs / "old" / "manifest.json"
+    manifest = json.loads(path.read_text("utf-8"))
+    del manifest["isolate_from_default"]
+    path.write_text(json.dumps(manifest), encoding="utf-8")
+    old, new = str(runs / "old"), str(runs / "new")
+    compared = runner.invoke(app, ["compare", str(SMOKE_SUITE), old, new, "--strict"])
+    assert compared.exit_code == 0, compared.output
+    reported = runner.invoke(app, ["report", str(SMOKE_SUITE), old, new, "-o", str(tmp_path)])
+    assert reported.exit_code == 0, reported.output
 
 
 @pytest.mark.parametrize(
@@ -196,7 +215,7 @@ def test_judge_isolation_rule(
     expected: tuple[bool, int],
     capsys: pytest.CaptureFixture[str],
 ) -> None:
-    assert cli._judge_isolation(spec, isolate, concurrency) == expected
+    assert cli._judge_isolation(spec, isolate, concurrency) == (*expected, isolate is None)
     # The note only when the default applied, i.e. an Ollama judge and no flag.
     noted = "isolated by default" in capsys.readouterr().err
     assert noted is (isolate is None and expected[0])
@@ -337,6 +356,7 @@ def test_an_ollama_judge_is_isolated_by_default(
     assert ("isolated by default" in result.output) is isolated
     manifest = json.loads((tmp_path / "runs" / "x" / "manifest.json").read_text("utf-8"))
     assert (manifest["isolate"], manifest["concurrency"]) == (isolated, concurrency)
+    assert manifest["isolate_from_default"] is ("--no-isolate" not in extra)
     throwaways = _PromptRecorder.prompts[::2]
     assert (set(throwaways) == {ISOLATE_PROMPT.user}) is isolated
     if isolated:  # a throwaway before every request, re-asks included
