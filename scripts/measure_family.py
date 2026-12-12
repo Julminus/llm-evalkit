@@ -26,10 +26,13 @@ from statistics import mean
 from typing import Any
 
 import httpx
-from measure_benchmark import SUITE, generate
+from measure_benchmark import PARAMS, SUITE, fresh_load
 from measure_report import gpu_info, slug, unload_all
 
 from evalkit import __version__
+from evalkit.files import write_text_atomic
+from evalkit.providers import OllamaProvider
+from evalkit.runner import RunResult, run_suite
 from evalkit.schema import load_suite
 from evalkit.stats import cohen_kappa
 
@@ -116,18 +119,38 @@ async def server_meta(host: str) -> dict[str, Any]:
     }
 
 
-def cmd_answer(host: str) -> None:
+def cmd_answer(host: str, models: list[str]) -> None:
+    """Like measure_benchmark.generate (fresh load, S6's params, one request at a time), but
+    a case that fails is left out of the answers file and recorded, not fatal (prereg:
+    re-run once first)."""
     dog_at = size(WATCHDOG_LOG)
-    asyncio.run(fresh(host))
-    got = asyncio.run(
-        generate(load_suite(SUITE), host, work=Path("runs/family"), models=list(NEW), answers=OUT)
-    )
+    suite = load_suite(SUITE)
     meta = asyncio.run(server_meta(host))
-    meta["answers"] = {m: {"wall_s": got[m]["wall_s"], "counts": got[m]["counts"]} for m in NEW}
-    meta["watchdog_events"] = watchdog_events(read_from(WATCHDOG_LOG, dog_at))
-    (OUT / "answers-meta.json").write_text(json.dumps(meta, indent=1) + "\n", encoding="utf-8")
-    print(json.dumps(meta, indent=1))
+    meta["answers"] = {}
+    for model in models:
+        asyncio.run(fresh(host))
+
+        async def one(model: str = model) -> RunResult:
+            async with OllamaProvider(model, host=host) as provider:
+                await fresh_load(provider, host)
+                return await run_suite(
+                    suite, provider, params=PARAMS, concurrency=1, cache=None, out_dir=None
+                )
+
+        result = asyncio.run(one())
+        rows = [{"id": r.id, "response": r.response} for r in result.records if r.ok]
+        OUT.mkdir(parents=True, exist_ok=True)
+        text = "".join(json.dumps(r, ensure_ascii=False) + "\n" for r in rows)
+        write_text_atomic(answers_path(model), text)
+        meta["answers"][model] = {
+            "wall_s": round(result.duration_s, 1),
+            "counts": result.counts(),
+            "failed": {r.id: r.error for r in result.records if not r.ok},
+        }
+        print(f"  {model}: {meta['answers'][model]}", file=sys.stderr, flush=True)
     asyncio.run(fresh(host))
+    meta["watchdog_events"] = watchdog_events(read_from(WATCHDOG_LOG, dog_at))
+    write_text_atomic(OUT / "answers-meta.json", json.dumps(meta, indent=1) + "\n")
     if meta["watchdog_events"]:
         raise SystemExit("the watchdog acted during the answers: invalid, rerun")
 
@@ -164,7 +187,7 @@ def cmd_judge(judge: str, host: str, log: Path, models: list[str]) -> None:
             "server_log_loads": server.count("prompt cache is disabled"),
             "problems": problems,
         }
-        (out / "provenance.json").write_text(json.dumps(provenance) + "\n", encoding="utf-8")
+        write_text_atomic(out / "provenance.json", json.dumps(provenance) + "\n")
         if problems:
             raise SystemExit(f"{out.name}: invalid run: {problems}")
     asyncio.run(fresh(host))
@@ -331,6 +354,7 @@ def main() -> None:
     sub = ap.add_subparsers(dest="command", required=True)
     a = sub.add_parser("answer")
     a.add_argument("--host", default="http://127.0.0.1:11435")
+    a.add_argument("--models", nargs="+", default=list(NEW), choices=NEW)
     j = sub.add_parser("judge")
     j.add_argument("judge", choices=list(JUDGES))
     j.add_argument("--host", default="http://127.0.0.1:11435")
@@ -340,7 +364,7 @@ def main() -> None:
     s.add_argument("--out", type=Path, required=True)
     args = ap.parse_args()
     if args.command == "answer":
-        cmd_answer(args.host)
+        cmd_answer(args.host, args.models)
     elif args.command == "judge":
         cmd_judge(args.judge, args.host, args.log, args.models)
     else:

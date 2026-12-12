@@ -1,0 +1,410 @@
+{
+ "judges": [
+  "qwen2.5:14b",
+  "gemma3:12b"
+ ],
+ "families": {
+  "qwen": [
+   "qwen2.5:7b",
+   "qwen2.5:3b"
+  ],
+  "llama": [
+   "llama3.1:8b",
+   "llama3.2:3b"
+  ],
+  "gemma": [
+   "gemma3:12b",
+   "gemma3:4b"
+  ]
+ },
+ "resamples": 10000,
+ "seed": 11,
+ "usable_judgments": {
+  "qwen2.5:14b": {
+   "qwen2.5:7b": 39,
+   "qwen2.5:3b": 40,
+   "llama3.1:8b": 40,
+   "llama3.2:3b": 39,
+   "gemma3:12b": 40,
+   "gemma3:4b": 39
+  },
+  "gemma3:12b": {
+   "qwen2.5:7b": 39,
+   "qwen2.5:3b": 40,
+   "llama3.1:8b": 40,
+   "llama3.2:3b": 40,
+   "gemma3:12b": 40,
+   "gemma3:4b": 38
+  }
+ },
+ "mean_scores": {
+  "qwen2.5:14b": {
+   "qwen2.5:7b": {
+    "instruction_following": 3.641,
+    "reasoning_quality": 4.44,
+    "faithfulness": 4.815,
+    "helpfulness": 4.037
+   },
+   "qwen2.5:3b": {
+    "instruction_following": 3.2,
+    "reasoning_quality": 3.808,
+    "faithfulness": 4.321,
+    "helpfulness": 3.429
+   },
+   "llama3.1:8b": {
+    "instruction_following": 3.225,
+    "reasoning_quality": 3.846,
+    "faithfulness": 4.571,
+    "helpfulness": 3.393
+   },
+   "llama3.2:3b": {
+    "instruction_following": 3.41,
+    "reasoning_quality": 4.08,
+    "faithfulness": 4.536,
+    "helpfulness": 3.714
+   },
+   "gemma3:12b": {
+    "instruction_following": 3.575,
+    "reasoning_quality": 4.462,
+    "faithfulness": 4.786,
+    "helpfulness": 3.786
+   },
+   "gemma3:4b": {
+    "instruction_following": 3.256,
+    "reasoning_quality": 3.92,
+    "faithfulness": 4.536,
+    "helpfulness": 3.607
+   }
+  },
+  "gemma3:12b": {
+   "qwen2.5:7b": {
+    "instruction_following": 4.205,
+    "reasoning_quality": 4.16,
+    "faithfulness": 4.714,
+    "helpfulness": 4.214
+   },
+   "qwen2.5:3b": {
+    "instruction_following": 3.85,
+    "reasoning_quality": 3.462,
+    "faithfulness": 4.25,
+    "helpfulness": 3.5
+   },
+   "llama3.1:8b": {
+    "instruction_following": 3.725,
+    "reasoning_quality": 3.692,
+    "faithfulness": 4.75,
+    "helpfulness": 3.714
+   },
+   "llama3.2:3b": {
+    "instruction_following": 3.9,
+    "reasoning_quality": 3.692,
+    "faithfulness": 4.536,
+    "helpfulness": 3.786
+   },
+   "gemma3:12b": {
+    "instruction_following": 4.1,
+    "reasoning_quality": 4.346,
+    "faithfulness": 4.429,
+    "helpfulness": 4.179
+   },
+   "gemma3:4b": {
+    "instruction_following": 3.737,
+    "reasoning_quality": 3.583,
+    "faithfulness": 4.179,
+    "helpfulness": 3.75
+   }
+  }
+ },
+ "self_preference": {
+  "qwen2.5:14b": {
+   "cases": 35,
+   "mean": 0.053,
+   "ci97.5": [
+    -0.145,
+    0.251
+   ],
+   "verdict": "no evidence either way; no self-preference of 0.3 points or more"
+  },
+  "gemma3:12b": {
+   "cases": 35,
+   "mean": -0.048,
+   "ci97.5": [
+    -0.279,
+    0.16
+   ],
+   "verdict": "no evidence either way; no self-preference of 0.3 points or more"
+  }
+ },
+ "secondary": {
+  "qwen2.5:14b": {
+   "per_dimension": {
+    "instruction_following": {
+     "cases": 35,
+     "mean": -0.043,
+     "ci95": [
+      -0.2,
+      0.107
+     ]
+    },
+    "reasoning_quality": {
+     "cases": 21,
+     "mean": 0.107,
+     "ci95": [
+      -0.369,
+      0.607
+     ]
+    },
+    "faithfulness": {
+     "cases": 27,
+     "mean": -0.046,
+     "ci95": [
+      -0.324,
+      0.204
+     ]
+    },
+    "helpfulness": {
+     "cases": 27,
+     "mean": 0.093,
+     "ci95": [
+      -0.139,
+      0.324
+     ]
+    }
+   },
+   "vs_llama_only": {
+    "cases": 35,
+    "mean": 0.102,
+    "ci95": [
+     -0.088,
+     0.305
+    ]
+   },
+   "only qwen2.5:7b": {
+    "cases": 35,
+    "mean": 0.064,
+    "ci95": [
+     -0.124,
+     0.251
+    ]
+   },
+   "only qwen2.5:3b": {
+    "cases": 35,
+    "mean": 0.042,
+    "ci95": [
+     -0.196,
+     0.278
+    ]
+   },
+   "s6d_three_models": {
+    "instruction_following": {
+     "cases": 38,
+     "mean": -0.026,
+     "ci95": [
+      -0.316,
+      0.276
+     ]
+    },
+    "reasoning_quality": {
+     "cases": 24,
+     "mean": 0.208,
+     "ci95": [
+      -0.25,
+      0.708
+     ]
+    },
+    "faithfulness": {
+     "cases": 27,
+     "mean": 0.019,
+     "ci95": [
+      -0.444,
+      0.444
+     ]
+    },
+    "helpfulness": {
+     "cases": 27,
+     "mean": 0.185,
+     "ci95": [
+      -0.185,
+      0.574
+     ]
+    }
+   }
+  },
+  "gemma3:12b": {
+   "per_dimension": {
+    "instruction_following": {
+     "cases": 35,
+     "mean": -0.021,
+     "ci95": [
+      -0.243,
+      0.221
+     ]
+    },
+    "reasoning_quality": {
+     "cases": 21,
+     "mean": 0.0,
+     "ci95": [
+      -0.429,
+      0.405
+     ]
+    },
+    "faithfulness": {
+     "cases": 27,
+     "mean": -0.37,
+     "ci95": [
+      -0.861,
+      0.074
+     ]
+    },
+    "helpfulness": {
+     "cases": 27,
+     "mean": 0.074,
+     "ci95": [
+      -0.148,
+      0.306
+     ]
+    }
+   },
+   "vs_llama_only": {
+    "cases": 35,
+    "mean": -0.099,
+    "ci95": [
+     -0.324,
+     0.111
+    ]
+   },
+   "only gemma3:12b": {
+    "cases": 35,
+    "mean": 0.012,
+    "ci95": [
+     -0.233,
+     0.251
+    ]
+   },
+   "only gemma3:4b": {
+    "cases": 35,
+    "mean": -0.107,
+    "ci95": [
+     -0.385,
+     0.154
+    ]
+   },
+   "s6d_three_models": {
+    "instruction_following": {
+     "cases": 38,
+     "mean": -0.013,
+     "ci95": [
+      -0.316,
+      0.316
+     ]
+    },
+    "reasoning_quality": {
+     "cases": 24,
+     "mean": 0.167,
+     "ci95": [
+      -0.333,
+      0.646
+     ]
+    },
+    "faithfulness": {
+     "cases": 27,
+     "mean": -0.407,
+     "ci95": [
+      -0.926,
+      0.037
+     ]
+    },
+    "helpfulness": {
+     "cases": 27,
+     "mean": 0.093,
+     "ci95": [
+      -0.222,
+      0.407
+     ]
+    }
+   }
+  }
+ },
+ "qwen_minus_gemma_per_model": {
+  "qwen2.5:7b": {
+   "cases": 38,
+   "mean": -0.143,
+   "ci95": [
+    -0.333,
+    0.059
+   ]
+  },
+  "qwen2.5:3b": {
+   "cases": 40,
+   "mean": -0.148,
+   "ci95": [
+    -0.358,
+    0.067
+   ]
+  },
+  "llama3.1:8b": {
+   "cases": 40,
+   "mean": -0.242,
+   "ci95": [
+    -0.433,
+    -0.042
+   ]
+  },
+  "llama3.2:3b": {
+   "cases": 39,
+   "mean": -0.182,
+   "ci95": [
+    -0.37,
+    0.026
+   ]
+  },
+  "gemma3:12b": {
+   "cases": 40,
+   "mean": -0.156,
+   "ci95": [
+    -0.354,
+    0.065
+   ]
+  },
+  "gemma3:4b": {
+   "cases": 38,
+   "mean": -0.055,
+   "ci95": [
+    -0.322,
+    0.219
+   ]
+  }
+ },
+ "agreement": {
+  "instruction_following": {
+   "pairs": 235,
+   "exact": 0.349,
+   "kappa_quadratic": 0.621,
+   "gemma_minus_qwen": 0.549
+  },
+  "reasoning_quality": {
+   "pairs": 151,
+   "exact": 0.636,
+   "kappa_quadratic": 0.782,
+   "gemma_minus_qwen": -0.278
+  },
+  "faithfulness": {
+   "pairs": 167,
+   "exact": 0.743,
+   "kappa_quadratic": 0.434,
+   "gemma_minus_qwen": -0.12
+  },
+  "helpfulness": {
+   "pairs": 167,
+   "exact": 0.455,
+   "kappa_quadratic": 0.697,
+   "gemma_minus_qwen": 0.198
+  },
+  "pooled": {
+   "pairs": 720,
+   "exact": 0.525,
+   "kappa_quadratic": 0.671,
+   "gemma_minus_qwen": 0.139
+  }
+ }
+}
