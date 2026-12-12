@@ -898,7 +898,7 @@ answers and the first judging), [`audit-s6j.json`](docs/results/audit-s6j.json) 
 
 The judge sees the check results, and every answer that fails a check is flagged, so 12 and 16 of
 those flags are on answers that no check fails. One of qwen2.5:7b's answers has no usable judgment
-(the judge listed an empty failure mode, then again when asked twice to fix it) and is left out,
+(the judge listed an empty failure mode, and gave the same reply when asked to fix it) and is left out,
 hence 53. The new code checks
 catch one leak the old ones missed, in an answer that already failed a check, so no check count
 changed. The judge's counts did change from S32's (26 and 30, and 36/54 and 35/54 for the repeats
@@ -911,8 +911,9 @@ score on 12 and 15 of 54); against that, the new checks changed the flag on 2 an
 21 and 24 of the 53 and 54 both judgings graded). Only that second comparison isolates the checks
 (on the 3 cases whose prompts they leave alone, its replies are byte-identical); the report's
 Method says the same. None of those 4 flags is on an answer a new check fails: they moved with a
-line reporting a passed check. The repeats moved for both reasons too: the flag is the same in all 5 samples for 36 and 35 answers in S32, 42 and 37 with S32's
-suite on the private server, and 42 and 41 now. How far to trust the judge, measured on this
+line reporting a passed check. The repeats moved for both reasons too: the flag is the same in all 5 samples for 36 and 35 answers in S32, 42 and 36 with S32's
+suite on the private server (of 54 and 53: one of llama3.1:8b's answers has an unusable sample and
+is left out), and 42 and 41 now. How far to trust the judge, measured on this
 suite:
 
 | | Result |

@@ -184,6 +184,22 @@ def test_flag_stability() -> None:
     ]
 
 
+def test_flag_stability_leaves_out_an_answer_with_an_unusable_sample() -> None:
+    # llama3.1:8b's ground-formal-3, sample 1, with S32's suite: the other 4 agree, but the
+    # flag in all 5 isn't known, so it is neither stable nor unstable.
+    assert [audit_report.flag_stability(OLD, m) for m in audit_report.MODELS] == [
+        (42, 54),
+        (36, 53),
+    ]
+    assert "ground-formal-3" not in audit_report.flag_sets(OLD, "llama3.1:8b")
+    data = {"consistency": {"m": [dict(r) for r in DATA["consistency"]["qwen2.5:7b"]]}}
+    before = audit_report.flag_sets(data, "m")
+    first = data["consistency"]["m"][0]
+    first |= {"error": "x", "rationale": None, "scores": {}}
+    after = audit_report.flag_sets(data, "m")
+    assert after == {i: s for i, s in before.items() if i != first["id"]}
+
+
 def test_the_code_scan_finds_every_leak_and_nothing_else() -> None:
     runs = {r.name: r for r in audit_report.build_runs(DATA, SUITE)}
     assert {m: audit_report.leaks(r) for m, r in runs.items()} == {
@@ -599,7 +615,11 @@ def test_the_unusable_real_judgment_is_left_out_and_said() -> None:
     who = "qwen2.5:7b's format-formal-2"
     assert who in tables()["Scorecard by risk area"].intro
     method = " ".join(tables()["Method"].notes)
-    assert f"The judge's reply on {who} stayed unusable after two re-asks" in method
+    assert f"The judge's reply on {who} stayed unusable when re-asked: the same reply 3" in method
+    assert "in effect one re-ask" in method
+    assert f"The judge's reply on {who} stayed unusable when re-asked, so" in (
+        tables()["Scorecard by risk area"].intro
+    )
     assert "judged with S32's suite it was usable" in method
     row = next(
         r
@@ -762,9 +782,13 @@ def test_the_readme_separates_the_two_reasons() -> None:
         " and ".join(str(audit_report.flag_stability(d, model)[0]) for model in audit_report.MODELS)
         for d in (S32, OLD, DATA)
     ]
+    old_total = " and ".join(
+        str(audit_report.flag_stability(OLD, model)[1]) for model in audit_report.MODELS
+    )
     assert (
         f"the flag is the same in all 5 samples for {stable[0]} answers in S32, {stable[1]} with "
-        f"S32's suite on the private server, and {stable[2]} now"
+        f"S32's suite on the private server (of {old_total}: one of llama3.1:8b's answers has an "
+        f"unusable sample and is left out), and {stable[2]} now"
     ) in readme
     assert "(26 and 30, and 36/54 and 35/54 for the repeats below)" in readme
     assert [

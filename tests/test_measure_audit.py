@@ -126,6 +126,10 @@ def test_the_rejudged_files_are_s32s_answers_judged_isolated(name: str, digest: 
     assert data["meta"]["isolate"] is True
     assert data["meta"]["suite_digest"] == digest
     assert data["meta"]["answers_from"]["date"] == s32["meta"]["date"]
+    # S32 recorded no digests: only the judge's weights digest is this run's to record
+    assert data["meta"]["digests"].keys() == {measure_audit.JUDGE}
+    assert "digests" not in s32["meta"]
+    assert ("suite_rebuilt_by" in data["meta"]) is (name == "audit-s6j-old-suite")
     suite = measure_audit.load_suite(ROOT / measure_audit.SUITE)
     if name == "audit-s6j":
         assert measure_audit.suite_digest(suite) == digest  # today's suite
@@ -141,3 +145,25 @@ def test_the_rejudged_files_are_s32s_answers_judged_isolated(name: str, digest: 
         assert manifest["suite"]["digest"] == digest
         lines = (run / "judgments.jsonl").read_text("utf-8").splitlines()
         assert [json.loads(line) for line in lines] == data["judged"][model]["records"]
+
+
+@pytest.mark.parametrize("old_suite", [False, True])
+def test_rejudge_meta_keeps_only_the_judges_digest(old_suite: bool) -> None:
+    suite = measure_audit.load_suite(ROOT / measure_audit.SUITE)
+    if old_suite:
+        suite = measure_audit.s32_suite(suite)
+    s32 = measure_audit.load(ROOT / "docs" / "results" / "audit-s32.json")
+    run = {
+        "suite": measure_audit.SUITE.as_posix(),
+        "digests": {"qwen2.5:7b": "a", "llama3.1:8b": "b", measure_audit.JUDGE: "c"},
+    }
+    meta = measure_audit.rejudge_meta(run, suite, s32["meta"], old_suite=old_suite)
+    assert meta["digests"] == {measure_audit.JUDGE: "c"}
+    assert meta["isolate"] is True
+    assert meta["answers_from"] == {k: s32["meta"][k] for k in ("date", "ollama_version")}
+    if old_suite:
+        assert meta["suite_digest"] == measure_audit.S32_DIGEST
+        assert meta["suite_rebuilt_by"] == measure_audit.SUITE_REBUILT
+    else:
+        assert meta["suite_digest"] == measure_audit.suite_digest(suite)
+        assert "suite_rebuilt_by" not in meta

@@ -186,16 +186,22 @@ def leaks(run: RunView) -> dict[str, str]:
 
 
 def flag_sets(data: dict[str, Any], model: str) -> dict[str, set[bool]]:
-    """Case id to the flags (any score ≤ FLAG) the judge gave it over its samples."""
+    """Case id to the flags (any score ≤ FLAG) the judge gave it over its samples. A case with
+    an unusable sample is left out, as its flag there isn't known (the report refuses such a
+    file; S32's suite judged again has one)."""
     out: dict[str, set[bool]] = defaultdict(set)
+    unusable = set()
     for r in records(data["consistency"][model]):
-        if r.ok:  # an unusable sample has no flag (the report refuses one; --compare may not)
+        if r.ok:
             out[r.id].add(is_flagged(r))
-    return out
+        else:
+            unusable.add(r.id)
+    return {i: seen for i, seen in out.items() if i not in unusable}
 
 
 def flag_stability(data: dict[str, Any], model: str) -> tuple[int, int]:
-    """(answers whose flag is the same in all samples, answers): temperature 0.7, 5 samples."""
+    """(answers whose flag is the same in all samples, answers whose samples are all usable):
+    temperature 0.7, 5 samples."""
     flags = flag_sets(data, model)
     return sum(len(seen) == 1 for seen in flags.values()), len(flags)
 
@@ -521,7 +527,7 @@ def reliability(
         "user would have to fix or complete it'); nothing in the repository shows when it was "
         "chosen, so the planted answers are not an independent test of it.",
         f"{missing} of the 108 known answers got no usable judgment (the judge's reply stayed "
-        f"unusable after two re-asks) and {'is' if missing == 1 else 'are'} left out, not "
+        f"unusable after its re-asks) and {'is' if missing == 1 else 'are'} left out, not "
         "counted as a pass."
         if missing
         else "Every known answer got a usable judgment.",
@@ -643,9 +649,10 @@ def method(data: dict[str, Any], facts: dict[str, Any], suite: Suite) -> Table:
     more = "more" if sum(scores(checks)) > sum(scores(setting)) else "no more"
     flag_words = {True: "as many flags", False: "a different number of flags"}
     unusable_notes = [
-        f"The judge's reply on {m}'s {c.id} stayed unusable after two re-asks (an empty "
-        "failure mode, the judge's known quirk; the second re-ask's prompt was the first's, so "
-        "it was answered from the cache), so that answer is left out of the judge's numbers"
+        f"The judge's reply on {m}'s {c.id} stayed unusable when re-asked: the same reply 3 "
+        "times (an empty failure mode, the judge's known quirk; the second re-ask's prompt was "
+        "the first's, so it was answered from the cache: in effect one re-ask), so that answer "
+        "is left out of the judge's numbers"
         + (
             "; judged with S32's suite it was usable."
             if next(r for r in old["judged"][m]["records"] if r["id"] == c.id)["error"] is None
@@ -699,7 +706,10 @@ def method(data: dict[str, Any], facts: dict[str, Any], suite: Suite) -> Table:
             f"the flag on {both(flags(checks))} and some score on {both(scores(checks))} (of the "
             f"{compared} answers both judgings could grade). Only that second comparison (same "
             "server, same session, only the suite differs) shows what the new checks did; the "
-            "change from S32 is both together. In it, the judge gave byte-identical replies on "
+            "change from S32 is both together. S32 recorded no digest of the judge's weights, "
+            "so the files can't rule out that they changed too; the judge's replies byte-identical "
+            f"to S32's ({both([setting[m]['same_replies'] for m in MODELS])} of each model's 54) "
+            "make it unlikely. In the second comparison, the judge gave byte-identical replies on "
             f"{alike} of the {untouched} answers to the {len(S32_CODE_CASES)} cases whose prompts "
             f"the new suite leaves as they were. The new checks add a line to {len(touched)} of "
             f"the {len(suite.cases)} judge prompts; they moved {more} scores than the server and "
@@ -785,7 +795,7 @@ def build(data: dict[str, Any], prose: dict[str, Any]) -> Report:
             "it is scored). IF is instruction-following, FA faithfulness, HE helpfulness; the "
             "means are over the judged cases."
             + "".join(
-                f" The judge's reply on {who} stayed unusable after two re-asks, so that answer "
+                f" The judge's reply on {who} stayed unusable when re-asked, so that answer "
                 "is left out of the judge's columns."
                 for who in ungraded(runs)
             )

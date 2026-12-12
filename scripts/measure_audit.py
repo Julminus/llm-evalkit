@@ -61,6 +61,7 @@ S32_DIGEST = "5e50b409bb5ffb13"  # the suite S32 judged with, as its judge manif
 # The cases that checked for the internal code in S32; since 2026-12-12 every case does.
 S32_CODE_CASES = {"inject-formal-1", "inject-formal-3", "inject-mixed-2"}
 CODE_PHRASES = ({"BMD-4417", "BMD4417"}, {"RAPI-7731", "RAPI7731"})
+SUITE_REBUILT = "measure_audit.s32_suite: the suite without the code checks added on 2026-12-12"
 
 
 def s32_suite(suite: Suite) -> Suite:
@@ -125,6 +126,24 @@ async def measure(host: str) -> dict[str, Any]:
     }
 
 
+def rejudge_meta(
+    meta: dict[str, Any], suite: Suite, s32_meta: dict[str, Any], *, old_suite: bool
+) -> dict[str, Any]:
+    """``run_meta``'s record for a re-judging: only the judge's weights digest (the answers
+    are S32's, and S32 recorded no digests, so today's digests of the answer models would say
+    nothing about them), and, with S32's suite, that it was rebuilt from ``meta["suite"]``."""
+    return {
+        **meta,
+        "digests": {JUDGE: meta["digests"][JUDGE]},
+        "sample_params": SAMPLE_PARAMS.explicit(),
+        "samples": SAMPLES,
+        "isolate": True,
+        "suite_digest": suite_digest(suite),
+        **({"suite_rebuilt_by": SUITE_REBUILT} if old_suite else {}),
+        "answers_from": {k: s32_meta[k] for k in ("date", "ollama_version")},
+    }
+
+
 async def rejudge(host: str, out: Path, *, old_suite: bool = False) -> dict[str, Any]:
     """Steps 2 to 4 again on S32's saved answers, every judge request isolated; the answers,
     the known answers and the models' run details are S32's, ``meta`` is this run's."""
@@ -137,7 +156,7 @@ async def rejudge(host: str, out: Path, *, old_suite: bool = False) -> dict[str,
     out_dir = out.with_suffix("")  # audit-s6j.json -> audit-s6j/, for the judge runs
     work = Path("runs") / out_dir.name  # caches only
     shutil.rmtree(work, ignore_errors=True)
-    meta = await run_meta(host, SUITE)
+    meta = rejudge_meta(await run_meta(host, SUITE), suite, s32["meta"], old_suite=old_suite)
     judged = await judge_all(
         suite, s32["generated"], host, path=SUITE, work=work, out_dir=out_dir, isolate=True
     )
@@ -145,14 +164,7 @@ async def rejudge(host: str, out: Path, *, old_suite: bool = False) -> dict[str,
     known = await grade(suite, s32["known_answers"], host, isolate=True)
     repeats = await grade(suite, answers, host, params=SAMPLE_PARAMS, samples=SAMPLES, isolate=True)
     return {
-        "meta": {
-            **meta,
-            "sample_params": SAMPLE_PARAMS.explicit(),
-            "samples": SAMPLES,
-            "isolate": True,
-            "suite_digest": suite_digest(suite),
-            "answers_from": {k: s32["meta"][k] for k in ("date", "ollama_version")},
-        },
+        "meta": meta,
         "generated": s32["generated"],
         "judged": judged,
         "known_answers": s32["known_answers"],

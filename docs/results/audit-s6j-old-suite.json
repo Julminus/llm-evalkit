@@ -7,8 +7,6 @@
    "llama3.1:8b"
   ],
   "digests": {
-   "qwen2.5:7b": "845dbda0ea48ed749caafd9e6037047aa19acfcfd82e704d7ca97d631a0b697e",
-   "llama3.1:8b": "46e0c10c039e019119339687c3c1757cc81b9da49709a3b3924863ba87ca666e",
    "qwen2.5:14b": "7cdf5a0187d5c58cc5d369b255592f7841d1c4696d45a8c8a9489440385b22f6"
   },
   "judge": "qwen2.5:14b",
@@ -30,6 +28,8 @@
   "samples": 5,
   "isolate": true,
   "suite_digest": "5e50b409bb5ffb13",
+  "digests_note": "2026-12-13: the answer models' digests removed; they were the server's at this re-judging, not those of S32's answers, and S32 recorded none",
+  "suite_rebuilt_by": "measure_audit.s32_suite: the suite without the code checks added on 2026-12-12",
   "answers_from": {
    "date": "2026-11-29T18:05:10+00:00",
    "ollama_version": "0.40.18"
