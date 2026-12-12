@@ -1,0 +1,24 @@
+Server log lines behind docs/results/answer-order/ (the logs themselves are not in the repository).
+Private Ollama 0.40.18 servers, 2026-12-13 (UTC+7). Port 11435: LLAMA_ARG_CACHE_RAM=0 (O1 R I1 IR O2). Port 11436: default (H1 H2).
+
+== logs/ollama-11435-s6k.log
+time=2026-12-13T00:19:59.460+07:00 level=INFO source=llama_server.go:494 msg="starting llama-server" ... -c 4096 -np 1 ...
+srv    load_model: initializing, n_slots = 1, n_ctx_slot = 4096, kv_unified = 'false'
+srv    load_model: prompt cache is disabled - use `--cache-ram N` to enable it
+time=2026-12-13T00:20:37.741+07:00 level=INFO source=llama_server.go:494 msg="starting llama-server" ... -c 4096 -np 1 ...
+srv    load_model: initializing, n_slots = 1, n_ctx_slot = 4096, kv_unified = 'false'
+srv    load_model: prompt cache is disabled - use `--cache-ram N` to enable it
+time=2026-12-13T00:21:13.665+07:00 level=INFO source=llama_server.go:494 msg="starting llama-server" ... -c 4096 -np 1 ...
+srv    load_model: initializing, n_slots = 1, n_ctx_slot = 4096, kv_unified = 'false'
+srv    load_model: prompt cache is disabled - use `--cache-ram N` to enable it
+time=2026-12-13T00:21:52.329+07:00 level=INFO source=llama_server.go:494 msg="starting llama-server" ... -c 4096 -np 1 ...
+srv    load_model: initializing, n_slots = 1, n_ctx_slot = 4096, kv_unified = 'false'
+srv    load_model: prompt cache is disabled - use `--cache-ram N` to enable it
+time=2026-12-13T00:22:30.964+07:00 level=INFO source=llama_server.go:494 msg="starting llama-server" ... -c 4096 -np 1 ...
+srv    load_model: initializing, n_slots = 1, n_ctx_slot = 4096, kv_unified = 'false'
+srv    load_model: prompt cache is disabled - use `--cache-ram N` to enable it
+
+== logs/ollama-11436-s6k.log
+time=2026-12-13T00:23:38.129+07:00 level=INFO source=llama_server.go:494 msg="starting llama-server" ... -c 4096 -np 1 ...
+srv    load_model: initializing, n_slots = 1, n_ctx_slot = 4096, kv_unified = 'false'
+srv    load_model: prompt cache is enabled, size limit: 8192 MiB

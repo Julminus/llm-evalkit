@@ -1,0 +1,89 @@
+"""scripts/measure_answer_order.py: the reversed suite, the log reading and the validity
+check, on hand-made input (no model)."""
+
+import json
+import sys
+from pathlib import Path
+
+import pytest
+
+from evalkit.schema import load_suite
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "scripts"))
+try:
+    import measure_answer_order as mao
+finally:
+    sys.path.remove(str(ROOT / "scripts"))
+
+LOG = """time=x level=INFO msg="starting llama-server" cmd="llama-server.exe -np 1"
+srv    load_model: prompt cache is disabled - use `--cache-ram N` to enable it
+slot   operator(): id  0 | task 0 | new prompt, n_ctx_slot = 4096, n_keep = 4, task.n_tokens = 88
+slot   operator(): id  0 | task 0 | cached n_tokens = 0, memory_seq_rm [0, end)
+slot   operator(): id  0 | task 68 | new prompt, n_ctx_slot = 4096, n_keep = 4, task.n_tokens = 113
+slot   operator(): id  0 | task 68 | cached n_tokens = 24, memory_seq_rm [24, end)
+srv  get_available: found better prompt with f_sim = 1.000 > f_sim_cur = 0.2
+srv  get_available: found better prompt with f_sim = 0.275 > f_sim_cur = 0.1
+"""
+
+
+def test_reversed_suite_is_the_same_cases_in_reverse_order(tmp_path: Path) -> None:
+    dst = mao.write_reversed_suite(src=ROOT / mao.SUITE, dst=tmp_path / "rev.yaml")
+    a, b = load_suite(ROOT / mao.SUITE), load_suite(dst)
+    assert [c.id for c in b.cases] == [c.id for c in a.cases][::-1]
+    assert b.name == a.name
+    assert len(b.cases) == 40
+
+
+def test_log_summary_counts_loads_requests_reuse_and_restores() -> None:
+    s = mao.log_summary(LOG)
+    assert s["model loads"] == 1
+    assert s["prompt cache is disabled"] == 1
+    assert s["requests"] == 2
+    assert s["cached n_tokens per request"] == [0, 24]
+    assert s["restores from the prompt cache (found better prompt)"] == 2
+    assert s["restores of an identical prompt (f_sim 1.000)"] == 1
+
+
+def test_check_wants_one_load_when_fresh_none_when_warm_and_a_quiet_watchdog() -> None:
+    ok = {"model loads": 1, "prompt cache is disabled": 1, "requests": 80}
+    assert mao.check("I1", ok, "peak RAM 15 GB", cache_off=True) == []
+    assert mao.check("O1", ok, "", cache_off=True) == ["80 requests in the log"]
+    warm = {"model loads": 1, "prompt cache is disabled": 0, "requests": 40}
+    assert mao.check("H2", warm, "", cache_off=False) == ["1 model loads, expected 0"]
+    assert mao.check("O1", warm, "", cache_off=True) == [
+        "a load without 'prompt cache is disabled'"
+    ]
+    assert mao.check("H1", warm, "LIMIT: RAM 27.5 GB", cache_off=False) == [
+        "the memory watchdog acted"
+    ]
+
+
+def test_compare_and_analyse_on_saved_runs(tmp_path: Path) -> None:
+    def save(run: str, **answers: str) -> None:
+        (tmp_path / run).mkdir()
+        rows = [{"id": i, "response": t} for i, t in answers.items()]
+        (tmp_path / run / "responses.jsonl").write_text(
+            "".join(json.dumps(r) + "\n" for r in rows), encoding="utf-8"
+        )
+
+    save("O1", a="x", b="y")
+    save("O2", a="x", b="z")
+    save("F0", a="x", b="y")
+    out = mao.analyse(out=tmp_path, f0=tmp_path / "F0")
+    assert out["pairs"] == {
+        "O1 vs O2": {"cases": 2, "identical": 1, "different": ["b"]},
+        "F0 vs O1": {"cases": 2, "identical": 2, "different": []},
+    }
+    with pytest.raises(ValueError, match="different cases"):
+        mao.compare({"a": "x"}, {"b": "x"})
+
+
+def test_shared_start_maps_log_entries_to_cases_in_the_order_sent() -> None:
+    ids = ["a", "b", "c"]
+    assert mao.shared_start("O1", ids, [0, 24, 26]) == {"a": 0, "b": 24, "c": 26}
+    assert mao.shared_start("R", ids, [0, 24, 26]) == {"c": 0, "b": 24, "a": 26}
+    # --isolate: throwaway, case, throwaway, case...; only the cases' entries count
+    assert mao.shared_start("IR", ids, [0, 24, 24, 25, 24, 26]) == {"c": 24, "b": 25, "a": 26}
+    with pytest.raises(ValueError, match="2 case requests"):
+        mao.shared_start("O1", ids, [0, 24])
