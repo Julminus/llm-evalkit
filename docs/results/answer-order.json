@@ -882,6 +882,45 @@
    "problems": []
   }
  },
+ "checks the saved summaries could not run (fields added later)": {
+  "O1": [
+   "prompt cache is enabled",
+   "server log"
+  ],
+  "R": [
+   "prompt cache is enabled",
+   "server log"
+  ],
+  "I1": [
+   "prompt cache is enabled",
+   "server log"
+  ],
+  "IR": [
+   "prompt cache is enabled",
+   "server log"
+  ],
+  "O2": [
+   "prompt cache is enabled",
+   "server log"
+  ],
+  "H1": [
+   "prompt cache is enabled",
+   "server log"
+  ],
+  "H2": [
+   "prompt cache is enabled",
+   "server log"
+  ]
+ },
+ "host taken from the run's manifest (not in its server-log.json)": [
+  "O1",
+  "R",
+  "I1",
+  "IR",
+  "O2",
+  "H1",
+  "H2"
+ ],
  "answers (sha256, first 16)": {
   "O1": {
    "en-product": "f574122fa3bbb759",

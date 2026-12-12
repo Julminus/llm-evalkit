@@ -85,6 +85,7 @@ def log_summary(text: str) -> dict[str, Any]:
     return {
         "model loads": text.count('msg="starting llama-server"'),
         "prompt cache is disabled": text.count("prompt cache is disabled"),
+        "prompt cache is enabled": text.count("prompt cache is enabled"),
         "requests": text.count("new prompt, n_ctx_slot"),
         "cached n_tokens per request": [
             int(n) for n in re.findall(r"cached n_tokens = (\d+)", text)
@@ -96,17 +97,28 @@ def log_summary(text: str) -> dict[str, Any]:
     }
 
 
-def check(condition: str, summary: dict[str, Any], watchdog: str) -> list[str]:
+# fields log_summary/run added after the saved runs of 2026-12-13 were made
+LATER_FIELDS = ("prompt cache is enabled", "host", "server log")
+
+
+def check(
+    condition: str, summary: dict[str, Any], watchdog: str, h1: dict[str, Any] | None = None
+) -> list[str]:
+    """Why a condition's run is invalid ([] if it is valid). h1: H1's summary, for H2 (same
+    server). A field in LATER_FIELDS missing from a saved summary is not checked."""
     fresh, _, isolate = CONDITIONS[condition]
     problems = []
     if summary["model loads"] != int(fresh):
         problems.append(f"{summary['model loads']} model loads, expected {int(fresh)}")
     # the condition, not the server, says which cache setting it needs (H: cache on)
-    disabled = 0 if condition.startswith("H") else summary["model loads"]
-    if summary["prompt cache is disabled"] != disabled:
-        problems.append(
-            f"'prompt cache is disabled' on {summary['prompt cache is disabled']} loads"
-        )
+    on = condition.startswith("H")
+    for setting, want in (("disabled", not on), ("enabled", on)):
+        n = summary.get(f"prompt cache is {setting}")
+        if n is not None and n != summary["model loads"] * want:
+            problems.append(f"'prompt cache is {setting}' on {n} loads")
+    for key in ("host", "server log"):
+        if condition == "H2" and h1 and key in h1 and key in summary and h1[key] != summary[key]:
+            problems.append(f"{key} {summary[key]!r}, H1's was {h1[key]!r}")
     if summary["requests"] != 40 * (2 if isolate else 1):
         problems.append(f"{summary['requests']} requests in the log")
     if "LIMIT" in watchdog:
@@ -126,6 +138,9 @@ async def unload(host: str) -> None:
 
 def run(condition: str, host: str, log: Path) -> None:
     fresh, reverse, isolate = CONDITIONS[condition]
+    for path in (log, WATCHDOG_LOG):  # read after the run: a missing one would waste it
+        if not path.exists():
+            raise SystemExit(f"{path} does not exist")
     if (OUT / condition).exists():  # evalkit would write to <condition>-2 instead
         raise SystemExit(f"{OUT / condition} exists: move it away to rerun {condition}")
     if fresh:
@@ -144,7 +159,10 @@ def run(condition: str, host: str, log: Path) -> None:
     still = asyncio.run(loaded(host))
     summary = log_summary(read_from(log, log_at))
     summary["model still loaded after the run"] = still
-    problems = check(condition, summary, read_from(WATCHDOG_LOG, dog_at))
+    summary["host"], summary["server log"] = host, log.resolve().as_posix()
+    h1 = OUT / "H1" / "server-log.json"
+    h1_summary = json.loads(h1.read_text(encoding="utf-8")) if h1.exists() else None
+    problems = check(condition, summary, read_from(WATCHDOG_LOG, dog_at), h1_summary)
     if MODEL not in still:
         problems.append("the model was not loaded after the run")
     summary["problems"] = problems
@@ -177,6 +195,15 @@ def shared_start(condition: str, ids: list[str], cached: list[int]) -> dict[str,
     return dict(zip(order, per_case, strict=True))
 
 
+def with_manifest_host(run_dir: Path, summary: dict[str, Any]) -> dict[str, Any]:
+    """A summary saved before it recorded the host gets the one evalkit's manifest recorded."""
+    manifest = run_dir / "manifest.json"
+    if "host" in summary or not manifest.exists():
+        return summary
+    host = json.loads(manifest.read_text(encoding="utf-8"))["provider"]["host"]
+    return {"host": host, **summary}
+
+
 def analyse(out: Path = OUT, f0: Path = DRIFT_F0, suite: Path = SUITE) -> dict[str, Any]:
     runs = {c: answers(out / c) for c in CONDITIONS if (out / c / "responses.jsonl").exists()}
     runs["F0"] = answers(f0)
@@ -188,7 +215,15 @@ def analyse(out: Path = OUT, f0: Path = DRIFT_F0, suite: Path = SUITE) -> dict[s
         for c in CONDITIONS
         if (out / c / "server-log.json").exists()
     }
-    invalid = [c for c in runs if c in CONDITIONS and (c not in logs or logs[c]["problems"])]
+    # the saved problems carry what check can't redo here (the watchdog, the model after the
+    # run); check again so a run saved under an older, laxer check is held to the current one
+    checked = {c: with_manifest_host(out / c, s) for c, s in logs.items()}
+    invalid = [
+        c
+        for c in runs
+        if c in CONDITIONS
+        and (c not in logs or logs[c]["problems"] or check(c, checked[c], "", checked.get("H1")))
+    ]
     if invalid:  # a refused condition's run stays on disk until moved away: never compare it
         raise SystemExit(f"invalid or unchecked runs in {out}: {invalid}")
     ids = [c.id for c in load_suite(suite).cases]
@@ -216,6 +251,14 @@ def analyse(out: Path = OUT, f0: Path = DRIFT_F0, suite: Path = SUITE) -> dict[s
         "shared start (cached n_tokens) per case": starts,
         "run time, seconds": seconds,
         "server log, per condition": logs,
+        "checks the saved summaries could not run (fields added later)": {
+            c: [k for k in LATER_FIELDS if k not in s]
+            for c, s in checked.items()
+            if any(k not in s for k in LATER_FIELDS)
+        },
+        "host taken from the run's manifest (not in its server-log.json)": [
+            c for c in logs if "host" not in logs[c] and "host" in checked[c]
+        ],
         "answers (sha256, first 16)": {
             r: {i: hashlib.sha256(t.encode()).hexdigest()[:16] for i, t in ans.items()}
             for r, ans in runs.items()

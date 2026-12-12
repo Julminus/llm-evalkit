@@ -498,6 +498,8 @@ server with the default 8 GB cache. The runs are in
   control showed the setup can see a change: the warm run changed 11 answers, and (a
   comparison not in the plan) the same 11 as the answer-drift test's warm run, byte for byte
   (40/40 against it), with 30 of its 40 requests restored from an identical saved prompt.
+  That restore is a different mechanism from a shifted shared start, so the control does not
+  show these runs could have seen an order effect.
 - **The shared start did change, against the plan's premise** (post hoc, from the server log's
   "cached n_tokens"). The pre-registration expected it to be the same in every order and with
   or without the throwaway, with only the mangoes pair sharing more than the template; the
@@ -875,7 +877,7 @@ numbers. `uv run --with langdetect==1.0.9 python scripts/measure_langdetect.py` 
 rows of the table, including the baseline's wrong guesses.
 
 **Engineering.** 4 providers, 11 check types, an LLM judge with agreement, consistency and
-position-bias tools, HTML and Markdown reports, 1,456 tests as of 2026-12-13 (3 of them opt-in live tests, 2 that run
+position-bias tools, HTML and Markdown reports, 1,457 tests as of 2026-12-13 (3 of them opt-in live tests, 2 that run
 only where SciPy and scikit-learn are installed, 1 POSIX-only), 99.28% branch coverage, strict
 mypy. Every provider is tested offline against the request and response shapes of its API (the
 Anthropic one through the real SDK with a mock transport), and
@@ -1161,7 +1163,9 @@ provider can be the judge. The judge replies with one JSON object:
   ([answer order](#answer-order)): with the server's cache off, qwen2.5:7b's 40 benchmark
   answers were the same in order, reversed, and with `--isolate` either way (40/40 each), so for
   answers the fix is the server's cache off ([answer drift](#answer-drift)) and `run --isolate`
-  added nothing on that suite. `consistency` and `pairwise` with `--isolate` are tested
+  added nothing on that suite. The 40/40 rests in effect on the 7 cases (4 with `--isolate`)
+  whose shared start with the request before them changed, by at most 26 tokens; the other 33
+  reused the same start in every condition. `consistency` and `pairwise` with `--isolate` are tested
   offline only.
 
 Each judge run writes `runs/<run_id>/judgments.jsonl` (per case: scores, rationale, both
@@ -1541,7 +1545,7 @@ result.
   lock file and run through ruff, mypy (strict) and pytest with coverage on Windows
   (`scripts/verify_staged.sh` from S2; the same steps without the script in S1). At v0.1.0,
   965 of its 971 tests ran there, 1,151 of the 1,157 after S31, 1,385 of the
-  1,391 after S32, 1,393 of the 1,399 on 2026-12-11 and 1,413 of the 1,419 that night (15 for the Ollama build in manifests, 5 for the cross-family judge), 1,416 of the 1,422 on 2026-12-12 (3 for the Indonesian gap), then 1,420 of the 1,426 (4 for the judge-order study), 1,425 of the 1,431 (4 for `--isolate`, 1 more for the study) and 1,428 of the 1,434 (3 more for `--isolate` after its review), then 1,431 of the 1,437 (`--isolate` for `run`, `consistency` and `pairwise`) and 1,432 of the 1,438 (the code check in every audit case), then 1,442 of the 1,448 on 2026-12-13 (the audit judged again), 1,445 of the 1,451 (its second review) and 1,450 of the 1,456 (5 for the answer-order test); the other 6 are the opt-in
+  1,391 after S32, 1,393 of the 1,399 on 2026-12-11 and 1,413 of the 1,419 that night (15 for the Ollama build in manifests, 5 for the cross-family judge), 1,416 of the 1,422 on 2026-12-12 (3 for the Indonesian gap), then 1,420 of the 1,426 (4 for the judge-order study), 1,425 of the 1,431 (4 for `--isolate`, 1 more for the study) and 1,428 of the 1,434 (3 more for `--isolate` after its review), then 1,431 of the 1,437 (`--isolate` for `run`, `consistency` and `pairwise`) and 1,432 of the 1,438 (the code check in every audit case), then 1,442 of the 1,448 on 2026-12-13 (the audit judged again), 1,445 of the 1,451 (its second review), 1,450 of the 1,456 (5 for the answer-order test) and 1,451 of the 1,457 (1 more after its second review); the other 6 are the opt-in
   live, SciPy or scikit-learn, and POSIX-only ones.
 - CI on GitHub during S1 to S6: 33 runs from 2026-11-16 to 2026-11-20. 30 green, 2
   cancelled by a newer push, 1 red: the first, which asked for a `setup-uv` version that
@@ -1625,8 +1629,9 @@ AI agents. The results that most need a person:
    server with the cache off was enough to make a warm run match a fresh one
    ([measured](#answer-drift)), and on such a server neither reversing the order nor
    `run --isolate` changed any of the 40 answers ([measured](#answer-order): qwen2.5:7b, the
-   benchmark suite, 0.40.18), so on that suite answers needed the server setting, not
-   `--isolate`. Still open:
+   benchmark suite, 0.40.18), so on that suite the server setting was enough (`--isolate` with
+   the cache on was not run for answers). That 40/40 rests in effect on the 7 cases (4 with
+   `--isolate`) whose shared start changed, by at most 26 tokens. Still open:
    longer prompts, other models, and `consistency` and `pairwise` on a live server.
 
 ## License
