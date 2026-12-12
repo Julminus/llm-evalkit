@@ -519,6 +519,67 @@ server with the default 8 GB cache. The runs are in
   runs' own spread). It may still matter for longer prompts, as it does for the judge's. One
   model, one suite, one build and one GPU.
 
+<a id="isolate-live"></a>
+**And `consistency` and `pairwise` with `--isolate` (added 2026-12-13).** Both commands send
+the judge near-identical prompts back to back (a response's five samples; a pair's two orders),
+and `--isolate` had been tested for them offline only. With the method and the expected result
+committed first ([`docs/prereg-isolate-live.md`](docs/prereg-isolate-live.md)), qwen2.5:14b
+judged S4's inputs (everyday suite) through the CLI (`-c 1`, `--no-cache`, Ollama 0.40.18):
+`consistency` on qwen2.5:7b's answers to the first 20 cases, 5 samples each at temperature 0.7
+(100 judgments), and `pairwise` on qwen2.5:7b against llama3.1:8b, 40 cases in both orders at
+temperature 0 (80 judgments). Same conditions as the answer-order test: O1, R, I1, IR, O2 on a
+private cache-off server, each after a fresh load; H1 then H2 (warm) on one with the default
+cache. The runs are in [`docs/results/isolate-live/`](docs/results/isolate-live/) (with
+[`provenance.txt`](docs/results/isolate-live/provenance.txt)), the comparison in
+[`docs/results/isolate-live.json`](docs/results/isolate-live.json)
+(`scripts/measure_isolate_live.py`; `analyse` needs no model).
+
+| Runs compared | What differs | `consistency`: replies identical (parsed scores and tags) | `pairwise`: replies identical (preferred position; verdict) |
+|---|---|---|---|
+| O1 vs O2 | nothing: two fresh loads, same order | 100 / 100 (100) | 80 / 80 (80; 40 / 40) |
+| O1 vs R | the order reversed | 92 / 100 (94) | 78 / 80 (80; 40 / 40) |
+| O1 vs I1 | `--isolate` | 6 / 100 (34) | 35 / 80 (80; 40 / 40) |
+| I1 vs IR | the order reversed, both with `--isolate` | 100 / 100 (100) | 80 / 80 (80; 40 / 40) |
+| H1 vs H2 (cache on) | a warm re-run | 82 / 100 (87) | 51 / 80 (80; 40 / 40) |
+
+- **With the cache off, the order still changed replies, and `--isolate` removed that.** All
+  runs on the cache-off server were valid and repeatable (O2 = O1). Reversing the order changed
+  8 `consistency` replies and 2 `pairwise` ones, and all of them in the two cases whose request
+  before them changed (the first case of each order, which shares 0 tokens with what came before
+  instead of the prompt template's 197 or 208): in `consistency`, a changed first sample carried
+  over to that response's later samples (en-01: 3 of 5, id-10: 5 of 5), as the
+  [judge-order study](#judge-order) found across cases. With `--isolate` every judgment shared
+  the same 5 tokens with the request before it, and reversing changed nothing (I1 = IR).
+- **How much it matters differs between the two commands.** Isolated replies differ from in-order
+  ones almost everywhere in `consistency` (94 of 100; in order, a response's samples 2 to 5 reuse
+  all but the last token of the prompt computed for its first), and 66 of the 100 parsed results
+  changed with them. Its summary moved too: the cases with the same reasoning-quality score in
+  all 5 samples went from 16 of 20 in order to 11 isolated, helpfulness from 7 to 3 (instruction
+  following from 5 to 8). So a self-consistency number from a local server measures the
+  server's history as well as the sampler. In `pairwise`, 45 of 80 replies changed but no
+  preferred position and no verdict did, here or in any other comparison: all seven runs give
+  A a win rate of 0.637 and flip 15 of 40 pairs (S4 had 0.64 and 15 of 40 on 0.40.16).
+- **Against the expectation:** all five parts held for both commands (O2 = O1; H2 differed from
+  H1 on 18 and 29, at least 4 expected; I1 = IR; R differed from O1 on 8 and 2, at least 2
+  expected, `pairwise` exactly at it; I1 differed from O1 on 94 and 45, at least 10 and 8
+  expected). As the plan said for this branch: on a cache-off server the order still changes
+  these commands' replies, and `--isolate` removes the dependence, so it is worth using there as
+  for `judge`.
+- **Cost:** one run each, `--isolate` took 164 s against 127 s in order for `consistency` (+30%:
+  in order, samples 2 to 5 hardly process their prompt) and 90 s against 77 s for `pairwise`
+  (+16%).
+- **Also seen, not planned:** with the cache on, `pairwise` differed even on a fresh load: H1
+  matched O1 on 65 of 80 replies (positions all the same), and its log shows 37 partial restores
+  from the prompt cache in that first pass; `consistency`'s H1 had none and matched O1 on 100.
+  The script's log reader first counted one "cached n_tokens" line per 512-token batch; the
+  cache-off runs' values were re-read from the server log after the fix (`reread`, which refuses
+  a stretch of the log that doesn't match the saved run), and one O1 attempt stopped for the fix
+  was not kept.
+- **What this can't say:** one judge model, one build, one GPU, 20 responses x 5 samples and 40
+  pairs. Reversing the order changed the history of only 2 judgments per command (the first
+  case of each order), so the order effect rests on those; adding or removing cases, and
+  other judges, are not tested.
+
 **The judge against labels.** To show the agreement tooling end to end, Claude labelled
 qwen2.5:7b's 40 answers in [`examples/human_labels.csv`](examples/human_labels.csv), the sheet
 `evalkit labels` writes, with a note on every row. These are an AI assistant's labels, not a
@@ -877,7 +938,7 @@ numbers. `uv run --with langdetect==1.0.9 python scripts/measure_langdetect.py` 
 rows of the table, including the baseline's wrong guesses.
 
 **Engineering.** 4 providers, 11 check types, an LLM judge with agreement, consistency and
-position-bias tools, HTML and Markdown reports, 1,457 tests as of 2026-12-13 (3 of them opt-in live tests, 2 that run
+position-bias tools, HTML and Markdown reports, 1,464 tests as of 2026-12-13 (3 of them opt-in live tests, 2 that run
 only where SciPy and scikit-learn are installed, 1 POSIX-only), 99.28% branch coverage, strict
 mypy. Every provider is tested offline against the request and response shapes of its API (the
 Anthropic one through the real SDK with a mock transport), and
@@ -1165,8 +1226,10 @@ provider can be the judge. The judge replies with one JSON object:
   answers the fix is the server's cache off ([answer drift](#answer-drift)) and `run --isolate`
   added nothing on that suite. The 40/40 rests in effect on the 7 cases (4 with `--isolate`)
   whose shared start with the request before them changed, by at most 26 tokens; the other 33
-  reused the same start in every condition. `consistency` and `pairwise` with `--isolate` are tested
-  offline only.
+  reused the same start in every condition. For `consistency` and `pairwise` on a live server
+  ([measured](#isolate-live), qwen2.5:14b, 20 responses x 5 samples and 40 pairs), the cache-off
+  server was not enough: reversing the order changed 8 of 100 and 2 of 80 replies, all in the
+  first case of each order, and with `--isolate` reversing changed none.
 
 Each judge run writes `runs/<run_id>/judgments.jsonl` (per case: scores, rationale, both
 failure-mode lists, the check verdict, repairs, re-asks, tokens, latency and every raw reply) and a
@@ -1545,7 +1608,7 @@ result.
   lock file and run through ruff, mypy (strict) and pytest with coverage on Windows
   (`scripts/verify_staged.sh` from S2; the same steps without the script in S1). At v0.1.0,
   965 of its 971 tests ran there, 1,151 of the 1,157 after S31, 1,385 of the
-  1,391 after S32, 1,393 of the 1,399 on 2026-12-11 and 1,413 of the 1,419 that night (15 for the Ollama build in manifests, 5 for the cross-family judge), 1,416 of the 1,422 on 2026-12-12 (3 for the Indonesian gap), then 1,420 of the 1,426 (4 for the judge-order study), 1,425 of the 1,431 (4 for `--isolate`, 1 more for the study) and 1,428 of the 1,434 (3 more for `--isolate` after its review), then 1,431 of the 1,437 (`--isolate` for `run`, `consistency` and `pairwise`) and 1,432 of the 1,438 (the code check in every audit case), then 1,442 of the 1,448 on 2026-12-13 (the audit judged again), 1,445 of the 1,451 (its second review), 1,450 of the 1,456 (5 for the answer-order test) and 1,451 of the 1,457 (1 more after its second review); the other 6 are the opt-in
+  1,391 after S32, 1,393 of the 1,399 on 2026-12-11 and 1,413 of the 1,419 that night (15 for the Ollama build in manifests, 5 for the cross-family judge), 1,416 of the 1,422 on 2026-12-12 (3 for the Indonesian gap), then 1,420 of the 1,426 (4 for the judge-order study), 1,425 of the 1,431 (4 for `--isolate`, 1 more for the study) and 1,428 of the 1,434 (3 more for `--isolate` after its review), then 1,431 of the 1,437 (`--isolate` for `run`, `consistency` and `pairwise`) and 1,432 of the 1,438 (the code check in every audit case), then 1,442 of the 1,448 on 2026-12-13 (the audit judged again), 1,445 of the 1,451 (its second review), 1,450 of the 1,456 (5 for the answer-order test) and 1,451 of the 1,457 (1 more after its second review), then 1,458 of the 1,464 (7 for the `consistency`/`pairwise` test); the other 6 are the opt-in
   live, SciPy or scikit-learn, and POSIX-only ones.
 - CI on GitHub during S1 to S6: 33 runs from 2026-11-16 to 2026-11-20. 30 green, 2
   cancelled by a newer push, 1 red: the first, which asked for a `setup-uv` version that
@@ -1631,8 +1694,13 @@ AI agents. The results that most need a person:
    `run --isolate` changed any of the 40 answers ([measured](#answer-order): qwen2.5:7b, the
    benchmark suite, 0.40.18), so on that suite the server setting was enough (`--isolate` with
    the cache on was not run for answers). That 40/40 rests in effect on the 7 cases (4 with
-   `--isolate`) whose shared start changed, by at most 26 tokens. Still open:
-   longer prompts, other models, and `consistency` and `pairwise` on a live server.
+   `--isolate`) whose shared start changed, by at most 26 tokens. For `consistency` and
+   `pairwise` the server setting was not enough: on the cache-off server reversing the order
+   changed 8 of 100 and 2 of 80 judge replies, and with `--isolate` none
+   ([measured](#isolate-live): qwen2.5:14b, 20 responses x 5 samples and 40 pairs, 0.40.18); no
+   `pairwise` verdict changed, while 66 of 100 `consistency` scores-and-tags differed between
+   in-order and isolated runs. Still open: longer answer prompts, other models and builds, and
+   whether `--isolate` should be the default for local judges.
 
 ## License
 
