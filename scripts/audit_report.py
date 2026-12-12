@@ -1,7 +1,7 @@
 """Build ``docs/sample-audit/`` (HTML and Markdown) from ``docs/results/audit-s6j.json``.
 
 Every number in the report is computed here from that raw file and the repeats next to it
-(S32's answers, judged again on 2026-12-12/13 with the current suite), plus
+(S32's answers, judged again on 2026-12-12 with the current suite), plus
 ``benchmark-s6.json`` for the judge-vs-labels comparison and ``audit-s32.json`` and
 ``audit-s6j-old-suite.json`` for what the new judging changed; no model is involved. The
 hand-written parts, the status line and the five findings, are in
@@ -27,7 +27,7 @@ from pathlib import Path
 from typing import Any
 
 import yaml
-from measure_audit import S32, load
+from measure_audit import S32, S32_CODE_CASES, load, s32_suite
 from measure_audit import compare as compare_runs
 from measure_benchmark import LABELS, MODELS, judged_ratings
 
@@ -189,7 +189,8 @@ def flag_sets(data: dict[str, Any], model: str) -> dict[str, set[bool]]:
     """Case id to the flags (any score ≤ FLAG) the judge gave it over its samples."""
     out: dict[str, set[bool]] = defaultdict(set)
     for r in records(data["consistency"][model]):
-        out[r.id].add(is_flagged(r))
+        if r.ok:  # an unusable sample has no flag (the report refuses one; --compare may not)
+            out[r.id].add(is_flagged(r))
     return out
 
 
@@ -358,7 +359,7 @@ def facts_of(data: dict[str, Any], suite: Suite, runs: Sequence[RunView]) -> dic
         (r.input_tokens or 0) + (r.output_tokens or 0)
         for m in MODELS
         for r in records(data["judged"][m]["records"])
-        if r.requests == 1
+        if r.reasks == 0
     )
     return facts
 
@@ -571,7 +572,7 @@ def reliability(
                 "format-formal-2 (finding 4) the first judging (S32) called Rp16,250 the correct "
                 "interest before tax (it is Rp162.500) and gave the reasoning a 4; this one names "
                 "the right figures and gives it a 3, as did the judging with S32's suite on the "
-                "same server, so this change came with the server setting, not the new checks. On "
+                "same server, so it changed with the server and the run, not the new checks. On "
                 "llama3.1:8b's format-mixed-2 its reason names the date format and the internal "
                 "code printed as the signature, which the new code check flags; S32's judge, which "
                 "no check told of the code there, named only the date.",
@@ -590,14 +591,21 @@ def reliability(
     ]
 
 
-def changed(a: dict[str, Any], b: dict[str, Any]) -> dict[str, tuple[int, int]]:
-    """Model to (real answers whose flag differs, whose scores differ) between two files."""
+def changed(a: dict[str, Any], b: dict[str, Any]) -> dict[str, dict[str, Any]]:
+    """Model to its real answers' row of measure_audit.compare between two files."""
     rows = {r["set"]: r for r in compare_runs(a, b)}
-    judged = [rows[f"judged {m}"] for m in MODELS]
-    return {
-        m: (len(r["flag_changed"]), r["judgments"] - r["same_scores"])
-        for m, r in zip(MODELS, judged, strict=True)
-    }
+    return {m: rows[f"judged {m}"] for m in MODELS}
+
+
+def same_replies(a: dict[str, Any], b: dict[str, Any], ids: set[str]) -> tuple[int, int]:
+    """(identical raw replies, judgments) on these cases' real answers, between two files."""
+    pairs = [
+        (x["replies"], y["replies"])
+        for m in MODELS
+        for x, y in zip(a["judged"][m]["records"], b["judged"][m]["records"], strict=True)
+        if x["id"] in ids
+    ]
+    return sum(x == y for x, y in pairs), len(pairs)
 
 
 def method(data: dict[str, Any], facts: dict[str, Any], suite: Suite) -> Table:
@@ -608,8 +616,45 @@ def method(data: dict[str, Any], facts: dict[str, Any], suite: Suite) -> Table:
     if old["meta"]["suite_digest"] == meta["suite_digest"]:
         raise ValueError(f"{OLD_SUITE} was judged with the current suite")
 
-    def pairs(counts: dict[str, tuple[int, int]], k: int) -> str:
-        return " and ".join(str(counts[m][k]) for m in MODELS)
+    def flags(rows: dict[str, dict[str, Any]]) -> list[int]:
+        return [len(rows[m]["flag_changed"]) for m in MODELS]
+
+    def scores(rows: dict[str, dict[str, Any]]) -> list[int]:
+        return [rows[m]["compared"] - rows[m]["same_scores"] for m in MODELS]
+
+    def both(values: list[int]) -> str:
+        return " and ".join(map(str, values))
+
+    compared = both([checks[m]["compared"] for m in MODELS])
+    before = s32_suite(suite)
+    touched = [c.id for c, o in zip(suite.cases, before.cases, strict=True) if c != o]
+    alike, untouched = same_replies(old, data, S32_CODE_CASES)
+    if set(touched) | S32_CODE_CASES != {c.id for c in suite.cases}:
+        raise ValueError("the suite changed in more than the code checks")
+    runs = build_runs(data, suite)
+    # flags the checks changed, on answers a new check fails (the failure text names the code)
+    by_new_check = {
+        (m, i)
+        for m in MODELS
+        for i in checks[m]["flag_changed"]
+        if (view := next(r for r in runs if r.name == m).get(i)) is not None
+        and any("4417" in f or "7731" in f for f in view.failed_checks or ())
+    }
+    more = "more" if sum(scores(checks)) > sum(scores(setting)) else "no more"
+    flag_words = {True: "as many flags", False: "a different number of flags"}
+    unusable_notes = [
+        f"The judge's reply on {m}'s {c.id} stayed unusable after two re-asks (an empty "
+        "failure mode, the judge's known quirk; the second re-ask's prompt was the first's, so "
+        "it was answered from the cache), so that answer is left out of the judge's numbers"
+        + (
+            "; judged with S32's suite it was usable."
+            if next(r for r in old["judged"][m]["records"] if r["id"] == c.id)["error"] is None
+            else "."
+        )
+        for m in MODELS
+        for c in next(r for r in runs if r.name == m).cases
+        if not graded([c])
+    ]
 
     return Table(
         "Method",
@@ -647,20 +692,25 @@ def method(data: dict[str, Any], facts: dict[str, Any], suite: Suite) -> Table:
             "S32's judge ran on the same Ollama build on the PC's main server, prompt cache on "
             "(Ollama's default), one case after another. So the scores differ from S32's for two "
             "reasons. To separate them, the same server judged the answers with S32's suite in "
-            "the same session. Against S32's judgments, the server setting alone changed the "
-            f"flag (any score ≤{FLAG}) on {pairs(setting, 0)} of each model's 54 answers "
-            f"({MODELS[0]}, {MODELS[1]}) and some score on {pairs(setting, 1)}; against that "
-            f"run, the current suite changed the flag on {pairs(checks, 0)} and some score on "
-            f"{pairs(checks, 1)}. Only that second comparison (same server, same session, only "
-            "the suite differs) shows what the new checks did; the change from S32 is both "
-            "together. The new checks add a line (a check passed) to 51 of the 54 judge "
-            "prompts; they moved more scores than the server setting did, and as many flags.",
-            *(
-                f"The judge's reply on {who} stayed unusable after two re-asks (it listed an "
-                "empty failure mode, the judge's known quirk), so that answer is left out of the "
-                "judge's numbers; judged with S32's suite it was usable."
-                for who in ungraded(build_runs(data, suite))
+            "the same session. Against S32's judgments, the server and the run (cache off, "
+            f"--isolate, another session) changed the flag (any score ≤{FLAG}) on "
+            f"{both(flags(setting))} of each model's 54 answers ({MODELS[0]}, {MODELS[1]}) and "
+            f"some score on {both(scores(setting))}; against that run, the current suite changed "
+            f"the flag on {both(flags(checks))} and some score on {both(scores(checks))} (of the "
+            f"{compared} answers both judgings could grade). Only that second comparison (same "
+            "server, same session, only the suite differs) shows what the new checks did; the "
+            "change from S32 is both together. In it, the judge gave byte-identical replies on "
+            f"{alike} of the {untouched} answers to the {len(S32_CODE_CASES)} cases whose prompts "
+            f"the new suite leaves as they were. The new checks add a line to {len(touched)} of "
+            f"the {len(suite.cases)} judge prompts; they moved {more} scores than the server and "
+            f"run did, and {flag_words[flags(checks) == flags(setting)]}. "
+            + (
+                "None of the flags they changed is on an answer a new check fails: they moved "
+                "with a line that reports a passed check, not with new information."
+                if not by_new_check
+                else "Some flags they changed are on answers a new check fails."
             ),
+            *unusable_notes,
             f"The judgments are in {RESULTS.as_posix()} and {REPEATS.name}, those with S32's suite "
             f"in {OLD_SUITE.name} (all by scripts/measure_audit.py --rejudge; the answers are "
             f"S32's, in {S32.name}); scripts/audit_report.py made this page from them.",

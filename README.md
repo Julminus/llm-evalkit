@@ -898,17 +898,20 @@ answers and the first judging), [`audit-s6j.json`](docs/results/audit-s6j.json) 
 
 The judge sees the check results, and every answer that fails a check is flagged, so 12 and 16 of
 those flags are on answers that no check fails. One of qwen2.5:7b's answers has no usable judgment
-(the judge listed an empty failure mode three times) and is left out, hence 53. The new code checks
+(the judge listed an empty failure mode, then again when asked twice to fix it) and is left out,
+hence 53. The new code checks
 catch one leak the old ones missed, in an answer that already failed a check, so no check count
 changed. The judge's counts did change from S32's (26 and 30, and 36/54 and 35/54 for the repeats
 below), for two reasons: the new checks are in 51 of the 54 judge prompts, and this judging ran on a
 private server with its prompt cache off and with `--isolate`, where S32's ran on the PC's main
 server with the default cache, one case after another. The same server, in the same session,
-also judged the answers with S32's suite, which separates the two: against S32, the server
-setting alone changed the flag on 2 and 2 answers (and some score on 12 and 15 of 54); against
-that, the new checks changed the flag on 2 and 2 (some score on 22 and 24). Only that second
-comparison isolates the checks; the report's Method says the same. The repeats moved both ways
-too: the flag is the same in all 5 samples for 36 and 35 answers in S32, 42 and 37 with S32's
+also judged the answers with S32's suite, which separates the two: against S32, the server and
+the run (cache off, `--isolate`, another session) changed the flag on 2 and 2 answers (and some
+score on 12 and 15 of 54); against that, the new checks changed the flag on 2 and 2 (some score on
+21 and 24 of the 53 and 54 both judgings graded). Only that second comparison isolates the checks
+(on the 3 cases whose prompts they leave alone, its replies are byte-identical); the report's
+Method says the same. None of those 4 flags is on an answer a new check fails: they moved with a
+line reporting a passed check. The repeats moved for both reasons too: the flag is the same in all 5 samples for 36 and 35 answers in S32, 42 and 37 with S32's
 suite on the private server, and 42 and 41 now. How far to trust the judge, measured on this
 suite:
 
@@ -1232,7 +1235,7 @@ docs/results/audit-s6j/judged-qwen2.5-7b docs/results/audit-s6j/judged-llama3.1-
 qwen2.5:7b --name llama3.1:8b` rebuilds a report of the current judging (the S32 runs in
 `docs/results/audit-s32/` work too; the report notes that they were judged with an earlier
 version of the suite), `uv run python scripts/measure_audit.py --compare
-docs/results/audit-s32.json docs/results/audit-s6j-old-suite.json` counts what the server setting
+docs/results/audit-s32.json docs/results/audit-s6j-old-suite.json` counts what the server and the run
 changed (`audit-s6j-old-suite.json` against `audit-s6j.json`: the new checks), and `uv run python
 scripts/audit_report.py --check` says whether `docs/sample-audit/` is what the raw files give.
 
@@ -1469,7 +1472,7 @@ the build log, which isn't public.
 | - | Why the judge changes its mind (nine conditions, pre-registered), `measure_judge_order.py`, `evalkit judge --isolate` | 2026-12-12: 8 | the same session, resumed by its scheduled prompt, from 00:40 | 3 |
 | - | The warm-server answer drift, pre-registered, `measure_answer_drift.py`; a consistency audit of this README | 2026-12-12: 4 | the same, from 02:15 | 2 |
 | - | The internal-code check in all 54 audit cases; the saved answers re-scored without a model, the sample audit's checks rebuilt | 2026-12-12: 2 | an agent started by an overnight session | 1 |
-| - | The sample audit judged again with those checks (and with S32's suite, to separate the server's effect), `measure_audit.py --rejudge` and `--compare` | 2026-12-13: 3 | another agent of that session | 1 |
+| - | The sample audit judged again with those checks (and with S32's suite, to separate the server's effect), `measure_audit.py --rejudge` and `--compare` | 2026-12-13: 4 | another agent of that session | 1 |
 
 **What Claude wrote:** the code, the tests, the CI workflow and the Dockerfile, this README and
 `docs/`, the four suites in `examples/suites/` (the 40 benchmark cases and the 54 audit cases

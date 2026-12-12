@@ -81,7 +81,7 @@ def test_compare_counts_what_changed_between_two_files() -> None:
         if min(r["scores"].values()) > 3  # an unflagged one
     )
     record["scores"] = {**record["scores"], "helpfulness": 1}
-    b["consistency"]["qwen2.5:7b"][0]["scores"] = {}  # unusable: no longer flagged, if it was
+    b["consistency"]["qwen2.5:7b"][0] |= {"error": "x", "scores": {}}  # unusable
     rows = {row["set"]: row for row in measure_audit.compare(a, b)}
     assert list(rows) == [
         "judged qwen2.5:7b",
@@ -97,8 +97,12 @@ def test_compare_counts_what_changed_between_two_files() -> None:
     assert changed["flagged"][1] == changed["flagged"][0] + 1
     assert changed["unusable"] == [0, 0]
     assert rows["judged qwen2.5:7b"]["flag_changed"] == []
-    assert rows["repeats qwen2.5:7b"]["same_replies"] is None
-    assert rows["repeats qwen2.5:7b"]["same_scores"] == 54 * 5 - 1
+    repeats = rows["repeats qwen2.5:7b"]
+    assert repeats["same_replies"] is None
+    assert repeats["unusable"] == [0, 1]
+    # left out of the comparison, not counted as a changed score or flag
+    assert (repeats["compared"], repeats["same_scores"], repeats["same_flag"]) == (269,) * 3
+    assert repeats["flag_changed"] == []
 
 
 def test_compare_refuses_files_that_judged_different_cases() -> None:

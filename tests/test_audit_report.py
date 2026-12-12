@@ -1,7 +1,7 @@
 """The sample audit report is exactly what its raw results file says.
 
 ``docs/sample-audit/`` is built by ``scripts/audit_report.py`` from
-``docs/results/audit-s6j.json`` (S32's answers, judged again on 2026-12-12/13). If the files, the suite or the report code change, the
+``docs/results/audit-s6j.json`` (S32's answers, judged again on 2026-12-12). If the files, the suite or the report code change, the
 committed pages go stale: rebuild them, and check the README's numbers with them.
 """
 
@@ -609,21 +609,63 @@ def test_the_unusable_real_judgment_is_left_out_and_said() -> None:
     assert row[3].text == "5/8"  # of the 8 graded
 
 
+def recount_changes(a: dict[str, Any], b: dict[str, Any]) -> tuple[list[int], list[int], list[int]]:
+    """Per model, recounted here from the raw records: flags changed and scores changed over the
+    real answers usable in both files, and how many those are."""
+    flags, scores, usable = [], [], []
+    for m in audit_report.MODELS:
+        y_by_id = {r["id"]: r for r in b["judged"][m]["records"]}
+        both = [(x, y_by_id[x["id"]]) for x in a["judged"][m]["records"]]
+        both = [(x, y) for x, y in both if not x["error"] and not y["error"]]
+
+        def low(r: dict[str, Any]) -> bool:
+            return min(r["scores"].values()) <= 3
+
+        flags.append(sum(low(x) != low(y) for x, y in both))
+        scores.append(sum(x["scores"] != y["scores"] for x, y in both))
+        usable.append(len(both))
+    return flags, scores, usable
+
+
 def test_the_method_separates_the_two_reasons() -> None:
     method = " ".join(tables()["Method"].notes)
-    # S32 -> the old suite on the private server, then -> the current suite there.
-    assert "the server setting alone changed the flag (any score ≤3) on 2 and 2" in method
-    assert "and some score on 12 and 15; against that run" in method
-    assert "the current suite changed the flag on 2 and 2 and some score on 22 and 24." in method
-    assert "they moved more scores than the server setting did, and as many flags" in method
-    assert "51 of the 54 judge prompts" in method
+    (f1, s1, u1), (f2, s2, u2) = recount_changes(S32, OLD), recount_changes(OLD, DATA)
+    assert (f1, s1, u1, f2, s2, u2) == ([2, 2], [12, 15], [54, 54], [2, 2], [21, 24], [53, 54])
     assert (
-        sum(
-            len(c.constraints) != len(o.constraints)
-            for c, o in zip(SUITE.cases, judged_suite().cases, strict=True)
+        f"the server and the run (cache off, --isolate, another session) changed the flag "
+        f"(any score ≤3) on {f1[0]} and {f1[1]} of each model's 54 answers (qwen2.5:7b, "
+        f"llama3.1:8b) and some score on {s1[0]} and {s1[1]}; against that run, the current suite "
+        f"changed the flag on {f2[0]} and {f2[1]} and some score on {s2[0]} and {s2[1]} (of the "
+        f"{u2[0]} and {u2[1]} answers both judgings could grade)"
+    ) in method
+    assert "they moved more scores than the server and run did, and as many flags." in method
+    touched = sum(c != o for c, o in zip(SUITE.cases, judged_suite().cases, strict=True))
+    assert touched == 51
+    assert f"The new checks add a line to {touched} of the 54 judge prompts" in method
+    untouched = [
+        (x["replies"], y["replies"])
+        for m in audit_report.MODELS
+        for x, y in zip(OLD["judged"][m]["records"], DATA["judged"][m]["records"], strict=True)
+        if x["id"] in JUDGED_CODE_CASES
+    ]
+    assert len(untouched) == 6
+    assert all(x == y for x, y in untouched)
+    assert "byte-identical replies on 6 of the 6 answers to the 3 cases" in method
+    # None of the flags the checks changed is on an answer a new check fails.
+    changed = {
+        (m, r["id"])
+        for m in audit_report.MODELS
+        for r, o in zip(DATA["judged"][m]["records"], OLD["judged"][m]["records"], strict=True)
+        if not r["error"]
+        and not o["error"]
+        and (min(r["scores"].values()) <= 3) != (min(o["scores"].values()) <= 3)
+    }
+    assert len(changed) == 4
+    for m, i in changed:
+        assert not any(
+            k.check(answer(m, i)).failed for k in SUITE.case(i).constraints if is_code_check(k)
         )
-        == 51
-    )
+    assert "None of the flags they changed is on an answer a new check fails" in method
 
 
 def test_the_note_says_so_when_the_judge_misses_nothing() -> None:
@@ -709,19 +751,13 @@ def test_incomplete_data_is_an_error(what: str, message: str) -> None:
 
 def test_the_readme_separates_the_two_reasons() -> None:
     readme = " ".join((ROOT / "README.md").read_text("utf-8").split())
-    rows = {r["set"]: r for r in measure_audit.compare(S32, OLD)}
-    checks = {r["set"]: r for r in measure_audit.compare(OLD, DATA)}
-    q, m = (f"judged {model}" for model in audit_report.MODELS)
+    (f1, s1, _), (f2, s2, u2) = recount_changes(S32, OLD), recount_changes(OLD, DATA)
     assert (
-        f"the server setting alone changed the flag on {len(rows[q]['flag_changed'])} and "
-        f"{len(rows[m]['flag_changed'])} answers (and some score on {54 - rows[q]['same_scores']} "
-        f"and {54 - rows[m]['same_scores']} of 54)"
+        f"changed the flag on {f1[0]} and {f1[1]} answers (and some score on {s1[0]} and {s1[1]} "
+        f"of 54); against that, the new checks changed the flag on {f2[0]} and {f2[1]} (some "
+        f"score on {s2[0]} and {s2[1]} of the {u2[0]} and {u2[1]} both judgings graded)"
     ) in readme
-    assert (
-        f"the new checks changed the flag on {len(checks[q]['flag_changed'])} and "
-        f"{len(checks[m]['flag_changed'])} (some score on {54 - checks[q]['same_scores']} and "
-        f"{54 - checks[m]['same_scores']})"
-    ) in readme
+    assert f"None of those {sum(f2)} flags is on an answer a new check fails" in readme
     stable = [
         " and ".join(str(audit_report.flag_stability(d, model)[0]) for model in audit_report.MODELS)
         for d in (S32, OLD, DATA)

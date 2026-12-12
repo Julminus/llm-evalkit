@@ -167,9 +167,9 @@ def flagged(r: JudgeRecord) -> bool:
 
 def compare(a: dict[str, Any], b: dict[str, Any]) -> list[dict[str, Any]]:
     """Per set of judgments in both files: how many there are, how many have the same raw
-    replies (the repeats keep none, so None there), the same scores and the same flag, how
-    many each file flags and has unusable (an unusable judgment counts as not flagged), and the
-    cases whose flag differs."""
+    replies (the repeats keep none, so None there), how many each file flags and has unusable;
+    then, over the judgments usable in both (``compared``), how many keep their scores and their
+    flag, and the cases whose flag differs. An unusable judgment is never a changed score."""
 
     def sets(d: dict[str, Any]) -> dict[str, list[dict[str, Any]]]:
         return {
@@ -187,6 +187,7 @@ def compare(a: dict[str, Any], b: dict[str, Any]) -> list[dict[str, Any]]:
         if first.keys() != second.keys():
             raise ValueError(f"{name}: the two files judged different cases")
         pairs = [(first[k], second[k]) for k in sorted(first)]
+        usable = [(x, y) for x, y in pairs if x.ok and y.ok]
         rows.append(
             {
                 "set": name,
@@ -194,13 +195,14 @@ def compare(a: dict[str, Any], b: dict[str, Any]) -> list[dict[str, Any]]:
                 "same_replies": None
                 if name.startswith("repeats")
                 else sum(x.replies == y.replies for x, y in pairs),
-                "same_scores": sum(x.scores == y.scores for x, y in pairs),
-                "same_flag": sum(flagged(x) == flagged(y) for x, y in pairs),
                 "flagged": [sum(flagged(x) for x, _ in pairs), sum(flagged(y) for _, y in pairs)],
                 "unusable": [sum(not x.ok for x, _ in pairs), sum(not y.ok for _, y in pairs)],
+                "compared": len(usable),
+                "same_scores": sum(x.scores == y.scores for x, y in usable),
+                "same_flag": sum(flagged(x) == flagged(y) for x, y in usable),
                 "flag_changed": [
                     f"{x.id}#{x.sample}" if name.startswith("repeats") else x.id
-                    for x, y in pairs
+                    for x, y in usable
                     if flagged(x) != flagged(y)
                 ],
             }
