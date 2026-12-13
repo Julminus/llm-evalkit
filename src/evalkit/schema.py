@@ -11,10 +11,19 @@ from __future__ import annotations
 from collections import Counter
 from enum import StrEnum
 from pathlib import Path
-from typing import Literal, Self, TypeVar
+from typing import Any, Literal, Self, TypeVar
 
 import yaml
-from pydantic import BaseModel, ConfigDict, Field, ValidationError, field_validator, model_validator
+from pydantic import (
+    BaseModel,
+    ConfigDict,
+    Field,
+    SerializerFunctionWrapHandler,
+    ValidationError,
+    field_validator,
+    model_serializer,
+    model_validator,
+)
 
 from evalkit.checks import Constraint, LanguageCheck
 from evalkit.files import NotUtf8Error, read_utf8
@@ -58,12 +67,25 @@ class Rubric(_Strict):
     judged against the case's context when it has one, and against fact
     otherwise; leave it out where neither applies."""
 
+    strict_faithfulness: bool = False
+    """Opt in to a stricter faithfulness scale: any wrong or invented factual
+    claim caps the score at 2 (by default one clear wrong claim can still score 3).
+    Measured in S6u (docs/prereg-judge-strict.md); off by default."""
+
     @field_validator("dimensions")
     @classmethod
     def _canonical_order(cls, dims: list[Dimension]) -> list[Dimension]:
         # Deduplicate, and always list them in the same order, so the judge's
         # prompt (and with it the cache key) doesn't depend on how YAML lists them.
         return [d for d in Dimension if d in dims]
+
+    @model_serializer(mode="wrap")
+    def _omit_default_strict(self, handler: SerializerFunctionWrapHandler) -> dict[str, Any]:
+        # Left out when off, so every existing suite's digest and cache key stay as they were.
+        data: dict[str, Any] = handler(self)
+        if not self.strict_faithfulness:
+            data.pop("strict_faithfulness", None)
+        return data
 
 
 class EvalCase(_Strict):

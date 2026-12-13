@@ -186,3 +186,27 @@ def test_response_within_the_limit_is_unchanged() -> None:
     plain = build_judge_prompt(case(), "x" * 10)
     assert build_judge_prompt(case(), "x" * 10, max_response_chars=10) == plain
     assert "characters long" not in plain.user
+
+
+def test_strict_faithfulness_swaps_only_the_faithfulness_scale() -> None:
+    from evalkit.judge.prompt import STRICT_FAITHFULNESS
+
+    default = build_judge_prompt(case(rubric={"criteria": ["x"]}), "r").user
+    strict = build_judge_prompt(
+        case(rubric={"criteria": ["x"], "strict_faithfulness": True}), "r"
+    ).user
+    old = "\n".join(
+        [f"faithfulness: {QUESTIONS[Dimension.FAITHFULNESS]}"]
+        + [f"  {s} = {a}" for s, a in reversed(list(enumerate(ANCHORS[Dimension.FAITHFULNESS], 1)))]
+    )
+    new = "\n".join(
+        [f"faithfulness: {STRICT_FAITHFULNESS[0]}"]
+        + [f"  {s} = {a}" for s, a in reversed(list(enumerate(STRICT_FAITHFULNESS[1], 1)))]
+    )
+    assert old in default
+    assert new not in default
+    assert strict == default.replace(old, new)
+    assert "caps faithfulness at 2" in strict
+    # Off unless asked: an explicit False is the default prompt.
+    off = case(rubric={"criteria": ["x"], "strict_faithfulness": False})
+    assert build_judge_prompt(off, "r").user == default

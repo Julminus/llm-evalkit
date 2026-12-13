@@ -99,6 +99,23 @@ ANCHORS: dict[Dimension, tuple[str, str, str, str, str]] = {
     ),
 }
 
+STRICT_FAITHFULNESS: tuple[str, tuple[str, str, str, str, str]] = (
+    QUESTIONS[Dimension.FAITHFULNESS]
+    + " Any wrong or invented factual claim, even one, caps faithfulness at 2.",
+    (
+        "mostly false or invented, or contradicts the context",
+        "at least one wrong or invented factual claim (a name, place, date, number, route or "
+        "source), even if the core is right",
+        "nothing stated is wrong, but one claim is unsupported or doubtful",
+        "one minor imprecision that would not mislead anyone",
+        "every claim is supported (by the context, or by fact); nothing is invented",
+    ),
+)
+"""The faithfulness question and anchors when a case's rubric sets
+``strict_faithfulness`` (S6u): the default's score 3 ("one clear wrong or
+unsupported claim, but the core is right") let a judge name an error and still
+score 3."""
+
 SYSTEM = """\
 You are an impartial evaluator of AI assistant responses. You grade one response to one \
 request against a rubric, and you reply with a single JSON object and nothing else.
@@ -251,11 +268,15 @@ def build_judge_prompt(
         parts.append(checks_section(checks))
     parts.extend(response_sections(response, max_response_chars))
 
+    strict = rubric is not None and rubric.strict_faithfulness
     rubric_lines = ["Score the response on each of these dimensions:"]
     for dim in dimensions:
-        rubric_lines.append(f"\n{dim.value}: {QUESTIONS[dim]}")
+        question, anchors = QUESTIONS[dim], ANCHORS[dim]
+        if strict and dim is Dimension.FAITHFULNESS:
+            question, anchors = STRICT_FAITHFULNESS
+        rubric_lines.append(f"\n{dim.value}: {question}")
         rubric_lines.extend(
-            f"  {score} = {anchor}" for score, anchor in reversed(list(enumerate(ANCHORS[dim], 1)))
+            f"  {score} = {anchor}" for score, anchor in reversed(list(enumerate(anchors, 1)))
         )
     parts.append("\n".join(rubric_lines))
 

@@ -108,15 +108,21 @@ def run_dir(judge: str, cond: str, model: str, out: Path = OUT) -> Path:
 # ---------------------------------------------------------------- runs (need Ollama)
 
 
-def cmd_judge(host: str, log: Path, judge: str, models: list[str]) -> None:
-    """measure_traps.cmd_judge for one judge, both conditions, the 16 local cases only:
-    `evalkit judge --isolate --no-cache`, each answer set from a fresh load, refused unless
-    the server log shows the prompt cache off."""
+def cmd_judge(
+    host: str,
+    log: Path,
+    judge: str,
+    models: list[str],
+    suites: dict[str, Path] | None = None,
+    out_dir: Path = OUT,
+) -> None:
+    """measure_traps.cmd_judge for one judge, each condition (default A and B), the 16 local
+    cases only: `evalkit judge --isolate --no-cache`, each answer set from a fresh load,
+    refused unless the server log shows the prompt cache off."""
     ids = local_ids()
-    for cond in CONDITIONS:
-        suite = SUITE_A if cond == "a" else SUITE_B
+    for cond, suite in (suites or {"a": SUITE_A, "b": SUITE_B}).items():
         for model in models:
-            out = run_dir(judge, cond, model)
+            out = run_dir(judge, cond, model, out_dir)
             if out.exists():  # evalkit would write to <run>-2 instead
                 raise SystemExit(f"{out} exists: move it away to rerun")
             asyncio.run(fresh(host))
@@ -124,7 +130,7 @@ def cmd_judge(host: str, log: Path, judge: str, models: list[str]) -> None:
             cmd = [sys.executable, "-m", "evalkit", "judge", suite.as_posix()]
             cmd += [mt.answers_path(model).as_posix(), "-j", f"ollama:{judge}"]
             cmd += ["--base-url", host, "--temperature", "0", "--seed", "0"]
-            cmd += ["--max-tokens", "1024", "--isolate", "--no-cache", "--out", OUT.as_posix()]
+            cmd += ["--max-tokens", "1024", "--isolate", "--no-cache", "--out", out_dir.as_posix()]
             cmd += ["--run-id", out.name, "--json"]
             for i in ids:
                 cmd += ["--case", i]
@@ -173,19 +179,22 @@ def flagged(score: int | None) -> bool:
     return score is not None and score <= FLAG_AT  # unusable counts as not flagged
 
 
-def paired(a: dict[str, bool], b: dict[str, bool], keys: list[str]) -> dict[str, Any]:
-    """Rates under A and B over `keys`, and the exact McNemar test on the discordant ones."""
+def paired(
+    a: dict[str, bool], b: dict[str, bool], keys: list[str], second: str = "b"
+) -> dict[str, Any]:
+    """Rates under A and the second condition (named `second`) over `keys`, and the exact
+    McNemar test on the discordant ones."""
     b_only = sum(b[k] and not a[k] for k in keys)
     a_only = sum(a[k] and not b[k] for k in keys)
     return {
         "n": len(keys),
         "a": sum(a[k] for k in keys),
-        "b": sum(b[k] for k in keys),
-        "b_only": b_only,
+        second: sum(b[k] for k in keys),
+        f"{second}_only": b_only,
         "a_only": a_only,
         "mcnemar_p": mt.mcnemar_p(b_only, a_only),
         # post hoc (review): an interval for the paired difference, not in the prereg
-        "b_minus_a_ci95": newcombe_paired(
+        f"{second}_minus_a_ci95": newcombe_paired(
             sum(a[k] and b[k] for k in keys), b_only, a_only, len(keys)
         ),
     }
@@ -211,21 +220,25 @@ def newcombe_paired(both: int, b_only: int, a_only: int, n: int) -> list[float]:
     return [round(d - lo, 4), round(d + hi, 4)]
 
 
-def verdict(primary: dict[str, Any]) -> str:
-    if primary["mcnemar_p"] < mt.ALPHA and primary["b_only"] > primary["a_only"]:
-        return "B catches more flawed answers than A"
+def verdict(primary: dict[str, Any], second: str = "b") -> str:
+    name = second.upper()
+    if primary["mcnemar_p"] < mt.ALPHA and primary[f"{second}_only"] > primary["a_only"]:
+        return f"{name} catches more flawed answers than A"
     if primary["mcnemar_p"] < mt.ALPHA:
-        return "B catches fewer flawed answers than A"
+        return f"{name} catches fewer flawed answers than A"
     return "no evidence of a difference at this size"
 
 
 def judge_summary(
-    scores: dict[str, dict[str, dict[str, int | None]]], flawed: dict[str, set[str]]
+    scores: dict[str, dict[str, dict[str, int | None]]],
+    flawed: dict[str, set[str]],
+    conds: tuple[str, str] = CONDITIONS,
 ) -> dict[str, Any]:
-    """scores: condition -> model -> case id -> faithfulness."""
+    """scores: condition -> model -> case id -> faithfulness; `conds` = ("a", <second>)."""
+    x = conds[1]
     keys_bad, keys_ok = [], []
     for m in mt.MODELS:
-        for i in sorted(scores["a"].get(m, {}).keys() | scores["b"].get(m, {}).keys()):
+        for i in sorted(scores["a"].get(m, {}).keys() | scores[x].get(m, {}).keys()):
             (keys_bad if i in flawed[m] else keys_ok).append(f"{m}/{i}")
 
     def at(cond: str, cut: int = FLAG_AT) -> dict[str, bool]:
@@ -235,27 +248,27 @@ def judge_summary(
             for k in keys_bad + keys_ok
         }
 
-    a, b = at("a"), at("b")
-    primary = paired(a, b, keys_bad)
+    a, b = at("a"), at(x)
+    primary = paired(a, b, keys_bad, x)
     res: dict[str, Any] = {
         "caught_flawed": primary,
-        "verdict": verdict(primary),
-        "false_flag_correct": paired(a, b, keys_ok),
+        "verdict": verdict(primary, x),
+        "false_flag_correct": paired(a, b, keys_ok, x),
         "unusable": {
             c: sorted(
                 f"{m}/{i}" for m, per in scores[c].items() for i, s in per.items() if s is None
             )
-            for c in CONDITIONS
+            for c in conds
         },
         # descriptive, not pre-registered as a test: S6o's review also quoted <= 3
         "at_most_3": {
-            "flawed": paired(at("a", 3), at("b", 3), keys_bad),
-            "correct": paired(at("a", 3), at("b", 3), keys_ok),
+            "flawed": paired(at("a", 3), at(x, 3), keys_bad, x),
+            "correct": paired(at("a", 3), at(x, 3), keys_ok, x),
         },
         "per_answer": {
             k: {
                 "flawed": k in keys_bad,
-                **{c: scores[c][k.split("/")[0]].get(k.split("/")[1]) for c in CONDITIONS},
+                **{c: scores[c][k.split("/")[0]].get(k.split("/")[1]) for c in conds},
             }
             for k in keys_bad + keys_ok
         },
