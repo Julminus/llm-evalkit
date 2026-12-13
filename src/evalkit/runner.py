@@ -62,6 +62,7 @@ __all__ = [
     "RunRecord",
     "RunResult",
     "Runner",
+    "check_run_id",
     "make_run_id",
     "run_suite",
 ]
@@ -429,6 +430,17 @@ def make_run_id(provider: Provider, now: datetime | None = None) -> str:
     return f"{stamp}-{slug}"
 
 
+def check_run_id(run_id: str) -> str:
+    """``run_id`` if it is one plain name, else ValueError: "../x", "a/b" or an
+    absolute path would put the run outside the output directory."""
+    if not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9._-]*", run_id):
+        raise ValueError(
+            f"run id {run_id!r}: use letters, digits, '.', '_' and '-' only, "
+            "starting with a letter or digit"
+        )
+    return run_id
+
+
 def _unique_dir(path: Path) -> Path:
     candidate, n = path, 1
     while True:
@@ -495,7 +507,7 @@ class RunDir:
     """
 
     def __init__(self, out_dir: Path, run_id: str, log_name: str) -> None:
-        self.path = _unique_dir(out_dir / run_id)
+        self.path = _unique_dir(out_dir / check_run_id(run_id))
         self.log = RunLog(self.path / log_name)
         self.manifest: dict[str, Any] = {}
 

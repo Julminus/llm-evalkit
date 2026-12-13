@@ -16,6 +16,7 @@ from evalkit.providers import Completion, GenerationParams, MockProvider, Provid
 from evalkit.runner import (
     ISOLATE_PROMPT,
     RetryPolicy,
+    RunDir,
     RunLog,
     Runner,
     RunRecord,
@@ -567,3 +568,16 @@ def test_runlog_close_is_idempotent(tmp_path: Path) -> None:
     log = RunLog(tmp_path / "x.jsonl")
     log.close()
     log.close()
+
+
+@pytest.mark.parametrize("run_id", ["../escaped", "a/b", "a\\b", ".", "..", "", "-x", "/abs"])
+def test_a_run_id_must_be_one_plain_name(tmp_path: Path, run_id: str) -> None:
+    # Found in the S6q audit: "../escaped" wrote the run outside the output directory.
+    with pytest.raises(ValueError, match="run id"):
+        RunDir(tmp_path / "runs", run_id, "responses.jsonl")
+    assert not (tmp_path / "runs").exists()
+    assert not (tmp_path / "escaped").exists()
+
+
+def test_a_plain_run_id_is_accepted(tmp_path: Path) -> None:
+    assert RunDir(tmp_path, "judged-qwen2.5-7b_v2", "x.jsonl").run_id == "judged-qwen2.5-7b_v2"

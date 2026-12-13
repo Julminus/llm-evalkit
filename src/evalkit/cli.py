@@ -76,7 +76,14 @@ from evalkit.report import (
     render_markdown,
 )
 from evalkit.report import Table as ReportTable
-from evalkit.runner import RetryPolicy, RunRecord, RunResult, make_run_id, run_suite
+from evalkit.runner import (
+    RetryPolicy,
+    RunRecord,
+    RunResult,
+    check_run_id,
+    make_run_id,
+    run_suite,
+)
 from evalkit.schema import Dimension, EvalCase, Suite, SuiteError, load_suite
 from evalkit.taxonomy import CHECKABLE, DESCRIPTIONS, FailureMode
 
@@ -132,7 +139,19 @@ BaseUrl = Annotated[
 CacheDir = Annotated[Path, typer.Option(help="Response cache directory.")]
 NoCache = Annotated[bool, typer.Option("--no-cache", help="Neither read nor write the cache.")]
 OutDir = Annotated[Path, typer.Option(help="Directory for run logs.")]
-RunId = Annotated[str | None, typer.Option(help="Run directory name. Default: time + model.")]
+
+
+def _plain_run_id(value: str | None) -> str | None:
+    try:
+        return None if value is None else check_run_id(value)
+    except ValueError as exc:
+        raise typer.BadParameter(str(exc)) from None
+
+
+RunId = Annotated[
+    str | None,
+    typer.Option(callback=_plain_run_id, help="Run directory name. Default: time + model."),
+]
 CaseIds = Annotated[
     list[str] | None, typer.Option("--case", help="Only this case id (repeatable).")
 ]
