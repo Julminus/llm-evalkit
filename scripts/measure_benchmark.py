@@ -185,8 +185,10 @@ def is_correct(case: EvalCase, answer: str | None) -> bool:
     ignored ("Rp 100.000 (96.000 / 0.96)" = 100000, "11.00 WIT" = 11:00), or the word.
     shortcut: a hedged line ("07:00 or 11:00", "Thursday, not Monday") or working that passes
     through the right value ("15 + 5 = 20") counts as right, and a decimal other than ",00" /
-    ".00" ("Rp 100.000,50") as wrong; the summary prints every answer next to its reference
-    so a misread shows.
+    ".00" ("Rp 100.000,50") as wrong. A number is tried with and without a trailing ",00"/".00",
+    so the change only turns wrong into right: "Rp 500,00" still also reads as 50000 and
+    "12.00" as 1200 (no reference here is such a number). The summary prints every answer next
+    to its reference so a misread shows.
     Pick a stricter rule if a model starts hedging or putting working on the Answer line."""
     reference = case.rubric.reference_answer if case.rubric else None
     if reference is None or answer is None:

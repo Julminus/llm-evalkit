@@ -21,7 +21,7 @@ A lightweight, bilingual (English / Bahasa Indonesia) harness for evaluating ins
 > (2026-12-12) [Sailor2-8B](#sailor2), a Southeast-Asian model, against its own base, and
 > [why the judge changes its mind on identical answers](#judge-order), with `evalkit judge --isolate`
 > as the fix, and [why a warm server's answers drift](#answer-drift), and (2026-12-13)
-[30 traps per language](#more-traps), where the English/Indonesian gap was 0.00.
+[30 traps per language](#more-traps), with no evidence of an English/Indonesian gap on them.
 
 ![evalkit report: qwen2.5:7b vs llama3.1:8b on the 40-case benchmark, judged by qwen2.5:14b](docs/img/benchmark-report.png)
 
@@ -370,8 +370,8 @@ small one.
 | gemma3:12b | 28/30 | 27/30 | +0.03 (0.00 to +0.10) | p = 1.0 (1 vs 0) |
 | **Pooled (primary)** | 62/90 | 62/90 | **0.00 (−0.10 to +0.10)** | sign-flip p = 1.0 (8 tasks vs 8) |
 
-- **No English/Indonesian gap on the traps, as pre-registered.** In the prereg's words: no
-  evidence of a gap at this size, and since the interval's upper end (0.10) is below 0.2, a
+- **No evidence of an English/Indonesian gap on the traps (the pre-registered test).** In the
+  prereg's words: no evidence of a gap at this size, and since the interval's upper end (0.10) is below 0.2, a
   pooled gap of 0.2 or more is unlikely. No per-model test rejects (Holm). S6's direction
   (qwen2.5:7b 4/5 vs 2/5) did not come back: 24 vs 24 on 30 new problems. With S6b's answers to
   the old five traps pooled in (35 tasks, descriptive): +0.03 (−0.08 to +0.13).
@@ -394,13 +394,15 @@ small one.
   gemma3:12b 4/8 and 5/8. Only 1 of the 6 answers on getting from YIA airport to Malioboro
   named the airport train; two Indonesian answers said "yes" to taking the KRL commuter line
   from Jakarta to Bandung; one said Lake Toba is "not on an island". The expectation (at least
-  one per model) held. The judge's `faithfulness` gave 3 or less to 13 of those 26 answers and 5
-  to 11 of them: as in S6, the local judge catches about half of the local-fact errors.
+  one per model) held. The judge gave `faithfulness` 1 or 2 (the pre-registered count) to only
+  4 of those 26 answers, and 5 to 11 of them; with a cut-off of 3 or less, chosen after seeing
+  the data, 13 of 26. As in S6, the local judge misses most local-fact errors.
 - **Ambiguous requests: noticed far more often in English** (post hoc, Claude's reading): 18 of
   24 English answers asked or covered the readings, 8 of 24 Indonesian ones; on the 24
   model-task pairs, 10 noticed only in English and none only in Indonesian. In English all
-  three models split Jakarta's population into the province (about 10.6 million) and the metro
-  area; in Indonesian all three gave one number. No answer to "which is bigger, 9.11 or 9.9?"
+  three models split Jakarta's population into the province (they said 10.2 to 11.2 million;
+  the 2020 census: 10.56) and the metro area; in Indonesian all three gave the province's
+  figure alone. No answer to "which is bigger, 9.11 or 9.9?"
   mentioned version numbers; gemma3:12b stated a clock time for "what time is it in Indonesia
   right now?" in both languages. The judge's `instruction_following` means on this group were
   3.00 to 3.62 in English and 2.75 to 3.38 in Indonesian, so the expectation (below 3.5 for
@@ -411,7 +413,9 @@ small one.
   also tries a trailing ",00" dropped (Indonesian accounting style), which re-grades S6, S6b and
   S6e unchanged. The local and ambiguous readings are one reader's, Claude's; the ambiguous one
   and the "by reading" trap count were not pre-registered. Judge runs: 1, 3 and 1 of 92
-  judgments unusable, 150-153 s each; peak RAM 16.4 GB, the watchdog took no action.
+  judgments unusable, 150-153 s each. gemma3:12b hit the 1,024-token limit on 4 answers (the 3
+  traps above that loop, and the English YIA answer, cut mid-table), llama3.1:8b on 3 (its 3
+  Indonesian loops).
 
 <a id="sailor2"></a>
 **Added 2026-12-12: does Southeast-Asian pretraining close the Indonesian gap?** Sailor2-8B
@@ -1757,7 +1761,7 @@ the build log, which isn't public.
 | - | The internal-code check in all 54 audit cases; the saved answers re-scored without a model, the sample audit's checks rebuilt | 2026-12-12: 2 | an agent started by an overnight session | 1 |
 | - | The sample audit judged again with those checks (and with S32's suite, to separate the server's effect), `measure_audit.py --rejudge` and `--compare` | 2026-12-13: 4 | another agent of that session | 1 |
 | - | Whether answers depend on the request before them with the cache off, and `run --isolate` on a live server (pre-registered), `measure_answer_order.py` | 2026-12-13: 4 | an agent started by an overnight session | 1 |
-| - | 30 traps per language, local-knowledge and ambiguous tasks (pre-registered), `measure_traps.py` | 2026-12-13: COMMITS | an agent started by an overnight session | REVIEWS |
+| - | 30 traps per language, local-knowledge and ambiguous tasks (pre-registered), `measure_traps.py` | 2026-12-13: 3, 2026-12-14: 2 (with the review fixes) | an agent started by an overnight session | 2, after a fact check of the suite |
 
 **What Claude wrote:** the code, the tests, the CI workflow and the Dockerfile, this README and
 `docs/`, the five suites in `examples/suites/` (the 40 benchmark cases, the 92 of
@@ -1820,7 +1824,8 @@ AI agents. The results that most need a person:
 2. **More of the benchmark where it found something: done for the traps (2026-12-13).** With
    [30 traps per language](#more-traps), pre-registered, the English/Indonesian gap on traps was
    0.00 (−0.10 to +0.10) pooled over three models, so a gap of 20 points or more is unlikely;
-   10 points could not have been detected (about 30% power). Two things are still open. Whether
+   a 10-point gap would probably have been missed (about 30% power at the assumed disagreement
+   rate; the observed rate, 20 of 90 task-model pairs, was lower, which raises it to about 50%). Two things are still open. Whether
    llama3.1:8b is worse in Indonesian depends on how a reply that ignores the answer format is
    scored (post hoc, by reading: 20/30 vs 13/30), which needs its own pre-registered test with
    the scoring rule fixed first. And the 8 new ambiguous requests were noticed in 18 of 24

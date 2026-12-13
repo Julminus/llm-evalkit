@@ -104,8 +104,11 @@ qwen2.5:7b 3.20, llama3.1:8b 2.50).
 **Commands, in order** (after the other agent's model jobs on 127.0.0.1:11435 have finished):
 
     # private server, cache off (PowerShell; log in the sprint's logs folder)
-    $env:OLLAMA_HOST="127.0.0.1:11436"; $env:LLAMA_ARG_CACHE_RAM="0"; $env:OLLAMA_MODELS="E:\ollama\models"
+    $env:OLLAMA_HOST="127.0.0.1:11436"; $env:LLAMA_ARG_CACHE_RAM="0"; $env:OLLAMA_MODELS="<the models folder>"
     ollama.exe serve   # stderr -> logs\ollama-11436-s6o.log
     uv run python scripts/measure_traps.py answer --host http://127.0.0.1:11436
     uv run python scripts/measure_traps.py judge --host http://127.0.0.1:11436 --log <that log>
     uv run python scripts/measure_traps.py summary --out docs/results/traps.json
+
+**Edited after the run (2026-12-14), no change to the method:** the models folder in the
+commands above was a local path and is now a placeholder.

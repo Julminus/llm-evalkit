@@ -163,7 +163,9 @@ def test_by_reading_lists_only_answers_the_scorer_marks_wrong() -> None:
         for case_id, kind in listed.items():
             assert kind in {"label", "format"}
             assert not is_correct(cases[case_id], mt.final_answer(answers[model][case_id]))
-            assert cases[case_id].rubric.reference_answer in answers[model][case_id]
+            # the right value is stated at the end, where a final answer goes
+            tail = answers[model][case_id].rstrip()[-60:]
+            assert cases[case_id].rubric.reference_answer in tail, (model, case_id, tail)
 
 
 def test_saved_run_numbers() -> None:
@@ -173,3 +175,54 @@ def test_saved_run_numbers() -> None:
     assert (p["gap_en_minus_id"], p["ci95"], p["p_sign_flip"]) == (0.0, [-0.1, 0.1], 1.0)
     assert p["en_right"] == {"qwen2.5:7b": 24, "llama3.1:8b": 10, "gemma3:12b": 28}
     assert p["id_right"] == {"qwen2.5:7b": 24, "llama3.1:8b": 11, "gemma3:12b": 27}
+
+
+def test_saved_run_post_hoc_and_with_s6(monkeypatch: pytest.MonkeyPatch) -> None:
+    """The README's post hoc and 35-task figures, from the saved files."""
+    monkeypatch.chdir(ROOT)
+    res = mt.summarise(
+        SUITE, mt.load_answers(mt.MODELS), mt.judged(mt.MODELS), mt.s6_answers(mt.MODELS)
+    )
+    post = res["post_hoc"]["label+format"]
+    assert (post["primary"]["gap_en_minus_id"], post["primary"]["ci95"]) == (0.1, [0.022, 0.178])
+    assert post["primary"]["p_sign_flip"] == 0.0332
+    llama = post["per_model"]["llama3.1:8b"]
+    assert (llama["en_right"], llama["id_right"], llama["en_only"], llama["id_only"]) == (
+        20,
+        13,
+        7,
+        0,
+    )
+    assert res["with_s6_traps"]["tasks"] == 35
+    assert res["with_s6_traps"]["ci95"] == [-0.076, 0.133]
+    usable = {m: sum(c["n"] for c in v.values()) for m, v in res["judge_means"].items()}
+    assert usable == {"qwen2.5:7b": 91, "llama3.1:8b": 89, "gemma3:12b": 91}
+
+
+def test_bootstrap_mean() -> None:
+    assert mt.bootstrap_mean([1.0]) is None
+    assert mt.bootstrap_mean([0.5, 0.5, 0.5]) == [0.5, 0.5]
+    lo, hi = mt.bootstrap_mean([0.0, 1.0] * 20)
+    assert lo < 0.5 < hi
+    assert mt.bootstrap_mean([0.0, 1.0] * 20) == [lo, hi]  # seeded
+
+
+def test_task_missing_for_every_model_is_dropped() -> None:
+    traps = [c for c in SUITE.cases if "reasoning-trap" in c.tags]
+    answers = {
+        m: {c.id: f"Answer: {c.rubric.reference_answer}" for c in traps if "pen" not in c.id}
+        for m in mt.MODELS
+    }
+    res = mt.trap_stats(mt.correctness(SUITE, answers))
+    assert res["primary"]["dropped_tasks"] == ["trap-pen"]
+    assert res["primary"]["tasks"] == 29
+
+
+def test_scorer_only_adds_readings() -> None:
+    """The ",00" rule tries a number both ways, so it never turns right into wrong; the old
+    reading stays too (documented shortcut)."""
+    pen = next(c for c in SUITE.cases if c.id == "en-trap-pen")
+    assert pen.rubric is not None
+    rubric = pen.rubric.model_copy(update={"reference_answer": "50000"})
+    case = pen.model_copy(update={"rubric": rubric})
+    assert is_correct(case, "Rp 500,00")  # read as 50000 as well as 500

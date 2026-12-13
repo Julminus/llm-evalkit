@@ -53,7 +53,7 @@ Correct = dict[str, dict[str, dict[str, bool]]]  # model -> task -> language -> 
 # answers that state the right value but not on an "Answer:"/"Jawaban:" line of their own.
 # "label": the label is there, mid-line ("... 35 years old. Answer: 35", "The final answer
 # is: Answer: 70"), which the scorer misses; "format": no label at all (llama3.1:8b's
-# "The final answer is: $oxed{2}$", a plain sentence). Not part of the pre-registered test.
+# "The final answer is: $\boxed{2}$", a plain sentence). Not part of the pre-registered test.
 BY_READING: dict[str, dict[str, str]] = {
     "qwen2.5:7b": {"en-trap-sister-age": "label"},
     "llama3.1:8b": {
@@ -154,12 +154,13 @@ def trap_stats(correct: Correct) -> dict[str, Any]:
         "id_right": {m: sum(correct[m][t]["id"] for t in full) for m in models},
         "gap_en_minus_id": round(mean(gap), 3) if gap else None,
         "ci95": bootstrap_mean(gap),
-        "p_sign_flip": round(sign_flip_p([s for s in per_task if s]), 4),
+        "p_sign_flip": round(p_pooled := sign_flip_p([s for s in per_task if s]), 4),
         "tasks_en_better": sum(s > 0 for s in per_task),
         "tasks_id_better": sum(s < 0 for s in per_task),
     }
-    primary["verdict"] = trap_verdict(primary["gap_en_minus_id"], primary["p_sign_flip"])
+    primary["verdict"] = trap_verdict(mean(gap) if gap else None, p_pooled)  # unrounded
     per_model: dict[str, Any] = {}
+    raw_p: dict[str, float] = {}
     for m in models:
         ts = [t for t in tasks if len(correct[m].get(t, {})) == 2]
         d = [correct[m][t]["en"] - correct[m][t]["id"] for t in ts]
@@ -172,9 +173,9 @@ def trap_stats(correct: Correct) -> dict[str, Any]:
             "id_only": id_only,
             "gap_en_minus_id": round(mean(d), 3) if d else None,
             "ci95": bootstrap_mean([float(x) for x in d]),
-            "p_mcnemar": round(mcnemar_p(en_only, id_only), 4),
+            "p_mcnemar": round(raw_p.setdefault(m, mcnemar_p(en_only, id_only)), 4),
         }
-    rejected = holm({m: v["p_mcnemar"] for m, v in per_model.items()})
+    rejected = holm(raw_p)  # on unrounded p values
     for m in models:
         per_model[m]["holm_rejected"] = rejected[m]
     return {"primary": primary, "per_model": per_model}
@@ -332,9 +333,9 @@ def correctness(suite: Suite, answers: dict[str, dict[str, str]]) -> Correct:
     for m, texts in answers.items():
         res[m] = {}
         for c in traps:
+            task = res[m].setdefault(task_of(c.id), {})  # a task with no answer is dropped
             if c.id in texts:
-                right = is_correct(c, final_answer(texts[c.id]))
-                res[m].setdefault(task_of(c.id), {})[c.language] = right
+                task[c.language] = is_correct(c, final_answer(texts[c.id]))
     return res
 
 
