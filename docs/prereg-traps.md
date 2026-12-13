@@ -111,4 +111,8 @@ qwen2.5:7b 3.20, llama3.1:8b 2.50).
     uv run python scripts/measure_traps.py summary --out docs/results/traps.json
 
 **Edited after the run (2026-12-14), no change to the method:** the models folder in the
-commands above was a local path and is now a placeholder.
+commands above was a local path and is now a placeholder. The analysis script gained, after
+the run, a post hoc re-count of answers that state the right value off the `Answer:` line (reported as post hoc in the README), and its verdict and Holm
+steps now use unrounded p values (a review fix; the primary p is 1.0 either way). The suite
+note above that every reference is "a whole number or one word" missed two clock times
+(13:20, 13:00 and their Indonesian forms).

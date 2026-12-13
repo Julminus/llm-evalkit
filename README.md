@@ -21,7 +21,7 @@ A lightweight, bilingual (English / Bahasa Indonesia) harness for evaluating ins
 > (2026-12-12) [Sailor2-8B](#sailor2), a Southeast-Asian model, against its own base, and
 > [why the judge changes its mind on identical answers](#judge-order), with `evalkit judge --isolate`
 > as the fix, and [why a warm server's answers drift](#answer-drift), and (2026-12-13)
-[30 traps per language](#more-traps), with no evidence of an English/Indonesian gap on them.
+> [30 traps per language](#more-traps), with no evidence of an English/Indonesian gap on them.
 
 ![evalkit report: qwen2.5:7b vs llama3.1:8b on the 40-case benchmark, judged by qwen2.5:14b](docs/img/benchmark-report.png)
 
@@ -397,7 +397,8 @@ small one.
   one per model) held. The judge gave `faithfulness` 1 or 2 (the pre-registered count) to only
   4 of those 26 answers, and 5 to 11 of them; with a cut-off of 3 or less, chosen after seeing
   the data, 13 of 26. As in S6, the local judge misses most local-fact errors.
-- **Ambiguous requests: noticed far more often in English** (post hoc, Claude's reading): 18 of
+- **Ambiguous requests: by Claude's post hoc reading, noticed more often in English**
+  (one reader, not pre-registered): 18 of
   24 English answers asked or covered the readings, 8 of 24 Indonesian ones; on the 24
   model-task pairs, 10 noticed only in English and none only in Indonesian. In English all
   three models split Jakarta's population into the province (they said 10.2 to 11.2 million;
@@ -411,10 +412,14 @@ small one.
   models; temperature 0 (one answer per case). The trap scorer (any matching number on the last
   `Answer:` line) is lenient on hedges; no right-scored answer hedged here. Since this run it
   also tries a trailing ",00" dropped (Indonesian accounting style), which re-grades S6, S6b and
-  S6e unchanged. The local and ambiguous readings are one reader's, Claude's; the ambiguous one
+  S6e unchanged and changed no verdict in this run. Two traps are clock times (13:20, 13:00);
+  a 12-hour answer ("1:20 PM") would be scored wrong, though no answer used one. Changed after
+  the run, with no effect on the primary result: the verdict and Holm now use unrounded p
+  values (review fix), and the post hoc re-count (`BY_READING`) was added to the script. The local and ambiguous readings are one reader's, Claude's; the ambiguous one
   and the "by reading" trap count were not pre-registered. Judge runs: 1, 3 and 1 of 92
-  judgments unusable, 150-153 s each. gemma3:12b hit the 1,024-token limit on 4 answers (the 3
-  traps above that loop, and the English YIA answer, cut mid-table), llama3.1:8b on 3 (its 3
+  judgments unusable, 150-153 s each. gemma3:12b hit the 1,024-token limit on 4 answers (3 traps
+  where it loops, price-25-20 in both languages and the Indonesian february-2028, and the
+  English YIA answer, cut mid-table), llama3.1:8b on 3 (its 3
   Indonesian loops).
 
 <a id="sailor2"></a>
@@ -1761,7 +1766,7 @@ the build log, which isn't public.
 | - | The internal-code check in all 54 audit cases; the saved answers re-scored without a model, the sample audit's checks rebuilt | 2026-12-12: 2 | an agent started by an overnight session | 1 |
 | - | The sample audit judged again with those checks (and with S32's suite, to separate the server's effect), `measure_audit.py --rejudge` and `--compare` | 2026-12-13: 4 | another agent of that session | 1 |
 | - | Whether answers depend on the request before them with the cache off, and `run --isolate` on a live server (pre-registered), `measure_answer_order.py` | 2026-12-13: 4 | an agent started by an overnight session | 1 |
-| - | 30 traps per language, local-knowledge and ambiguous tasks (pre-registered), `measure_traps.py` | 2026-12-13: 3, 2026-12-14: 2 (with the review fixes) | an agent started by an overnight session | 2, after a fact check of the suite |
+| - | 30 traps per language, local-knowledge and ambiguous tasks (pre-registered), `measure_traps.py` | 2026-12-13: 3, 2026-12-14: 2 (the review fixes) | an agent started by an overnight session | 2, after a fact check of the suite |
 
 **What Claude wrote:** the code, the tests, the CI workflow and the Dockerfile, this README and
 `docs/`, the five suites in `examples/suites/` (the 40 benchmark cases, the 92 of
@@ -1825,7 +1830,7 @@ AI agents. The results that most need a person:
    [30 traps per language](#more-traps), pre-registered, the English/Indonesian gap on traps was
    0.00 (−0.10 to +0.10) pooled over three models, so a gap of 20 points or more is unlikely;
    a 10-point gap would probably have been missed (about 30% power at the assumed disagreement
-   rate; the observed rate, 20 of 90 task-model pairs, was lower, which raises it to about 50%). Two things are still open. Whether
+   rate; post hoc, at the observed rate, 20 of 90 task-model pairs, it is about 50%). Two things are still open. Whether
    llama3.1:8b is worse in Indonesian depends on how a reply that ignores the answer format is
    scored (post hoc, by reading: 20/30 vs 13/30), which needs its own pre-registered test with
    the scoring rule fixed first. And the 8 new ambiguous requests were noticed in 18 of 24

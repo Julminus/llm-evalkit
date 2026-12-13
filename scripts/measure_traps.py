@@ -244,12 +244,14 @@ def cmd_power() -> dict[str, Any]:
 def cmd_answer(host: str, models: list[str], suite: Suite) -> None:
     """measure_family.cmd_answer on this suite: fresh load, S6's params, one request at a
     time; a failed case is left out of the answers file and recorded."""
+    if clash := [p.as_posix() for m in models if (p := answers_path(m)).exists()]:
+        raise SystemExit(f"{clash} exist: move them away to rerun")  # before any model runs
     dog_at = size(WATCHDOG_LOG)
     meta = asyncio.run(server_meta(host))
-    meta["models_here"], meta["answers"] = models, {}
+    old = OUT / "answers-meta.json"  # a rerun of some models keeps the others' records
+    meta["models_here"] = models
+    meta["answers"] = json.loads(old.read_text(encoding="utf-8"))["answers"] if old.exists() else {}
     for model in models:
-        if answers_path(model).exists():
-            raise SystemExit(f"{answers_path(model)} exists: move it away to rerun")
         asyncio.run(fresh(host))
 
         async def one(model: str = model) -> RunResult:
