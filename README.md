@@ -1170,7 +1170,7 @@ numbers. `uv run --with langdetect==1.0.9 python scripts/measure_langdetect.py` 
 rows of the table, including the baseline's wrong guesses.
 
 **Engineering.** 4 providers, 11 check types, an LLM judge with agreement, consistency and
-position-bias tools, HTML and Markdown reports, 1,534 tests as of 2026-12-14 (3 of them opt-in live tests, 2 that run
+position-bias tools, HTML and Markdown reports, 1,569 tests as of 2026-12-14 (3 of them opt-in live tests, 2 that run
 only where SciPy and scikit-learn are installed, 1 POSIX-only), 99.28% branch coverage, strict
 mypy. Every provider is tested offline against the request and response shapes of its API (the
 Anthropic one through the real SDK with a mock transport), and
@@ -1857,17 +1857,34 @@ result.
   lock file and run through ruff, mypy (strict) and pytest with coverage on Windows
   (`scripts/verify_staged.sh` from S2; the same steps without the script in S1). At v0.1.0,
   965 of its 971 tests ran there, 1,151 of the 1,157 after S31, 1,385 of the
-  1,391 after S32, 1,393 of the 1,399 on 2026-12-11 and 1,413 of the 1,419 that night (15 for the Ollama build in manifests, 5 for the cross-family judge), 1,416 of the 1,422 on 2026-12-12 (3 for the Indonesian gap), then 1,420 of the 1,426 (4 for the judge-order study), 1,425 of the 1,431 (4 for `--isolate`, 1 more for the study) and 1,428 of the 1,434 (3 more for `--isolate` after its review), then 1,431 of the 1,437 (`--isolate` for `run`, `consistency` and `pairwise`) and 1,432 of the 1,438 (the code check in every audit case), then 1,442 of the 1,448 on 2026-12-13 (the audit judged again), 1,445 of the 1,451 (its second review), 1,450 of the 1,456 (5 for the answer-order test) and 1,451 of the 1,457 (1 more after its second review), then 1,458 of the 1,464 (7 for the `consistency`/`pairwise` test), then 1,478 of the 1,484 (20 for isolating an Ollama judge by default), then 1,479 of the 1,485 (1 for `isolate_from_default` in manifests), then 1,485 of the 1,491 (6 for the two-per-family test) and 1,486 of the 1,492 (1 more after its second review), then 1,510 of the 1,516 (24 for the 30-trap test) and 1,528 of the 1,534 (18 for the 40-trap test); the other 6 are the opt-in
+  1,391 after S32, 1,393 of the 1,399 on 2026-12-11 and 1,413 of the 1,419 that night (15 for the Ollama build in manifests, 5 for the cross-family judge), 1,416 of the 1,422 on 2026-12-12 (3 for the Indonesian gap), then 1,420 of the 1,426 (4 for the judge-order study), 1,425 of the 1,431 (4 for `--isolate`, 1 more for the study) and 1,428 of the 1,434 (3 more for `--isolate` after its review), then 1,431 of the 1,437 (`--isolate` for `run`, `consistency` and `pairwise`) and 1,432 of the 1,438 (the code check in every audit case), then 1,442 of the 1,448 on 2026-12-13 (the audit judged again), 1,445 of the 1,451 (its second review), 1,450 of the 1,456 (5 for the answer-order test) and 1,451 of the 1,457 (1 more after its second review), then 1,458 of the 1,464 (7 for the `consistency`/`pairwise` test), then 1,478 of the 1,484 (20 for isolating an Ollama judge by default), then 1,479 of the 1,485 (1 for `isolate_from_default` in manifests), then 1,485 of the 1,491 (6 for the two-per-family test) and 1,486 of the 1,492 (1 more after its second review), then 1,510 of the 1,516 (24 for the 30-trap test) and 1,528 of the 1,534 (18 for the 40-trap test), then 1,563 of the 1,569 (35 for the S6q audit's fixes); the other 6 are the opt-in
   live, SciPy or scikit-learn, and POSIX-only ones.
 - CI on GitHub during S1 to S6: 33 runs from 2026-11-16 to 2026-11-20. 30 green, 2
   cancelled by a newer push, 1 red: the first, which asked for a `setup-uv` version that
-  doesn't exist (fixed in `ee59a8e`). Every run since, for S30 to S32 and on 2026-12-11 and 2026-12-12, was green.
+  doesn't exist (fixed in `ee59a8e`). Every run since, for S30 to S32 and on 2026-12-11 and 2026-12-12, was green. On 2026-12-14 (S6q) two were red, each fixed in the next push: a test nested JSON 5,000 levels deep, which raised RecursionError on Windows but not on Linux, and a CLI test matched a message that CI's Rich output wraps.
 - At the end of each session, Claude reviewer agents that hadn't written the code reviewed the
   session's changes: for bugs, and the README's claims against the raw results files. Each
   round of fixes went to a new reviewer, until a round found nothing of medium severity or
   higher: 25 rounds for S1 to S6, then 2 for S30, 8 for S31, 5 for S32, 4 on 2026-12-11 and 8 on 2026-12-12 (table). Their fixes are the
   `fix:`, `test:` and `docs:` commits at the end of each session.
 - From S3 on, the README's commands were re-run from a fresh clone at the end of each session.
+- **A whole-repo audit (S6q, 2026-12-14).** The kit had been reviewed one session's diff at a
+  time; this pass read it as a whole, fuzzed every check in the example suites with degenerate
+  answers, and ran the offline commands above from a fresh clone (all worked). Fixed, each with
+  a test that failed first: a `json_schema` check crashed `check`, `judge` and `report` on an
+  answer nested thousands of levels deep (`[[[[...`, now a fail; a schema that refers to
+  itself too deeply is now a skip); the code-fence pattern was quadratic in blank lines (100,000
+  newlines took 23 s per sentence or language check; now linear, and the old and new patterns
+  give the same sentences and languages on all 2,605 saved answers); a user, password or query
+  in `--base-url`, `OLLAMA_HOST` or `OPENAI_BASE_URL` went into manifests, cache entries and
+  error messages (now removed; a URL without them, like every recorded run's, keeps its cache
+  key); `--run-id ../x` wrote outside `--out` (now a usage error); an API key with a stray
+  carriage return (a CRLF `.env`) was retried as a network fault on every case (now stripped); a bad
+  `OLLAMA_HOST` port was a traceback. No recorded number changed: no saved run hit any of these.
+  Left as they are: an OpenAI-style server that reports an error inside a 200 response shows
+  as "response has no choices", not its message; with `allow_surrounding_text`, JSON after a
+  run of thousands of brackets isn't tried; Windows device names (`NUL`) as a run id fail
+  with an OS error.
 
 **What still needs a person** (as of 2026-11-30). Every check above was automated or done by
 AI agents. The results that most need a person:
