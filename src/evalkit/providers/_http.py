@@ -7,6 +7,7 @@ happy-path response shape.
 
 from __future__ import annotations
 
+import re
 from typing import Any
 from urllib.parse import urlsplit
 
@@ -36,6 +37,19 @@ def require_http_url(url: str, *, provider: str) -> str:
             "e.g. http://127.0.0.1:8000/v1"
         )
     return url
+
+
+def redact_url(url: str) -> str:
+    """``url`` without what may be a credential: a user and password, and query values.
+
+    For every place a server URL is written or shown (manifest, cache entry, error).
+    A URL without either comes back unchanged, so its cache keys don't move.
+    """
+    parts = urlsplit(url)
+    if "@" not in parts.netloc and not parts.query:
+        return url
+    query = re.sub(r"=[^&]*", "=***", parts.query)
+    return parts._replace(netloc=parts.netloc.rpartition("@")[2], query=query).geturl()
 
 
 def error_detail(resp: httpx.Response) -> str:
@@ -71,7 +85,8 @@ async def post_json(
         raise ProviderError(f"{provider}: invalid URL ({exc})", retryable=False) from exc
     except httpx.TransportError as exc:  # connection refused, reset, DNS, protocol errors
         raise ProviderError(
-            f"{provider}: cannot reach {client.base_url} ({type(exc).__name__})", retryable=True
+            f"{provider}: cannot reach {redact_url(str(client.base_url))} ({type(exc).__name__})",
+            retryable=True,
         ) from exc
     return parse_response(resp, provider=provider)
 

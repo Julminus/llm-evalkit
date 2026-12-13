@@ -174,3 +174,52 @@ def test_invalid_url_at_request_time_is_not_retryable() -> None:
     with pytest.raises(ProviderError, match="invalid URL") as info:
         generate(handler)
     assert info.value.retryable is False
+
+
+# ---------------------------------------------------------------- S6q audit
+
+SECRET_URL = "https://user:sk-SECRET@proxy.test/v1?api-key=sk-SECRET&api-version=2024"
+
+
+def test_credentials_in_the_base_url_are_kept_out_of_identity_and_errors() -> None:
+    def handler(req: httpx.Request) -> httpx.Response:
+        raise httpx.ConnectError("refused")
+
+    async def go() -> ProviderError:
+        async with OpenAICompatProvider(
+            "m", base_url=SECRET_URL, transport=httpx.MockTransport(handler)
+        ) as p:
+            assert p.identity()["base_url"] == "https://proxy.test/v1?api-key=***&api-version=***"
+            assert "SECRET" not in json.dumps(p.manifest_info())
+            with pytest.raises(ProviderError) as info:
+                await p.generate(Prompt(user="Hi"), GenerationParams())
+            return info.value
+
+    error = asyncio.run(go())
+    assert "SECRET" not in str(error)
+    assert "cannot reach https://proxy.test/v1" in str(error)
+
+
+def test_a_url_without_credentials_keeps_its_identity() -> None:
+    # Cache keys of every existing run depend on this.
+    p = OpenAICompatProvider("m", base_url="http://127.0.0.1:11434/v1/")
+    assert p.identity()["base_url"] == "http://127.0.0.1:11434/v1"
+
+
+def test_whitespace_around_the_api_key_is_dropped(monkeypatch: pytest.MonkeyPatch) -> None:
+    # A .env saved with Windows line ends gives "sk-test\r": httpx refused to send it,
+    # and the error looked like a network fault that was retried on every case.
+    seen: dict[str, Any] = {}
+
+    def handler(req: httpx.Request) -> httpx.Response:
+        seen["auth"] = req.headers.get("authorization")
+        return httpx.Response(200, json=ok())
+
+    monkeypatch.setenv("OPENAI_API_KEY", " sk-test\r")
+    generate(handler)
+    assert seen["auth"] == "Bearer sk-test"
+
+
+def test_a_non_ascii_api_key_is_a_config_error() -> None:
+    with pytest.raises(ProviderConfigError, match="non-ASCII"):
+        OpenAICompatProvider("m", base_url=BASE, api_key="sk-tést")

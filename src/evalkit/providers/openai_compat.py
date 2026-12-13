@@ -13,7 +13,7 @@ from urllib.parse import urlsplit
 
 import httpx
 
-from evalkit.providers._http import optional_int, post_json, require_http_url
+from evalkit.providers._http import optional_int, post_json, redact_url, require_http_url
 from evalkit.providers.base import (
     Completion,
     FinishReason,
@@ -60,12 +60,14 @@ class OpenAICompatProvider(Provider):
         super().__init__(model)
         url = base_url or os.environ.get("OPENAI_BASE_URL") or DEFAULT_OPENAI_BASE_URL
         self.base_url = require_http_url(url, provider=self.name)
-        key = api_key if api_key is not None else os.environ.get("OPENAI_API_KEY")
+        key = (api_key if api_key is not None else os.environ.get("OPENAI_API_KEY") or "").strip()
         if not key and urlsplit(self.base_url).hostname == "api.openai.com":
             raise ProviderConfigError(
                 "openai: OPENAI_API_KEY is not set. Set it (see .env.example), or point "
                 "OPENAI_BASE_URL at a local server such as http://127.0.0.1:11434/v1."
             )
+        if not key.isascii():  # httpx can't send it; say so here, not as a traceback
+            raise ProviderConfigError("openai: the API key has a non-ASCII character")
         headers = {"Authorization": f"Bearer {key}"} if key else {}
         self._client = httpx.AsyncClient(
             base_url=self.base_url,
@@ -76,7 +78,7 @@ class OpenAICompatProvider(Provider):
 
     def identity(self) -> dict[str, str]:
         # Two servers can serve different weights under the same model name.
-        return {**super().identity(), "base_url": self.base_url}
+        return {**super().identity(), "base_url": redact_url(self.base_url)}
 
     async def generate(self, prompt: Prompt, params: GenerationParams) -> Completion:
         body: dict[str, Any] = {

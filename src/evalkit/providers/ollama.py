@@ -8,13 +8,14 @@ from urllib.parse import urlsplit
 
 import httpx
 
-from evalkit.providers._http import optional_int, parse_response, post_json
+from evalkit.providers._http import optional_int, parse_response, post_json, redact_url
 from evalkit.providers.base import (
     Completion,
     FinishReason,
     GenerationParams,
     Prompt,
     Provider,
+    ProviderConfigError,
     ProviderError,
 )
 
@@ -49,7 +50,13 @@ def normalize_host(host: str) -> str:
     host = host.strip().rstrip("/")
     if "://" not in host:
         parts = urlsplit(f"http://{host}")
-        port = parts.port or 11434
+        try:
+            port = parts.port or 11434
+        except ValueError as exc:  # "localhost:abc", or a bare "::1"
+            shown = host.rpartition("@")[2]  # not a user:password before it
+            raise ProviderConfigError(
+                f"ollama: host {shown!r} has no valid port; e.g. 127.0.0.1:11434 or [::1]:11434"
+            ) from exc
         hostname = parts.hostname or "127.0.0.1"
         if ":" in hostname:  # IPv6
             hostname = f"[{hostname}]"
@@ -96,7 +103,7 @@ class OllamaProvider(Provider):
 
     def identity(self) -> dict[str, str]:
         # Two servers can hold different weights under the same tag.
-        return {**super().identity(), "host": self.host}
+        return {**super().identity(), "host": redact_url(self.host)}
 
     def effective_params(self, params: GenerationParams) -> dict[str, Any]:
         """The settings sent, with a default output cap when none is given.
@@ -120,7 +127,7 @@ class OllamaProvider(Provider):
             resp = await self._client.post("/api/show", json={"model": self.model})
         except httpx.TransportError as exc:
             raise ProviderError(
-                f"ollama: no server at {self.host} ({type(exc).__name__}). "
+                f"ollama: no server at {redact_url(self.host)} ({type(exc).__name__}). "
                 "Start it with `ollama serve`, or set OLLAMA_HOST.",
                 retryable=False,
             ) from exc

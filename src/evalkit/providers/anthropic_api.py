@@ -25,7 +25,7 @@ from __future__ import annotations
 
 from typing import Any
 
-from evalkit.providers._http import require_http_url
+from evalkit.providers._http import redact_url, require_http_url
 from evalkit.providers.base import (
     RETRYABLE_STATUS,
     Completion,
@@ -104,7 +104,10 @@ class AnthropicProvider(Provider):
 
     def identity(self) -> dict[str, str]:
         # A proxy or gateway may route the same model name elsewhere.
-        return {**super().identity(), "base_url": str(self._client.base_url).rstrip("/")}
+        return {
+            **super().identity(),
+            "base_url": redact_url(str(self._client.base_url).rstrip("/")),
+        }
 
     def effective_params(self, params: GenerationParams) -> dict[str, Any]:
         """The settings sent, including the default ``max_tokens`` the API requires,

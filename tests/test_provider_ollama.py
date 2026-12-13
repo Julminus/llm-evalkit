@@ -315,3 +315,31 @@ def test_host_from_env(monkeypatch: pytest.MonkeyPatch) -> None:
     assert OllamaProvider("m").host == "http://gpu-box:11500"
     monkeypatch.delenv("OLLAMA_HOST")
     assert OllamaProvider("m").host == "http://127.0.0.1:11434"
+
+
+def test_credentials_in_the_host_are_kept_out_of_identity_and_errors() -> None:
+    p = OllamaProvider("m", host="http://user:SECRET@gpu.test:11434")
+    assert p.identity()["host"] == "http://gpu.test:11434"
+
+    def handler(req: httpx.Request) -> httpx.Response:
+        raise httpx.ConnectError("refused")
+
+    async def go() -> None:
+        async with OllamaProvider(
+            "m", host="http://user:SECRET@gpu.test:11434", transport=httpx.MockTransport(handler)
+        ) as q:
+            await q.preflight()
+
+    with pytest.raises(ProviderError) as info:
+        asyncio.run(go())
+    assert "SECRET" not in str(info.value)
+    assert "no server at http://gpu.test:11434" in str(info.value)
+
+
+@pytest.mark.parametrize("host", ["localhost:abc", "::1", "user:SECRET@gpu:x"])
+def test_a_host_without_a_valid_port_is_a_config_error(host: str) -> None:
+    from evalkit.providers import ProviderConfigError
+
+    with pytest.raises(ProviderConfigError, match="no valid port") as info:
+        normalize_host(host)
+    assert "SECRET" not in str(info.value)

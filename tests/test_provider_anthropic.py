@@ -198,3 +198,8 @@ def test_other_type_errors_propagate(monkeypatch: pytest.MonkeyPatch) -> None:
 
     with pytest.raises(TypeError, match="something else"):
         asyncio.run(go())
+
+
+def test_credentials_in_the_base_url_are_kept_out_of_identity() -> None:
+    p = AnthropicProvider("m", api_key="k", base_url="https://u:SECRET@gw.example.com/?key=SECRET")
+    assert p.identity()["base_url"] == "https://gw.example.com/?key=***"
