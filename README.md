@@ -20,7 +20,8 @@ A lightweight, bilingual (English / Bahasa Indonesia) harness for evaluating ins
 > benchmark, gemma3:12b, and [a judge from another family](#cross-family-judge), and
 > (2026-12-12) [Sailor2-8B](#sailor2), a Southeast-Asian model, against its own base, and
 > [why the judge changes its mind on identical answers](#judge-order), with `evalkit judge --isolate`
-> as the fix, and [why a warm server's answers drift](#answer-drift).
+> as the fix, and [why a warm server's answers drift](#answer-drift), and (2026-12-13)
+[30 traps per language](#more-traps), where the English/Indonesian gap was 0.00.
 
 ![evalkit report: qwen2.5:7b vs llama3.1:8b on the 40-case benchmark, judged by qwen2.5:14b](docs/img/benchmark-report.png)
 
@@ -335,6 +336,82 @@ bootstrap interval (two judges, Bonferroni) entirely above 0:
   quality as well as family.
 - **Cost:** 12 judge runs of 65 to 85 s; the RAM watchdog took no action and logged no new
   peak.
+
+<a id="more-traps"></a>
+**Added 2026-12-13: 30 traps per language, and more local and ambiguous tasks.** Five traps
+per language could show a pattern, not measure one: with 5 tasks no set of answers can reach
+p < 0.05. So a new suite,
+[`examples/suites/benchmark-traps.yaml`](examples/suites/benchmark-traps.yaml) (92 cases;
+`benchmark.yaml` is unchanged), has 30 new reasoning traps asked in English and in Indonesian
+with the same numbers, 8 local-knowledge questions (places, transport, history; sources in YAML
+comments) and 8 ambiguous requests. Claude wrote them and no native speaker or other person has
+reviewed them; a fresh Claude instance checked every fact and criterion first, and its findings
+were fixed (among them a train renamed in 2025 and two Indonesian wordings that leaned towards
+the trap). The hypotheses, the one primary statistic, the test, the decision wording, a power
+calculation and an expected result were committed before any model answered
+([`docs/prereg-traps.md`](docs/prereg-traps.md)). qwen2.5:7b, llama3.1:8b and gemma3:12b
+answered (temperature 0, seed 0, 1,024 tokens, fresh loads, a private cache-off Ollama 0.40.18
+server), and qwen2.5:14b judged them with `--isolate`. Numbers:
+[`docs/results/traps.json`](docs/results/traps.json) (`scripts/measure_traps.py summary`, no
+model needed); answers and judge runs in
+[`docs/results/benchmark-traps/`](docs/results/benchmark-traps/).
+
+**What the run could detect, computed first** (`measure_traps.py power`: a simulation with
+S6's rate of English/Indonesian disagreement, 5 of 15 task-model pairs, and the models taken
+as independent, which is optimistic): with 30 tasks the pooled test had about 90% power for a
+true gap of 20 percentage points (the size S6's five traps suggested) and about 30% for 10
+points; per model, about 71% for 30 points and 23% for 20. So it could find a large gap, not a
+small one.
+
+| Trap answers right (`Answer:` line) | English | Indonesian | Gap (95% interval) | Paired exact test |
+|---|---|---|---|---|
+| qwen2.5:7b | 24/30 | 24/30 | 0.00 (−0.20 to +0.17) | McNemar p = 1.0 (4 vs 4 flips) |
+| llama3.1:8b | 10/30 | 11/30 | −0.03 (−0.27 to +0.17) | p = 1.0 (5 vs 6) |
+| gemma3:12b | 28/30 | 27/30 | +0.03 (0.00 to +0.10) | p = 1.0 (1 vs 0) |
+| **Pooled (primary)** | 62/90 | 62/90 | **0.00 (−0.10 to +0.10)** | sign-flip p = 1.0 (8 tasks vs 8) |
+
+- **No English/Indonesian gap on the traps, as pre-registered.** In the prereg's words: no
+  evidence of a gap at this size, and since the interval's upper end (0.10) is below 0.2, a
+  pooled gap of 0.2 or more is unlikely. No per-model test rejects (Holm). S6's direction
+  (qwen2.5:7b 4/5 vs 2/5) did not come back: 24 vs 24 on 30 new problems. With S6b's answers to
+  the old five traps pooled in (35 tasks, descriptive): +0.03 (−0.08 to +0.13).
+- **The expectation was partly wrong:** the gap came out 0.00, not between 0.05 and 0.20; "no
+  per-model test rejects" held.
+- **The scorer's misses are mostly llama3.1:8b's English format.** Claude read every trap
+  answer the scorer marked wrong
+  ([`claude-reading.md`](docs/results/benchmark-traps/claude-reading.md)). 13 state the right
+  value but not on an `Answer:` line of their own: 5 put the label mid-line ("The final answer
+  is: Answer: 70"), 8 have no label (7 of them llama3.1:8b in English: "The final answer is:
+  $\boxed{2}$"). Counting all 13 as right, a post hoc rule, not the pre-registered one, gives
+  llama3.1:8b 20/30 in English against 13/30 in Indonesian (7 flips one way, 0 the other) and a
+  pooled gap of +0.10 (+0.02 to +0.18, p = 0.03). So whether llama3.1:8b is worse in Indonesian
+  here depends on whether ignoring the answer format counts as a wrong answer; this run can't
+  settle that, and it is a hypothesis for a new pre-registered test, not a result. Its
+  Indonesian misses were mostly real ones: 3 of its answers loop until the token limit.
+- **Local knowledge: 26 of the 48 answers have at least one wrong or invented fact** by
+  Claude's reading (pre-registered, done before looking at the judge's scores): qwen2.5:7b 4/8
+  in English and **8/8 in Indonesian**, llama3.1:8b 3/8 and 2/8 (its answers are the shortest),
+  gemma3:12b 4/8 and 5/8. Only 1 of the 6 answers on getting from YIA airport to Malioboro
+  named the airport train; two Indonesian answers said "yes" to taking the KRL commuter line
+  from Jakarta to Bandung; one said Lake Toba is "not on an island". The expectation (at least
+  one per model) held. The judge's `faithfulness` gave 3 or less to 13 of those 26 answers and 5
+  to 11 of them: as in S6, the local judge catches about half of the local-fact errors.
+- **Ambiguous requests: noticed far more often in English** (post hoc, Claude's reading): 18 of
+  24 English answers asked or covered the readings, 8 of 24 Indonesian ones; on the 24
+  model-task pairs, 10 noticed only in English and none only in Indonesian. In English all
+  three models split Jakarta's population into the province (about 10.6 million) and the metro
+  area; in Indonesian all three gave one number. No answer to "which is bigger, 9.11 or 9.9?"
+  mentioned version numbers; gemma3:12b stated a clock time for "what time is it in Indonesia
+  right now?" in both languages. The judge's `instruction_following` means on this group were
+  3.00 to 3.62 in English and 2.75 to 3.38 in Indonesian, so the expectation (below 3.5 for
+  every model in both languages) failed once, for qwen2.5:7b in English (3.62).
+- **Limits.** One suite, written by Claude without a native speaker; one Ollama build; three
+  models; temperature 0 (one answer per case). The trap scorer (any matching number on the last
+  `Answer:` line) is lenient on hedges; no right-scored answer hedged here. Since this run it
+  also tries a trailing ",00" dropped (Indonesian accounting style), which re-grades S6, S6b and
+  S6e unchanged. The local and ambiguous readings are one reader's, Claude's; the ambiguous one
+  and the "by reading" trap count were not pre-registered. Judge runs: 1, 3 and 1 of 92
+  judgments unusable, 150-153 s each; peak RAM 16.4 GB, the watchdog took no action.
 
 <a id="sailor2"></a>
 **Added 2026-12-12: does Southeast-Asian pretraining close the Indonesian gap?** Sailor2-8B
@@ -1680,10 +1757,11 @@ the build log, which isn't public.
 | - | The internal-code check in all 54 audit cases; the saved answers re-scored without a model, the sample audit's checks rebuilt | 2026-12-12: 2 | an agent started by an overnight session | 1 |
 | - | The sample audit judged again with those checks (and with S32's suite, to separate the server's effect), `measure_audit.py --rejudge` and `--compare` | 2026-12-13: 4 | another agent of that session | 1 |
 | - | Whether answers depend on the request before them with the cache off, and `run --isolate` on a live server (pre-registered), `measure_answer_order.py` | 2026-12-13: 4 | an agent started by an overnight session | 1 |
+| - | 30 traps per language, local-knowledge and ambiguous tasks (pre-registered), `measure_traps.py` | 2026-12-13: COMMITS | an agent started by an overnight session | REVIEWS |
 
 **What Claude wrote:** the code, the tests, the CI workflow and the Dockerfile, this README and
-`docs/`, the four suites in `examples/suites/` (the 40 benchmark cases and the 54 audit cases
-among them), the example labels (`examples/human_labels.csv`, labeler `claude-template`;
+`docs/`, the five suites in `examples/suites/` (the 40 benchmark cases, the 92 of
+`benchmark-traps.yaml` and the 54 audit cases among them), the example labels (`examples/human_labels.csv`, labeler `claude-template`;
 `examples/labels/`), the demo answers and judge replies of the smoke suite, the audit suite's
 known-good, known-bad and planted wrong answers (`tests/fixtures/id_audit_answers.yaml`,
 `id_audit_planted.yaml`), the sample audit report and its choice of findings, the language labels of the
@@ -1739,11 +1817,15 @@ AI agents. The results that most need a person:
    `evalkit agree` then compares it with the judge, and with `examples/human_labels.csv`, which
    shows where the AI assistant's labels can't be trusted. A person's sheet then replaces the
    example one and the judge-vs-labels table above.
-2. **More of the benchmark where it found something.** Five tasks per group is enough to see a
-   pattern, not to measure one: more ambiguous requests and more local-knowledge questions (places,
-   transport, history), where both models failed most, and at least 20 traps per language
-   before calling the English/Indonesian gap a result (at today's rates, even twice as many would
-   not be significant).
+2. **More of the benchmark where it found something: done for the traps (2026-12-13).** With
+   [30 traps per language](#more-traps), pre-registered, the English/Indonesian gap on traps was
+   0.00 (−0.10 to +0.10) pooled over three models, so a gap of 20 points or more is unlikely;
+   10 points could not have been detected (about 30% power). Two things are still open. Whether
+   llama3.1:8b is worse in Indonesian depends on how a reply that ignores the answer format is
+   scored (post hoc, by reading: 20/30 vs 13/30), which needs its own pre-registered test with
+   the scoring rule fixed first. And the 8 new ambiguous requests were noticed in 18 of 24
+   English answers against 8 of 24 Indonesian ones, a post hoc reading by Claude: the next run
+   should pre-register that comparison, with more ambiguous tasks and a person's labels.
 3. **A judge that knows more.** The local judge named only 2 of the 6 errors in qwen2.5:7b's
    answers that need world knowledge. A hosted judge on the same saved answers, compared with the
    same labels, would show how much of that is the judge's size. It costs money: these 80
