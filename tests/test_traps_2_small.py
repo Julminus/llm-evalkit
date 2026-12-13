@@ -98,3 +98,25 @@ def test_same_suite_and_rules_as_s6p() -> None:
     assert s.SUITE == m2.SUITE
     assert s.OUT != m2.OUT  # S6p's files are not touched
     assert s.MODELS[0] == s.SAME_FAMILY
+
+
+def test_saved_run_numbers() -> None:
+    """The README's S6s numbers, from the saved answers (re-run `summary` if this moves)."""
+    res = s.summarise(SUITE, mt.load_answers(s.MODELS, ROOT / s.OUT))
+    got = {
+        rule: {
+            m: (r["en_right"], r["id_right"], r["en_only"], r["id_only"], r["p_mcnemar"])
+            for m, r in res[rule]["per_model"].items()
+        }
+        for rule in ("lenient", "strict")
+    }
+    assert got["lenient"] == {
+        "llama3.2:3b": (25, 17, 11, 3, 0.0574),
+        "qwen2.5:3b": (30, 22, 10, 2, 0.0386),
+        "gemma3:4b": (34, 32, 4, 2, 0.6875),
+    }
+    assert got["strict"]["qwen2.5:3b"] == (30, 20, 11, 1, 0.0063)
+    assert res["lenient"]["family_reading"].startswith("not shown beyond llama3.1:8b")
+    assert res["strict"]["per_model"]["qwen2.5:3b"]["holm_rejected"] is True
+    assert all(f[lg]["boxed"] == 0 for f in res["format"].values() for lg in ("en", "id"))
+    assert res["right_with_several_numbers"] == {"lenient": [], "strict": []}

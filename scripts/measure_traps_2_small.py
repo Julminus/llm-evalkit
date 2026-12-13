@@ -92,6 +92,7 @@ def summarise(suite: Suite, answers: dict[str, dict[str, str]]) -> dict[str, Any
     for rule in m2.RULES:
         res[rule] = tests(correct[rule])
     res["format"] = format_counts(suite, answers)
+    res["trap_answers"] = m2.summarise(suite, answers)["trap_answers"]  # per answer, both rules
     extracted = {"lenient": final_answer_lenient, "strict": final_answer}
     # S6p's check, mechanical here: a right-scored answer line with more than one number may be
     # a hedge or a chain that passes through the reference
