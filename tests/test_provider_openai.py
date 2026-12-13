@@ -158,13 +158,15 @@ def test_openai_error_shape() -> None:
         ({"error": {"message": "no code given"}}, "no code given", False, None),
         ({"error": {"code": "rate_limit", "message": "slow down"}}, "slow down", False, None),
         ({"error": {"code": "4290", "message": "odd code"}}, "odd code", False, None),
+        ({"error": {"code": 0, "message": "zero"}}, "zero", False, None),  # not an HTTP status
+        ({"error": True}, r"\{'error': True\}", False, None),  # odd shape: the raw body
     ],
 )
 def test_an_error_inside_a_200_is_reported(
     body: dict[str, Any], message: str, retryable: bool, status: int | None
 ) -> None:
     with pytest.raises(
-        ProviderError, match=f"server error in an HTTP 200 response: {message}"
+        ProviderError, match=f"error reported in an HTTP 200 response: {message}"
     ) as info:
         generate(lambda req: httpx.Response(200, json=body))
     assert info.value.retryable is retryable
@@ -178,8 +180,9 @@ def test_an_error_inside_a_200_keeps_retry_after() -> None:
     assert info.value.retry_after == 7.0
 
 
-@pytest.mark.parametrize("error", [None, "", {}])
-def test_an_empty_error_field_is_not_an_error(error: Any) -> None:
+@pytest.mark.parametrize("error", [None, "", {}, {"message": "partial"}])
+def test_an_answer_with_an_error_field_keeps_the_answer(error: Any) -> None:
+    # An empty error, or one next to "choices", doesn't throw a usable answer away.
     assert generate(lambda req: httpx.Response(200, json={**ok(), "error": error})).text == "Hello!"
 
 

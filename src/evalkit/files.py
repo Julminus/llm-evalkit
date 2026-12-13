@@ -14,6 +14,7 @@ pointing at an empty file either.
 
 from __future__ import annotations
 
+import errno
 import os
 import time
 import uuid
@@ -58,7 +59,13 @@ def write_text_atomic(path: Path, text: str) -> None:
         with fh:
             fh.write(text)
             fh.flush()
-            os.fsync(fh.fileno())  # data on disk before the rename that publishes it
+            try:
+                os.fsync(fh.fileno())  # data on disk before the rename that publishes it
+            except OSError as exc:
+                # Some FUSE and network mounts don't support fsync; the write
+                # worked there before fsync was added, so it still does.
+                if exc.errno not in (errno.EINVAL, errno.ENOTSUP):
+                    raise
         replace_file(tmp, path)
     except BaseException:
         tmp.unlink(missing_ok=True)

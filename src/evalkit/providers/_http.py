@@ -107,12 +107,15 @@ def parse_response(resp: httpx.Response, *, provider: str) -> dict[str, Any]:
     if not isinstance(data, dict):
         raise ProviderError(f"{provider}: expected a JSON object in the response", retryable=False)
     err = data.get("error")
-    if err:  # some servers and proxies (OpenRouter, LiteLLM) report a failure inside a 200
+    # Some servers and proxies (OpenRouter, LiteLLM) report a failure inside a 200.
+    # A body that also has an answer (OpenAI "choices", Ollama "message") keeps it.
+    if err and "choices" not in data and "message" not in data:
         code = str(err.get("code")) if isinstance(err, dict) else ""
-        status = int(code) if code.isascii() and code.isdigit() and len(code) <= 3 else None
-        where = f"server error in an HTTP {resp.status_code} response"
+        is_status = len(code) == 3 and code.isascii() and code.isdigit() and code[0] in "12345"
+        status = int(code) if is_status else None
         raise ProviderError(
-            f"{provider}: {where}: {error_detail(resp)}",
+            f"{provider}: error reported in an HTTP {resp.status_code} response: "
+            f"{error_detail(resp)}",
             # The same policy as an HTTP status: retried only for a retryable code.
             retryable=status in RETRYABLE_STATUS,
             status=status,

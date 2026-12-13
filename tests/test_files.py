@@ -1,3 +1,4 @@
+import errno
 import os
 import sys
 from pathlib import Path
@@ -197,3 +198,15 @@ def test_no_directory_fsync_without_o_directory(
     monkeypatch.delattr(files.os, "O_DIRECTORY", raising=False)
     monkeypatch.setattr(files.os, "open", lambda *a: pytest.fail("os.open called"))
     files._fsync_dir(tmp_path)
+
+
+@pytest.mark.parametrize("code", [errno.EINVAL, errno.ENOTSUP])
+def test_a_mount_without_fsync_still_gets_the_file(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, code: int
+) -> None:
+    def fsync(fd: int) -> None:
+        raise OSError(code, "not supported")
+
+    monkeypatch.setattr(files.os, "fsync", fsync)
+    files.write_text_atomic(tmp_path / "x.json", "new")
+    assert (tmp_path / "x.json").read_text(encoding="utf-8") == "new"
