@@ -336,10 +336,13 @@ def test_credentials_in_the_host_are_kept_out_of_identity_and_errors() -> None:
     assert "no server at http://gpu.test:11434" in str(info.value)
 
 
-@pytest.mark.parametrize("host", ["localhost:abc", "::1", "user:SECRET@gpu:x"])
+@pytest.mark.parametrize(
+    "host",
+    ["localhost:abc", "::1", "user:SECRET@gpu:x", "http://u:SECRET@localhost:abc", "[::1:11434"],
+)
 def test_a_host_without_a_valid_port_is_a_config_error(host: str) -> None:
     from evalkit.providers import ProviderConfigError
 
-    with pytest.raises(ProviderConfigError, match="no valid port") as info:
+    with pytest.raises(ProviderConfigError, match="not a valid host") as info:
         normalize_host(host)
     assert "SECRET" not in str(info.value)

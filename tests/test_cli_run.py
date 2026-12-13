@@ -264,9 +264,9 @@ def test_isolate_sends_a_throwaway_before_each_case_and_is_recorded(
 
 def test_a_run_id_with_a_path_is_a_usage_error(dirs: list[str], tmp_path: Path) -> None:
     result = mock_run(dirs, "--run-id", "../escaped")
-    assert result.exit_code == 2
-    assert "Invalid value for '--run-id'" in result.output
+    assert result.exit_code == 2  # a usage error (CI's Rich output wraps the message)
     assert not (tmp_path / "escaped").exists()
+    assert not (tmp_path / "runs").exists()
 
 
 def test_a_bad_ollama_host_is_a_clean_error(
@@ -275,5 +275,5 @@ def test_a_bad_ollama_host_is_a_clean_error(
     monkeypatch.setenv("OLLAMA_HOST", "localhost:abc")
     result = runner.invoke(app, ["run", str(SMOKE_SUITE), "-p", "ollama:x", *dirs])
     assert result.exit_code == 1
-    assert "no valid port" in result.output
+    assert "not a valid host" in result.output
     assert "Traceback" not in result.output

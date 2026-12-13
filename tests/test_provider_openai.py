@@ -189,7 +189,7 @@ def test_credentials_in_the_base_url_are_kept_out_of_identity_and_errors() -> No
         async with OpenAICompatProvider(
             "m", base_url=SECRET_URL, transport=httpx.MockTransport(handler)
         ) as p:
-            assert p.identity()["base_url"] == "https://proxy.test/v1?api-key=***&api-version=***"
+            assert p.identity()["base_url"] == "https://proxy.test/v1?***"
             assert "SECRET" not in json.dumps(p.manifest_info())
             with pytest.raises(ProviderError) as info:
                 await p.generate(Prompt(user="Hi"), GenerationParams())

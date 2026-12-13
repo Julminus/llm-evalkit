@@ -7,7 +7,6 @@ happy-path response shape.
 
 from __future__ import annotations
 
-import re
 from typing import Any
 from urllib.parse import urlsplit
 
@@ -40,7 +39,7 @@ def require_http_url(url: str, *, provider: str) -> str:
 
 
 def redact_url(url: str) -> str:
-    """``url`` without what may be a credential: a user and password, and query values.
+    """``url`` without what may be a credential: a user and password, and the query.
 
     For every place a server URL is written or shown (manifest, cache entry, error).
     A URL without either comes back unchanged, so its cache keys don't move.
@@ -48,7 +47,7 @@ def redact_url(url: str) -> str:
     parts = urlsplit(url)
     if "@" not in parts.netloc and not parts.query:
         return url
-    query = re.sub(r"=[^&]*", "=***", parts.query)
+    query = "***" if parts.query else ""
     return parts._replace(netloc=parts.netloc.rpartition("@")[2], query=query).geturl()
 
 

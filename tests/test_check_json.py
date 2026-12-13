@@ -412,3 +412,22 @@ def test_deeply_nested_json_fails_instead_of_crashing(surrounding: bool, respons
     result = check.check(response)
     assert result.failed
     assert "nested too deeply" in result.message
+
+
+@pytest.mark.parametrize(
+    "schema",
+    [
+        {"$ref": "#"},
+        {"allOf": [{"$ref": "#"}]},
+        {"type": "object", "properties": {"c": {"$ref": "#"}}},
+    ],
+)
+def test_a_schema_that_recurses_too_deeply_is_a_skip_not_the_models_failure(
+    schema: dict[str, object],
+) -> None:
+    # From the S6q review: the first two loop on any answer, the third on a deep one.
+    check = JsonSchemaCheck.model_validate({"type": "json_schema", "schema": schema})
+    deep = '{"c": ' * 300 + "{}" + "}" * 300
+    result = check.check(deep)
+    assert result.status.value == "skip"
+    assert "recurses too deeply" in result.message

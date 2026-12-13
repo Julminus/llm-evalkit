@@ -266,17 +266,24 @@ class JsonSchemaCheck(BaseCheck):
     def check(self, response: str) -> CheckResult:
         try:
             extracted = self._extract(response)
-            if isinstance(extracted, str):
-                return self._fail(extracted)
-            data, where = extracted
+        except RecursionError:  # "[[[[..." from a looping model
+            # shortcut: with allow_surrounding_text, JSON after such a run isn't tried;
+            # skipping one candidate at a time is quadratic in the run's length.
+            return self._fail("not valid JSON: nested too deeply to read")
+        if isinstance(extracted, str):
+            return self._fail(extracted)
+        data, where = extracted
+        try:
             errors = sorted(self._validator.iter_errors(data), key=lambda e: list(e.absolute_path))
+        except RecursionError:
+            # A schema that refers to itself, on a deep (or any, if it loops) answer: like an
+            # unresolvable reference, not the model's failure.
+            return self._skip("cannot apply the schema: it recurses too deeply on this response")
         except Unresolvable as exc:
             # A safety net behind the load-time $ref check: a schema problem is
             # not the model's failure, and it must not crash a run after the
             # responses have been paid for.
             return self._skip(f"cannot apply the schema: unresolvable reference ({exc})")
-        except RecursionError:  # "[[[[..." from a looping model, when reading or validating it
-            return self._fail("not valid JSON: nested too deeply to read")
         if errors:
             shown = "; ".join(
                 f"{_json_path(e.absolute_path)}: {e.message}" for e in errors[:_MAX_REPORTED_ERRORS]

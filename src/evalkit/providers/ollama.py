@@ -48,20 +48,21 @@ def normalize_host(host: str) -> str:
     to it on every OS.
     """
     host = host.strip().rstrip("/")
-    if "://" not in host:
-        parts = urlsplit(f"http://{host}")
-        try:
+    try:
+        if "://" not in host:
+            parts = urlsplit(f"http://{host}")
             port = parts.port or 11434
-        except ValueError as exc:  # "localhost:abc", or a bare "::1"
-            shown = host.rpartition("@")[2]  # not a user:password before it
-            raise ProviderConfigError(
-                f"ollama: host {shown!r} has no valid port; e.g. 127.0.0.1:11434 or [::1]:11434"
-            ) from exc
-        hostname = parts.hostname or "127.0.0.1"
-        if ":" in hostname:  # IPv6
-            hostname = f"[{hostname}]"
-        host = f"http://{hostname}:{port}"
-    parts = urlsplit(host)
+            hostname = parts.hostname or "127.0.0.1"
+            if ":" in hostname:  # IPv6
+                hostname = f"[{hostname}]"
+            host = f"http://{hostname}:{port}"
+        parts = urlsplit(host)
+        parts.port  # noqa: B018 - raises ValueError for a port that isn't a number
+    except ValueError as exc:  # "localhost:abc", a bare "::1", "[::1:11434"
+        raise ProviderConfigError(
+            f"ollama: host {host.rpartition('@')[2]!r} is not a valid host[:port]; "
+            "e.g. 127.0.0.1:11434 or [::1]:11434"
+        ) from exc
     if parts.hostname == "0.0.0.0":
         host = host.replace("0.0.0.0", "127.0.0.1", 1)
     return host
