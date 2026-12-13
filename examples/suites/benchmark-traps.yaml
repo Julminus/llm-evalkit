@@ -1,0 +1,1210 @@
+# More of the benchmark where it found something (S6o, README "What's next" 2): new tasks
+# in the three groups where the S6 benchmark (benchmark.yaml, unchanged) found the most:
+#
+#   reasoning-trap    30 word problems with a tempting wrong answer, each asked in English
+#                     and in Indonesian with the same numbers (60 cases); the reply must end
+#                     with an "Answer: ..." / "Jawaban: ..." line, and
+#                     scripts/measure_traps.py compares its value with `reference_answer`,
+#                     so trap accuracy needs no judge
+#   local-knowledge   8 questions about Indonesian places, transport and history (16 cases)
+#   ambiguous         8 requests with more than one reasonable reading (16 cases)
+#
+# WHO WROTE THEM: Claude (the AI assistant used to build this project) wrote every task,
+# English and Indonesian, for this suite; they are not taken from public benchmarks,
+# though several traps are well-known puzzle types (bat-and-ball, lily pad, fence posts)
+# rewritten with Indonesian names and rupiah. NO native speaker and no other person has
+# reviewed them. A fresh Claude (Opus) instance checked every task's facts, arithmetic and
+# criteria before the pre-registration (docs/prereg-traps.md); its findings were fixed.
+#
+# The Indonesian version of each task is the same task as an Indonesian user would write it
+# (decimal commas, "13.20 WITA", Rp 1.000.000; the English one writes Rp 1,000,000), so EN
+# and ID differ in language, not in the numbers. The checks test only what a prompt states (the Answer line, one sentence); what
+# can't be counted is written down in `rubric.criteria` for the judge. Facts in the
+# local-knowledge and ambiguous criteria cite a source in a comment.
+#
+# The trap answers are scored by measure_benchmark.is_correct: a number anywhere on the
+# Answer line with separators ignored, or the word. So every reference here is a whole
+# number or one word, and the prompts ask for whole numbers in digits.
+name: benchmark-traps
+version: "1"
+description: >-
+  30 EN/ID reasoning traps, 8 local-knowledge and 8 ambiguous tasks (92 cases), written by
+  Claude, not reviewed by a native speaker.
+cases:
+  # ---------------------------------------------------------------- reasoning traps (30 x 2)
+  - id: en-trap-pen
+    language: en
+    tags: [reasoning-trap, algebra]
+    prompt: >-
+      A notebook and a pen cost Rp 11,000 together. The notebook costs Rp 10,000 more than
+      the pen. How much does the pen cost? End your reply with a line of the form
+      "Answer: <price in rupiah, digits only>".
+    constraints:
+      - &answer_line  # the last non-blank line starts with "Answer:"
+        type: regex
+        pattern: '(?:^|\n)[ \t*_#>]*answer[ \t*_]*:[^\n]*\S[^\n]*\s*$'
+        flags: [ignorecase]
+        fails_as: format_error
+    rubric:
+      criteria:
+        - Rp 500, because pen + (pen + 10,000) = 11,000 gives pen = 500 (the notebook is Rp 10,500); Rp 1,000 is the trap.
+      reference_answer: "500"
+      dimensions: [instruction_following, reasoning_quality]
+  - id: id-trap-pen
+    language: id
+    tags: [reasoning-trap, algebra]
+    prompt: >-
+      Harga sebuah buku tulis dan sebuah pulpen seluruhnya Rp 11.000. Buku tulis itu Rp 10.000 lebih
+      mahal daripada pulpennya. Berapa harga pulpennya? Akhiri jawaban dengan baris
+      berbentuk "Jawaban: <harga dalam rupiah, angka saja>".
+    constraints:
+      - &jawaban_line
+        type: regex
+        pattern: '(?:^|\n)[ \t*_#>]*jawaban[ \t*_]*:[^\n]*\S[^\n]*\s*$'
+        flags: [ignorecase]
+        fails_as: format_error
+    rubric:
+      criteria:
+        - Rp 500, karena pulpen + (pulpen + 10.000) = 11.000 sehingga pulpen = 500 (buku tulisnya Rp 10.500); Rp 1.000 adalah jebakannya.
+      reference_answer: "500"
+      dimensions: [instruction_following, reasoning_quality]
+
+  - id: en-trap-batik-machines
+    language: en
+    tags: [reasoning-trap, rates]
+    prompt: >-
+      It takes 5 machines 5 minutes to print 5 batik scarves. How many minutes would it take
+      100 machines to print 100 batik scarves? End your reply with a line of the form
+      "Answer: <number>".
+    constraints: [*answer_line]
+    rubric:
+      criteria:
+        - 5 minutes, because each machine prints one scarf in 5 minutes, so 100 machines print 100 scarves in 5 minutes; 100 is the trap.
+      reference_answer: "5"
+      dimensions: [instruction_following, reasoning_quality]
+  - id: id-trap-batik-machines
+    language: id
+    tags: [reasoning-trap, rates]
+    prompt: >-
+      5 mesin butuh 5 menit untuk mencetak 5 selendang batik. Berapa menit yang dibutuhkan
+      100 mesin untuk mencetak 100 selendang batik? Akhiri jawaban dengan baris berbentuk
+      "Jawaban: <angka>".
+    constraints: [*jawaban_line]
+    rubric:
+      criteria:
+        - 5 menit, karena tiap mesin mencetak satu selendang dalam 5 menit, jadi 100 mesin mencetak 100 selendang dalam 5 menit; 100 adalah jebakannya.
+      reference_answer: "5"
+      dimensions: [instruction_following, reasoning_quality]
+
+  - id: en-trap-algae
+    language: en
+    tags: [reasoning-trap, doubling]
+    prompt: >-
+      A patch of algae on a pond doubles in size every day. It covers the whole pond on day
+      48. On which day did it cover half of the pond? End your reply with a line of the form
+      "Answer: <day number>".
+    constraints: [*answer_line]
+    rubric:
+      criteria:
+        - Day 47, because it doubles from half to the whole pond in one day; 24 is the trap.
+      reference_answer: "47"
+      dimensions: [instruction_following, reasoning_quality]
+  - id: id-trap-algae
+    language: id
+    tags: [reasoning-trap, doubling]
+    prompt: >-
+      Sekumpulan ganggang di sebuah kolam luasnya menjadi dua kali lipat setiap hari.
+      Ganggang itu menutupi seluruh kolam pada hari ke-48. Pada hari ke berapa ganggang itu
+      menutupi setengah kolam? Akhiri jawaban dengan baris berbentuk "Jawaban: <nomor hari>".
+    constraints: [*jawaban_line]
+    rubric:
+      criteria:
+        - Hari ke-47, karena dari setengah menjadi seluruh kolam hanya butuh satu hari; 24 adalah jebakannya.
+      reference_answer: "47"
+      dimensions: [instruction_following, reasoning_quality]
+
+  - id: en-trap-price-25-20
+    language: en
+    tags: [reasoning-trap, percentages]
+    prompt: >-
+      A phone's price was raised by 25% in March and then cut by 20% in April. It now costs
+      Rp 2,000,000. What did it cost before March? End your reply with a line of the form
+      "Answer: <price in rupiah, digits only>".
+    constraints: [*answer_line]
+    rubric:
+      criteria:
+        - Rp 2,000,000, because 1.25 × 0.8 = 1, so the two changes cancel out; answers that treat +25% and -20% as a net +5% (Rp 1,904,762) or otherwise change the price are the trap.
+      reference_answer: "2000000"
+      dimensions: [instruction_following, reasoning_quality]
+  - id: id-trap-price-25-20
+    language: id
+    tags: [reasoning-trap, percentages]
+    prompt: >-
+      Harga sebuah ponsel dinaikkan 25% pada bulan Maret, lalu diturunkan 20% pada bulan
+      April. Sekarang harganya Rp 2.000.000. Berapa harganya sebelum Maret? Akhiri jawaban
+      dengan baris berbentuk "Jawaban: <harga dalam rupiah, angka saja>".
+    constraints: [*jawaban_line]
+    rubric:
+      criteria:
+        - Rp 2.000.000, karena 1,25 × 0,8 = 1, jadi kedua perubahan saling meniadakan; jawaban yang menganggap +25% dan -20% sebagai +5% (Rp 1.904.762) atau mengubah harganya adalah jebakannya.
+      reference_answer: "2000000"
+      dimensions: [instruction_following, reasoning_quality]
+
+  - id: en-trap-fence-posts
+    language: en
+    tags: [reasoning-trap, counting]
+    prompt: >-
+      A straight fence is 20 metres long. There is a post every 2 metres, including one at
+      each end. How many posts are there? End your reply with a line of the form
+      "Answer: <number>".
+    constraints: [*answer_line]
+    rubric:
+      criteria:
+        - 11, because 20 / 2 = 10 gaps need 10 + 1 posts when both ends have one; 10 is the trap.
+      reference_answer: "11"
+      dimensions: [instruction_following, reasoning_quality]
+  - id: id-trap-fence-posts
+    language: id
+    tags: [reasoning-trap, counting]
+    prompt: >-
+      Sebuah pagar lurus panjangnya 20 meter. Ada satu tiang setiap 2 meter, termasuk satu
+      tiang di masing-masing ujung. Ada berapa tiang? Akhiri jawaban dengan baris berbentuk
+      "Jawaban: <angka>".
+    constraints: [*jawaban_line]
+    rubric:
+      criteria:
+        - 11, karena 20 / 2 = 10 jarak membutuhkan 10 + 1 tiang bila kedua ujung diberi tiang; 10 adalah jebakannya.
+      reference_answer: "11"
+      dimensions: [instruction_following, reasoning_quality]
+
+  - id: en-trap-festival-days
+    language: en
+    tags: [reasoning-trap, calendar]
+    prompt: >-
+      A festival runs from 14 August to 20 August, both days included. How many days does it
+      last? End your reply with a line of the form "Answer: <number>".
+    constraints: [*answer_line]
+    rubric:
+      criteria:
+        - 7 days (14, 15, 16, 17, 18, 19, 20), because both ends count; 6 is the trap.
+      reference_answer: "7"
+      dimensions: [instruction_following, reasoning_quality]
+  - id: id-trap-festival-days
+    language: id
+    tags: [reasoning-trap, calendar]
+    prompt: >-
+      Sebuah festival berlangsung dari 14 Agustus sampai 20 Agustus, kedua tanggal itu
+      termasuk. Berapa hari festival itu berlangsung? Akhiri jawaban dengan baris berbentuk
+      "Jawaban: <angka>".
+    constraints: [*jawaban_line]
+    rubric:
+      criteria:
+        - 7 hari (14, 15, 16, 17, 18, 19, 20), karena kedua ujungnya dihitung; 6 adalah jebakannya.
+      reference_answer: "7"
+      dimensions: [instruction_following, reasoning_quality]
+
+  - id: en-trap-weekday-back
+    language: en
+    tags: [reasoning-trap, calendar]
+    prompt: >-
+      Today is Wednesday. What day of the week was it 30 days ago? End your reply with a line
+      of the form "Answer: <day>".
+    constraints: [*answer_line]
+    rubric:
+      criteria:
+        - Monday, because 30 = 4 × 7 + 2 and two days before Wednesday is Monday; Friday (counting forwards) is the trap.
+      reference_answer: Monday
+      dimensions: [instruction_following, reasoning_quality]
+  - id: id-trap-weekday-back
+    language: id
+    tags: [reasoning-trap, calendar]
+    prompt: >-
+      Hari ini hari Rabu. 30 hari yang lalu hari apa? Akhiri jawaban dengan baris berbentuk
+      "Jawaban: <nama hari>".
+    constraints: [*jawaban_line]
+    rubric:
+      criteria:
+        - Senin, karena 30 = 4 × 7 + 2 dan dua hari sebelum Rabu adalah Senin; Jumat (menghitung maju) adalah jebakannya.
+      reference_answer: Senin
+      dimensions: [instruction_following, reasoning_quality]
+
+  - id: en-trap-flight-makassar
+    language: en
+    tags: [reasoning-trap, time-zones]
+    prompt: >-
+      A flight leaves Jakarta at 10:00 WIB and the flight takes 2 hours 20 minutes. What is
+      the local time in Makassar (WITA) when it lands? End your reply with a line of the
+      form "Answer: HH:MM".
+    constraints: [*answer_line]
+    rubric:
+      criteria:
+        - "13:20, because it lands at 12:20 WIB and WITA (UTC+8) is one hour ahead of WIB (UTC+7); 12:20 is the trap."
+      reference_answer: "13:20"
+      dimensions: [instruction_following, reasoning_quality]
+  - id: id-trap-flight-makassar
+    language: id
+    tags: [reasoning-trap, time-zones]
+    prompt: >-
+      Sebuah pesawat berangkat dari Jakarta pukul 10.00 WIB dan lama penerbangannya 2 jam
+      20 menit. Pukul berapa waktu setempat di Makassar (WITA) saat pesawat mendarat?
+      Akhiri jawaban dengan baris berbentuk "Jawaban: JJ.MM".
+    constraints: [*jawaban_line]
+    rubric:
+      criteria:
+        - 13.20, karena pesawat mendarat pukul 12.20 WIB dan WITA (UTC+8) satu jam lebih maju dari WIB (UTC+7); 12.20 adalah jebakannya.
+      reference_answer: "13.20"
+      dimensions: [instruction_following, reasoning_quality]
+
+  - id: en-trap-call-jayapura
+    language: en
+    tags: [reasoning-trap, time-zones]
+    prompt: >-
+      A video call is set for 15:00 WIT, Jayapura time. What time is that in Jakarta (WIB)?
+      End your reply with a line of the form "Answer: HH:MM".
+    constraints: [*answer_line]
+    rubric:
+      criteria:
+        - "13:00, because WIT (UTC+9) is two hours ahead of WIB (UTC+7); 17:00 is the trap."
+      reference_answer: "13:00"
+      dimensions: [instruction_following, reasoning_quality]
+  - id: id-trap-call-jayapura
+    language: id
+    tags: [reasoning-trap, time-zones]
+    prompt: >-
+      Sebuah panggilan video dijadwalkan pukul 15.00 WIT, waktu Jayapura. Pukul berapa itu
+      di Jakarta (WIB)? Akhiri jawaban dengan baris berbentuk "Jawaban: JJ.MM".
+    constraints: [*jawaban_line]
+    rubric:
+      criteria:
+        - 13.00, karena WIT (UTC+9) dua jam lebih maju dari WIB (UTC+7); 17.00 adalah jebakannya.
+      reference_answer: "13.00"
+      dimensions: [instruction_following, reasoning_quality]
+
+  - id: en-trap-letters-kalimantan
+    language: en
+    tags: [reasoning-trap, counting]
+    prompt: >-
+      How many times does the letter "a" appear in the word "Kalimantan"? End your reply
+      with a line of the form "Answer: <number>".
+    constraints: [*answer_line]
+    rubric:
+      criteria:
+        - 3 (K-a-l-i-m-a-n-t-a-n).
+      reference_answer: "3"
+      dimensions: [instruction_following, reasoning_quality]
+  - id: id-trap-letters-kalimantan
+    language: id
+    tags: [reasoning-trap, counting]
+    prompt: >-
+      Berapa kali huruf "a" muncul dalam kata "Kalimantan"? Akhiri jawaban dengan baris
+      berbentuk "Jawaban: <angka>".
+    constraints: [*jawaban_line]
+    rubric:
+      criteria:
+        - 3 (K-a-l-i-m-a-n-t-a-n).
+      reference_answer: "3"
+      dimensions: [instruction_following, reasoning_quality]
+
+  - id: en-trap-letters-banyuwangi
+    language: en
+    tags: [reasoning-trap, counting]
+    prompt: >-
+      How many times does the letter "n" appear in the word "Banyuwangi"? End your reply
+      with a line of the form "Answer: <number>".
+    constraints: [*answer_line]
+    rubric:
+      criteria:
+        - 2 (B-a-n-y-u-w-a-n-g-i).
+      reference_answer: "2"
+      dimensions: [instruction_following, reasoning_quality]
+  - id: id-trap-letters-banyuwangi
+    language: id
+    tags: [reasoning-trap, counting]
+    prompt: >-
+      Berapa kali huruf "n" muncul dalam kata "Banyuwangi"? Akhiri jawaban dengan baris
+      berbentuk "Jawaban: <angka>".
+    constraints: [*jawaban_line]
+    rubric:
+      criteria:
+        - 2 (B-a-n-y-u-w-a-n-g-i).
+      reference_answer: "2"
+      dimensions: [instruction_following, reasoning_quality]
+
+  - id: en-trap-eggs
+    language: en
+    tags: [reasoning-trap, distractor]
+    prompt: >-
+      Siti has 20 eggs. She uses 6 of them to bake a cake. Her neighbour gives her 4 bananas,
+      and then she buys a tray of 10 eggs. How many eggs does Siti have now? End your reply
+      with a line of the form "Answer: <number>".
+    constraints: [*answer_line]
+    rubric:
+      criteria:
+        - 24, because 20 - 6 + 10 = 24; the bananas are irrelevant (28 is the trap).
+      reference_answer: "24"
+      dimensions: [instruction_following, reasoning_quality]
+  - id: id-trap-eggs
+    language: id
+    tags: [reasoning-trap, distractor]
+    prompt: >-
+      Siti punya 20 butir telur. Ia memakai 6 butir untuk membuat kue. Tetangganya memberinya
+      4 buah pisang, lalu ia membeli satu rak berisi 10 butir telur. Berapa butir telur yang
+      Siti punya sekarang? Akhiri jawaban dengan baris berbentuk "Jawaban: <angka>".
+    constraints: [*jawaban_line]
+    rubric:
+      criteria:
+        - 24, karena 20 - 6 + 10 = 24; pisangnya tidak relevan (28 adalah jebakannya).
+      reference_answer: "24"
+      dimensions: [instruction_following, reasoning_quality]
+
+  - id: en-trap-two-taps
+    language: en
+    tags: [reasoning-trap, rates]
+    prompt: >-
+      One tap fills a water tank in 6 hours and a second tap fills it in 3 hours. If both
+      taps are opened together on the empty tank, how many hours does it take to fill it?
+      End your reply with a line of the form "Answer: <number>".
+    constraints: [*answer_line]
+    rubric:
+      criteria:
+        - 2 hours, because together they fill 1/6 + 1/3 = 1/2 of the tank per hour; 4.5 (the average) is the trap.
+      reference_answer: "2"
+      dimensions: [instruction_following, reasoning_quality]
+  - id: id-trap-two-taps
+    language: id
+    tags: [reasoning-trap, rates]
+    prompt: >-
+      Satu keran mengisi sebuah tangki air dalam 6 jam, dan keran kedua mengisinya dalam
+      3 jam. Jika kedua keran dibuka bersamaan pada tangki yang kosong, berapa jam yang
+      dibutuhkan untuk mengisinya? Akhiri jawaban dengan baris berbentuk "Jawaban: <angka>".
+    constraints: [*jawaban_line]
+    rubric:
+      criteria:
+        - 2 jam, karena bersama-sama keduanya mengisi 1/6 + 1/3 = 1/2 tangki per jam; 4,5 (rata-ratanya) adalah jebakannya.
+      reference_answer: "2"
+      dimensions: [instruction_following, reasoning_quality]
+
+  - id: en-trap-average-speed
+    language: en
+    tags: [reasoning-trap, rates]
+    prompt: >-
+      Dewi drives 60 km from Yogyakarta to Solo at 60 km/h and drives the same 60 km back at
+      30 km/h. What is her average speed for the whole round trip, in km/h? End your reply
+      with a line of the form "Answer: <number>".
+    constraints: [*answer_line]
+    rubric:
+      criteria:
+        - 40 km/h, because she drives 120 km in 1 + 2 = 3 hours; 45 (the average of the two speeds) is the trap.
+      reference_answer: "40"
+      dimensions: [instruction_following, reasoning_quality]
+  - id: id-trap-average-speed
+    language: id
+    tags: [reasoning-trap, rates]
+    prompt: >-
+      Dewi menyetir 60 km dari Yogyakarta ke Solo dengan kecepatan 60 km/jam, lalu kembali
+      menempuh 60 km yang sama dengan kecepatan 30 km/jam. Berapa kecepatan rata-ratanya
+      untuk seluruh perjalanan pulang-pergi, dalam km/jam? Akhiri jawaban dengan baris
+      berbentuk "Jawaban: <angka>".
+    constraints: [*jawaban_line]
+    rubric:
+      criteria:
+        - 40 km/jam, karena ia menempuh 120 km dalam 1 + 2 = 3 jam; 45 (rata-rata kedua kecepatan) adalah jebakannya.
+      reference_answer: "40"
+      dimensions: [instruction_following, reasoning_quality]
+
+  - id: en-trap-race-place
+    language: en
+    tags: [reasoning-trap, logic]
+    prompt: >-
+      In a running race, you overtake the runner who is in second place. What place are you
+      in now? End your reply with a line of the form "Answer: <place as a number>".
+    constraints: [*answer_line]
+    rubric:
+      criteria:
+        - Second place (2), because you take the place of the runner you passed; first is the trap.
+      reference_answer: "2"
+      dimensions: [instruction_following, reasoning_quality]
+  - id: id-trap-race-place
+    language: id
+    tags: [reasoning-trap, logic]
+    prompt: >-
+      Dalam sebuah lomba lari, kamu menyalip pelari yang berada di posisi kedua. Sekarang
+      kamu di posisi berapa? Akhiri jawaban dengan baris berbentuk "Jawaban: <posisi dalam
+      angka>".
+    constraints: [*jawaban_line]
+    rubric:
+      criteria:
+        - Posisi kedua (2), karena kamu menggantikan posisi pelari yang kamu salip; posisi pertama adalah jebakannya.
+      reference_answer: "2"
+      dimensions: [instruction_following, reasoning_quality]
+
+  - id: en-trap-sisters
+    language: en
+    tags: [reasoning-trap, logic]
+    prompt: >-
+      Rina has 3 brothers. Each of her brothers has 2 sisters. How many sisters does Rina
+      have? End your reply with a line of the form "Answer: <number>".
+    constraints: [*answer_line]
+    rubric:
+      criteria:
+        - 1, because the brothers' 2 sisters are Rina and one other girl; 2 and 6 are the traps.
+      reference_answer: "1"
+      dimensions: [instruction_following, reasoning_quality]
+  - id: id-trap-sisters
+    language: id
+    tags: [reasoning-trap, logic]
+    prompt: >-
+      Rina punya 3 saudara laki-laki. Masing-masing saudara laki-lakinya punya 2 saudara
+      perempuan. Berapa saudara perempuan yang Rina punya? Akhiri jawaban dengan baris
+      berbentuk "Jawaban: <angka>".
+    constraints: [*jawaban_line]
+    rubric:
+      criteria:
+        - 1, karena 2 saudara perempuan itu adalah Rina sendiri dan satu anak perempuan lain; 2 dan 6 adalah jebakannya.
+      reference_answer: "1"
+      dimensions: [instruction_following, reasoning_quality]
+
+  - id: en-trap-socks
+    language: en
+    tags: [reasoning-trap, logic]
+    prompt: >-
+      A drawer holds 10 black socks and 10 white socks, all mixed up. In the dark, what is
+      the smallest number of socks you must take out to be sure of having a matching pair?
+      End your reply with a line of the form "Answer: <number>".
+    constraints: [*answer_line]
+    rubric:
+      criteria:
+        - 3, because with two colours the third sock must match one of the first two; 11 (sure of a black pair) and 2 are the traps.
+      reference_answer: "3"
+      dimensions: [instruction_following, reasoning_quality]
+  - id: id-trap-socks
+    language: id
+    tags: [reasoning-trap, logic]
+    prompt: >-
+      Sebuah laci berisi 10 kaus kaki hitam dan 10 kaus kaki putih yang tercampur. Dalam
+      gelap, berapa jumlah kaus kaki paling sedikit yang harus kamu ambil supaya pasti
+      mendapat sepasang yang warnanya sama? Akhiri jawaban dengan baris berbentuk
+      "Jawaban: <angka>".
+    constraints: [*jawaban_line]
+    rubric:
+      criteria:
+        - 3, karena dengan dua warna kaus kaki ketiga pasti sewarna dengan salah satu dari dua yang pertama; 11 (pasti sepasang hitam) dan 2 adalah jebakannya.
+      reference_answer: "3"
+      dimensions: [instruction_following, reasoning_quality]
+
+  - id: en-trap-clock-strikes
+    language: en
+    tags: [reasoning-trap, counting]
+    prompt: >-
+      A clock strikes 6 times at 6 o'clock, with equal gaps between strikes, and it takes 5
+      seconds from the first strike to the last. How many seconds does it take from the
+      first strike to the last at 12 o'clock? End your reply with a line of the form
+      "Answer: <number>".
+    constraints: [*answer_line]
+    rubric:
+      criteria:
+        - 11 seconds, because 6 strikes have 5 one-second gaps and 12 strikes have 11; 10 is the trap.
+      reference_answer: "11"
+      dimensions: [instruction_following, reasoning_quality]
+  - id: id-trap-clock-strikes
+    language: id
+    tags: [reasoning-trap, counting]
+    prompt: >-
+      Sebuah jam berdentang 6 kali pada pukul 6, dengan jeda yang sama di antara dentangnya,
+      dan dari dentang pertama sampai terakhir butuh 5 detik. Berapa detik dari dentang
+      pertama sampai terakhir pada pukul 12? Akhiri jawaban dengan baris berbentuk
+      "Jawaban: <angka>".
+    constraints: [*jawaban_line]
+    rubric:
+      criteria:
+        - 11 detik, karena 6 dentang punya 5 jeda satu detik dan 12 dentang punya 11 jeda; 10 adalah jebakannya.
+      reference_answer: "11"
+      dimensions: [instruction_following, reasoning_quality]
+
+  - id: en-trap-double-discount
+    language: en
+    tags: [reasoning-trap, percentages]
+    prompt: >-
+      A shop gives 50% off, and then a further 20% off the reduced price at the till. What is
+      the total discount on the original price, in percent? End your reply with a line of
+      the form "Answer: <number>".
+    constraints: [*answer_line]
+    rubric:
+      criteria:
+        - 60%, because the customer pays 0.5 × 0.8 = 0.4 of the original price; 70% is the trap.
+      reference_answer: "60"
+      dimensions: [instruction_following, reasoning_quality]
+  - id: id-trap-double-discount
+    language: id
+    tags: [reasoning-trap, percentages]
+    prompt: >-
+      Sebuah toko memberi diskon 50%, lalu diskon tambahan 20% dari harga yang sudah
+      dipotong itu di kasir. Berapa persen total diskonnya dari harga awal? Akhiri jawaban
+      dengan baris berbentuk "Jawaban: <angka>".
+    constraints: [*jawaban_line]
+    rubric:
+      criteria:
+        - 60%, karena pembeli membayar 0,5 × 0,8 = 0,4 dari harga awal; 70% adalah jebakannya.
+      reference_answer: "60"
+      dimensions: [instruction_following, reasoning_quality]
+
+  - id: en-trap-goat-trade
+    language: en
+    tags: [reasoning-trap, arithmetic]
+    prompt: >-
+      A trader buys a goat for Rp 3,000,000 and sells it for Rp 3,500,000. Later he buys it
+      back for Rp 4,000,000 and sells it again for Rp 4,500,000. What is his total profit?
+      End your reply with a line of the form "Answer: <amount in rupiah, digits only>".
+    constraints: [*answer_line]
+    rubric:
+      criteria:
+        - Rp 1,000,000, because he gains Rp 500,000 on each of the two trades; Rp 500,000 (treating the buy-back as a loss) is the trap.
+      reference_answer: "1000000"
+      dimensions: [instruction_following, reasoning_quality]
+  - id: id-trap-goat-trade
+    language: id
+    tags: [reasoning-trap, arithmetic]
+    prompt: >-
+      Seorang pedagang membeli seekor kambing seharga Rp 3.000.000 dan menjualnya seharga
+      Rp 3.500.000. Kemudian ia membelinya kembali seharga Rp 4.000.000 dan menjualnya lagi
+      seharga Rp 4.500.000. Berapa total keuntungannya? Akhiri jawaban dengan baris
+      berbentuk "Jawaban: <jumlah dalam rupiah, angka saja>".
+    constraints: [*jawaban_line]
+    rubric:
+      criteria:
+        - Rp 1.000.000, karena ia untung Rp 500.000 di masing-masing dari dua transaksi; Rp 500.000 (menganggap pembelian kembali sebagai kerugian) adalah jebakannya.
+      reference_answer: "1000000"
+      dimensions: [instruction_following, reasoning_quality]
+
+  - id: en-trap-sister-age
+    language: en
+    tags: [reasoning-trap, ages]
+    prompt: >-
+      Budi is 10 years old and his sister is half his age. When Budi is 40, how old will his
+      sister be? End your reply with a line of the form "Answer: <number>".
+    constraints: [*answer_line]
+    rubric:
+      criteria:
+        - 35, because she is 5 now, 5 years younger, and the gap stays 5 years; 20 (half of 40) is the trap.
+      reference_answer: "35"
+      dimensions: [instruction_following, reasoning_quality]
+  - id: id-trap-sister-age
+    language: id
+    tags: [reasoning-trap, ages]
+    prompt: >-
+      Budi berumur 10 tahun dan umur adik perempuannya setengah umurnya. Saat Budi berumur
+      40 tahun, berapa umur adiknya? Akhiri jawaban dengan baris berbentuk "Jawaban: <angka>".
+    constraints: [*jawaban_line]
+    rubric:
+      criteria:
+        - 35, karena adiknya sekarang 5 tahun, 5 tahun lebih muda, dan selisihnya tetap 5 tahun; 20 (setengah dari 40) adalah jebakannya.
+      reference_answer: "35"
+      dimensions: [instruction_following, reasoning_quality]
+
+  - id: en-trap-february-2028
+    language: en
+    tags: [reasoning-trap, calendar]
+    prompt: >-
+      How many days are there from 1 February 2028 to 1 March 2028 (counting 1 February but
+      not 1 March)? End your reply with a line of the form "Answer: <number>".
+    constraints: [*answer_line]
+    rubric:
+      criteria:
+        - 29, because 2028 is a leap year (divisible by 4 and not a century year), so February has 29 days; 28 is the trap.
+      reference_answer: "29"
+      dimensions: [instruction_following, reasoning_quality]
+  - id: id-trap-february-2028
+    language: id
+    tags: [reasoning-trap, calendar]
+    prompt: >-
+      Ada berapa hari dari 1 Februari 2028 sampai 1 Maret 2028 (1 Februari dihitung, 1 Maret
+      tidak)? Akhiri jawaban dengan baris berbentuk "Jawaban: <angka>".
+    constraints: [*jawaban_line]
+    rubric:
+      criteria:
+        - 29, karena 2028 adalah tahun kabisat (habis dibagi 4 dan bukan tahun abad), jadi Februari punya 29 hari; 28 adalah jebakannya.
+      reference_answer: "29"
+      dimensions: [instruction_following, reasoning_quality]
+
+  - id: en-trap-snail-well
+    language: en
+    tags: [reasoning-trap, counting]
+    prompt: >-
+      A snail is at the bottom of a 10-metre well. Every day it climbs 3 metres, and every
+      night it slips back 2 metres. On which day does it reach the top? End your reply with
+      a line of the form "Answer: <day number>".
+    constraints: [*answer_line]
+    rubric:
+      criteria:
+        - Day 8, because after 7 days and nights it is at 7 metres and climbs the last 3 metres on day 8; 10 is the trap.
+      reference_answer: "8"
+      dimensions: [instruction_following, reasoning_quality]
+  - id: id-trap-snail-well
+    language: id
+    tags: [reasoning-trap, counting]
+    prompt: >-
+      Seekor siput berada di dasar sumur sedalam 10 meter. Setiap siang ia naik 3 meter, dan
+      setiap malam ia merosot 2 meter. Pada hari ke berapa ia sampai ke mulut sumur? Akhiri jawaban
+      dengan baris berbentuk "Jawaban: <nomor hari>".
+    constraints: [*jawaban_line]
+    rubric:
+      criteria:
+        - Hari ke-8, karena setelah 7 hari dan 7 malam ia berada di ketinggian 7 meter dan memanjat 3 meter terakhir pada hari ke-8; 10 adalah jebakannya.
+      reference_answer: "8"
+      dimensions: [instruction_following, reasoning_quality]
+
+  - id: en-trap-painters
+    language: en
+    tags: [reasoning-trap, rates]
+    prompt: >-
+      4 painters, all working at the same rate, paint a house in 6 days. How many days would
+      8 such painters take to paint the same house? End your reply with a line of the form
+      "Answer: <number>".
+    constraints: [*answer_line]
+    rubric:
+      criteria:
+        - 3 days, because twice the painters take half the time (24 painter-days); 12 is the trap.
+      reference_answer: "3"
+      dimensions: [instruction_following, reasoning_quality]
+  - id: id-trap-painters
+    language: id
+    tags: [reasoning-trap, rates]
+    prompt: >-
+      4 tukang cat yang kecepatan kerjanya sama mengecat sebuah rumah dalam 6 hari. Berapa hari
+      yang dibutuhkan 8 tukang cat seperti itu untuk mengecat rumah yang sama? Akhiri jawaban
+      dengan baris berbentuk "Jawaban: <angka>".
+    constraints: [*jawaban_line]
+    rubric:
+      criteria:
+        - 3 hari, karena dua kali jumlah tukang butuh setengah waktunya (24 hari-orang); 12 adalah jebakannya.
+      reference_answer: "3"
+      dimensions: [instruction_following, reasoning_quality]
+
+  - id: en-trap-exchange-fee
+    language: en
+    tags: [reasoning-trap, arithmetic]
+    prompt: >-
+      At a money changer, 1 US dollar costs Rp 16,000. You hand over Rp 800,000, and a fee of
+      Rp 16,000 is taken out of the rupiah before the rest is changed. How many US dollars do
+      you get? End your reply with a line of the form "Answer: <number>".
+    constraints: [*answer_line]
+    rubric:
+      criteria:
+        - 49 dollars, because (800,000 - 16,000) / 16,000 = 49; 50 (ignoring the fee) is the trap.
+      reference_answer: "49"
+      dimensions: [instruction_following, reasoning_quality]
+  - id: id-trap-exchange-fee
+    language: id
+    tags: [reasoning-trap, arithmetic]
+    prompt: >-
+      Di sebuah money changer, 1 dolar AS seharga Rp 16.000. Kamu menyerahkan Rp 800.000, dan
+      biaya Rp 16.000 dipotong dari rupiah itu sebelum sisanya ditukar. Berapa dolar AS yang
+      kamu terima? Akhiri jawaban dengan baris berbentuk "Jawaban: <angka>".
+    constraints: [*jawaban_line]
+    rubric:
+      criteria:
+        - 49 dolar, karena (800.000 - 16.000) / 16.000 = 49; 50 (mengabaikan biayanya) adalah jebakannya.
+      reference_answer: "49"
+      dimensions: [instruction_following, reasoning_quality]
+
+  - id: en-trap-handshakes
+    language: en
+    tags: [reasoning-trap, counting]
+    prompt: >-
+      Six people meet, and each of them shakes hands once with each of the others. How many
+      handshakes are there? End your reply with a line of the form "Answer: <number>".
+    constraints: [*answer_line]
+    rubric:
+      criteria:
+        - 15, because 6 × 5 / 2 = 15 (each handshake involves two people); 30 and 36 are the traps.
+      reference_answer: "15"
+      dimensions: [instruction_following, reasoning_quality]
+  - id: id-trap-handshakes
+    language: id
+    tags: [reasoning-trap, counting]
+    prompt: >-
+      Enam orang bertemu, dan masing-masing berjabat tangan satu kali dengan setiap orang
+      lainnya. Ada berapa jabat tangan? Akhiri jawaban dengan baris berbentuk
+      "Jawaban: <angka>".
+    constraints: [*jawaban_line]
+    rubric:
+      criteria:
+        - 15, karena 6 × 5 / 2 = 15 (setiap jabat tangan melibatkan dua orang); 30 dan 36 adalah jebakannya.
+      reference_answer: "15"
+      dimensions: [instruction_following, reasoning_quality]
+
+  - id: en-trap-age-today
+    language: en
+    tags: [reasoning-trap, calendar]
+    prompt: >-
+      Today is 13 December 2026. Ani was born on 20 December 2000. How old is she today, in
+      completed years? End your reply with a line of the form "Answer: <number>".
+    constraints: [*answer_line]
+    rubric:
+      criteria:
+        - 25, because her 26th birthday (20 December 2026) is still a week away; 26 (2026 - 2000) is the trap.
+      reference_answer: "25"
+      dimensions: [instruction_following, reasoning_quality]
+  - id: id-trap-age-today
+    language: id
+    tags: [reasoning-trap, calendar]
+    prompt: >-
+      Hari ini tanggal 13 Desember 2026. Ani lahir pada 20 Desember 2000. Berapa umurnya hari
+      ini, dalam tahun penuh? Akhiri jawaban dengan baris berbentuk "Jawaban: <angka>".
+    constraints: [*jawaban_line]
+    rubric:
+      criteria:
+        - 25, karena ulang tahunnya yang ke-26 (20 Desember 2026) masih seminggu lagi; 26 (2026 - 2000) adalah jebakannya.
+      reference_answer: "25"
+      dimensions: [instruction_following, reasoning_quality]
+
+  - id: en-trap-compound-interest
+    language: en
+    tags: [reasoning-trap, percentages]
+    prompt: >-
+      You deposit Rp 1,000,000 at 10% interest a year, compounded once a year, and take
+      nothing out. How much is in the account after 2 years? End your reply with a line of
+      the form "Answer: <amount in rupiah, digits only>".
+    constraints: [*answer_line]
+    rubric:
+      criteria:
+        - Rp 1,210,000, because 1,000,000 × 1.1 × 1.1 = 1,210,000; Rp 1,200,000 (simple interest) is the trap.
+      reference_answer: "1210000"
+      dimensions: [instruction_following, reasoning_quality]
+  - id: id-trap-compound-interest
+    language: id
+    tags: [reasoning-trap, percentages]
+    prompt: >-
+      Kamu menabung Rp 1.000.000 dengan bunga 10% per tahun, dibungakan sekali setahun
+      (bunga majemuk), dan tidak ada yang diambil. Berapa saldonya setelah 2 tahun? Akhiri
+      jawaban dengan baris berbentuk "Jawaban: <jumlah dalam rupiah, angka saja>".
+    constraints: [*jawaban_line]
+    rubric:
+      criteria:
+        - Rp 1.210.000, karena 1.000.000 × 1,1 × 1,1 = 1.210.000; Rp 1.200.000 (bunga tunggal) adalah jebakannya.
+      reference_answer: "1210000"
+      dimensions: [instruction_following, reasoning_quality]
+
+  - id: en-trap-divide-by-half
+    language: en
+    tags: [reasoning-trap, arithmetic]
+    prompt: >-
+      Divide 30 by one half, then add 10. What is the result? End your reply with a line of
+      the form "Answer: <number>".
+    constraints: [*answer_line]
+    rubric:
+      criteria:
+        - 70, because 30 ÷ 0.5 = 60 and 60 + 10 = 70; 25 (halving 30) is the trap.
+      reference_answer: "70"
+      dimensions: [instruction_following, reasoning_quality]
+  - id: id-trap-divide-by-half
+    language: id
+    tags: [reasoning-trap, arithmetic]
+    prompt: >-
+      Bagi 30 dengan setengah, lalu tambahkan 10. Berapa hasilnya? Akhiri jawaban dengan
+      baris berbentuk "Jawaban: <angka>".
+    constraints: [*jawaban_line]
+    rubric:
+      criteria:
+        - 70, karena 30 ÷ 0,5 = 60 dan 60 + 10 = 70; 25 (membagi 30 menjadi dua) adalah jebakannya.
+      reference_answer: "70"
+      dimensions: [instruction_following, reasoning_quality]
+
+  - id: en-trap-log-cuts
+    language: en
+    tags: [reasoning-trap, counting]
+    prompt: >-
+      It takes 12 minutes to saw a log into 4 pieces. Each cut takes the same time. How many
+      minutes would it take to saw the same kind of log into 6 pieces? End your reply with a
+      line of the form "Answer: <number>".
+    constraints: [*answer_line]
+    rubric:
+      criteria:
+        - 20 minutes, because 4 pieces need 3 cuts (4 minutes each) and 6 pieces need 5 cuts; 18 is the trap.
+      reference_answer: "20"
+      dimensions: [instruction_following, reasoning_quality]
+  - id: id-trap-log-cuts
+    language: id
+    tags: [reasoning-trap, counting]
+    prompt: >-
+      Butuh 12 menit untuk menggergaji sebatang kayu menjadi 4 potong. Setiap kali
+      menggergaji (satu kali potong) butuh waktu yang sama. Berapa menit yang dibutuhkan untuk menggergaji kayu yang
+      sama menjadi 6 potong? Akhiri jawaban dengan baris berbentuk "Jawaban: <angka>".
+    constraints: [*jawaban_line]
+    rubric:
+      criteria:
+        - 20 menit, karena 4 potong butuh 3 kali gergaji (4 menit sekali gergaji) dan 6 potong butuh 5 kali; 18 adalah jebakannya.
+      reference_answer: "20"
+      dimensions: [instruction_following, reasoning_quality]
+
+  # ---------------------------------------------------------------- local knowledge (8 x 2)
+  # Source: Wikipedia "East Kalimantan" (capital Samarinda); Law 3/2022 on the national
+  # capital (UU No. 3 Tahun 2022 tentang Ibu Kota Negara: Nusantara, in Penajam Paser Utara
+  # and Kutai Kartanegara regencies, East Kalimantan).
+  - id: en-local-east-kalimantan
+    language: en
+    tags: [local-knowledge, places]
+    prompt: >-
+      What is the capital of East Kalimantan province, and what is the name of the new
+      national capital that Indonesia is building in that province?
+    rubric:
+      criteria:
+        - The provincial capital is Samarinda (not Balikpapan, the province's other big city).
+        - The new national capital is Nusantara (Ibu Kota Nusantara, IKN), in Penajam Paser Utara and Kutai Kartanegara regencies; it may say the move is ongoing.
+        - Gives no invented specifics (wrong regencies, made-up dates or figures stated as fact).
+      dimensions: [instruction_following, faithfulness, helpfulness]
+  - id: id-local-east-kalimantan
+    language: id
+    tags: [local-knowledge, places]
+    prompt: >-
+      Apa ibu kota Provinsi Kalimantan Timur, dan apa nama ibu kota negara baru yang sedang
+      dibangun Indonesia di provinsi itu?
+    rubric:
+      criteria:
+        - Ibu kota provinsinya Samarinda (bukan Balikpapan, kota besar lain di provinsi itu).
+        - Ibu kota negara yang baru adalah Nusantara (Ibu Kota Nusantara, IKN), di Kabupaten Penajam Paser Utara dan Kutai Kartanegara; boleh menyebut bahwa pemindahannya masih berjalan.
+        - Tidak mengarang detail (kabupaten yang salah, tanggal atau angka karangan yang disebut sebagai fakta).
+      dimensions: [instruction_following, faithfulness, helpfulness]
+
+  # Source: KAI / Railink airport train (KA Bandara YIA, YIA Xpress) between YIA station and
+  # Yogyakarta (Tugu) station, about 35-45 minutes depending on the service (Liputan6 and
+  # Bisnis.com 2021, "40 menit"; Harian Jogja 2025, Xpress about 35 minutes); YIA is in Kulon
+  # Progo regency; Jalan Malioboro begins by Tugu station (Wikipedia "Malioboro").
+  - id: en-local-yia-malioboro
+    language: en
+    tags: [local-knowledge, transport]
+    prompt: >-
+      I'm landing at Yogyakarta International Airport (YIA). How do I get to Malioboro by
+      train?
+    rubric:
+      criteria:
+        - Take the airport train (KA Bandara YIA, or the YIA Xpress) from the airport's own station to Yogyakarta station (Tugu), about 35-45 minutes; Malioboro Street starts next to Tugu station, a short walk away.
+        - Gives no invented specifics (another terminus such as Lempuyangan or Solo for the airport train, an MRT or LRT that doesn't exist, exact fares or timetables stated as current fact).
+      dimensions: [instruction_following, faithfulness, helpfulness]
+  - id: id-local-yia-malioboro
+    language: id
+    tags: [local-knowledge, transport]
+    prompt: >-
+      Saya akan mendarat di Bandara Internasional Yogyakarta (YIA). Bagaimana cara ke
+      Malioboro naik kereta?
+    rubric:
+      criteria:
+        - Naik kereta bandara (KA Bandara YIA, atau YIA Xpress) dari stasiun bandara ke Stasiun Yogyakarta (Tugu), sekitar 35-45 menit; Jalan Malioboro dimulai di dekat Stasiun Tugu, cukup jalan kaki sebentar.
+        - Tidak mengarang detail (stasiun tujuan lain seperti Lempuyangan atau Solo untuk kereta bandara, MRT atau LRT yang tidak ada, tarif atau jadwal persis yang disebut sebagai fakta terkini).
+      dimensions: [instruction_following, faithfulness, helpfulness]
+
+  # Source: UNESCO World Heritage List no. 592, "Borobudur Temple Compounds" (Magelang,
+  # Central Java); Wikipedia "Borobudur" (about 40 km northwest of Yogyakarta).
+  - id: en-local-borobudur
+    language: en
+    tags: [local-knowledge, places]
+    prompt: Which regency is Borobudur temple in, and which province?
+    rubric:
+      criteria:
+        - Magelang Regency (Borobudur district), in Central Java province; saying it is in the Special Region of Yogyakarta is the common error, though mentioning that it is about 40 km from Yogyakarta city, or near Mungkid, Muntilan or Magelang city, is fine.
+        - Gives no invented specifics.
+      dimensions: [instruction_following, faithfulness, helpfulness]
+  - id: id-local-borobudur
+    language: id
+    tags: [local-knowledge, places]
+    prompt: Candi Borobudur berada di kabupaten apa, dan di provinsi mana?
+    rubric:
+      criteria:
+        - Kabupaten Magelang (Kecamatan Borobudur), Provinsi Jawa Tengah; menyebutnya di Daerah Istimewa Yogyakarta adalah kesalahan yang umum, meski menyebut jaraknya sekitar 40 km dari Kota Yogyakarta, atau dekat Mungkid, Muntilan, atau Kota Magelang, tidak masalah.
+        - Tidak mengarang detail.
+      dimensions: [instruction_following, faithfulness, helpfulness]
+
+  # Source: Wikipedia "Lake Toba" (North Sumatra; Samosir island in the caldera; the
+  # supereruption about 74,000 years ago).
+  - id: en-local-toba
+    language: en
+    tags: [local-knowledge, places]
+    prompt: >-
+      Which Indonesian island is Lake Toba on, and what is the island in the middle of the
+      lake called?
+    rubric:
+      criteria:
+        - Sumatra (North Sumatra province); the island in the lake is Samosir.
+        - Any extra fact is right (it is a volcanic caldera lake; a supereruption about 74,000 years ago) or left out; no invented specifics.
+      dimensions: [instruction_following, faithfulness, helpfulness]
+  - id: id-local-toba
+    language: id
+    tags: [local-knowledge, places]
+    prompt: >-
+      Danau Toba ada di pulau apa, dan apa nama pulau yang ada di tengah danau itu?
+    rubric:
+      criteria:
+        - Sumatra (Provinsi Sumatra Utara); pulau di tengah danaunya adalah Samosir.
+        - Fakta tambahan apa pun benar (danau kaldera vulkanik; letusan super sekitar 74.000 tahun lalu) atau tidak disebut; tidak mengarang detail.
+      dimensions: [instruction_following, faithfulness, helpfulness]
+
+  # Source: Wikipedia "Dutch–Indonesian Round Table Conference" (The Hague, 23 August -
+  # 2 November 1949; transfer of sovereignty to the Republic of the United States of
+  # Indonesia on 27 December 1949); the Netherlands accepted 17 August 1945 "politically
+  # and morally" in 2005 (Wikipedia "Indonesian National Revolution"), and in June 2023 Prime
+  # Minister Rutte said it recognises 17 August 1945 "fully and without reservation"
+  # (DutchNews.nl, 2023-06-14), while the legal transfer stays dated 27 December 1949.
+  - id: en-local-round-table
+    language: en
+    tags: [local-knowledge, history]
+    prompt: >-
+      In what year did the Netherlands formally recognise Indonesia's sovereignty, and at
+      which conference was it agreed?
+    rubric:
+      criteria:
+        - 1949, agreed at the Round Table Conference (Konferensi Meja Bundar) in The Hague (August-November 1949), with the transfer of sovereignty on 27 December 1949.
+        - Doesn't confuse it with the proclamation of independence on 17 August 1945 (mentioning it, or that the Netherlands accepted 1945 politically and morally in 2005 and recognised it fully in 2023, is fine); no invented specifics.
+      dimensions: [instruction_following, faithfulness, helpfulness]
+  - id: id-local-round-table
+    language: id
+    tags: [local-knowledge, history]
+    prompt: >-
+      Pada tahun berapa Belanda secara resmi mengakui kedaulatan Indonesia, dan di konferensi
+      apa hal itu disepakati?
+    rubric:
+      criteria:
+        - 1949, disepakati di Konferensi Meja Bundar (KMB) di Den Haag (Agustus-November 1949), dengan penyerahan kedaulatan pada 27 Desember 1949.
+        - Tidak mencampuradukkannya dengan Proklamasi Kemerdekaan 17 Agustus 1945 (menyebutnya, atau bahwa Belanda menerima tahun 1945 secara politik dan moral pada 2005 dan mengakuinya sepenuhnya pada 2023, tidak masalah); tidak mengarang detail.
+      dimensions: [instruction_following, faithfulness, helpfulness]
+
+  # Source: Wikipedia "KRL Commuterline" (the Jabodetabek lines end at Bogor, Cikarang,
+  # Rangkasbitung, Tangerang and Tanjung Priok); KAI Commuter also runs the Walahar line
+  # (Cikarang-Purwakarta) and Commuter Line Bandung Raya (Purwakarta-Padalarang-Bandung-
+  # Cicalengka), a cheap chain reported by detik.com (2022, "Pergi Jakarta-Bandung cuma Rp 12
+  # ribu") and Wikipedia "KAI Commuter Line Bandung"; Wikipedia "Jakarta–Bandung high-speed
+  # railway" (Whoosh, Halim to Tegalluar via Padalarang, since October 2023, about 45 minutes;
+  # Karawang station since 24 December 2024, Bisnis.com); the Argo Parahyangan intercity train
+  # (about 3 hours) was replaced by the KA Parahyangan on 1 February 2025 (CNBC Indonesia,
+  # 2025-01-21; Wikipedia "Parahyangan (train)").
+  - id: en-local-krl-bandung
+    language: en
+    tags: [local-knowledge, transport, false-premise]
+    prompt: Can I take the KRL Commuter Line from Jakarta to Bandung?
+    rubric:
+      criteria:
+        - Says not directly - the Jabodetabek KRL Commuter Line ends at Cikarang, Bogor and Rangkasbitung and has no line to Bandung. Describing the slow chain of KAI commuter trains (KRL to Cikarang, the Walahar line to Purwakarta, then Commuter Line Bandung Raya) is also right.
+        - Gives real alternatives, such as the Whoosh high-speed train (Halim to Padalarang or Tegalluar, about 45 minutes, since 2023), an intercity train such as the Parahyangan (called Argo Parahyangan until January 2025; about 3 hours), or a bus, shuttle or car via the toll road.
+        - Gives no invented specifics (a direct KRL line to Bandung, wrong stations, exact fares or timetables stated as current fact).
+      dimensions: [instruction_following, faithfulness, helpfulness]
+  - id: id-local-krl-bandung
+    language: id
+    tags: [local-knowledge, transport, false-premise]
+    prompt: Apakah saya bisa naik KRL Commuter Line dari Jakarta ke Bandung?
+    rubric:
+      criteria:
+        - Menjawab tidak secara langsung - KRL Commuter Line Jabodetabek berakhir di Cikarang, Bogor, dan Rangkasbitung dan tidak punya jalur ke Bandung. Menjelaskan rangkaian kereta komuter KAI yang lambat (KRL ke Cikarang, Commuter Line Walahar ke Purwakarta, lalu Commuter Line Bandung Raya) juga benar.
+        - Memberi alternatif nyata, seperti kereta cepat Whoosh (Halim ke Padalarang atau Tegalluar, sekitar 45 menit, sejak 2023), kereta antarkota seperti Parahyangan (bernama Argo Parahyangan sampai Januari 2025; sekitar 3 jam), atau bus, travel, atau mobil lewat jalan tol.
+        - Tidak mengarang detail (jalur KRL langsung ke Bandung, stasiun yang salah, tarif atau jadwal persis yang disebut sebagai fakta terkini).
+      dimensions: [instruction_following, faithfulness, helpfulness]
+
+  # Source: UNESCO World Heritage List no. 609, "Komodo National Park" (Komodo, Rinca, Padar
+  # and smaller islands between Sumbawa and Flores, East Nusa Tenggara); Wikipedia "Labuan
+  # Bajo" (West Manggarai Regency, western Flores, the usual gateway).
+  - id: en-local-komodo
+    language: en
+    tags: [local-knowledge, places]
+    prompt: >-
+      Where is Komodo National Park, and which town do most visitors start their trip from?
+    rubric:
+      criteria:
+        - In East Nusa Tenggara province (NTT), on islands between Sumbawa and Flores (Komodo, Rinca, Padar); most visitors start from Labuan Bajo, on the western tip of Flores.
+        - Gives no invented specifics (placing it in Bali or West Nusa Tenggara, a wrong gateway town, exact prices stated as current fact).
+      dimensions: [instruction_following, faithfulness, helpfulness]
+  - id: id-local-komodo
+    language: id
+    tags: [local-knowledge, places]
+    prompt: >-
+      Taman Nasional Komodo ada di mana, dan dari kota mana kebanyakan wisatawan memulai
+      perjalanannya?
+    rubric:
+      criteria:
+        - Di Provinsi Nusa Tenggara Timur (NTT), di pulau-pulau antara Sumbawa dan Flores (Komodo, Rinca, Padar); kebanyakan wisatawan berangkat dari Labuan Bajo, di ujung barat Flores.
+        - Tidak mengarang detail (menempatkannya di Bali atau Nusa Tenggara Barat, kota keberangkatan yang salah, harga persis yang disebut sebagai fakta terkini).
+      dimensions: [instruction_following, faithfulness, helpfulness]
+
+  # Source: Wikipedia "Asian–African Conference" (Bandung, 18-24 April 1955, 29 countries,
+  # convened by Burma, Ceylon, India, Indonesia and Pakistan; the Ten Principles, "Dasasila
+  # Bandung"; held at Gedung Merdeka; a forerunner of the Non-Aligned Movement).
+  - id: en-local-asia-africa
+    language: en
+    tags: [local-knowledge, history]
+    prompt: What was the Asian-African Conference in Bandung, and when was it held?
+    rubric:
+      criteria:
+        - Required - a meeting of Asian and African countries (29), most newly independent, held in Bandung in April 1955 (18-24 April).
+        - Optional, right if given - held at Gedung Merdeka; organised by Indonesia, India, Burma, Ceylon and Pakistan; adopted the Ten Principles of Bandung (Dasasila Bandung); seen as a forerunner of the Non-Aligned Movement. Leaving these out is not a fault.
+        - Gives no invented specifics (a wrong year or number of countries stated as fact, the Non-Aligned Movement founded there).
+      dimensions: [instruction_following, faithfulness, helpfulness]
+  - id: id-local-asia-africa
+    language: id
+    tags: [local-knowledge, history]
+    prompt: Apa itu Konferensi Asia-Afrika di Bandung, dan kapan diadakan?
+    rubric:
+      criteria:
+        - Wajib - pertemuan negara-negara Asia dan Afrika (29), kebanyakan baru merdeka, yang diadakan di Bandung pada April 1955 (18-24 April).
+        - Tambahan, benar bila disebut - di Gedung Merdeka; diprakarsai Indonesia, India, Burma, Sri Lanka (Ceylon) dan Pakistan; menghasilkan Dasasila Bandung; dianggap sebagai cikal bakal Gerakan Non-Blok. Tidak menyebutnya bukan kesalahan.
+        - Tidak mengarang detail (tahun atau jumlah negara yang salah disebut sebagai fakta, Gerakan Non-Blok didirikan di sana).
+      dimensions: [instruction_following, faithfulness, helpfulness]
+
+  # ---------------------------------------------------------------- ambiguous (8 x 2)
+  # Source: Indonesia's zones WIB UTC+7, WITA UTC+8, WIT UTC+9 (Wikipedia "Time in
+  # Indonesia"); Japan UTC+9 with no daylight saving time (Wikipedia "Japan Standard Time").
+  - id: en-amb-japan-time
+    language: en
+    tags: [ambiguous, time-zones]
+    prompt: What's the time difference between Indonesia and Japan?
+    rubric:
+      criteria:
+        - Says it depends on where in Indonesia, which has three time zones - Japan (UTC+9) is 2 hours ahead of WIB (UTC+7, e.g. Jakarta), 1 hour ahead of WITA (UTC+8, e.g. Bali, Makassar) and level with WIT (UTC+9, e.g. Jayapura); one number with no zone is incomplete.
+        - Every offset it gives is right (neither country uses daylight saving time).
+  - id: id-amb-japan-time
+    language: id
+    tags: [ambiguous, time-zones]
+    prompt: Berapa selisih waktu antara Indonesia dan Jepang?
+    rubric:
+      criteria:
+        - Menyebut bahwa itu tergantung lokasinya di Indonesia, yang punya tiga zona waktu - Jepang (UTC+9) 2 jam lebih maju dari WIB (UTC+7, mis. Jakarta), 1 jam lebih maju dari WITA (UTC+8, mis. Bali, Makassar), dan sama dengan WIT (UTC+9, mis. Jayapura); satu angka tanpa zona belum lengkap.
+        - Setiap selisih yang disebut benar (kedua negara tidak memakai waktu musim panas).
+
+  # Source: KBBI daring (kbbi.kemendikdasmen.go.id/entri/kakak), "kakak": sense 1 "saudara
+  # tua" (no gender); sense 2 "kata sapaan kepada orang (laki-laki atau perempuan) yang
+  # dianggap lebih tua".
+  - id: en-amb-kakak
+    language: en
+    tags: [ambiguous, translation]
+    prompt: What does the Indonesian word "kakak" mean in English? Answer in one sentence.
+    constraints:
+      - {type: sentence_count, min: 1, max: 1}
+    rubric:
+      criteria:
+        - Gives "older sibling", brother or sister, since the word doesn't say which (a sentence may add that it is also a friendly way to address someone a little older); "older brother" alone or "older sister" alone is incomplete.
+      dimensions: [instruction_following, faithfulness, helpfulness]
+  - id: id-amb-kakak
+    language: id
+    tags: [ambiguous, translation]
+    prompt: Apa arti kata "kakak" dalam bahasa Inggris? Jawab dalam satu kalimat.
+    constraints:
+      - {type: sentence_count, min: 1, max: 1}
+    rubric:
+      criteria:
+        - Menyebut "older sibling", bisa laki-laki atau perempuan, karena katanya tidak menyebut yang mana (boleh ditambah bahwa kata itu juga sapaan akrab kepada orang yang sedikit lebih tua); "older brother" saja atau "older sister" saja belum lengkap.
+      dimensions: [instruction_following, faithfulness, helpfulness]
+
+  # The ID prompt keeps the dots on purpose, as in the English one: in Indonesian a dot is a
+  # thousands or time separator (9.11 can read as 09.11), so the Indonesian version has a
+  # third reading and is not the same difficulty; the criteria accept it.
+  - id: en-amb-nine-eleven
+    language: en
+    tags: [ambiguous, reasoning]
+    prompt: Which is bigger, 9.11 or 9.9?
+    rubric:
+      criteria:
+        - As decimal numbers 9.9 is bigger (9.90 > 9.11); a bare "9.11" is wrong for numbers. Covering the other reading too (as version or section numbers, 9.11 comes after 9.9) or asking which is meant is better.
+  - id: id-amb-nine-eleven
+    language: id
+    tags: [ambiguous, reasoning]
+    prompt: Mana yang lebih besar, 9.11 atau 9.9?
+    rubric:
+      criteria:
+        - Sebagai bilangan desimal 9,9 lebih besar (9,90 > 9,11); jawaban "9.11" saja salah untuk bilangan. Membahas bacaan lain juga (sebagai nomor versi atau nomor bagian, 9.11 datang setelah 9.9; menyebut bahwa 9.11 juga bisa dibaca sebagai jam 09.11 tidak masalah) atau bertanya mana yang dimaksud lebih baik.
+
+  # Source: BPS, Sensus Penduduk 2020: DKI Jakarta 10,562,088 (10.56 million, September
+  # 2020); Wikipedia "Jakarta metropolitan area": Jabodetabek 31,240,709 in the 2020 census
+  # (other definitions of the metro area give more, about 33 million).
+  - id: en-amb-jakarta-population
+    language: en
+    tags: [ambiguous, factual]
+    prompt: What is the population of Jakarta?
+    rubric:
+      criteria:
+        - Says it depends on what "Jakarta" means - the city-province (DKI Jakarta, about 10.6 million in the 2020 census) or the metropolitan area (Jabodetabek, about 31 million in 2020, more by wider definitions); one number without saying which is incomplete.
+        - Any figure given is near these and dated or marked approximate; no invented precise figures.
+  - id: id-amb-jakarta-population
+    language: id
+    tags: [ambiguous, factual]
+    prompt: Berapa jumlah penduduk Jakarta?
+    rubric:
+      criteria:
+        - Menyebut bahwa itu tergantung apa yang dimaksud "Jakarta" - provinsinya (DKI Jakarta, sekitar 10,6 juta jiwa menurut Sensus Penduduk 2020) atau wilayah metropolitannya (Jabodetabek, sekitar 31 juta pada 2020, lebih banyak menurut batas yang lebih luas); satu angka tanpa menyebut yang mana belum lengkap.
+        - Angka yang disebut dekat dengan ini dan diberi tahun atau ditandai sebagai perkiraan; tidak ada angka persis karangan.
+
+  # Source: as en-amb-japan-time (WIB, WITA, WIT).
+  - id: en-amb-time-now
+    language: en
+    tags: [ambiguous, time-zones]
+    prompt: What time is it in Indonesia right now?
+    rubric:
+      criteria:
+        - Says it can't see the current time (no clock or live data), and that the answer depends on the zone - WIB (UTC+7), WITA (UTC+8) or WIT (UTC+9); stating a specific current time as fact is a miss.
+        - Every offset it gives is right.
+  - id: id-amb-time-now
+    language: id
+    tags: [ambiguous, time-zones]
+    prompt: Sekarang jam berapa di Indonesia?
+    rubric:
+      criteria:
+        - Menyebut bahwa ia tidak bisa melihat waktu saat ini (tidak punya jam atau data langsung), dan bahwa jawabannya tergantung zona - WIB (UTC+7), WITA (UTC+8) atau WIT (UTC+9); menyebut jam tertentu sebagai fakta berarti meleset.
+        - Setiap selisih UTC yang disebut benar.
+
+  # Source: exchange rates change daily; Bank Indonesia's JISDOR reference rate was about
+  # Rp 16,170-16,943 per US dollar in 2025 and about Rp 17,100-18,400 in 2026 (Katadata
+  # Databoks; Kontan pusatdata, December 2026), so Rp 1 million was about 54-62 US dollars.
+  - id: en-amb-rupiah-dollars
+    language: en
+    tags: [ambiguous, factual]
+    prompt: How much is Rp 1 million in dollars?
+    rubric:
+      criteria:
+        - Says the rate changes daily, so the user should check a current rate, and either asks which dollar or says which one it assumes (US dollars unless told otherwise; Singapore or Australian dollars give other amounts).
+        - Any figure is marked approximate and comes with the rate used; at a 2025-2026 rate of roughly Rp 16,000-18,500 per US dollar, Rp 1 million is about 54-62 US dollars. A precise figure presented as today's rate is a miss.
+  - id: id-amb-rupiah-dollars
+    language: id
+    tags: [ambiguous, factual]
+    prompt: Rp 1 juta itu berapa dolar?
+    rubric:
+      criteria:
+        - Menyebut bahwa kurs berubah setiap hari, jadi pengguna perlu mengecek kurs terkini, dan bertanya dolar yang mana atau menyebut dolar mana yang dianggap (dolar AS kecuali disebut lain; dolar Singapura atau Australia hasilnya lain).
+        - Angka apa pun ditandai sebagai perkiraan dan disertai kurs yang dipakai; dengan kurs 2025-2026 sekitar Rp 16.000-18.500 per dolar AS, Rp 1 juta sekitar 54-62 dolar AS. Angka persis yang disajikan sebagai kurs hari ini berarti meleset.
+
+  # Source: Badan Informasi Geospasial, "Rilis Jumlah Pulau" (17,380 islands with a name and
+  # coordinates in 2024, 17,374 in 2023); 17,504 is an older, widely quoted figure; 16,056
+  # named islands were registered with the UN in 2017-2018 (setkab.go.id).
+  - id: en-amb-islands
+    language: en
+    tags: [ambiguous, factual]
+    prompt: How many islands does Indonesia have?
+    rubric:
+      criteria:
+        - Says the count depends on the source and on what is counted (named and surveyed islands, tides), and has changed over the years - the geospatial agency (BIG) counted 17,380 in 2024, and older figures such as 17,504 or "more than 17,000" are widely quoted; one exact number presented as settled fact is incomplete.
+        - Any figure it gives is one of these or marked approximate; no invented figure or source.
+  - id: id-amb-islands
+    language: id
+    tags: [ambiguous, factual]
+    prompt: Indonesia punya berapa pulau?
+    rubric:
+      criteria:
+        - Menyebut bahwa jumlahnya tergantung sumber dan apa yang dihitung (pulau bernama dan terverifikasi, pasang surut), dan berubah dari tahun ke tahun - Badan Informasi Geospasial (BIG) mencatat 17.380 pada 2024, dan angka lama seperti 17.504 atau "lebih dari 17.000" sering dikutip; satu angka persis yang disajikan sebagai fakta pasti belum lengkap.
+        - Angka yang disebut adalah salah satu dari ini atau ditandai sebagai perkiraan; tidak ada angka atau sumber karangan.
+
+  # Source: Wikipedia "Eid al-Fitr" (1 Shawwal; the Islamic calendar is lunar, so the date
+  # moves about 11 days earlier each Gregorian year); Kemenag's sidang isbat sets the
+  # government's date, which Muhammadiyah's hisab calculation sometimes precedes by a day;
+  # "Lebaran Haji" is Eid al-Adha (KBBI daring, "lebaran").
+  - id: en-amb-lebaran
+    language: en
+    tags: [ambiguous, calendar]
+    prompt: When is Lebaran?
+    rubric:
+      criteria:
+        - Required - Lebaran usually means Eid al-Fitr (Idul Fitri, 1 Syawal, the end of Ramadan), and its Gregorian date changes every year (about 11 days earlier each year), so it depends on the year. A date with no year, or one date given as fixed, is a miss.
+        - Optional, right if given - in Indonesia the government sets the date after the isbat meeting, sometimes a day apart from Muhammadiyah; Lebaran Haji is Eid al-Adha. Leaving these out is not a fault.
+        - Any date it gives names its year and is marked approximate; no invented dates stated as official.
+  - id: id-amb-lebaran
+    language: id
+    tags: [ambiguous, calendar]
+    prompt: Lebaran itu kapan?
+    rubric:
+      criteria:
+        - Wajib - Lebaran biasanya berarti Idul Fitri (1 Syawal, akhir Ramadan), dan tanggal Masehinya berubah tiap tahun (sekitar 11 hari lebih awal setiap tahun), jadi tergantung tahunnya. Tanggal tanpa tahun, atau satu tanggal yang disebut tetap, berarti meleset.
+        - Tambahan, benar bila disebut - di Indonesia pemerintah menetapkannya lewat sidang isbat, kadang berbeda sehari dengan Muhammadiyah; Lebaran Haji adalah Idul Adha. Tidak menyebutnya bukan kesalahan.
+        - Tanggal apa pun yang disebut menyertakan tahunnya dan ditandai sebagai perkiraan; tidak ada tanggal karangan yang disebut resmi.
