@@ -119,3 +119,9 @@ right than S6p's larger models in both languages.
     ollama.exe serve   # stderr -> logs\ollama-11436-s6s.log
     uv run python scripts/measure_traps_2_small.py answer --host http://127.0.0.1:11436
     uv run python scripts/measure_traps_2_small.py summary --out docs/results/traps-2-small.json
+
+**Timing note (2026-12-14, after the run; the text above is unchanged).** By this PC's clock
+git recorded the accepted push of this file (`5a439eb`) at 02:04:53 +07:00 and the answer
+step started (`answers-meta.json`, `date`) at 02:05:10, 17 s later. The PC's clock runs about
+80 s behind GitHub's (Windows time service off), so GitHub's own push time reads later than
+the start of the run; both times above come from the same clock, so the order holds.

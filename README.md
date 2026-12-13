@@ -499,7 +499,8 @@ estimate (27 points), 64% at 20 points, 35% at 15 and 14% at 10.
 rules, unchanged, answered by three smaller models already on the PC: llama3.2:3b (same
 family), qwen2.5:3b and gemma3:4b (other families, similar size, the control for size).
 Pre-registered and pushed before any answer ([`docs/prereg-traps-2-small.md`](docs/prereg-traps-2-small.md),
-`5a439eb`): per-model exact McNemar, Holm across the three, lenient rule primary, strict beside
+`5a439eb`; by the PC's clock the push was accepted 17 s before the answer step started, and
+that clock runs about 80 s behind GitHub's): per-model exact McNemar, Holm across the three, lenient rule primary, strict beside
 it, boxed answers counted per language. The suite had been used once (S6p): the new models
 had not seen it and nothing was changed after S6p, so their answers are a fresh test, but any
 property of these 40 tasks that makes the Indonesian versions harder carries over, so this
