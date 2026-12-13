@@ -275,6 +275,8 @@ class JsonSchemaCheck(BaseCheck):
             # not the model's failure, and it must not crash a run after the
             # responses have been paid for.
             return self._skip(f"cannot apply the schema: unresolvable reference ({exc})")
+        except RecursionError:  # "[[[[..." from a looping model, when reading or validating it
+            return self._fail("not valid JSON: nested too deeply to read")
         if errors:
             shown = "; ".join(
                 f"{_json_path(e.absolute_path)}: {e.message}" for e in errors[:_MAX_REPORTED_ERRORS]

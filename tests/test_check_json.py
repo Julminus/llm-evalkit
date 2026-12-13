@@ -397,3 +397,15 @@ def test_parse_uses_schema_alias(parse) -> None:
     assert isinstance(check, JsonSchemaCheck)
     assert check.json_schema == {"type": "array"}
     assert check.check("[1, 2]").passed
+
+
+@pytest.mark.parametrize("surrounding", [False, True])
+@pytest.mark.parametrize("response", ["[" * 5000, "[" * 5000 + "]" * 5000, '{"a": ' * 5000])
+def test_deeply_nested_json_fails_instead_of_crashing(surrounding: bool, response: str) -> None:
+    # Found in the S6q audit: a RecursionError from the decoder crashed `evalkit check`.
+    check = JsonSchemaCheck.model_validate(
+        {"type": "json_schema", "schema": SCHEMA, "allow_surrounding_text": surrounding}
+    )
+    result = check.check(response)
+    assert result.failed
+    assert "nested too deeply" in result.message
