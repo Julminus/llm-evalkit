@@ -401,7 +401,7 @@ small one.
   one per model) held. The judge gave `faithfulness` 1 or 2 (the pre-registered count) to only
   4 of those 26 answers, and 5 to 11 of them; with a cut-off of 3 or less, chosen after seeing
   the data, 13 of 26. As in S6, the local judge misses most local-fact errors (given the
-  checked facts too, [2026-12-14](#judge-ref)).
+  checked facts too, [2026-12-14](#judge-ref); a stricter scale, [2026-12-14](#judge-strict)).
 - **Ambiguous requests: by Claude's post hoc reading, noticed more often in English**
   (one reader, not pre-registered): 18 of
   24 English answers asked or covered the readings, 8 of 24 Indonesian ones; on the 24
@@ -645,6 +645,65 @@ An unusable judgment counts as not flagged, as pre-registered.
   checked from the repo. The `summary` step's post hoc
   cross-judge section and the reproduction's unusable count were added after the runs; no
   pre-registered number depends on them.
+
+<a id="judge-strict"></a>
+**Added 2026-12-14: is it the rubric? A stricter faithfulness scale.** S6t ([above](#judge-ref))
+left one lead: the judge sometimes names the error and still scores faithfulness 3, which the
+default scale defines as "one clear wrong or unsupported claim, but the core is right". Here
+the same 48 saved S6o answers and the same 26/22 ground truth were judged under **A**, S6o's
+suite unchanged (S6t's condition A), and **C**, the same 16 cases with a new opt-in rubric
+field, `strict_faithfulness: true`, that swaps only the faithfulness question and anchors: "Any
+wrong or invented factual claim, even one, caps faithfulness at 2"; 2 = "at least one wrong or
+invented factual claim ..., even if the core is right"; 3 = "nothing stated is wrong, but one
+claim is unsupported or doubtful" (off by default and left out of a suite's dump when off, so
+existing digests and cache keys don't change; tests check both prompts). **This is the third
+use of these answers** (S6o, S6t, now S6u), and the idea came from S6t's results, so whatever
+this shows is a hypothesis for new questions, not a finding. Pre-registered and pushed before
+any judge call ([`docs/prereg-judge-strict.md`](docs/prereg-judge-strict.md), `fa72bab`):
+primary, the catch rate (faithfulness ≤ 2) on the 26, C against A, exact McNemar; guard,
+false flags on the 22 (more than 3/22 under C counts against it); secondary, how many
+rationales name an error yet score ≥ 3. A was re-run in the same session rather than reused
+from S6t (about two minutes per judge, and it rules out drift between sessions); it matched
+S6t's saved A on every usable answer (47/47 for qwen2.5:14b, 48/48 for gemma3:12b). Same
+settings as S6t: `--isolate --no-cache`, temperature 0, seed 0, fresh loads, a private
+cache-off Ollama 0.40.18 server ("prompt cache is disabled" once per run, 12 runs). Numbers:
+[`docs/results/judge-strict.json`](docs/results/judge-strict.json)
+(`scripts/measure_judge_strict.py summary`, no model needed); runs in
+[`docs/results/judge-strict/`](docs/results/judge-strict/).
+
+| Faithfulness ≤ 2 | Flawed caught, A | C | McNemar (C only vs A only) | Correct flagged, A | C | Named an error but scored ≥ 3, A | C |
+|---|---|---|---|---|---|---|---|
+| qwen2.5:14b (primary) | 4/26 | 10/26 | p = 0.070 (7 vs 1) | 0/22 (21 usable) | 0/22 | 10 of 14 | 4 of 14 |
+| gemma3:12b (secondary) | 13/26 | 14/26 | p = 1.0 (2 vs 1) | 0/22 | 0/22 | 4 of 15 | 2 of 15 |
+
+- **Primary, as pre-registered: "no evidence of a difference at this size"** (p = 0.070, alpha
+  0.05). qwen2.5:14b caught 10 of 26 under C against 4 under A: 7 answers caught only under C,
+  1 only under A (qwen2.5:7b's English YIA answer, 2 → 3). With an exact test on 8 discordant
+  answers, 7 against 1 is not enough; the prereg said C needed at least 6 against none.
+  Post hoc (Newcombe's paired interval, not pre-registered): C minus A +1.5 to +42 points, so
+  a gain is likely but its size is not pinned down. The guard held: no correct answer was
+  flagged under either scale (one of them moved 3 → 5 under C).
+- **The scale moved the errors the judge had already named** (secondary, counts only). A fresh
+  Claude subagent labelled the 104 rationales on the flawed answers, shuffled, with no judge,
+  condition or score shown (58 name an error). qwen2.5:14b named an error in the same 14 of
+  the 26 under both scales; under A it scored 10 of those 14 at 3 or more, under C 4 (all four
+  at exactly 3). gemma3:12b named one in 15 under each (13 the same): 4 at 3 or more, then 2.
+- **What the scale can't fix.** qwen2.5:14b still gave 10 of the 26 flawed answers a 5 under C
+  (11 under A): in those it didn't notice the error, so no wording of the score can catch it.
+  gemma3:12b gave a 5 to 6 under A and 8 under C. The descriptive ≤ 3 count barely moved
+  (qwen2.5:14b 13 → 14, gemma3:12b 17 → 16): C mostly turned 3s into 2s.
+- **The expectation was partly wrong.** A reproducing S6t's A (≥ 45 of 48): held (all usable).
+  C catching 8 to 13 with qwen2.5:14b: held (10). McNemar rejecting: wrong (p = 0.070). False
+  flags at or under 3/22: held (0). Named-but-≥ 3 falling to at most 2 under C: wrong for
+  qwen2.5:14b (4), held for gemma3:12b (2). gemma3:12b catching more than qwen2.5:14b under
+  both: held.
+- **Limits.** The same 48 answers a third time, and a scale written after seeing S6t's
+  rationales, so the 7-vs-1 split is a reason to pre-register C on new answers, not a result.
+  The ground truth is one AI reader's (S6o), and the named-error labels another Claude's (one
+  reader, blind to condition; it flagged 16 borderline items, e.g. "may be inaccurate"
+  labelled no, "contradicts the given criteria" labelled yes). One Ollama build, one sample per
+  judgment, 8 tasks. Peak RAM 15.98 GB, commit 34.07 GB (gemma3:12b loaded; polled every 3 s
+  during its runs, not saved); the watchdog took no action.
 
 <a id="sailor2"></a>
 **Added 2026-12-12: does Southeast-Asian pretraining close the Indonesian gap?** Sailor2-8B
@@ -1322,7 +1381,7 @@ numbers. `uv run --with langdetect==1.0.9 python scripts/measure_langdetect.py` 
 rows of the table, including the baseline's wrong guesses.
 
 **Engineering.** 4 providers, 11 check types, an LLM judge with agreement, consistency and
-position-bias tools, HTML and Markdown reports, 1,620 tests as of 2026-12-14 (3 of them opt-in live tests, 2 that run
+position-bias tools, HTML and Markdown reports, 1,627 tests as of 2026-12-14 (3 of them opt-in live tests, 2 that run
 only where SciPy and scikit-learn are installed, 1 POSIX-only), 99.29% branch coverage, strict
 mypy. Every provider is tested offline against the request and response shapes of its API (the
 Anthropic one through the real SDK with a mock transport), and
@@ -2115,7 +2174,13 @@ AI agents. The results that most need a person:
    with family confounds on both sides). The judge sometimes names the error and still scores it
    3, the rubric's "one clear wrong claim", so the next steps are the faithfulness anchors or
    the cut-off rather than more facts, a prompt that tells the judge to check each claim, a
-   pre-registered judge comparison on new answers, and the hosted judge above.
+   pre-registered judge comparison on new answers, and the hosted judge above. **A stricter
+   faithfulness scale ([2026-12-14](#judge-strict)):** with `rubric.strict_faithfulness`
+   (any wrong or invented claim caps faithfulness at 2), qwen2.5:14b caught 10 of 26 against
+   4 (7 vs 1, p = 0.070: pre-registered, no evidence at this size), with no false flags, and
+   scored 4 named errors at 3 or more instead of 10. It was the third use of these answers, so
+   the next step is C pre-registered on new local-knowledge answers; and since the judge still
+   gave 10 flawed answers a 5, it doesn't notice most errors, which no scale fixes.
 4. **More model families, and a judge from another one.** Since 2026-12-11 the benchmark has a
    third family ([gemma3:12b](#added-2026-12-11)), so the qwen judge isn't grading one qwen model
    against one other; it scored gemma3:12b about as high as qwen2.5:7b. What that can't show is
