@@ -131,3 +131,15 @@ def test_strict_flag_is_left_out_of_dumps_when_off():
         (ROOT / r.run_dir("qwen2.5:14b", "a", mt.MODELS[0]) / "manifest.json").read_text("utf-8")
     )
     assert suite_digest(load_suite(ROOT / r.SUITE_A)) == manifest["suite"]["digest"]
+
+
+def test_suite_c_loads_from_yaml_and_matches_the_c_runs():
+    from evalkit.runner import suite_digest
+
+    c = load_suite(ROOT / s.SUITE_C)
+    assert all(case.rubric.strict_faithfulness for case in c.cases)
+    for m in mt.MODELS:
+        manifest = json.loads(
+            (ROOT / r.run_dir("qwen2.5:14b", "c", m, s.OUT) / "manifest.json").read_text("utf-8")
+        )
+        assert manifest["suite"]["digest"] == suite_digest(c)

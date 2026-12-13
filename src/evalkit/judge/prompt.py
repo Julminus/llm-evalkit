@@ -114,7 +114,8 @@ STRICT_FAITHFULNESS: tuple[str, tuple[str, str, str, str, str]] = (
 """The faithfulness question and anchors when a case's rubric sets
 ``strict_faithfulness`` (S6u): the default's score 3 ("one clear wrong or
 unsupported claim, but the core is right") let a judge name an error and still
-score 3."""
+score 3. ``JUDGE_PROMPT_VERSION`` stays 1: the flag lives in the suite, so the suite
+digest in every manifest records which scale a run used."""
 
 SYSTEM = """\
 You are an impartial evaluator of AI assistant responses. You grade one response to one \

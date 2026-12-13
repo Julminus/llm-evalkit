@@ -82,6 +82,8 @@ class Rubric(_Strict):
     @model_serializer(mode="wrap")
     def _omit_default_strict(self, handler: SerializerFunctionWrapHandler) -> dict[str, Any]:
         # Left out when off, so every existing suite's digest and cache key stay as they were.
+        # shortcut: the dict return type hides Rubric's fields from a serialization-mode JSON
+        # schema; nothing exports one today, so type it per field if one is ever needed.
         data: dict[str, Any] = handler(self)
         if not self.strict_faithfulness:
             data.pop("strict_faithfulness", None)
