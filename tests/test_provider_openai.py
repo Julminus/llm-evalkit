@@ -171,6 +171,13 @@ def test_an_error_inside_a_200_is_reported(
     assert info.value.status == status
 
 
+def test_an_error_inside_a_200_keeps_retry_after() -> None:
+    body = {"error": {"code": 429, "message": "Rate limit exceeded"}}
+    with pytest.raises(ProviderError) as info:
+        generate(lambda req: httpx.Response(200, json=body, headers={"retry-after": "7"}))
+    assert info.value.retry_after == 7.0
+
+
 @pytest.mark.parametrize("error", [None, "", {}])
 def test_an_empty_error_field_is_not_an_error(error: Any) -> None:
     assert generate(lambda req: httpx.Response(200, json={**ok(), "error": error})).text == "Hello!"

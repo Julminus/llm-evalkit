@@ -91,7 +91,8 @@ async def post_json(
 
 
 def parse_response(resp: httpx.Response, *, provider: str) -> dict[str, Any]:
-    """Raise ProviderError for an error status, else return the JSON object."""
+    """Raise ProviderError for an error status or an ``error`` in the body, else
+    return the JSON object."""
     if resp.status_code >= 400:
         raise ProviderError(
             f"{provider}: HTTP {resp.status_code}: {error_detail(resp)}",
@@ -115,6 +116,7 @@ def parse_response(resp: httpx.Response, *, provider: str) -> dict[str, Any]:
             # The same policy as an HTTP status: retried only for a retryable code.
             retryable=status in RETRYABLE_STATUS,
             status=status,
+            retry_after=parse_retry_after(resp.headers.get("retry-after")),
         )
     return data
 
