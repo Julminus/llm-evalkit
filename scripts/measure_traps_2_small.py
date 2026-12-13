@@ -64,7 +64,8 @@ def tests(correct: mt.Correct) -> dict[str, Any]:
     return {
         "per_model": stats["per_model"],
         "family_reading": family_reading(stats["per_model"]),
-        "pooled_descriptive": stats["primary"],  # not a pre-registered test here
+        # not a pre-registered test here, so no verdict
+        "pooled_descriptive": {k: v for k, v in stats["primary"].items() if k != "verdict"},
     }
 
 

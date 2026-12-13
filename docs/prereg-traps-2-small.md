@@ -123,5 +123,10 @@ right than S6p's larger models in both languages.
 **Timing note (2026-12-14, after the run; the text above is unchanged).** By this PC's clock
 git recorded the accepted push of this file (`5a439eb`) at 02:04:53 +07:00 and the answer
 step started (`answers-meta.json`, `date`) at 02:05:10, 17 s later. The PC's clock runs about
-80 s behind GitHub's (Windows time service off), so GitHub's own push time reads later than
+85 s behind GitHub's (measured with GitHub's activity API; Windows time service off), so GitHub's own push time reads later than
 the start of the run; both times above come from the same clock, so the order holds.
+
+**Analysis edits after the data (2026-12-14), none changing a number:** `summary` gained the
+per-answer table under both rules (`trap_answers`, as S6p's has); the multi-number check now
+keeps to trap cases (all 80 are); the pooled statistic no longer carries a verdict, since it
+is descriptive here. `summary` gives the same per-model numbers before and after.

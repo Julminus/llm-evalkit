@@ -25,9 +25,8 @@ def correct(rows: dict[str, list[tuple[bool, bool]]]) -> mt.Correct:
 
 
 EN_ONLY = [(True, False)] * 8 + [(True, True)] * 2  # p = 0.0078: rejected first by Holm
-SIX = [(True, False)] * 6 + [
-    (True, True)
-] * 4  # p = 0.031: passes alone, not at Holm's first step, 0.05 / 3
+# p = 0.031: passes alone, not at Holm's first step, 0.05 / 3
+SIX = [(True, False)] * 6 + [(True, True)] * 4
 FLAT = [(True, True)] * 10
 ID_ONLY = [(False, True)] * 8 + [(True, True)] * 2
 

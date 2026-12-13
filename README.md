@@ -500,7 +500,7 @@ rules, unchanged, answered by three smaller models already on the PC: llama3.2:3
 family), qwen2.5:3b and gemma3:4b (other families, similar size, the control for size).
 Pre-registered and pushed before any answer ([`docs/prereg-traps-2-small.md`](docs/prereg-traps-2-small.md),
 `5a439eb`; by the PC's clock the push was accepted 17 s before the answer step started, and
-that clock runs about 80 s behind GitHub's): per-model exact McNemar, Holm across the three, lenient rule primary, strict beside
+that clock runs about 85 s behind GitHub's, by GitHub's activity API): per-model exact McNemar, Holm across the three, lenient rule primary, strict beside
 it, boxed answers counted per language. The suite had been used once (S6p): the new models
 had not seen it and nothing was changed after S6p, so their answers are a fresh test, but any
 property of these 40 tasks that makes the Indonesian versions harder carries over, so this
@@ -521,17 +521,21 @@ tokens, fresh loads, private cache-off Ollama 0.40.18 server); no judge. Numbers
 - **As pre-registered, the answer is "not shown beyond llama3.1:8b":** under the lenient
   rule no model's test survives Holm (the prereg's verdict wording, "no evidence of a gap at
   this size", means "not significant after Holm" here). That is not evidence that the gap is
-  llama3.1:8b's alone: a 20-point gap would be missed about three times in four, and
-  llama3.2:3b and qwen2.5:3b both point the same way (+0.20 each; their unadjusted 95%
-  intervals exclude 0). Pooled over the three, +0.15 (+0.06 to
+  llama3.1:8b's alone: a 20-point gap would be missed 60-70% of the time at the discordance
+  these models showed (14 and 12 of 40 tasks; power 30% and 40% at 0.35 and 0.30, computed
+  after the run; the prereg's guess that small models would disagree more was wrong), and
+  llama3.2:3b and qwen2.5:3b both point the same way (+0.20 each; unadjusted McNemar p 0.057
+  and 0.039, bootstrap intervals just above 0). Pooled over the three, +0.15 (+0.06 to
   +0.24, sign-flip p = 0.004): a descriptive number, not a pre-registered test.
-- **The other llama looks like the qwen model of its size, not like llama3.1:8b.** **None of
+- **In format, the other llama looks like the qwen model of its size, not like llama3.1:8b**
+  (on the gap itself it points the same way as llama3.1:8b, smaller). **None of
   the three boxes a single answer** in either language. llama3.2:3b, the only other llama
   tested (3B, a later generation), boxes none, so S6p's format effect (boxed English answers
   the strict rule misses) is not shared by every llama; whether it is llama3.1:8b's alone or
   comes with size can't be told from one model. So here the two rules almost agree (3 answers
   differ, all Indonesian, with the label mid-line), and under the strict rule qwen2.5:3b's
-  gap survives Holm (a side result, not the decision).
+  gap survives Holm (a side result, not the decision; llama3.2:3b's strict gap, +0.225,
+  p = 0.035, does not, so the strict reading would be "not a llama-family pattern").
 - **Post hoc (found after looking, not tested):** many Indonesian misses are a bare
   `Jawaban: <number>` with no working. qwen2.5:3b gave 17 such replies (30 characters or
   fewer, a cut-off chosen after looking) in Indonesian and none in English (5 of the 17
@@ -544,8 +548,8 @@ tokens, fresh loads, private cache-off Ollama 0.40.18 server); no judge. Numbers
   held. "All three models answer fewer traps right than S6p's larger models in both
   languages": failed. Against each family's larger model it fails by one (llama3.2:3b 17
   Indonesian against llama3.1:8b's 16); against every S6p model, as written, more widely
-  (gemma3:4b's 34 English beats qwen2.5:7b's 33 and llama3.1:8b's 31; all three beat
-  llama3.1:8b's 16 in Indonesian).
+  (gemma3:4b's 34 English beats qwen2.5:7b's 33 and llama3.1:8b's 31, its 32 Indonesian
+  beats qwen2.5:7b's 31, and all three beat llama3.1:8b's 16 in Indonesian).
 - **Limits.** S6p's limits (one suite by a non-native writer who knew the hypothesis, one
   Ollama build, temperature 0, one answer per case), plus: one other llama, at another size,
   so it can't separate family from size on its own; no person read the answers (the check for
