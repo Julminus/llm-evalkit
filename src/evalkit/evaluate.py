@@ -5,7 +5,7 @@ from __future__ import annotations
 import json
 import sys
 from collections import Counter, defaultdict
-from collections.abc import Iterable, Mapping
+from collections.abc import Mapping
 from pathlib import Path
 
 from pydantic import BaseModel, ConfigDict, Field, computed_field
@@ -160,10 +160,3 @@ def check_suite(suite: Suite, responses: Mapping[str, str]) -> CheckSummary:
         missing=[c.id for c in suite.cases if c.id not in responses],
         unknown=sorted(set(responses) - case_ids),
     )
-
-
-def iter_failures(summary: CheckSummary) -> Iterable[tuple[str, CheckResult]]:
-    """Yield ``(case_id, result)`` for every failed check, in suite order."""
-    for report in summary.reports:
-        for result in report.failures:
-            yield report.case_id, result

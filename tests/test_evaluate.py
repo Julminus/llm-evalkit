@@ -10,7 +10,6 @@ from evalkit.evaluate import (
     ResponsesError,
     check_case,
     check_suite,
-    iter_failures,
     load_responses,
 )
 from evalkit.schema import EvalCase, Suite
@@ -96,7 +95,9 @@ def test_check_suite_summary(suite: Suite) -> None:
     assert summary.by_check()["language"][Status.PASS] == 1
     assert summary.by_check()["language"][Status.FAIL] == 1
     assert summary.failure_modes()[FailureMode.LANGUAGE_MISMATCH] == 1
-    assert [(cid, r.check) for cid, r in iter_failures(summary)] == [
+    assert [
+        (cid, r.check) for cid, r in [(c.case_id, f) for c in summary.reports for f in c.failures]
+    ] == [
         ("id-1", "word_count"),
         ("id-1", "language"),
     ]
