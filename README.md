@@ -566,12 +566,16 @@ facts?** In S6o ([above](#more-traps)) the judge gave faithfulness 1-2 to only 4
 local-knowledge answers that Claude's pre-registered reading found a wrong or invented fact
 in. That judge already saw each task's criteria, which name the key facts. Here S6o's 48 saved
 answers (no new answers) were judged again under two conditions: **A**, S6o's suite unchanged;
-**B**, the same 16 cases with each task's source comment from the suite (the fuller facts the
-author checked: dates, places, distances, who convened the 1955 conference), verbatim, as the
-case's `reference_answer`, a field the kit already had, so no kit code changed. The comments
+**B**, the same 16 cases with each task's source comment from the suite (the facts the
+author checked, with their sources), verbatim but for line breaks joined with a space, as the
+case's `reference_answer`, a field the kit already had, so no kit code changed. The prereg
+expected these comments to add facts the criteria lacked; a review after the run found they
+mostly repeat them (below), so what B tested is the facts given a second time, in a
+reference section. The comments
 were committed before S6o's models answered, so they were not picked to match the errors. A
 test checks that B's prompt is A's plus that one section. Pre-registered and pushed before
-any judge call ([`docs/prereg-judge-ref.md`](docs/prereg-judge-ref.md), `0820783`): primary,
+any judge call by the PC's clock (13 s before; that clock runs about 80 s behind GitHub's, see
+the prereg's timing note) ([`docs/prereg-judge-ref.md`](docs/prereg-judge-ref.md), `0820783`): primary,
 the catch rate (faithfulness ≤ 2) on the 26 flawed answers, B against A, exact McNemar;
 guard, the false-flag rate on the 22 others; secondary, gemma3:12b as the judge. Power
 (computed first): B has to catch at least 6 answers A misses, with none the other way, for
@@ -584,8 +588,10 @@ not a person's. Numbers: [`docs/results/judge-ref.json`](docs/results/judge-ref.
 
 | Faithfulness ≤ 2 | Flawed answers caught, A | B | McNemar (B only vs A only) | Correct answers flagged, A | B |
 |---|---|---|---|---|---|
-| qwen2.5:14b (primary, S6o's judge) | 4/26 | 4/26 | p = 1.0 (1 vs 1) | 0/22 | 0/22 |
+| qwen2.5:14b (primary, S6o's judge) | 4/26 | 4/26 | p = 1.0 (1 vs 1) | 0/22 (21 usable) | 0/22 |
 | gemma3:12b (secondary) | 13/26 | 12/26 | p = 1.0 (0 vs 1) | 0/22 | 0/22 |
+
+An unusable judgment counts as not flagged, as pre-registered.
 
 - **S6o's judge reproduced exactly.** Condition A gave the same faithfulness score as S6o on
   all 47 answers both judged; the 48th (gemma3:12b's English East Kalimantan answer) was
@@ -594,21 +600,36 @@ not a person's. Numbers: [`docs/results/judge-ref.json`](docs/results/judge-ref.
   difference at this size")**, for either judge. qwen2.5:14b caught 4 of 26 with or without them
   (one answer moved each way); 9 of the 47 answers scored under both moved, by one point each
   (6 down, 3 up), and the one unusable under A got a 5.
-  As the prereg says, this does not rule out a gain of 20 points (power about one in three);
-  the observed change is zero. The judge
+  The prereg's power table said a 20-point gain could be missed (power 0.23-0.43); with the
+  data in, the paired 95% interval for B minus A (Newcombe's method, added after a review, not
+  pre-registered) is −15 to +15 points for qwen2.5:14b and −14 to +6 for gemma3:12b, so a gain
+  of 20 points from this change is unlikely on these answers. The judge
   sometimes names the error and still doesn't score it ≤ 2: under B it wrote that qwen2.5:7b's
   English Round Table answer "incorrectly states that the recognition was at a United Nations
   Conference in New York" and gave faithfulness 3, which is the rubric's anchor for "one clear
-  wrong or unsupported claim, but the core is right". At ≤ 3 (descriptive, as S6o's review
+  wrong or unsupported claim, but the core is right"; under A it had already written that the
+  conference "was held in The Hague, not New York" and given 4. At ≤ 3 (descriptive, as S6o's review
   quoted it) qwen2.5:14b caught 13 then 12 of 26, gemma3:12b 17 then 15.
-- **The judge mattered more than the facts (post hoc, not pre-registered).** gemma3:12b,
+- **What B added, by a reviewer's reading after the run (one fresh Claude reviewer, not
+  pre-registered):** most of the 26 errors are already contradicted by A's criteria (the
+  criteria name The Hague and August-November 1949, Komodo, Rinca and Padar, the five
+  conveners of the 1955 conference, the airport train to Tugu); about six are covered by
+  neither A nor B (Kwame Nkrumah at Bandung, a "Naga Laut" island, Samarinda "formerly
+  Kuching", trains "KAP" and "KAA", Samosir's area, "zero tolerance" for communism); at most
+  one, gemma3:12b's English "Dutch Federal Republic", is touched by B's facts alone. So the
+  judge mostly had the facts already: the bottleneck is how it turns an error it notices into
+  a score, not missing facts. The prereg's sentence saying the criteria lacked these facts was
+  wrong (erratum in the prereg).
+- **A different judge caught more (post hoc; the prereg's expectation predicted the direction
+  but did not test it).** gemma3:12b,
   another family and a smaller model, caught 13 of 26 where qwen2.5:14b caught 4, with no false
   flag on the 22 either: 9 answers caught by gemma3:12b only, 0 by qwen2.5:14b only (exact
-  McNemar p = 0.004; under B 8 vs 0, p = 0.008). The gap is in the other models' answers (under A):
-  of qwen2.5:7b's 12 flawed answers gemma3:12b caught 8, qwen2.5:14b 3; of llama3.1:8b's 5, 4
-  against 1. Of gemma3:12b's own 9, both judges caught almost none (1 and 0), so this can't
-  separate a judge going easy on its own family from those errors being subtler (Kwame Nkrumah
-  at Bandung, a "Naga Laut" island in Komodo park). One suite, so a hypothesis for a
+  McNemar p = 0.004; under B 8 vs 0, p = 0.008). Both judges were judging their own family's answers too
+  (under A): of qwen2.5:7b's 12 flawed answers gemma3:12b caught 8, qwen2.5:14b 3; of
+  gemma3:12b's 9, gemma3:12b 1 and qwen2.5:14b 0; only llama3.1:8b's 5 are neutral for both
+  (4 against 1). So the difference can't be separated from family effects or from which
+  errors are subtler (two of gemma3:12b's, Nkrumah and "Naga Laut", are among those neither
+  the criteria nor the facts cover). One suite, so a hypothesis for a
   pre-registered judge comparison, not a ranking of judges.
 - **The expectation was partly wrong.** A reproduced S6o (at least 44 of 48 the same): held
   (47 of 47). B catching 8 to 12 of 26: wrong (4); McNemar as likely as not to reject: it didn't (p = 1.0). False flags rising by at most 2: held (0).
@@ -1301,7 +1322,7 @@ numbers. `uv run --with langdetect==1.0.9 python scripts/measure_langdetect.py` 
 rows of the table, including the baseline's wrong guesses.
 
 **Engineering.** 4 providers, 11 check types, an LLM judge with agreement, consistency and
-position-bias tools, HTML and Markdown reports, 1,618 tests as of 2026-12-14 (3 of them opt-in live tests, 2 that run
+position-bias tools, HTML and Markdown reports, 1,620 tests as of 2026-12-14 (3 of them opt-in live tests, 2 that run
 only where SciPy and scikit-learn are installed, 1 POSIX-only), 99.29% branch coverage, strict
 mypy. Every provider is tested offline against the request and response shapes of its API (the
 Anthropic one through the real SDK with a mock transport), and
@@ -2087,12 +2108,14 @@ AI agents. The results that most need a person:
    same labels, would show how much of that is the judge's size. It costs money: these 80
    judgments were about 97,000 input and 8,000 output tokens as qwen2.5:14b counts them, plus
    whatever a model's thinking adds. **No evidence that giving the local judge the facts helps
-   ([2026-12-14](#judge-ref)):** with each task's checked facts in the prompt, qwen2.5:14b still
-   caught 4 of 26 flawed local-knowledge answers (pre-registered: no evidence of a difference, p = 1.0), while gemma3:12b,
-   with or without them, caught 12-13 with no false flags (post hoc). So the next steps are a
-   prompt that tells the judge to check claims against the facts (the field used calls them "an
-   example of a good answer"), a pre-registered judge comparison on new answers, and the hosted
-   judge above.
+   ([2026-12-14](#judge-ref)):** with each task's checked facts added as a reference,
+   qwen2.5:14b still caught 4 of 26 flawed local-knowledge answers (pre-registered: no evidence
+   of a difference, p = 1.0; B minus A −15 to +15 points), and a review found the criteria
+   already held most of those facts. gemma3:12b caught 12-13 with no false flags (post hoc,
+   with family confounds on both sides). The judge sometimes names the error and still scores it
+   3, the rubric's "one clear wrong claim", so the next steps are the faithfulness anchors or
+   the cut-off rather than more facts, a prompt that tells the judge to check each claim, a
+   pre-registered judge comparison on new answers, and the hosted judge above.
 4. **More model families, and a judge from another one.** Since 2026-12-11 the benchmark has a
    third family ([gemma3:12b](#added-2026-12-11)), so the qwen judge isn't grading one qwen model
    against one other; it scored gemma3:12b about as high as qwen2.5:7b. What that can't show is

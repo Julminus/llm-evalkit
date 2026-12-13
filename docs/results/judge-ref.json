@@ -14,7 +14,11 @@
     "b": 4,
     "b_only": 1,
     "a_only": 1,
-    "mcnemar_p": 1.0
+    "mcnemar_p": 1.0,
+    "b_minus_a_ci95": [
+     -0.151,
+     0.151
+    ]
    },
    "verdict": "no evidence of a difference at this size",
    "false_flag_correct": {
@@ -23,7 +27,11 @@
     "b": 0,
     "b_only": 0,
     "a_only": 0,
-    "mcnemar_p": 1.0
+    "mcnemar_p": 1.0,
+    "b_minus_a_ci95": [
+     -0.1487,
+     0.1487
+    ]
    },
    "unusable": {
     "a": [
@@ -38,7 +46,11 @@
      "b": 12,
      "b_only": 1,
      "a_only": 2,
-     "mcnemar_p": 1.0
+     "mcnemar_p": 1.0,
+     "b_minus_a_ci95": [
+      -0.1767,
+      0.1036
+     ]
     },
     "correct": {
      "n": 22,
@@ -46,7 +58,11 @@
      "b": 1,
      "b_only": 0,
      "a_only": 0,
-     "mcnemar_p": 1.0
+     "mcnemar_p": 1.0,
+     "b_minus_a_ci95": [
+      -0.1582,
+      0.1582
+     ]
     }
    },
    "per_answer": {
@@ -299,7 +315,11 @@
     "b": 12,
     "b_only": 0,
     "a_only": 1,
-    "mcnemar_p": 1.0
+    "mcnemar_p": 1.0,
+    "b_minus_a_ci95": [
+     -0.1358,
+     0.0616
+    ]
    },
    "verdict": "no evidence of a difference at this size",
    "false_flag_correct": {
@@ -308,7 +328,11 @@
     "b": 0,
     "b_only": 0,
     "a_only": 0,
-    "mcnemar_p": 1.0
+    "mcnemar_p": 1.0,
+    "b_minus_a_ci95": [
+     -0.1487,
+     0.1487
+    ]
    },
    "unusable": {
     "a": [],
@@ -321,7 +345,11 @@
      "b": 15,
      "b_only": 0,
      "a_only": 2,
-     "mcnemar_p": 0.5
+     "mcnemar_p": 0.5,
+     "b_minus_a_ci95": [
+      -0.1973,
+      0.0475
+     ]
     },
     "correct": {
      "n": 22,
@@ -329,7 +357,11 @@
      "b": 1,
      "b_only": 1,
      "a_only": 0,
-     "mcnemar_p": 1.0
+     "mcnemar_p": 1.0,
+     "b_minus_a_ci95": [
+      -0.1078,
+      0.218
+     ]
     }
    },
    "per_answer": {
@@ -579,6 +611,7 @@
  "reproduction": {
   "compared": 47,
   "unusable_in_both": 1,
+  "unusable_one_side": 0,
   "same_score": 47,
   "same_flag": 47,
   "s6o_flagged_flawed": 4
@@ -592,7 +625,11 @@
    "secondary": 13,
    "secondary_only": 9,
    "primary_only": 0,
-   "mcnemar_p": 0.00390625
+   "mcnemar_p": 0.00390625,
+   "b_minus_a_ci95": [
+    0.1357,
+    0.5197
+   ]
   },
   "condition b": {
    "n": 26,
@@ -600,7 +637,11 @@
    "secondary": 12,
    "secondary_only": 8,
    "primary_only": 0,
-   "mcnemar_p": 0.0078125
+   "mcnemar_p": 0.0078125,
+   "b_minus_a_ci95": [
+    0.1055,
+    0.4818
+   ]
   },
   "per_answering_model": {
    "qwen2.5:7b": {

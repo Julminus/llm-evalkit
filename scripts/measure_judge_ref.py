@@ -21,6 +21,7 @@ import json
 import re
 import subprocess
 import sys
+from math import sqrt
 from pathlib import Path
 from typing import Any
 
@@ -183,7 +184,31 @@ def paired(a: dict[str, bool], b: dict[str, bool], keys: list[str]) -> dict[str,
         "b_only": b_only,
         "a_only": a_only,
         "mcnemar_p": mt.mcnemar_p(b_only, a_only),
+        # post hoc (review): an interval for the paired difference, not in the prereg
+        "b_minus_a_ci95": newcombe_paired(
+            sum(a[k] and b[k] for k in keys), b_only, a_only, len(keys)
+        ),
     }
+
+
+def wilson(x: int, n: int, z: float = 1.959964) -> tuple[float, float]:
+    centre, half = x + z * z / 2, z * sqrt(x * (n - x) / n + z * z / 4)
+    return (centre - half) / (n + z * z), (centre + half) / (n + z * z)
+
+
+def newcombe_paired(both: int, b_only: int, a_only: int, n: int) -> list[float]:
+    """95% interval for (B rate - A rate) on n paired items: Newcombe (1998), method 10."""
+    neither = n - both - b_only - a_only
+    p_b, p_a = (both + b_only) / n, (both + a_only) / n
+    (lb, ub), (la, ua) = wilson(both + b_only, n), wilson(both + a_only, n)
+    cross = both * neither - b_only * a_only
+    denom = (both + b_only) * (a_only + neither) * (both + a_only) * (b_only + neither)
+    num = max(cross - n / 2, 0) if cross > 0 else cross
+    phi = num / sqrt(denom) if denom else 0.0
+    lo = sqrt(max((p_b - lb) ** 2 - 2 * phi * (p_b - lb) * (ua - p_a) + (ua - p_a) ** 2, 0))
+    hi = sqrt(max((ub - p_b) ** 2 - 2 * phi * (ub - p_b) * (p_a - la) + (p_a - la) ** 2, 0))
+    d = p_b - p_a
+    return [round(d - lo, 4), round(d + hi, 4)]
 
 
 def verdict(primary: dict[str, Any]) -> str:
@@ -242,12 +267,12 @@ def reproduction(
     a: dict[str, dict[str, int | None]], s6o: dict[str, dict[str, int | None]]
 ) -> dict[str, Any]:
     """Condition A (primary judge) against S6o's recorded faithfulness, same 48 answers."""
-    pairs = [
-        (a[m][i], s6o[m].get(i)) for m in a for i in a[m] if a[m][i] is not None and s6o[m].get(i)
-    ]
+    both = [(a[m][i], s6o[m].get(i)) for m in a for i in a[m]]
+    pairs = [(x, y) for x, y in both if x is not None and y is not None]
     return {
         "compared": len(pairs),
-        "unusable_in_both": sum(a[m][i] is None and s6o[m].get(i) is None for m in a for i in a[m]),
+        "unusable_in_both": sum(x is None and y is None for x, y in both),
+        "unusable_one_side": sum((x is None) != (y is None) for x, y in both),
         "same_score": sum(x == y for x, y in pairs),
         "same_flag": sum(flagged(x) == flagged(y) for x, y in pairs),
     }
@@ -286,6 +311,8 @@ def cross_judge(judges: dict[str, Any]) -> dict[str, Any]:
     """Post hoc, not pre-registered: the secondary judge against the primary on the flawed
     answers, per condition (exact McNemar), and catches per answering model."""
     per = {j: judges[j]["per_answer"] for j in JUDGES}
+    if per[JUDGES[0]].keys() != per[JUDGES[1]].keys():
+        raise ValueError("the two judges scored different answers")
     bad = [k for k, v in per[JUDGES[0]].items() if v["flawed"]]
     names = {"a": "primary", "b": "secondary", "a_only": "primary_only", "b_only": "secondary_only"}
     res: dict[str, Any] = {"primary": JUDGES[0], "secondary": JUDGES[1]}

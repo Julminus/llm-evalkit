@@ -112,3 +112,15 @@ above come from the same clock, so the order holds.
 `summary` gained the reproduction's count of answers unusable in both runs and a post hoc
 cross-judge section (secondary judge against primary, labelled as not pre-registered);
 `flawed_from_reading` now reads only the local-knowledge table (review fix; same 26 cells).
+
+**Erratum (2026-12-14, after the run, from the second review; the text above is unchanged).**
+The opening paragraph says the judge "did not see" fuller facts such as who convened the 1955
+conference or which islands are in the park. That is wrong: the criteria A already shows name
+the five conveners, Komodo, Rinca and Padar, The Hague with August-November 1949, the airport
+train to Tugu and the Nusantara regencies, so B mostly repeats facts A had. B therefore tested
+the facts given a second time, in a `reference_answer` section, not facts the judge lacked.
+Also, "verbatim" means the comment text with its line breaks joined by a space (so one line
+ends "Bandung-" and the next begins "Cicalengka", read as "Bandung- Cicalengka"). After the
+second review `summary` also gained a post hoc 95% interval for B minus A (Newcombe's paired
+method), a count of answers unusable in one run only, and a check that both judges scored the
+same answers; no pre-registered number changed.

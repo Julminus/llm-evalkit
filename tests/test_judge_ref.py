@@ -4,6 +4,7 @@ import json
 import sys
 from pathlib import Path
 
+import pytest
 import yaml
 
 from evalkit.judge.prompt import build_judge_prompt
@@ -73,7 +74,7 @@ def test_judge_summary_counts_and_test():
         b["qwen2.5:7b"][f"c{i}"] = 1
     a["qwen2.5:7b"]["ok"], b["qwen2.5:7b"]["ok"] = 5, 2  # a correct answer B false-flags
     res = r.judge_summary({"a": a, "b": b}, flawed)
-    assert res["caught_flawed"] | {} == {
+    assert {k: v for k, v in res["caught_flawed"].items() if k != "b_minus_a_ci95"} == {
         "n": 8,
         "a": 1,
         "b": 8,
@@ -112,9 +113,31 @@ def test_reproduction_counts():
     assert r.reproduction(a, s6o) == {
         "compared": 2,
         "unusable_in_both": 1,
+        "unusable_one_side": 1,
         "same_score": 1,
         "same_flag": 2,
     }
+    assert r.reproduction({"m": {"x": 0}}, {"m": {"x": 0}})["compared"] == 1  # 0 is a score
+
+
+def test_newcombe_paired_interval():
+    # S6t's qwen2.5:14b: 3 caught by both, 1 by B only, 1 by A only, 21 by neither
+    assert r.newcombe_paired(3, 1, 1, 26) == pytest.approx([-0.15, 0.15], abs=0.005)
+    lo, hi = r.newcombe_paired(0, 8, 0, 26)
+    assert 0 < lo < 8 / 26 < hi
+    lo, hi = r.newcombe_paired(0, 0, 0, 10)  # nothing caught: wide, centred on 0
+    assert lo == -hi
+    assert hi > 0.2
+
+
+def test_cross_judge_refuses_different_answer_sets():
+    with pytest.raises(ValueError, match="different answers"):
+        r.cross_judge(
+            {
+                "qwen2.5:14b": {"per_answer": {"m/x": {"flawed": True, "a": 1, "b": 1}}},
+                "gemma3:12b": {"per_answer": {}},
+            }
+        )
 
 
 def test_cross_judge_per_condition_and_model():
