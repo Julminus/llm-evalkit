@@ -430,6 +430,9 @@ def make_run_id(provider: Provider, now: datetime | None = None) -> str:
     return f"{stamp}-{slug}"
 
 
+_WINDOWS_DEVICE = re.compile(r"(?i)CON|PRN|AUX|NUL|COM[0-9]|LPT[0-9]")
+
+
 def check_run_id(run_id: str) -> str:
     """``run_id`` if it is one plain name, else ValueError: "../x", "a/b" or an
     absolute path would put the run outside the output directory."""
@@ -439,6 +442,9 @@ def check_run_id(run_id: str) -> str:
             f"run id {run_id!r}: use letters, digits, '.', '_' and '-' only, "
             "starting with a letter or digit and not ending with '.'"
         )
+    if _WINDOWS_DEVICE.fullmatch(run_id.split(".")[0]):
+        # Windows opens the device, not a folder; refused everywhere so run ids stay portable.
+        raise ValueError(f"run id {run_id!r}: {run_id.split('.')[0]} is a Windows device name")
     return run_id
 
 

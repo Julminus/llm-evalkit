@@ -571,7 +571,11 @@ def test_runlog_close_is_idempotent(tmp_path: Path) -> None:
 
 
 @pytest.mark.parametrize(
-    "run_id", ["run.", "../escaped", "a/b", "a\\b", ".", "..", "", "-x", "/abs"]
+    "run_id",
+    [
+        *["run.", "../escaped", "a/b", "a\\b", ".", "..", "", "-x", "/abs"],
+        *["NUL", "con", "Aux.json", "COM1", "lpt9.x.y", "COM0"],  # Windows devices (S6r)
+    ],
 )
 def test_a_run_id_must_be_one_plain_name(tmp_path: Path, run_id: str) -> None:
     # Found in the S6q audit: "../escaped" wrote the run outside the output directory.
@@ -583,3 +587,5 @@ def test_a_run_id_must_be_one_plain_name(tmp_path: Path, run_id: str) -> None:
 
 def test_a_plain_run_id_is_accepted(tmp_path: Path) -> None:
     assert RunDir(tmp_path, "judged-qwen2.5-7b_v2", "x.jsonl").run_id == "judged-qwen2.5-7b_v2"
+    for name in ("CONSOLE", "nullable", "COM10", "aux-run", "x.NUL", "prn_2"):
+        assert RunDir(tmp_path, name, "x.jsonl").run_id == name
