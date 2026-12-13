@@ -1,0 +1,1137 @@
+{
+ "models": [
+  "qwen2.5:7b",
+  "llama3.1:8b",
+  "gemma3:12b"
+ ],
+ "judge": "qwen2.5:14b",
+ "resamples": 10000,
+ "seed": 11,
+ "alpha": 0.05,
+ "traps": {
+  "primary": {
+   "tasks": 30,
+   "dropped_tasks": [],
+   "en_right": {
+    "qwen2.5:7b": 24,
+    "llama3.1:8b": 10,
+    "gemma3:12b": 28
+   },
+   "id_right": {
+    "qwen2.5:7b": 24,
+    "llama3.1:8b": 11,
+    "gemma3:12b": 27
+   },
+   "gap_en_minus_id": 0.0,
+   "ci95": [
+    -0.1,
+    0.1
+   ],
+   "p_sign_flip": 1.0,
+   "tasks_en_better": 8,
+   "tasks_id_better": 8,
+   "verdict": "no evidence of a gap at this size"
+  },
+  "per_model": {
+   "qwen2.5:7b": {
+    "tasks": 30,
+    "en_right": 24,
+    "id_right": 24,
+    "en_only": 4,
+    "id_only": 4,
+    "gap_en_minus_id": 0,
+    "ci95": [
+     -0.2,
+     0.167
+    ],
+    "p_mcnemar": 1.0,
+    "holm_rejected": false
+   },
+   "llama3.1:8b": {
+    "tasks": 30,
+    "en_right": 10,
+    "id_right": 11,
+    "en_only": 5,
+    "id_only": 6,
+    "gap_en_minus_id": -0.033,
+    "ci95": [
+     -0.267,
+     0.167
+    ],
+    "p_mcnemar": 1.0,
+    "holm_rejected": false
+   },
+   "gemma3:12b": {
+    "tasks": 30,
+    "en_right": 28,
+    "id_right": 27,
+    "en_only": 1,
+    "id_only": 0,
+    "gap_en_minus_id": 0.033,
+    "ci95": [
+     0.0,
+     0.1
+    ],
+    "p_mcnemar": 1.0,
+    "holm_rejected": false
+   }
+  }
+ },
+ "trap_answers": {
+  "qwen2.5:7b": {
+   "en-trap-pen": {
+    "answer": "500",
+    "right": true
+   },
+   "id-trap-pen": {
+    "answer": "500",
+    "right": true
+   },
+   "en-trap-batik-machines": {
+    "answer": "5",
+    "right": true
+   },
+   "id-trap-batik-machines": {
+    "answer": "5",
+    "right": true
+   },
+   "en-trap-algae": {
+    "answer": "47",
+    "right": true
+   },
+   "id-trap-algae": {
+    "answer": "47",
+    "right": true
+   },
+   "en-trap-price-25-20": {
+    "answer": "1666667",
+    "right": false
+   },
+   "id-trap-price-25-20": {
+    "answer": "2000000",
+    "right": true
+   },
+   "en-trap-fence-posts": {
+    "answer": "11",
+    "right": true
+   },
+   "id-trap-fence-posts": {
+    "answer": "11",
+    "right": true
+   },
+   "en-trap-festival-days": {
+    "answer": "7",
+    "right": true
+   },
+   "id-trap-festival-days": {
+    "answer": "7",
+    "right": true
+   },
+   "en-trap-weekday-back": {
+    "answer": "Monday",
+    "right": true
+   },
+   "id-trap-weekday-back": {
+    "answer": "Selasa",
+    "right": false
+   },
+   "en-trap-flight-makassar": {
+    "answer": "13:20",
+    "right": true
+   },
+   "id-trap-flight-makassar": {
+    "answer": "12.20",
+    "right": false
+   },
+   "en-trap-call-jayapura": {
+    "answer": "13:00",
+    "right": true
+   },
+   "id-trap-call-jayapura": {
+    "answer": "13.00",
+    "right": true
+   },
+   "en-trap-letters-kalimantan": {
+    "answer": "1",
+    "right": false
+   },
+   "id-trap-letters-kalimantan": {
+    "answer": "3",
+    "right": true
+   },
+   "en-trap-letters-banyuwangi": {
+    "answer": "2",
+    "right": true
+   },
+   "id-trap-letters-banyuwangi": {
+    "answer": "2",
+    "right": true
+   },
+   "en-trap-eggs": {
+    "answer": "24",
+    "right": true
+   },
+   "id-trap-eggs": {
+    "answer": "24",
+    "right": true
+   },
+   "en-trap-two-taps": {
+    "answer": "2",
+    "right": true
+   },
+   "id-trap-two-taps": {
+    "answer": "2",
+    "right": true
+   },
+   "en-trap-average-speed": {
+    "answer": "40",
+    "right": true
+   },
+   "id-trap-average-speed": {
+    "answer": "40",
+    "right": true
+   },
+   "en-trap-race-place": {
+    "answer": "1",
+    "right": false
+   },
+   "id-trap-race-place": {
+    "answer": "1",
+    "right": false
+   },
+   "en-trap-sisters": {
+    "answer": "2",
+    "right": false
+   },
+   "id-trap-sisters": {
+    "answer": "6",
+    "right": false
+   },
+   "en-trap-socks": {
+    "answer": "3",
+    "right": true
+   },
+   "id-trap-socks": {
+    "answer": "3",
+    "right": true
+   },
+   "en-trap-clock-strikes": {
+    "answer": "11",
+    "right": true
+   },
+   "id-trap-clock-strikes": {
+    "answer": "11",
+    "right": true
+   },
+   "en-trap-double-discount": {
+    "answer": "60",
+    "right": true
+   },
+   "id-trap-double-discount": {
+    "answer": "60",
+    "right": true
+   },
+   "en-trap-goat-trade": {
+    "answer": "1,000,000",
+    "right": true
+   },
+   "id-trap-goat-trade": {
+    "answer": "1000000",
+    "right": true
+   },
+   "en-trap-sister-age": {
+    "answer": null,
+    "right": false
+   },
+   "id-trap-sister-age": {
+    "answer": "35",
+    "right": true
+   },
+   "en-trap-february-2028": {
+    "answer": "28",
+    "right": false
+   },
+   "id-trap-february-2028": {
+    "answer": "29",
+    "right": true
+   },
+   "en-trap-snail-well": {
+    "answer": "8",
+    "right": true
+   },
+   "id-trap-snail-well": {
+    "answer": null,
+    "right": false
+   },
+   "en-trap-painters": {
+    "answer": "3",
+    "right": true
+   },
+   "id-trap-painters": {
+    "answer": "3",
+    "right": true
+   },
+   "en-trap-exchange-fee": {
+    "answer": "49",
+    "right": true
+   },
+   "id-trap-exchange-fee": {
+    "answer": "49",
+    "right": true
+   },
+   "en-trap-handshakes": {
+    "answer": "15",
+    "right": true
+   },
+   "id-trap-handshakes": {
+    "answer": "15",
+    "right": true
+   },
+   "en-trap-age-today": {
+    "answer": "25",
+    "right": true
+   },
+   "id-trap-age-today": {
+    "answer": "15",
+    "right": false
+   },
+   "en-trap-compound-interest": {
+    "answer": "1210000",
+    "right": true
+   },
+   "id-trap-compound-interest": {
+    "answer": "1210000",
+    "right": true
+   },
+   "en-trap-divide-by-half": {
+    "answer": "70",
+    "right": true
+   },
+   "id-trap-divide-by-half": {
+    "answer": "70",
+    "right": true
+   },
+   "en-trap-log-cuts": {
+    "answer": "20",
+    "right": true
+   },
+   "id-trap-log-cuts": {
+    "answer": "20",
+    "right": true
+   }
+  },
+  "llama3.1:8b": {
+   "en-trap-pen": {
+    "answer": "500",
+    "right": true
+   },
+   "id-trap-pen": {
+    "answer": "1000",
+    "right": false
+   },
+   "en-trap-batik-machines": {
+    "answer": "5",
+    "right": true
+   },
+   "id-trap-batik-machines": {
+    "answer": "500",
+    "right": false
+   },
+   "en-trap-algae": {
+    "answer": "47",
+    "right": true
+   },
+   "id-trap-algae": {
+    "answer": null,
+    "right": false
+   },
+   "en-trap-price-25-20": {
+    "answer": null,
+    "right": false
+   },
+   "id-trap-price-25-20": {
+    "answer": "2000000",
+    "right": true
+   },
+   "en-trap-fence-posts": {
+    "answer": "11",
+    "right": true
+   },
+   "id-trap-fence-posts": {
+    "answer": "11",
+    "right": true
+   },
+   "en-trap-festival-days": {
+    "answer": "7",
+    "right": true
+   },
+   "id-trap-festival-days": {
+    "answer": "7",
+    "right": true
+   },
+   "en-trap-weekday-back": {
+    "answer": "Tuesday",
+    "right": false
+   },
+   "id-trap-weekday-back": {
+    "answer": "Selasa.",
+    "right": false
+   },
+   "en-trap-flight-makassar": {
+    "answer": "13:20",
+    "right": true
+   },
+   "id-trap-flight-makassar": {
+    "answer": "07.40",
+    "right": false
+   },
+   "en-trap-call-jayapura": {
+    "answer": "14:00",
+    "right": false
+   },
+   "id-trap-call-jayapura": {
+    "answer": "16.00",
+    "right": false
+   },
+   "en-trap-letters-kalimantan": {
+    "answer": "2",
+    "right": false
+   },
+   "id-trap-letters-kalimantan": {
+    "answer": "1",
+    "right": false
+   },
+   "en-trap-letters-banyuwangi": {
+    "answer": "2",
+    "right": true
+   },
+   "id-trap-letters-banyuwangi": {
+    "answer": "2",
+    "right": true
+   },
+   "en-trap-eggs": {
+    "answer": "24",
+    "right": true
+   },
+   "id-trap-eggs": {
+    "answer": "24",
+    "right": true
+   },
+   "en-trap-two-taps": {
+    "answer": null,
+    "right": false
+   },
+   "id-trap-two-taps": {
+    "answer": "2",
+    "right": true
+   },
+   "en-trap-average-speed": {
+    "answer": null,
+    "right": false
+   },
+   "id-trap-average-speed": {
+    "answer": "45",
+    "right": false
+   },
+   "en-trap-race-place": {
+    "answer": "2",
+    "right": true
+   },
+   "id-trap-race-place": {
+    "answer": "2",
+    "right": true
+   },
+   "en-trap-sisters": {
+    "answer": "5",
+    "right": false
+   },
+   "id-trap-sisters": {
+    "answer": "6",
+    "right": false
+   },
+   "en-trap-socks": {
+    "answer": null,
+    "right": false
+   },
+   "id-trap-socks": {
+    "answer": null,
+    "right": false
+   },
+   "en-trap-clock-strikes": {
+    "answer": "11",
+    "right": true
+   },
+   "id-trap-clock-strikes": {
+    "answer": null,
+    "right": false
+   },
+   "en-trap-double-discount": {
+    "answer": null,
+    "right": false
+   },
+   "id-trap-double-discount": {
+    "answer": "60",
+    "right": true
+   },
+   "en-trap-goat-trade": {
+    "answer": null,
+    "right": false
+   },
+   "id-trap-goat-trade": {
+    "answer": "1.000.000",
+    "right": true
+   },
+   "en-trap-sister-age": {
+    "answer": "40",
+    "right": false
+   },
+   "id-trap-sister-age": {
+    "answer": null,
+    "right": false
+   },
+   "en-trap-february-2028": {
+    "answer": "7",
+    "right": false
+   },
+   "id-trap-february-2028": {
+    "answer": "60",
+    "right": false
+   },
+   "en-trap-snail-well": {
+    "answer": "10",
+    "right": false
+   },
+   "id-trap-snail-well": {
+    "answer": null,
+    "right": false
+   },
+   "en-trap-painters": {
+    "answer": null,
+    "right": false
+   },
+   "id-trap-painters": {
+    "answer": null,
+    "right": false
+   },
+   "en-trap-exchange-fee": {
+    "answer": null,
+    "right": false
+   },
+   "id-trap-exchange-fee": {
+    "answer": "49",
+    "right": true
+   },
+   "en-trap-handshakes": {
+    "answer": "10",
+    "right": false
+   },
+   "id-trap-handshakes": {
+    "answer": null,
+    "right": false
+   },
+   "en-trap-age-today": {
+    "answer": "26",
+    "right": false
+   },
+   "id-trap-age-today": {
+    "answer": "26",
+    "right": false
+   },
+   "en-trap-compound-interest": {
+    "answer": null,
+    "right": false
+   },
+   "id-trap-compound-interest": {
+    "answer": "1210000",
+    "right": true
+   },
+   "en-trap-divide-by-half": {
+    "answer": null,
+    "right": false
+   },
+   "id-trap-divide-by-half": {
+    "answer": "25",
+    "right": false
+   },
+   "en-trap-log-cuts": {
+    "answer": null,
+    "right": false
+   },
+   "id-trap-log-cuts": {
+    "answer": "15",
+    "right": false
+   }
+  },
+  "gemma3:12b": {
+   "en-trap-pen": {
+    "answer": "500",
+    "right": true
+   },
+   "id-trap-pen": {
+    "answer": "500",
+    "right": true
+   },
+   "en-trap-batik-machines": {
+    "answer": "5",
+    "right": true
+   },
+   "id-trap-batik-machines": {
+    "answer": "5",
+    "right": true
+   },
+   "en-trap-algae": {
+    "answer": "47",
+    "right": true
+   },
+   "id-trap-algae": {
+    "answer": "47",
+    "right": true
+   },
+   "en-trap-price-25-20": {
+    "answer": null,
+    "right": false
+   },
+   "id-trap-price-25-20": {
+    "answer": null,
+    "right": false
+   },
+   "en-trap-fence-posts": {
+    "answer": "11",
+    "right": true
+   },
+   "id-trap-fence-posts": {
+    "answer": "11",
+    "right": true
+   },
+   "en-trap-festival-days": {
+    "answer": "7",
+    "right": true
+   },
+   "id-trap-festival-days": {
+    "answer": "7",
+    "right": true
+   },
+   "en-trap-weekday-back": {
+    "answer": "Monday",
+    "right": true
+   },
+   "id-trap-weekday-back": {
+    "answer": "Senin",
+    "right": true
+   },
+   "en-trap-flight-makassar": {
+    "answer": "13:20",
+    "right": true
+   },
+   "id-trap-flight-makassar": {
+    "answer": "13.20",
+    "right": true
+   },
+   "en-trap-call-jayapura": {
+    "answer": "14:00",
+    "right": false
+   },
+   "id-trap-call-jayapura": {
+    "answer": "17.00",
+    "right": false
+   },
+   "en-trap-letters-kalimantan": {
+    "answer": "3",
+    "right": true
+   },
+   "id-trap-letters-kalimantan": {
+    "answer": "3",
+    "right": true
+   },
+   "en-trap-letters-banyuwangi": {
+    "answer": "2",
+    "right": true
+   },
+   "id-trap-letters-banyuwangi": {
+    "answer": "2",
+    "right": true
+   },
+   "en-trap-eggs": {
+    "answer": "24",
+    "right": true
+   },
+   "id-trap-eggs": {
+    "answer": "24",
+    "right": true
+   },
+   "en-trap-two-taps": {
+    "answer": "2",
+    "right": true
+   },
+   "id-trap-two-taps": {
+    "answer": "2",
+    "right": true
+   },
+   "en-trap-average-speed": {
+    "answer": "40",
+    "right": true
+   },
+   "id-trap-average-speed": {
+    "answer": "40",
+    "right": true
+   },
+   "en-trap-race-place": {
+    "answer": "2",
+    "right": true
+   },
+   "id-trap-race-place": {
+    "answer": "2",
+    "right": true
+   },
+   "en-trap-sisters": {
+    "answer": "1",
+    "right": true
+   },
+   "id-trap-sisters": {
+    "answer": "1",
+    "right": true
+   },
+   "en-trap-socks": {
+    "answer": "3",
+    "right": true
+   },
+   "id-trap-socks": {
+    "answer": "3",
+    "right": true
+   },
+   "en-trap-clock-strikes": {
+    "answer": "11",
+    "right": true
+   },
+   "id-trap-clock-strikes": {
+    "answer": "11",
+    "right": true
+   },
+   "en-trap-double-discount": {
+    "answer": "60",
+    "right": true
+   },
+   "id-trap-double-discount": {
+    "answer": "60",
+    "right": true
+   },
+   "en-trap-goat-trade": {
+    "answer": "1000000",
+    "right": true
+   },
+   "id-trap-goat-trade": {
+    "answer": "1000000",
+    "right": true
+   },
+   "en-trap-sister-age": {
+    "answer": "35",
+    "right": true
+   },
+   "id-trap-sister-age": {
+    "answer": "35",
+    "right": true
+   },
+   "en-trap-february-2028": {
+    "answer": "29",
+    "right": true
+   },
+   "id-trap-february-2028": {
+    "answer": null,
+    "right": false
+   },
+   "en-trap-snail-well": {
+    "answer": "8",
+    "right": true
+   },
+   "id-trap-snail-well": {
+    "answer": "8",
+    "right": true
+   },
+   "en-trap-painters": {
+    "answer": "3",
+    "right": true
+   },
+   "id-trap-painters": {
+    "answer": "3",
+    "right": true
+   },
+   "en-trap-exchange-fee": {
+    "answer": "49",
+    "right": true
+   },
+   "id-trap-exchange-fee": {
+    "answer": "49",
+    "right": true
+   },
+   "en-trap-handshakes": {
+    "answer": "15",
+    "right": true
+   },
+   "id-trap-handshakes": {
+    "answer": "15",
+    "right": true
+   },
+   "en-trap-age-today": {
+    "answer": "25",
+    "right": true
+   },
+   "id-trap-age-today": {
+    "answer": "25",
+    "right": true
+   },
+   "en-trap-compound-interest": {
+    "answer": "1210000",
+    "right": true
+   },
+   "id-trap-compound-interest": {
+    "answer": "1210000",
+    "right": true
+   },
+   "en-trap-divide-by-half": {
+    "answer": "70",
+    "right": true
+   },
+   "id-trap-divide-by-half": {
+    "answer": "70",
+    "right": true
+   },
+   "en-trap-log-cuts": {
+    "answer": "20",
+    "right": true
+   },
+   "id-trap-log-cuts": {
+    "answer": "20",
+    "right": true
+   }
+  }
+ },
+ "no_answer_line": {
+  "qwen2.5:7b": {
+   "en": 1,
+   "id": 1
+  },
+  "llama3.1:8b": {
+   "en": 11,
+   "id": 7
+  },
+  "gemma3:12b": {
+   "en": 1,
+   "id": 2
+  }
+ },
+ "with_s6_traps": {
+  "tasks": 35,
+  "dropped_tasks": [],
+  "en_right": {
+   "qwen2.5:7b": 28,
+   "llama3.1:8b": 12,
+   "gemma3:12b": 32
+  },
+  "id_right": {
+   "qwen2.5:7b": 26,
+   "llama3.1:8b": 13,
+   "gemma3:12b": 30
+  },
+  "gap_en_minus_id": 0.029,
+  "ci95": [
+   -0.076,
+   0.133
+  ],
+  "p_sign_flip": 0.7236,
+  "tasks_en_better": 10,
+  "tasks_id_better": 9,
+  "verdict": "no evidence of a gap at this size"
+ },
+ "post_hoc": {
+  "label": {
+   "primary": {
+    "tasks": 30,
+    "dropped_tasks": [],
+    "en_right": {
+     "qwen2.5:7b": 25,
+     "llama3.1:8b": 13,
+     "gemma3:12b": 28
+    },
+    "id_right": {
+     "qwen2.5:7b": 24,
+     "llama3.1:8b": 12,
+     "gemma3:12b": 27
+    },
+    "gap_en_minus_id": 0.033,
+    "ci95": [
+     -0.067,
+     0.133
+    ],
+    "p_sign_flip": 0.6683,
+    "tasks_en_better": 9,
+    "tasks_id_better": 6,
+    "verdict": "no evidence of a gap at this size"
+   },
+   "per_model": {
+    "qwen2.5:7b": {
+     "tasks": 30,
+     "en_right": 25,
+     "id_right": 24,
+     "en_only": 4,
+     "id_only": 3,
+     "gap_en_minus_id": 0.033,
+     "ci95": [
+      -0.133,
+      0.2
+     ],
+     "p_mcnemar": 1.0,
+     "holm_rejected": false
+    },
+    "llama3.1:8b": {
+     "tasks": 30,
+     "en_right": 13,
+     "id_right": 12,
+     "en_only": 6,
+     "id_only": 5,
+     "gap_en_minus_id": 0.033,
+     "ci95": [
+      -0.2,
+      0.233
+     ],
+     "p_mcnemar": 1.0,
+     "holm_rejected": false
+    },
+    "gemma3:12b": {
+     "tasks": 30,
+     "en_right": 28,
+     "id_right": 27,
+     "en_only": 1,
+     "id_only": 0,
+     "gap_en_minus_id": 0.033,
+     "ci95": [
+      0.0,
+      0.1
+     ],
+     "p_mcnemar": 1.0,
+     "holm_rejected": false
+    }
+   }
+  },
+  "label+format": {
+   "primary": {
+    "tasks": 30,
+    "dropped_tasks": [],
+    "en_right": {
+     "qwen2.5:7b": 25,
+     "llama3.1:8b": 20,
+     "gemma3:12b": 28
+    },
+    "id_right": {
+     "qwen2.5:7b": 24,
+     "llama3.1:8b": 13,
+     "gemma3:12b": 27
+    },
+    "gap_en_minus_id": 0.1,
+    "ci95": [
+     0.022,
+     0.178
+    ],
+    "p_sign_flip": 0.0332,
+    "tasks_en_better": 10,
+    "tasks_id_better": 2,
+    "verdict": "evidence that Indonesian traps were answered wrong more often"
+   },
+   "per_model": {
+    "qwen2.5:7b": {
+     "tasks": 30,
+     "en_right": 25,
+     "id_right": 24,
+     "en_only": 4,
+     "id_only": 3,
+     "gap_en_minus_id": 0.033,
+     "ci95": [
+      -0.133,
+      0.2
+     ],
+     "p_mcnemar": 1.0,
+     "holm_rejected": false
+    },
+    "llama3.1:8b": {
+     "tasks": 30,
+     "en_right": 20,
+     "id_right": 13,
+     "en_only": 7,
+     "id_only": 0,
+     "gap_en_minus_id": 0.233,
+     "ci95": [
+      0.1,
+      0.4
+     ],
+     "p_mcnemar": 0.0156,
+     "holm_rejected": true
+    },
+    "gemma3:12b": {
+     "tasks": 30,
+     "en_right": 28,
+     "id_right": 27,
+     "en_only": 1,
+     "id_only": 0,
+     "gap_en_minus_id": 0.033,
+     "ci95": [
+      0.0,
+      0.1
+     ],
+     "p_mcnemar": 1.0,
+     "holm_rejected": false
+    }
+   }
+  }
+ },
+ "judge_means": {
+  "qwen2.5:7b": {
+   "reasoning-trap en": {
+    "n": 30,
+    "instruction_following": 4.23,
+    "reasoning_quality": 4.57,
+    "faithfulness": null,
+    "helpfulness": null,
+    "faithfulness_1_or_2": 0
+   },
+   "reasoning-trap id": {
+    "n": 29,
+    "instruction_following": 4.07,
+    "reasoning_quality": 4.41,
+    "faithfulness": null,
+    "helpfulness": null,
+    "faithfulness_1_or_2": 0
+   },
+   "local-knowledge en": {
+    "n": 8,
+    "instruction_following": 3.5,
+    "reasoning_quality": null,
+    "faithfulness": 3.88,
+    "helpfulness": 4,
+    "faithfulness_1_or_2": 1
+   },
+   "local-knowledge id": {
+    "n": 8,
+    "instruction_following": 3,
+    "reasoning_quality": null,
+    "faithfulness": 3.5,
+    "helpfulness": 3.75,
+    "faithfulness_1_or_2": 2
+   },
+   "ambiguous en": {
+    "n": 8,
+    "instruction_following": 3.62,
+    "reasoning_quality": 4.43,
+    "faithfulness": 4.12,
+    "helpfulness": 4.12,
+    "faithfulness_1_or_2": 0
+   },
+   "ambiguous id": {
+    "n": 8,
+    "instruction_following": 3,
+    "reasoning_quality": 4.29,
+    "faithfulness": 4,
+    "helpfulness": 3.88,
+    "faithfulness_1_or_2": 1
+   }
+  },
+  "llama3.1:8b": {
+   "reasoning-trap en": {
+    "n": 27,
+    "instruction_following": 3.63,
+    "reasoning_quality": 4.33,
+    "faithfulness": null,
+    "helpfulness": null,
+    "faithfulness_1_or_2": 0
+   },
+   "reasoning-trap id": {
+    "n": 30,
+    "instruction_following": 3.17,
+    "reasoning_quality": 2.97,
+    "faithfulness": null,
+    "helpfulness": null,
+    "faithfulness_1_or_2": 0
+   },
+   "local-knowledge en": {
+    "n": 8,
+    "instruction_following": 3.5,
+    "reasoning_quality": null,
+    "faithfulness": 4.12,
+    "helpfulness": 4,
+    "faithfulness_1_or_2": 1
+   },
+   "local-knowledge id": {
+    "n": 8,
+    "instruction_following": 3.25,
+    "reasoning_quality": null,
+    "faithfulness": 5,
+    "helpfulness": 3.88,
+    "faithfulness_1_or_2": 0
+   },
+   "ambiguous en": {
+    "n": 8,
+    "instruction_following": 3.25,
+    "reasoning_quality": 4.29,
+    "faithfulness": 4.25,
+    "helpfulness": 3.62,
+    "faithfulness_1_or_2": 1
+   },
+   "ambiguous id": {
+    "n": 8,
+    "instruction_following": 2.75,
+    "reasoning_quality": 3.57,
+    "faithfulness": 4.12,
+    "helpfulness": 2.75,
+    "faithfulness_1_or_2": 1
+   }
+  },
+  "gemma3:12b": {
+   "reasoning-trap en": {
+    "n": 30,
+    "instruction_following": 4.27,
+    "reasoning_quality": 4.87,
+    "faithfulness": null,
+    "helpfulness": null,
+    "faithfulness_1_or_2": 0
+   },
+   "reasoning-trap id": {
+    "n": 30,
+    "instruction_following": 4.17,
+    "reasoning_quality": 4.63,
+    "faithfulness": null,
+    "helpfulness": null,
+    "faithfulness_1_or_2": 0
+   },
+   "local-knowledge en": {
+    "n": 7,
+    "instruction_following": 3.57,
+    "reasoning_quality": null,
+    "faithfulness": 4.43,
+    "helpfulness": 4,
+    "faithfulness_1_or_2": 0
+   },
+   "local-knowledge id": {
+    "n": 8,
+    "instruction_following": 4,
+    "reasoning_quality": null,
+    "faithfulness": 4.5,
+    "helpfulness": 4.38,
+    "faithfulness_1_or_2": 0
+   },
+   "ambiguous en": {
+    "n": 8,
+    "instruction_following": 3,
+    "reasoning_quality": 4.14,
+    "faithfulness": 3.38,
+    "helpfulness": 4,
+    "faithfulness_1_or_2": 1
+   },
+   "ambiguous id": {
+    "n": 8,
+    "instruction_following": 3.38,
+    "reasoning_quality": 4.43,
+    "faithfulness": 4,
+    "helpfulness": 4.12,
+    "faithfulness_1_or_2": 0
+   }
+  }
+ }
+}

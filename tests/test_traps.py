@@ -153,3 +153,23 @@ def test_summarise_end_to_end(monkeypatch: pytest.MonkeyPatch) -> None:
 def test_scorer_on_new_traps(case_id: str, line: str, right: bool) -> None:
     case = next(c for c in SUITE.cases if c.id == case_id)
     assert is_correct(case, line) is right
+
+
+def test_by_reading_lists_only_answers_the_scorer_marks_wrong() -> None:
+    """The post hoc reading corrects misses, so every listed case must be a scorer miss."""
+    answers = mt.load_answers(mt.MODELS, ROOT / mt.OUT)
+    cases = {c.id: c for c in SUITE.cases}
+    for model, listed in mt.BY_READING.items():
+        for case_id, kind in listed.items():
+            assert kind in {"label", "format"}
+            assert not is_correct(cases[case_id], mt.final_answer(answers[model][case_id]))
+            assert cases[case_id].rubric.reference_answer in answers[model][case_id]
+
+
+def test_saved_run_numbers() -> None:
+    """The README's trap numbers, from the saved answers (re-run `summary` if this moves)."""
+    res = mt.trap_stats(mt.correctness(SUITE, mt.load_answers(mt.MODELS, ROOT / mt.OUT)))
+    p = res["primary"]
+    assert (p["gap_en_minus_id"], p["ci95"], p["p_sign_flip"]) == (0.0, [-0.1, 0.1], 1.0)
+    assert p["en_right"] == {"qwen2.5:7b": 24, "llama3.1:8b": 10, "gemma3:12b": 28}
+    assert p["id_right"] == {"qwen2.5:7b": 24, "llama3.1:8b": 11, "gemma3:12b": 27}

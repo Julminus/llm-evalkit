@@ -49,6 +49,34 @@ RESAMPLES, SEED, ALPHA = 10_000, 11, 0.05
 
 Correct = dict[str, dict[str, dict[str, bool]]]  # model -> task -> language -> right
 
+# Post hoc, Claude's reading of every trap answer the scorer marked wrong (2026-12-13): the
+# answers that state the right value but not on an "Answer:"/"Jawaban:" line of their own.
+# "label": the label is there, mid-line ("... 35 years old. Answer: 35", "The final answer
+# is: Answer: 70"), which the scorer misses; "format": no label at all (llama3.1:8b's
+# "The final answer is: $oxed{2}$", a plain sentence). Not part of the pre-registered test.
+BY_READING: dict[str, dict[str, str]] = {
+    "qwen2.5:7b": {"en-trap-sister-age": "label"},
+    "llama3.1:8b": {
+        "id-trap-painters": "label",
+        **dict.fromkeys(
+            ["en-trap-goat-trade", "en-trap-compound-interest", "en-trap-divide-by-half"], "label"
+        ),
+        **dict.fromkeys(
+            [
+                "en-trap-price-25-20",
+                "en-trap-two-taps",
+                "en-trap-average-speed",
+                "en-trap-double-discount",
+                "en-trap-painters",
+                "en-trap-exchange-fee",
+                "en-trap-log-cuts",
+                "id-trap-algae",
+            ],
+            "format",
+        ),
+    },
+}
+
 
 def answers_path(model: str, out: Path = OUT) -> Path:
     return out / f"benchmark-traps-{slug(model)}.jsonl"
@@ -380,6 +408,14 @@ def summarise(
         old = correctness(load_suite(S6_SUITE), s6)
         both = {m: {**correct[m], **{f"s6-{t}": v for t, v in old[m].items()}} for m in correct}
         res["with_s6_traps"] = trap_stats(both)["primary"]
+    res["post_hoc"] = {}
+    for kinds in (("label",), ("label", "format")):
+        fixed = {m: {t: dict(v) for t, v in rows.items()} for m, rows in correct.items()}
+        for m, cases in BY_READING.items():
+            for i, kind in cases.items():
+                if m in fixed and kind in kinds and task_of(i) in fixed[m]:
+                    fixed[m][task_of(i)][i.split("-", 1)[0]] = True
+        res["post_hoc"]["+".join(kinds)] = trap_stats(fixed)
     res["judge_means"] = judge_means(suite, records)
     return res
 
