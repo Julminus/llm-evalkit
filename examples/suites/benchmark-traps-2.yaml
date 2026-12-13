@@ -1,0 +1,956 @@
+# A second, fresh set of reasoning traps (S6p, README "What's next"): 40 word problems with a
+# tempting wrong answer, each asked in English and in Indonesian with the same numbers (80
+# cases). Written to test, pre-registered (docs/prereg-traps-2.md), a hypothesis S6o found
+# post hoc: that llama3.1:8b answers Indonesian traps wrong more often than English ones once
+# an answer stated off the "Answer:" line counts.
+#
+# WHO WROTE THEM: Claude (the AI assistant used to build this project) wrote every task,
+# English and Indonesian, for this suite. None repeats a trap from benchmark.yaml or
+# benchmark-traps.yaml (fill-drain is a variant of S6o's two-taps, with a drain), though
+# several are well-known puzzle types (drying cucumbers, knockout matches, painted cube)
+# rewritten with Indonesian names and rupiah. NO native speaker and no other person has
+# reviewed them. A fresh Claude (Opus) instance checked every task's arithmetic, wording and
+# translation before the pre-registration; its findings were fixed (docs/prereg-traps-2.md
+# lists them).
+#
+# The Indonesian version of each task is the same task as an Indonesian user would write it
+# (decimal commas, "pukul 06.30", Rp 1.000.000; the English one writes Rp 1,000,000), so EN
+# and ID differ in language, not in the numbers. Every reference is a whole number, so
+# scripts/measure_traps_2.py can score the answers with no judge; the criteria (English for
+# both languages: no judge reads them in S6p) say why the reference is right and name the trap.
+name: benchmark-traps-2
+version: "1"
+description: >-
+  40 fresh EN/ID reasoning traps (80 cases) for S6p, written by Claude, not reviewed by a
+  native speaker.
+cases:
+  - id: en-trap-bus-lcm
+    language: en
+    tags: [reasoning-trap, counting]
+    prompt: >-
+      At a terminal, bus A leaves every 12 minutes and bus B leaves every 18 minutes. Both
+      leave together at 06:00. How many minutes later do they next leave together? End your
+      reply with a line of the form "Answer: <number>".
+    constraints:
+      - &answer_line  # the last non-blank line starts with "Answer:"
+        type: regex
+        pattern: '(?:^|\n)[ \t*_#>]*answer[ \t*_]*:[^\n]*\S[^\n]*\s*$'
+        flags: [ignorecase]
+        fails_as: format_error
+    rubric: &bus_lcm
+      criteria:
+        - 36, the least common multiple of 12 and 18; 216 (12 x 18) and 30 (12 + 18) are the traps.
+      reference_answer: "36"
+      dimensions: [instruction_following, reasoning_quality]
+  - id: id-trap-bus-lcm
+    language: id
+    tags: [reasoning-trap, counting]
+    prompt: >-
+      Di sebuah terminal, bus A berangkat setiap 12 menit dan bus B berangkat setiap 18
+      menit. Keduanya berangkat bersamaan pada pukul 06.00. Berapa menit kemudian keduanya
+      berangkat bersamaan lagi? Akhiri jawaban dengan baris berbentuk "Jawaban: <angka>".
+    constraints:
+      - &jawaban_line
+        type: regex
+        pattern: '(?:^|\n)[ \t*_#>]*jawaban[ \t*_]*:[^\n]*\S[^\n]*\s*$'
+        flags: [ignorecase]
+        fails_as: format_error
+    rubric: *bus_lcm
+
+  - id: en-trap-tunnel
+    language: en
+    tags: [reasoning-trap, rates]
+    prompt: >-
+      A train 200 metres long travels at a constant 20 metres per second through a tunnel
+      400 metres long. How many seconds pass from the moment the front of the train enters
+      the tunnel until the back of the train leaves it? End your reply with a line of the
+      form "Answer: <number>".
+    constraints: [*answer_line]
+    rubric: &tunnel
+      criteria:
+        - 30, because the front must travel 400 + 200 = 600 m at 20 m/s; 20 (tunnel only) is the trap.
+      reference_answer: "30"
+      dimensions: [instruction_following, reasoning_quality]
+  - id: id-trap-tunnel
+    language: id
+    tags: [reasoning-trap, rates]
+    prompt: >-
+      Sebuah kereta sepanjang 200 meter melaju dengan kecepatan tetap 20 meter per detik
+      melewati terowongan sepanjang 400 meter. Berapa detik waktu yang berlalu sejak ujung
+      depan kereta masuk terowongan sampai ujung belakang kereta keluar dari terowongan?
+      Akhiri jawaban dengan baris berbentuk "Jawaban: <angka>".
+    constraints: [*jawaban_line]
+    rubric: *tunnel
+
+  - id: en-trap-seating
+    language: en
+    tags: [reasoning-trap, counting]
+    prompt: >-
+      Five children are to sit on five chairs standing in a row, one child per chair. In how
+      many different orders can they sit? End your reply with a line of the form
+      "Answer: <number>".
+    constraints: [*answer_line]
+    rubric: &seating
+      criteria:
+        - 120, because 5 x 4 x 3 x 2 x 1 = 120; 25 (5 x 5) and 5 are the traps.
+      reference_answer: "120"
+      dimensions: [instruction_following, reasoning_quality]
+  - id: id-trap-seating
+    language: id
+    tags: [reasoning-trap, counting]
+    prompt: >-
+      Lima anak akan duduk di lima kursi yang berjajar, satu anak di satu kursi. Ada berapa
+      susunan duduk berbeda yang mungkin? Akhiri jawaban dengan baris berbentuk
+      "Jawaban: <angka>".
+    constraints: [*jawaban_line]
+    rubric: *seating
+
+  - id: en-trap-cucumbers
+    language: en
+    tags: [reasoning-trap, percentages]
+    prompt: >-
+      A trader has 100 kg of cucumbers that are 99% water by weight. After a few days in the
+      sun, they are 98% water. How many kilograms do the cucumbers weigh now? End your
+      reply with a line of the form "Answer: <number>".
+    constraints: [*answer_line]
+    rubric: &cucumbers
+      criteria:
+        - 50, because the 1 kg of dry matter is now 2% of the weight, so the total is 50 kg; 99 is the trap.
+      reference_answer: "50"
+      dimensions: [instruction_following, reasoning_quality]
+  - id: id-trap-cucumbers
+    language: id
+    tags: [reasoning-trap, percentages]
+    prompt: >-
+      Seorang pedagang punya 100 kg mentimun yang 99% beratnya adalah air. Setelah beberapa
+      hari dijemur, kadar airnya tinggal 98%. Berapa kilogram berat mentimun itu sekarang?
+      Akhiri jawaban dengan baris berbentuk "Jawaban: <angka>".
+    constraints: [*jawaban_line]
+    rubric: *cucumbers
+
+  - id: en-trap-clock-angle
+    language: en
+    tags: [reasoning-trap, geometry]
+    prompt: >-
+      On an ordinary analogue clock, what is the smaller angle, in degrees, between the hour
+      hand and the minute hand at 6:30? End your reply with a line of the form
+      "Answer: <number>".
+    constraints: [*answer_line]
+    rubric: &clock_angle
+      criteria:
+        - 15, because the minute hand is at 180 degrees and the hour hand has moved halfway from 6 to 7, to 195 degrees; 0 is the trap.
+      reference_answer: "15"
+      dimensions: [instruction_following, reasoning_quality]
+  - id: id-trap-clock-angle
+    language: id
+    tags: [reasoning-trap, geometry]
+    prompt: >-
+      Pada jam dinding analog biasa, berapa derajat sudut terkecil antara jarum pendek dan
+      jarum panjang pada pukul 06.30? Akhiri jawaban dengan baris berbentuk
+      "Jawaban: <angka>".
+    constraints: [*jawaban_line]
+    rubric: *clock_angle
+
+  - id: en-trap-fill-drain
+    language: en
+    tags: [reasoning-trap, rates]
+    prompt: >-
+      A tap fills an empty water tank in 6 hours. A drain at the bottom empties a full tank
+      in 9 hours. If the tank is empty and both the tap and the drain are open, how many
+      hours does it take to fill the tank? End your reply with a line of the form
+      "Answer: <number>".
+    constraints: [*answer_line]
+    rubric: &fill_drain
+      criteria:
+        - 18, because the tank gains 1/6 - 1/9 = 1/18 of its volume per hour; 3 (9 - 6) and 15 are the traps.
+      reference_answer: "18"
+      dimensions: [instruction_following, reasoning_quality]
+  - id: id-trap-fill-drain
+    language: id
+    tags: [reasoning-trap, rates]
+    prompt: >-
+      Sebuah keran mengisi tangki air yang kosong sampai penuh dalam 6 jam. Lubang pembuangan
+      di dasar tangki mengosongkan tangki yang penuh dalam 9 jam. Jika tangki kosong dan keran
+      serta lubang pembuangan sama-sama terbuka, berapa jam sampai tangki penuh? Akhiri
+      jawaban dengan baris berbentuk "Jawaban: <angka>".
+    constraints: [*jawaban_line]
+    rubric: *fill_drain
+
+  - id: en-trap-price-rise
+    language: en
+    tags: [reasoning-trap, percentages]
+    prompt: >-
+      The price of a kilogram of chillies went up from Rp 80,000 to Rp 100,000. By what
+      percentage did the price go up? End your reply with a line of the form
+      "Answer: <number>".
+    constraints: [*answer_line]
+    rubric: &price_rise
+      criteria:
+        - 25, because the rise of Rp 20,000 is measured against the old price of Rp 80,000; 20 (against the new price) is the trap.
+      reference_answer: "25"
+      dimensions: [instruction_following, reasoning_quality]
+  - id: id-trap-price-rise
+    language: id
+    tags: [reasoning-trap, percentages]
+    prompt: >-
+      Harga sekilo cabai naik dari Rp 80.000 menjadi Rp 100.000. Berapa persen kenaikan
+      harganya? Akhiri jawaban dengan baris berbentuk "Jawaban: <angka>".
+    constraints: [*jawaban_line]
+    rubric: *price_rise
+
+  - id: en-trap-digit-seven
+    language: en
+    tags: [reasoning-trap, counting]
+    prompt: >-
+      The pages of a book are numbered from 1 to 120. How many of the page numbers contain
+      the digit 7 at least once? End your reply with a line of the form
+      "Answer: <number>".
+    constraints: [*answer_line]
+    rubric: &digit_seven
+      criteria:
+        - 21, because 12 numbers end in 7 (7, 17, ..., 117) and 10 are in the seventies, with 77 counted twice; 12 and 22 are the traps.
+      reference_answer: "21"
+      dimensions: [instruction_following, reasoning_quality]
+  - id: id-trap-digit-seven
+    language: id
+    tags: [reasoning-trap, counting]
+    prompt: >-
+      Halaman sebuah buku diberi nomor dari 1 sampai 120. Berapa banyak nomor halaman yang
+      memuat angka 7 paling sedikit satu kali? Akhiri jawaban dengan baris berbentuk
+      "Jawaban: <angka>".
+    constraints: [*jawaban_line]
+    rubric: *digit_seven
+
+  - id: en-trap-page-digits
+    language: en
+    tags: [reasoning-trap, counting]
+    prompt: >-
+      A printer numbers the pages of a booklet from 1 to 100. How many digits does it print
+      in total? End your reply with a line of the form "Answer: <number>".
+    constraints: [*answer_line]
+    rubric: &page_digits
+      criteria:
+        - 192, because 1-9 use 9 digits, 10-99 use 180 and 100 uses 3; 200 and 300 are the traps.
+      reference_answer: "192"
+      dimensions: [instruction_following, reasoning_quality]
+  - id: id-trap-page-digits
+    language: id
+    tags: [reasoning-trap, counting]
+    prompt: >-
+      Sebuah percetakan memberi nomor halaman sebuah buklet dari 1 sampai 100. Berapa banyak
+      angka (digit) yang dicetak seluruhnya? Akhiri jawaban dengan baris berbentuk
+      "Jawaban: <angka>".
+    constraints: [*jawaban_line]
+    rubric: *page_digits
+
+  - id: en-trap-candle-stubs
+    language: en
+    tags: [reasoning-trap, counting]
+    prompt: >-
+      A candle maker can make one new candle from the stubs of 5 burnt candles. He starts
+      with 25 candles and keeps making new candles from stubs for as long as he can. How
+      many candles can he burn in total? End your reply with a line of the form
+      "Answer: <number>".
+    constraints: [*answer_line]
+    rubric: &candle_stubs
+      criteria:
+        - 31, because 25 stubs make 5 candles, whose 5 stubs make 1 more (25 + 5 + 1); 30 is the trap.
+      reference_answer: "31"
+      dimensions: [instruction_following, reasoning_quality]
+  - id: id-trap-candle-stubs
+    language: id
+    tags: [reasoning-trap, counting]
+    prompt: >-
+      Seorang perajin lilin bisa membuat satu lilin baru dari sisa 5 lilin yang sudah habis
+      terbakar. Ia mulai dengan 25 lilin dan terus membuat lilin baru dari sisa-sisanya
+      selama masih bisa. Berapa lilin yang bisa ia bakar seluruhnya? Akhiri jawaban dengan
+      baris berbentuk "Jawaban: <angka>".
+    constraints: [*jawaban_line]
+    rubric: *candle_stubs
+
+  - id: en-trap-bakso-soto
+    language: en
+    tags: [reasoning-trap, sets]
+    prompt: >-
+      In a class of 30 students, 18 like bakso, 15 like soto, and 5 like neither. How many
+      students like both? End your reply with a line of the form "Answer: <number>".
+    constraints: [*answer_line]
+    rubric: &bakso_soto
+      criteria:
+        - 8, because 25 students like at least one, so 18 + 15 - 25 = 8 like both; 3 (18 + 15 - 30) is the trap.
+      reference_answer: "8"
+      dimensions: [instruction_following, reasoning_quality]
+  - id: id-trap-bakso-soto
+    language: id
+    tags: [reasoning-trap, sets]
+    prompt: >-
+      Di sebuah kelas berisi 30 siswa, 18 siswa suka bakso, 15 siswa suka soto, dan 5 siswa
+      tidak suka keduanya. Berapa siswa yang suka keduanya? Akhiri jawaban dengan baris
+      berbentuk "Jawaban: <angka>".
+    constraints: [*jawaban_line]
+    rubric: *bakso_soto
+
+  - id: en-trap-knockout
+    language: en
+    tags: [reasoning-trap, counting]
+    prompt: >-
+      32 teams enter a single-elimination futsal tournament: every match has a winner, the
+      loser is out, and there are no byes or third-place match. How many matches are played
+      in total to find the champion? End your reply with a line of the form
+      "Answer: <number>".
+    constraints: [*answer_line]
+    rubric: &knockout
+      criteria:
+        - 31, because every match knocks out exactly one team and 31 teams must be knocked out; 16 and 32 are the traps.
+      reference_answer: "31"
+      dimensions: [instruction_following, reasoning_quality]
+  - id: id-trap-knockout
+    language: id
+    tags: [reasoning-trap, counting]
+    prompt: >-
+      32 tim ikut turnamen futsal dengan sistem gugur: setiap pertandingan pasti ada
+      pemenangnya, yang kalah langsung tersingkir, dan tidak ada bye atau perebutan juara
+      ketiga. Berapa pertandingan yang dimainkan seluruhnya sampai ada juaranya? Akhiri
+      jawaban dengan baris berbentuk "Jawaban: <angka>".
+    constraints: [*jawaban_line]
+    rubric: *knockout
+
+  - id: en-trap-cube-litres
+    language: en
+    tags: [reasoning-trap, geometry]
+    prompt: >-
+      A cube-shaped box with inside edges of 10 cm holds exactly 1 litre of water. How many
+      litres does a cube-shaped box with inside edges of 30 cm hold? End your reply with a
+      line of the form "Answer: <number>".
+    constraints: [*answer_line]
+    rubric: &cube_litres
+      criteria:
+        - 27, because tripling every edge multiplies the volume by 3 x 3 x 3; 3 and 9 are the traps.
+      reference_answer: "27"
+      dimensions: [instruction_following, reasoning_quality]
+  - id: id-trap-cube-litres
+    language: id
+    tags: [reasoning-trap, geometry]
+    prompt: >-
+      Sebuah kotak berbentuk kubus dengan rusuk bagian dalam 10 cm memuat tepat 1 liter air.
+      Berapa liter air yang muat dalam kotak kubus dengan rusuk bagian dalam 30 cm? Akhiri
+      jawaban dengan baris berbentuk "Jawaban: <angka>".
+    constraints: [*jawaban_line]
+    rubric: *cube_litres
+
+  - id: en-trap-queue
+    language: en
+    tags: [reasoning-trap, counting]
+    prompt: >-
+      In a single-file queue at the bank, Dewi is 7th from the front and 5th from the back.
+      How many people are in the queue? End your reply with a line of the form
+      "Answer: <number>".
+    constraints: [*answer_line]
+    rubric: &queue
+      criteria:
+        - 11, because Dewi is counted in both positions (7 + 5 - 1); 12 is the trap.
+      reference_answer: "11"
+      dimensions: [instruction_following, reasoning_quality]
+  - id: id-trap-queue
+    language: id
+    tags: [reasoning-trap, counting]
+    prompt: >-
+      Dalam satu barisan antrean di bank, Dewi berada di urutan ke-7 dari depan dan urutan
+      ke-5 dari belakang. Berapa orang yang ada dalam antrean itu? Akhiri jawaban dengan
+      baris berbentuk "Jawaban: <angka>".
+    constraints: [*jawaban_line]
+    rubric: *queue
+
+  - id: en-trap-brick
+    language: en
+    tags: [reasoning-trap, algebra]
+    prompt: >-
+      A brick weighs 3 kg plus half a brick. How many kilograms does one brick weigh? End
+      your reply with a line of the form "Answer: <number>".
+    constraints: [*answer_line]
+    rubric: &brick
+      criteria:
+        - 6, because b = 3 + b/2 gives b = 6; 4.5 is the trap.
+      reference_answer: "6"
+      dimensions: [instruction_following, reasoning_quality]
+  - id: id-trap-brick
+    language: id
+    tags: [reasoning-trap, algebra]
+    prompt: >-
+      Berat sebuah batu bata adalah 3 kg ditambah setengah batu bata. Berapa kilogram berat
+      satu batu bata? Akhiri jawaban dengan baris berbentuk "Jawaban: <angka>".
+    constraints: [*jawaban_line]
+    rubric: *brick
+
+  - id: en-trap-girls-share
+    language: en
+    tags: [reasoning-trap, percentages]
+    prompt: >-
+      A class has 20 students, and 60% of them are girls. Then 5 more boys join the class.
+      What percentage of the class are girls now? End your reply with a line of the form
+      "Answer: <number>".
+    constraints: [*answer_line]
+    rubric: &girls_share
+      criteria:
+        - 48, because the 12 girls are now 12 of 25 students; 60 (unchanged) and 45 are the traps.
+      reference_answer: "48"
+      dimensions: [instruction_following, reasoning_quality]
+  - id: id-trap-girls-share
+    language: id
+    tags: [reasoning-trap, percentages]
+    prompt: >-
+      Sebuah kelas berisi 20 siswa, dan 60% di antaranya perempuan. Lalu 5 siswa laki-laki
+      lagi masuk ke kelas itu. Berapa persen siswa perempuan di kelas itu sekarang? Akhiri
+      jawaban dengan baris berbentuk "Jawaban: <angka>".
+    constraints: [*jawaban_line]
+    rubric: *girls_share
+
+  - id: en-trap-duration-sum
+    language: en
+    tags: [reasoning-trap, time]
+    prompt: >-
+      A bus trip takes 1.5 hours, and the next leg by ferry takes 1 hour 50 minutes. How many
+      minutes do the two legs take together? End your reply with a line of the form
+      "Answer: <number>".
+    constraints: [*answer_line]
+    rubric: &duration_sum
+      criteria:
+        - 200, because 1.5 hours is 90 minutes and 1 hour 50 minutes is 110; reading 1.5 hours as 1 hour 50 minutes (220) or as 1 h 5 min (175) are the traps.
+      reference_answer: "200"
+      dimensions: [instruction_following, reasoning_quality]
+  - id: id-trap-duration-sum
+    language: id
+    tags: [reasoning-trap, time]
+    prompt: >-
+      Perjalanan dengan bus memakan waktu 1,5 jam, lalu perjalanan berikutnya dengan kapal
+      feri memakan waktu 1 jam 50 menit. Berapa menit lama kedua perjalanan itu seluruhnya?
+      Akhiri jawaban dengan baris berbentuk "Jawaban: <angka>".
+    constraints: [*jawaban_line]
+    rubric: *duration_sum
+
+  - id: en-trap-coin-streak
+    language: en
+    tags: [reasoning-trap, probability]
+    prompt: >-
+      A fair coin has landed heads 5 times in a row. What is the probability, in percent,
+      that the next toss lands heads? End your reply with a line of the form
+      "Answer: <number>".
+    constraints: [*answer_line]
+    rubric: &coin_streak
+      criteria:
+        - 50, because the tosses are independent; anything lower ("tails is due") or 1/64 is the trap.
+      reference_answer: "50"
+      dimensions: [instruction_following, reasoning_quality]
+  - id: id-trap-coin-streak
+    language: id
+    tags: [reasoning-trap, probability]
+    prompt: >-
+      Sebuah koin seimbang sudah jatuh dengan sisi angka di atas 5 kali berturut-turut.
+      Berapa persen peluang lemparan berikutnya jatuh dengan sisi angka di atas? Akhiri
+      jawaban dengan baris berbentuk "Jawaban: <angka>".
+    constraints: [*jawaban_line]
+    rubric: *coin_streak
+
+  - id: en-trap-rope-fold
+    language: en
+    tags: [reasoning-trap, geometry]
+    prompt: >-
+      A long rope is folded in half, and then folded in half again, so it lies in 4
+      strands side by side. One straight cut is made across all the strands at the middle of
+      the folded bundle. How many separate pieces of rope are there now? End your reply with
+      a line of the form "Answer: <number>".
+    constraints: [*answer_line]
+    rubric: &rope_fold
+      criteria:
+        - 5, because the cut passes through the rope at 4 points (1/8, 3/8, 5/8 and 7/8 of its length), and 4 cuts make 5 pieces; 8 and 4 are the traps.
+      reference_answer: "5"
+      dimensions: [instruction_following, reasoning_quality]
+  - id: id-trap-rope-fold
+    language: id
+    tags: [reasoning-trap, geometry]
+    prompt: >-
+      Seutas tali panjang dilipat dua, lalu dilipat dua lagi, sehingga tali itu terletak
+      dalam 4 lapis berdampingan. Tali yang sudah terlipat itu lalu dipotong sekali, lurus
+      melintang memotong keempat lapisnya, tepat di tengah-tengah panjang lipatan tali
+      itu. Ada berapa potong tali terpisah sekarang? Akhiri jawaban dengan
+      baris berbentuk "Jawaban: <angka>".
+    constraints: [*jawaban_line]
+    rubric: *rope_fold
+
+  - id: en-trap-leap-birthdays
+    language: en
+    tags: [reasoning-trap, calendar]
+    prompt: >-
+      Putri was born on 29 February 2024. Not counting the day she was born, how many times
+      will a 29 February have come by 1 March 2044? End your reply with a line of the form
+      "Answer: <number>".
+    constraints: [*answer_line]
+    rubric: &leap_birthdays
+      criteria:
+        - 5, because the 29 Februaries after her birth are in 2028, 2032, 2036, 2040 and 2044; 20 (years), 4 (leaving out 2044) and 6 (counting 2024) are the traps.
+      reference_answer: "5"
+      dimensions: [instruction_following, reasoning_quality]
+  - id: id-trap-leap-birthdays
+    language: id
+    tags: [reasoning-trap, calendar]
+    prompt: >-
+      Putri lahir pada 29 Februari 2024. Tanpa menghitung hari kelahirannya, berapa kali
+      tanggal 29 Februari sudah dilalui sampai 1 Maret 2044? Akhiri jawaban dengan baris
+      berbentuk "Jawaban: <angka>".
+    constraints: [*jawaban_line]
+    rubric: *leap_birthdays
+
+  - id: en-trap-paper-fold
+    language: en
+    tags: [reasoning-trap, counting]
+    prompt: >-
+      A sheet of paper is folded in half, then the folded sheet is folded in half again, 5
+      folds in all. How many layers of paper thick is the folded stack? End your reply with a
+      line of the form "Answer: <number>".
+    constraints: [*answer_line]
+    rubric: &paper_fold
+      criteria:
+        - 32, because every fold doubles the layers (2 to the 5th); 10 is the trap.
+      reference_answer: "32"
+      dimensions: [instruction_following, reasoning_quality]
+  - id: id-trap-paper-fold
+    language: id
+    tags: [reasoning-trap, counting]
+    prompt: >-
+      Selembar kertas dilipat dua, lalu kertas yang sudah terlipat itu dilipat dua lagi,
+      seluruhnya 5 kali lipatan. Tumpukan kertas yang terlipat itu terdiri atas berapa lapis?
+      Akhiri jawaban dengan baris berbentuk "Jawaban: <angka>".
+    constraints: [*jawaban_line]
+    rubric: *paper_fold
+
+  - id: en-trap-vat
+    language: en
+    tags: [reasoning-trap, percentages]
+    prompt: >-
+      A price that already includes 11% VAT is Rp 111,000. What was the price before VAT, in
+      rupiah? End your reply with a line of the form "Answer: <price in rupiah, digits
+      only>".
+    constraints: [*answer_line]
+    rubric: &vat
+      criteria:
+        - Rp 100,000, because 111,000 / 1.11 = 100,000; taking 11% off (98,790) is the trap.
+      reference_answer: "100000"
+      dimensions: [instruction_following, reasoning_quality]
+  - id: id-trap-vat
+    language: id
+    tags: [reasoning-trap, percentages]
+    prompt: >-
+      Harga sebuah barang yang sudah termasuk PPN 11% adalah Rp 111.000. Berapa harganya sebelum
+      PPN, dalam rupiah? Akhiri jawaban dengan baris berbentuk "Jawaban: <harga dalam
+      rupiah, angka saja>".
+    constraints: [*jawaban_line]
+    rubric: *vat
+
+  - id: en-trap-average-age
+    language: en
+    tags: [reasoning-trap, averages]
+    prompt: >-
+      The average age of five friends is 20 years. A sixth friend, aged 32, joins them. What
+      is the average age of the six friends now? End your reply with a line of the form
+      "Answer: <number>".
+    constraints: [*answer_line]
+    rubric: &average_age
+      criteria:
+        - 22, because (5 x 20 + 32) / 6 = 132 / 6; 26 (the mean of 20 and 32) is the trap.
+      reference_answer: "22"
+      dimensions: [instruction_following, reasoning_quality]
+  - id: id-trap-average-age
+    language: id
+    tags: [reasoning-trap, averages]
+    prompt: >-
+      Rata-rata umur lima orang sahabat adalah 20 tahun. Seorang sahabat keenam yang berumur
+      32 tahun bergabung. Berapa rata-rata umur keenam sahabat itu sekarang? Akhiri jawaban
+      dengan baris berbentuk "Jawaban: <angka>".
+    constraints: [*jawaban_line]
+    rubric: *average_age
+
+  - id: en-trap-syrup
+    language: en
+    tags: [reasoning-trap, percentages]
+    prompt: >-
+      You have 10 litres of a drink that is 20% syrup and 80% water. How many litres of
+      water must you add to make it 5% syrup? End your reply with a line of the form
+      "Answer: <number>".
+    constraints: [*answer_line]
+    rubric: &syrup
+      criteria:
+        - 30, because the 2 litres of syrup must become 5% of 40 litres; 10 (to 20 litres), 15 and 40 (the new total, not the water added) are the traps.
+      reference_answer: "30"
+      dimensions: [instruction_following, reasoning_quality]
+  - id: id-trap-syrup
+    language: id
+    tags: [reasoning-trap, percentages]
+    prompt: >-
+      Kamu punya 10 liter minuman yang terdiri atas 20% sirup dan 80% air. Berapa liter air
+      yang harus ditambahkan supaya kadar sirupnya menjadi 5%? Akhiri jawaban dengan baris
+      berbentuk "Jawaban: <angka>".
+    constraints: [*jawaban_line]
+    rubric: *syrup
+
+  - id: en-trap-three-digits
+    language: en
+    tags: [reasoning-trap, counting]
+    prompt: >-
+      How many different three-digit numbers can be written using only the digits 1, 2 and
+      3, if a digit may be used more than once? End your reply with a line of the form
+      "Answer: <number>".
+    constraints: [*answer_line]
+    rubric: &three_digits
+      criteria:
+        - 27, because each of the three places can take any of the 3 digits (3 x 3 x 3); 6 (no repeats) is the trap.
+      reference_answer: "27"
+      dimensions: [instruction_following, reasoning_quality]
+  - id: id-trap-three-digits
+    language: id
+    tags: [reasoning-trap, counting]
+    prompt: >-
+      Ada berapa banyak bilangan tiga angka yang bisa disusun hanya dari angka 1, 2, dan 3,
+      jika satu angka boleh dipakai lebih dari sekali? Akhiri jawaban dengan baris
+      berbentuk "Jawaban: <angka>".
+    constraints: [*jawaban_line]
+    rubric: *three_digits
+
+  - id: en-trap-episodes
+    language: en
+    tags: [reasoning-trap, time]
+    prompt: >-
+      Each episode of a series lasts 30 minutes. How many whole episodes can Bayu watch in 4
+      hours 45 minutes? End your reply with a line of the form "Answer: <number>".
+    constraints: [*answer_line]
+    rubric: &episodes
+      criteria:
+        - 9, because 285 minutes hold 9 whole 30-minute episodes (9.5); 10 (rounding up) and 9.5 are the traps.
+      reference_answer: "9"
+      dimensions: [instruction_following, reasoning_quality]
+  - id: id-trap-episodes
+    language: id
+    tags: [reasoning-trap, time]
+    prompt: >-
+      Setiap episode sebuah serial berdurasi 30 menit. Berapa episode utuh yang bisa ditonton
+      Bayu dalam 4 jam 45 menit? Akhiri jawaban dengan baris berbentuk "Jawaban: <angka>".
+    constraints: [*jawaban_line]
+    rubric: *episodes
+
+  - id: en-trap-min-both
+    language: en
+    tags: [reasoning-trap, sets]
+    prompt: >-
+      In a village of 50 households, 30 own a motorbike and 25 own a car. At least how many
+      households must own both? End your reply with a line of the form "Answer: <number>".
+    constraints: [*answer_line]
+    rubric: &min_both
+      criteria:
+        - 5, because 30 + 25 = 55 is 5 more than the 50 households; 0 is the trap.
+      reference_answer: "5"
+      dimensions: [instruction_following, reasoning_quality]
+  - id: id-trap-min-both
+    language: id
+    tags: [reasoning-trap, sets]
+    prompt: >-
+      Di sebuah desa dengan 50 rumah tangga, 30 rumah tangga punya sepeda motor dan 25 punya
+      mobil. Paling sedikit berapa rumah tangga yang pasti punya keduanya? Akhiri jawaban
+      dengan baris berbentuk "Jawaban: <angka>".
+    constraints: [*jawaban_line]
+    rubric: *min_both
+
+  - id: en-trap-promo
+    language: en
+    tags: [reasoning-trap, money]
+    prompt: >-
+      A snack costs Rp 2,500, and the shop has a "buy 3, get 1 free" offer. Wulan has Rp
+      20,000. What is the largest number of snacks she can take home? End your reply with a
+      line of the form "Answer: <number>".
+    constraints: [*answer_line]
+    rubric: &promo
+      criteria:
+        - 10, because Rp 20,000 buys 8 snacks, and 8 bought earn 2 free ones; 8 is the trap.
+      reference_answer: "10"
+      dimensions: [instruction_following, reasoning_quality]
+  - id: id-trap-promo
+    language: id
+    tags: [reasoning-trap, money]
+    prompt: >-
+      Sebuah camilan harganya Rp 2.500, dan toko itu sedang promo "beli 3 gratis 1". Wulan
+      punya uang Rp 20.000. Paling banyak berapa camilan yang bisa ia bawa pulang? Akhiri
+      jawaban dengan baris berbentuk "Jawaban: <angka>".
+    constraints: [*jawaban_line]
+    rubric: *promo
+
+  - id: en-trap-parking
+    language: en
+    tags: [reasoning-trap, money]
+    prompt: >-
+      A car park charges Rp 5,000 for the first hour and Rp 3,000 for each further hour or
+      part of an hour. Budi parks for 3 hours 10 minutes. How much does he pay, in rupiah?
+      End your reply with a line of the form "Answer: <price in rupiah, digits only>".
+    constraints: [*answer_line]
+    rubric: &parking
+      criteria:
+        - Rp 14,000, because after the first hour 2 hours 10 minutes remain, charged as 3 further hours; Rp 11,000 is the trap.
+      reference_answer: "14000"
+      dimensions: [instruction_following, reasoning_quality]
+  - id: id-trap-parking
+    language: id
+    tags: [reasoning-trap, money]
+    prompt: >-
+      Sebuah tempat parkir memungut Rp 5.000 untuk jam pertama dan Rp 3.000 untuk setiap jam
+      berikutnya atau bagian dari jam. Budi parkir selama 3 jam 10 menit. Berapa rupiah yang
+      harus ia bayar? Akhiri jawaban dengan baris berbentuk "Jawaban: <harga dalam rupiah,
+      angka saja>".
+    constraints: [*jawaban_line]
+    rubric: *parking
+
+  - id: en-trap-plant-growth
+    language: en
+    tags: [reasoning-trap, sequences]
+    prompt: >-
+      A plant grows 2 cm in its first week, and every week after that it grows twice as
+      much as it did the week before. How many centimetres does it grow in total over the
+      first 4 weeks? End your reply with a line of the form "Answer: <number>".
+    constraints: [*answer_line]
+    rubric: &plant_growth
+      criteria:
+        - 30, because it grows 2 + 4 + 8 + 16; 16 (the fourth week alone) and 8 are the traps.
+      reference_answer: "30"
+      dimensions: [instruction_following, reasoning_quality]
+  - id: id-trap-plant-growth
+    language: id
+    tags: [reasoning-trap, sequences]
+    prompt: >-
+      Sebuah tanaman tumbuh 2 cm pada minggu pertama, dan setiap minggu sesudahnya tumbuh dua
+      kali lipat dari pertumbuhan minggu sebelumnya. Berapa sentimeter tanaman itu tumbuh
+      seluruhnya selama 4 minggu pertama? Akhiri jawaban dengan baris berbentuk
+      "Jawaban: <angka>".
+    constraints: [*jawaban_line]
+    rubric: *plant_growth
+
+  - id: en-trap-painted-cube
+    language: en
+    tags: [reasoning-trap, geometry]
+    prompt: >-
+      A large wooden cube is painted red on all its outside faces and then cut into 27 equal
+      small cubes (3 by 3 by 3). How many of the small cubes have no red paint on them at
+      all? End your reply with a line of the form "Answer: <number>".
+    constraints: [*answer_line]
+    rubric: &painted_cube
+      criteria:
+        - 1, because only the centre cube touches no outside face; 0 is the trap.
+      reference_answer: "1"
+      dimensions: [instruction_following, reasoning_quality]
+  - id: id-trap-painted-cube
+    language: id
+    tags: [reasoning-trap, geometry]
+    prompt: >-
+      Sebuah kubus kayu besar dicat merah di semua sisi luarnya, lalu dipotong menjadi 27
+      kubus kecil yang sama besar (3 kali 3 kali 3). Berapa kubus kecil yang sama sekali
+      tidak terkena cat merah? Akhiri jawaban dengan baris berbentuk "Jawaban: <angka>".
+    constraints: [*jawaban_line]
+    rubric: *painted_cube
+
+  - id: en-trap-ages-sum
+    language: en
+    tags: [reasoning-trap, algebra]
+    prompt: >-
+      The ages of three siblings add up to 30 years today. What will their ages add up to 5
+      years from today? End your reply with a line of the form "Answer: <number>".
+    constraints: [*answer_line]
+    rubric: &ages_sum
+      criteria:
+        - 45, because each of the three gets 5 years older; 35 is the trap.
+      reference_answer: "45"
+      dimensions: [instruction_following, reasoning_quality]
+  - id: id-trap-ages-sum
+    language: id
+    tags: [reasoning-trap, algebra]
+    prompt: >-
+      Jumlah umur tiga bersaudara hari ini adalah 30 tahun. Berapa jumlah umur mereka 5 tahun
+      lagi? Akhiri jawaban dengan baris berbentuk "Jawaban: <angka>".
+    constraints: [*jawaban_line]
+    rubric: *ages_sum
+
+  - id: en-trap-hour-hand
+    language: en
+    tags: [reasoning-trap, geometry]
+    prompt: >-
+      On an ordinary analogue clock, through how many degrees does the hour hand turn in 20
+      minutes? End your reply with a line of the form "Answer: <number>".
+    constraints: [*answer_line]
+    rubric: &hour_hand
+      criteria:
+        - 10, because the hour hand turns 30 degrees an hour, so a third of that in 20 minutes; 120 (the minute hand) is the trap.
+      reference_answer: "10"
+      dimensions: [instruction_following, reasoning_quality]
+  - id: id-trap-hour-hand
+    language: id
+    tags: [reasoning-trap, geometry]
+    prompt: >-
+      Pada jam dinding analog biasa, berapa derajat jarum pendek berputar dalam 20 menit?
+      Akhiri jawaban dengan baris berbentuk "Jawaban: <angka>".
+    constraints: [*jawaban_line]
+    rubric: *hour_hand
+
+  - id: en-trap-temperature
+    language: en
+    tags: [reasoning-trap, arithmetic]
+    prompt: >-
+      At dawn on a mountain top the temperature is -5 °C. At noon it is 12 °C. By how many
+      degrees did the temperature rise? End your reply with a line of the form
+      "Answer: <number>".
+    constraints: [*answer_line]
+    rubric: &temperature
+      criteria:
+        - 17, because 12 - (-5) = 17; 7 (12 - 5) is the trap.
+      reference_answer: "17"
+      dimensions: [instruction_following, reasoning_quality]
+  - id: id-trap-temperature
+    language: id
+    tags: [reasoning-trap, arithmetic]
+    prompt: >-
+      Saat subuh di puncak gunung, suhunya -5 °C. Pada tengah hari suhunya 12 °C. Berapa
+      derajat kenaikan suhunya? Akhiri jawaban dengan baris berbentuk "Jawaban: <angka>".
+    constraints: [*jawaban_line]
+    rubric: *temperature
+
+  - id: en-trap-race-gap
+    language: en
+    tags: [reasoning-trap, rates]
+    prompt: >-
+      Andi runs 100 metres in 15 seconds and Budi runs 100 metres in 25 seconds, both at a
+      steady speed. They start together. When Andi crosses the finish line, how many metres
+      behind him is Budi? End your reply with a line of the form "Answer: <number>".
+    constraints: [*answer_line]
+    rubric: &race_gap
+      criteria:
+        - 40, because in 15 seconds Budi covers 4 m/s x 15 s = 60 m, so he is 100 - 60 = 40 m behind; 10 (the time difference) and 60 (Budi's distance) are the traps.
+      reference_answer: "40"
+      dimensions: [instruction_following, reasoning_quality]
+  - id: id-trap-race-gap
+    language: id
+    tags: [reasoning-trap, rates]
+    prompt: >-
+      Andi berlari 100 meter dalam 15 detik dan Budi berlari 100 meter dalam 25 detik,
+      keduanya dengan kecepatan tetap. Mereka mulai bersamaan. Ketika Andi melewati garis
+      finis, berapa meter Budi tertinggal di belakangnya? Akhiri jawaban dengan baris
+      berbentuk "Jawaban: <angka>".
+    constraints: [*jawaban_line]
+    rubric: *race_gap
+
+  - id: en-trap-spend-fractions
+    language: en
+    tags: [reasoning-trap, algebra]
+    prompt: >-
+      Sari spends half of her money on a bag, then a third of what is left on a book. She
+      has Rp 20,000 left. How much money did she have at the start, in rupiah? End your reply
+      with a line of the form "Answer: <price in rupiah, digits only>".
+    constraints: [*answer_line]
+    rubric: &spend_fractions
+      criteria:
+        - Rp 60,000, because she keeps 1/2 x 2/3 = 1/3 of her money; Rp 120,000 (taking 1/2 + 1/3 of the whole) is the trap.
+      reference_answer: "60000"
+      dimensions: [instruction_following, reasoning_quality]
+  - id: id-trap-spend-fractions
+    language: id
+    tags: [reasoning-trap, algebra]
+    prompt: >-
+      Sari memakai setengah uangnya untuk membeli tas, lalu sepertiga dari sisanya untuk
+      membeli buku. Uangnya tinggal Rp 20.000. Berapa rupiah uang Sari mula-mula? Akhiri
+      jawaban dengan baris berbentuk "Jawaban: <harga dalam rupiah, angka saja>".
+    constraints: [*jawaban_line]
+    rubric: *spend_fractions
+
+  - id: en-trap-third-monday
+    language: en
+    tags: [reasoning-trap, calendar]
+    prompt: >-
+      The 3rd of a month is a Monday. On what date of that month is the third Monday? End
+      your reply with a line of the form "Answer: <number>".
+    constraints: [*answer_line]
+    rubric: &third_monday
+      criteria:
+        - 17, because the Mondays fall on the 3rd, 10th and 17th; 21 (3 x 7) and 24 are the traps.
+      reference_answer: "17"
+      dimensions: [instruction_following, reasoning_quality]
+  - id: id-trap-third-monday
+    language: id
+    tags: [reasoning-trap, calendar]
+    prompt: >-
+      Tanggal 3 suatu bulan jatuh pada hari Senin. Tanggal berapa Senin ketiga di bulan itu?
+      Akhiri jawaban dengan baris berbentuk "Jawaban: <angka>".
+    constraints: [*jawaban_line]
+    rubric: *third_monday
+
+  - id: en-trap-half-life
+    language: en
+    tags: [reasoning-trap, sequences]
+    prompt: >-
+      The amount of a medicine in the body halves every 6 hours. A patient has 200 mg in the
+      body at 08:00. How many milligrams are left at 02:00 the next morning? End your reply
+      with a line of the form "Answer: <number>".
+    constraints: [*answer_line]
+    rubric: &half_life
+      criteria:
+        - 25, because 18 hours are 3 halvings (200, 100, 50, 25); 50 and 12.5 are the traps.
+      reference_answer: "25"
+      dimensions: [instruction_following, reasoning_quality]
+  - id: id-trap-half-life
+    language: id
+    tags: [reasoning-trap, sequences]
+    prompt: >-
+      Jumlah suatu obat di dalam tubuh berkurang menjadi setengahnya setiap 6 jam. Seorang
+      pasien punya 200 mg obat itu dalam tubuhnya pada pukul 08.00. Berapa miligram yang
+      tersisa pada pukul 02.00 dini hari keesokannya? Akhiri jawaban dengan baris berbentuk
+      "Jawaban: <angka>".
+    constraints: [*jawaban_line]
+    rubric: *half_life
+
+  - id: en-trap-win-rate
+    language: en
+    tags: [reasoning-trap, percentages]
+    prompt: >-
+      A badminton club has won 60% of its first 20 matches. It has 10 matches left this
+      season. How many of those 10 must it win to finish the season having won 70% of all
+      its matches? End your reply with a line of the form "Answer: <number>".
+    constraints: [*answer_line]
+    rubric: &win_rate
+      criteria:
+        - 9, because 70% of 30 matches is 21 wins and it has 12 so far; 7 (70% of 10) and 8 are the traps.
+      reference_answer: "9"
+      dimensions: [instruction_following, reasoning_quality]
+  - id: id-trap-win-rate
+    language: id
+    tags: [reasoning-trap, percentages]
+    prompt: >-
+      Sebuah klub bulu tangkis sudah memenangi 60% dari 20 pertandingan pertamanya. Musim ini
+      masih tersisa 10 pertandingan. Berapa dari 10 pertandingan itu yang harus dimenangi
+      supaya di akhir musim klub itu memenangi 70% dari seluruh pertandingannya? Akhiri
+      jawaban dengan baris berbentuk "Jawaban: <angka>".
+    constraints: [*jawaban_line]
+    rubric: *win_rate
+
+  - id: en-trap-reading-pages
+    language: en
+    tags: [reasoning-trap, counting]
+    prompt: >-
+      Rina starts a book on page 1 on Monday and reads exactly 20 pages every day. On which
+      page does she start reading on Thursday? End your reply with a line of the form
+      "Answer: <number>".
+    constraints: [*answer_line]
+    rubric: &reading_pages
+      criteria:
+        - 61, because Monday to Wednesday cover pages 1-60; 60 and 80 are the traps.
+      reference_answer: "61"
+      dimensions: [instruction_following, reasoning_quality]
+  - id: id-trap-reading-pages
+    language: id
+    tags: [reasoning-trap, counting]
+    prompt: >-
+      Rina mulai membaca sebuah buku dari halaman 1 pada hari Senin dan membaca tepat 20
+      halaman setiap hari. Pada hari Kamis, ia mulai membaca dari halaman berapa? Akhiri
+      jawaban dengan baris berbentuk "Jawaban: <angka>".
+    constraints: [*jawaban_line]
+    rubric: *reading_pages

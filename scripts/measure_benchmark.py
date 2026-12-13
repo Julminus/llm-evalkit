@@ -180,6 +180,20 @@ def final_answer(text: str) -> str | None:
     return found[-1].strip(" \t*_") if found else None
 
 
+ANY_LABEL = re.compile(r"\b(?:answer|jawaban)[ \t*_]*:([^\n]*)", re.I)
+BOXED = re.compile(r"\\boxed\{([^{}]*)\}")
+
+
+def final_answer_lenient(text: str) -> str | None:
+    """The lenient rule (S6p, "lenient-v1"): the text after the last "Answer:"/"Jawaban:"
+    label anywhere in a line ("The final answer is: Answer: 70"), else the last LaTeX
+    \\boxed{...}. final_answer (the strict rule) stays the default for every earlier result.
+    On S6o's saved answers it finds 12 of the 13 answers Claude read as right off the line, no
+    other (a plain sentence, "hari ke-47", is still missed)."""
+    found = ANY_LABEL.findall(text) or BOXED.findall(text)
+    return found[-1].strip(" \t*_") if found else None
+
+
 def is_correct(case: EvalCase, answer: str | None) -> bool:
     """The right value appears on the Answer line: a number anywhere on it, separators
     ignored ("Rp 100.000 (96.000 / 0.96)" = 100000, "11.00 WIT" = 11:00), or the word.

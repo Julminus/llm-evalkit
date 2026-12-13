@@ -22,6 +22,7 @@ import random
 import subprocess
 import sys
 from collections import Counter
+from collections.abc import Callable
 from math import comb
 from pathlib import Path
 from statistics import mean
@@ -79,7 +80,7 @@ BY_READING: dict[str, dict[str, str]] = {
 
 
 def answers_path(model: str, out: Path = OUT) -> Path:
-    return out / f"benchmark-traps-{slug(model)}.jsonl"
+    return out / f"{out.name}-{slug(model)}.jsonl"  # the folder is named after the suite
 
 
 def run_dir(model: str, out: Path = OUT) -> Path:
@@ -241,14 +242,14 @@ def cmd_power() -> dict[str, Any]:
 # ---------------------------------------------------------------- runs (need Ollama)
 
 
-def cmd_answer(host: str, models: list[str], suite: Suite) -> None:
+def cmd_answer(host: str, models: list[str], suite: Suite, out: Path = OUT) -> None:
     """measure_family.cmd_answer on this suite: fresh load, S6's params, one request at a
     time; a failed case is left out of the answers file and recorded."""
-    if clash := [p.as_posix() for m in models if (p := answers_path(m)).exists()]:
+    if clash := [p.as_posix() for m in models if (p := answers_path(m, out)).exists()]:
         raise SystemExit(f"{clash} exist: move them away to rerun")  # before any model runs
     dog_at = size(WATCHDOG_LOG)
     meta = asyncio.run(server_meta(host))
-    old = OUT / "answers-meta.json"  # a rerun of some models keeps the others' records
+    old = out / "answers-meta.json"  # a rerun of some models keeps the others' records
     meta["models_here"] = models
     meta["answers"] = json.loads(old.read_text(encoding="utf-8"))["answers"] if old.exists() else {}
     for model in models:
@@ -263,9 +264,9 @@ def cmd_answer(host: str, models: list[str], suite: Suite) -> None:
 
         result = asyncio.run(one())
         rows = [{"id": r.id, "response": r.response} for r in result.records if r.ok]
-        OUT.mkdir(parents=True, exist_ok=True)
+        out.mkdir(parents=True, exist_ok=True)
         text = "".join(json.dumps(r, ensure_ascii=False) + "\n" for r in rows)
-        write_text_atomic(answers_path(model), text)
+        write_text_atomic(answers_path(model, out), text)
         meta["answers"][model] = {
             "wall_s": round(result.duration_s, 1),
             "counts": result.counts(),
@@ -274,7 +275,7 @@ def cmd_answer(host: str, models: list[str], suite: Suite) -> None:
         print(f"  {model}: {meta['answers'][model]}", file=sys.stderr, flush=True)
     asyncio.run(fresh(host))
     meta["watchdog_events"] = watchdog_events(read_from(WATCHDOG_LOG, dog_at))
-    write_text_atomic(OUT / "answers-meta.json", json.dumps(meta, indent=1) + "\n")
+    write_text_atomic(out / "answers-meta.json", json.dumps(meta, indent=1) + "\n")
     if meta["watchdog_events"]:
         raise SystemExit("the watchdog acted during the answers: invalid, rerun")
 
@@ -329,7 +330,11 @@ def load_answers(models: list[str], out: Path = OUT) -> dict[str, dict[str, str]
     return res
 
 
-def correctness(suite: Suite, answers: dict[str, dict[str, str]]) -> Correct:
+def correctness(
+    suite: Suite,
+    answers: dict[str, dict[str, str]],
+    extract: Callable[[str], str | None] = final_answer,
+) -> Correct:
     traps = [c for c in suite.cases if "reasoning-trap" in c.tags]
     res: Correct = {}
     for m, texts in answers.items():
@@ -337,7 +342,7 @@ def correctness(suite: Suite, answers: dict[str, dict[str, str]]) -> Correct:
         for c in traps:
             task = res[m].setdefault(task_of(c.id), {})  # a task with no answer is dropped
             if c.id in texts:
-                task[c.language] = is_correct(c, final_answer(texts[c.id]))
+                task[c.language] = is_correct(c, extract(texts[c.id]))
     return res
 
 
