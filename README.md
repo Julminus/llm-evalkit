@@ -494,6 +494,57 @@ estimate (27 points), 64% at 20 points, 35% at 15 and 14% at 10.
   box would be scored by the line. The models answered in a fixed order (llama3.1:8b first),
   each from a fresh load. The RAM watchdog took no action.
 
+<a id="traps-small"></a>
+**Added 2026-12-14: is that gap a llama pattern or one model's?** The same 40 traps and both
+rules, unchanged, answered by three smaller models already on the PC: llama3.2:3b (same
+family), qwen2.5:3b and gemma3:4b (other families, similar size, the control for size).
+Pre-registered and pushed before any answer ([`docs/prereg-traps-2-small.md`](docs/prereg-traps-2-small.md),
+`5a439eb`): per-model exact McNemar, Holm across the three, lenient rule primary, strict beside
+it, boxed answers counted per language. The suite had been used once (S6p): the new models
+had not seen it and nothing was changed after S6p, so their answers are a fresh test, but any
+property of these 40 tasks that makes the Indonesian versions harder carries over, so this
+asks whether S6p's result holds across models on this suite, not across suites. Power (one
+model at alpha 0.05/3, at S6p's discordance 0.425): 95% for a gap as large as llama3.1:8b's,
+69% at 30 points, 26% at 20, 5% at 10. Same settings as S6p (temperature 0, seed 0, 1,024
+tokens, fresh loads, private cache-off Ollama 0.40.18 server); no judge. Numbers:
+[`docs/results/traps-2-small.json`](docs/results/traps-2-small.json); answers in
+[`docs/results/benchmark-traps-2-small/`](docs/results/benchmark-traps-2-small/).
+
+| Traps right, 40 per language | Lenient: English | Indonesian | Gap (95% interval) | McNemar, Holm-rejected? | Strict: English | Indonesian | McNemar, Holm-rejected? | Boxed EN / ID |
+|---|---|---|---|---|---|---|---|---|
+| llama3.2:3b | 25 | 17 | +0.20 (+0.025 to +0.375) | p = 0.057 (11 vs 3), no | 25 | 16 | p = 0.035 (12 vs 3), no | 0 / 0 |
+| qwen2.5:3b | 30 | 22 | +0.20 (+0.05 to +0.35) | p = 0.039 (10 vs 2), no | 30 | 20 | **p = 0.006 (11 vs 1), yes** | 0 / 0 |
+| gemma3:4b | 34 | 32 | +0.05 (−0.075 to +0.175) | p = 0.69 (4 vs 2), no | 34 | 32 | p = 0.69 (4 vs 2), no | 0 / 0 |
+| S6p's llama3.1:8b, for comparison | 31 | 16 | +0.375 | p = 0.0003 (16 vs 1) | 9 | 14 | p = 0.27 | 25 / 0 |
+
+- **As pre-registered, the answer is "not shown beyond llama3.1:8b":** under the lenient
+  rule no model's test survives Holm. That is not evidence that the gap is llama3.1:8b's
+  alone: a 20-point gap would be missed about three times in four, and llama3.2:3b and
+  qwen2.5:3b both point the same way (+0.20 each). Pooled over the three, +0.15 (+0.06 to
+  +0.24, sign-flip p = 0.004): a descriptive number, not a pre-registered test.
+- **Nothing here looks like a llama-family pattern.** The other llama behaves like the qwen
+  model of its size, not like llama3.1:8b, and **none of the three boxes a single answer** in
+  either language: the format effect S6p found (boxed English answers the strict rule misses)
+  belongs to llama3.1:8b, not its family. So here the two rules almost agree (3 answers
+  differ, all Indonesian, with the label mid-line), and under the strict rule qwen2.5:3b's
+  gap survives Holm (a side result, not the decision).
+- **Post hoc (found after looking, not tested):** many Indonesian misses are a bare
+  `Jawaban: <number>` with no working. qwen2.5:3b gave 17 such replies (30 characters or
+  fewer, a cut-off chosen after looking) in Indonesian and none in English (5 of the 17
+  right); llama3.2:3b 8 against 0 (2 right); gemma3:4b none. That fits S6p's description of
+  llama3.1:8b (Indonesian replies skip the working); a test would ask for the working in both
+  languages.
+- **The expectation was partly wrong.** llama3.2:3b boxing at least 10 English answers:
+  wrong (none). A positive lenient gap for it with no Holm rejection, the other two boxing at
+  most 2 per language and not rejecting, and the reading "not shown beyond llama3.1:8b":
+  held. Every model below its family's larger S6p model in both languages: failed by one
+  (llama3.2:3b 17 Indonesian against llama3.1:8b's 16).
+- **Limits.** S6p's limits (one suite by a non-native writer who knew the hypothesis, one
+  Ollama build, temperature 0, one answer per case), plus: one other llama, at another size,
+  so it can't separate family from size on its own; no person read the answers (the check for
+  hedged right-scored lines is mechanical: none holds more than one number). Peak RAM polled
+  during most of the run 15.95 GB (commit 28.3 GB); the watchdog took no action.
+
 <a id="sailor2"></a>
 **Added 2026-12-12: does Southeast-Asian pretraining close the Indonesian gap?** Sailor2-8B
 (Sea AI Lab) is Qwen2.5-7B with continued pretraining on Southeast-Asian languages, Indonesian
@@ -1170,7 +1221,7 @@ numbers. `uv run --with langdetect==1.0.9 python scripts/measure_langdetect.py` 
 rows of the table, including the baseline's wrong guesses.
 
 **Engineering.** 4 providers, 11 check types, an LLM judge with agreement, consistency and
-position-bias tools, HTML and Markdown reports, 1,597 tests as of 2026-12-14 (3 of them opt-in live tests, 2 that run
+position-bias tools, HTML and Markdown reports, 1,607 tests as of 2026-12-14 (3 of them opt-in live tests, 2 that run
 only where SciPy and scikit-learn are installed, 1 POSIX-only), 99.29% branch coverage, strict
 mypy. Every provider is tested offline against the request and response shapes of its API (the
 Anthropic one through the real SDK with a mock transport), and
@@ -1944,7 +1995,11 @@ AI agents. The results that most need a person:
    unlabelled right Indonesian answers: p = 0.003). A possible reason, not tested: its
    Indonesian replies skip the step-by-step working. A test of that would ask for the working in both
    languages and see whether the gap closes, and a native speaker should check the Indonesian
-   wording. Still open: the 8 new ambiguous requests were noticed in 18 of 24
+   wording. In three smaller models on the same suite ([2026-12-14](#traps-small)) no gap
+   survived Holm (llama3.2:3b and qwen2.5:3b +0.20 each, gemma3:4b +0.05), none boxed an
+   answer, and two often answered Indonesian traps with a bare `Jawaban:` line: the format
+   effect is llama3.1:8b's, and whether skipped working explains the gap is still the test
+   to run. Still open: the 8 new ambiguous requests were noticed in 18 of 24
    English answers against 8 of 24 Indonesian ones, a post hoc reading by Claude: the next run
    should pre-register that comparison, with more ambiguous tasks and a person's labels.
 3. **A judge that knows more.** The local judge named only 2 of the 6 errors in qwen2.5:7b's
