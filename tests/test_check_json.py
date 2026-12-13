@@ -399,8 +399,11 @@ def test_parse_uses_schema_alias(parse) -> None:
     assert check.check("[1, 2]").passed
 
 
+DEEP = 200_000  # 5,000 levels raised RecursionError on Windows, not on Linux's deeper C stack
+
+
 @pytest.mark.parametrize("surrounding", [False, True])
-@pytest.mark.parametrize("response", ["[" * 5000, "[" * 5000 + "]" * 5000, '{"a": ' * 5000])
+@pytest.mark.parametrize("response", ["[" * DEEP, "[" * DEEP + "]" * DEEP, '{"a": ' * DEEP])
 def test_deeply_nested_json_fails_instead_of_crashing(surrounding: bool, response: str) -> None:
     # Found in the S6q audit: a RecursionError from the decoder crashed `evalkit check`.
     check = JsonSchemaCheck.model_validate(
