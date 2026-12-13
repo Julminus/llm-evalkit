@@ -147,6 +147,44 @@ def test_summarise_end_to_end() -> None:
         "right_lenient": True,
         "right_strict": False,
     }
+    # the post hoc reading adds the 4 listed Indonesian answers, here "Hmm." ones
+    assert res["post_hoc_by_reading"]["primary"]["en_only"] == 36
+
+
+def test_saved_run_numbers() -> None:
+    """The README's S6p numbers, from the saved answers (re-run `summary` if this moves)."""
+    res = m2.summarise(SUITE, mt.load_answers(m2.MODELS, ROOT / m2.OUT))
+    llama = res["lenient"]["primary"]
+    assert (llama["en_right"], llama["id_right"], llama["en_only"], llama["id_only"]) == (
+        31,
+        16,
+        16,
+        1,
+    )
+    assert (llama["p_mcnemar"], llama["ci95"]) == (0.0003, [0.2, 0.55])
+    assert llama["verdict"].startswith("supported")
+    pooled = res["lenient"]["pooled"]
+    assert (pooled["gap_en_minus_id"], pooled["ci95"], pooled["p_sign_flip"]) == (
+        0.125,
+        [0.042, 0.2],
+        0.0074,
+    )
+    for m in m2.SECONDARY:
+        assert res["lenient"]["per_model"][m]["holm_rejected"] is False
+    strict = res["strict"]["primary"]
+    assert (strict["en_right"], strict["id_right"], strict["p_mcnemar"]) == (9, 14, 0.2668)
+    read = res["post_hoc_by_reading"]["primary"]
+    assert (read["en_right"], read["id_right"], read["p_mcnemar"]) == (31, 20, 0.0034)
+
+
+def test_by_reading_lists_only_lenient_misses_with_the_value_at_the_end() -> None:
+    answers = mt.load_answers(m2.MODELS, ROOT / m2.OUT)
+    cases = {c.id: c for c in SUITE.cases}
+    for model, ids in m2.BY_READING.items():
+        for i in ids:
+            assert not is_correct(cases[i], final_answer_lenient(answers[model][i]))
+            tail = answers[model][i].rstrip()[-40:]
+            assert cases[i].rubric.reference_answer in tail, (model, i, tail)
 
 
 def test_answers_path_named_after_the_folder() -> None:

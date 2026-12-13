@@ -37,6 +37,20 @@ RULES: dict[str, Callable[[str], str | None]] = {
 }
 
 
+# Post hoc (Claude's reading of every trap answer the lenient rule marked wrong, 2026-12-14,
+# after the run): answers whose last sentence states the right value as the answer with no
+# label or box ("Jadi, jawabannya adalah 32."). Descriptive only; the primary test does not use
+# them. See docs/results/benchmark-traps-2/claude-reading.md.
+BY_READING: dict[str, list[str]] = {
+    "llama3.1:8b": [
+        "id-trap-seating",
+        "id-trap-paper-fold",
+        "id-trap-temperature",
+        "id-trap-reading-pages",
+    ],
+}
+
+
 def verdict(en_only: int, id_only: int, p: float) -> str:
     if p < mt.ALPHA and en_only > id_only:
         return "supported: Indonesian traps answered wrong more often than the same English ones"
@@ -65,6 +79,13 @@ def summarise(suite: Suite, answers: dict[str, dict[str, str]]) -> dict[str, Any
     correct = {rule: mt.correctness(suite, answers, f) for rule, f in RULES.items()}
     for rule in RULES:
         res[rule] = tests(correct[rule])
+    read = {m: {t: dict(v) for t, v in rows.items()} for m, rows in correct["lenient"].items()}
+    for m, ids in BY_READING.items():
+        for i in ids:
+            lang, task = i.split("-", 1)
+            if lang in read.get(m, {}).get(task, {}):  # only answers that exist
+                read[m][task][lang] = True
+    res["post_hoc_by_reading"] = tests(read)  # lenient + BY_READING, descriptive
     traps = [c for c in suite.cases if "reasoning-trap" in c.tags]
     res["trap_answers"] = {
         m: {

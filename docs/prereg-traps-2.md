@@ -154,3 +154,8 @@ criteria, and leap-birthdays now ends at 1 March 2044 (reference 5, not 4: "Answ
 chain on the answer line ("200, 100, 50, 25, 12.5"; "2, 4, ..., 32, 64") would contain the
 reference and pass, and "6.0" would read as 60; Claude's reading (item 6) checks every
 right-scored answer line for such chains and hedges too, and lists any.
+
+**Edited after the run (2026-12-14), no change to the method:** the analysis script gained a
+post hoc re-count (`BY_READING`) of 4 llama3.1:8b Indonesian answers that state the right
+value in a last sentence with no label; it is reported as post hoc and does not change the
+primary test.
