@@ -1840,6 +1840,7 @@ the build log, which isn't public.
 | - | Whether answers depend on the request before them with the cache off, and `run --isolate` on a live server (pre-registered), `measure_answer_order.py` | 2026-12-13: 4 | an agent started by an overnight session | 1 |
 | - | 30 traps per language, local-knowledge and ambiguous tasks (pre-registered), `measure_traps.py` | 2026-12-13: 3, 2026-12-14: 2 (the review fixes) | an agent started by an overnight session | 2, after a fact check of the suite |
 | - | 40 new traps, a lenient answer rule, the post hoc llama3.1:8b gap tested (pre-registered), `measure_traps_2.py` | 2026-12-14: 5 | an agent started by an overnight session | 2, after two fact checks of the suite |
+| - | A whole-repo audit (S6q): deep JSON, URL credentials, the fence pattern, run ids, config errors | 2026-12-14: 9 | an agent started by an overnight session | 1 |
 
 **What Claude wrote:** the code, the tests, the CI workflow and the Dockerfile, this README and
 `docs/`, the six suites in `examples/suites/` (the 40 benchmark cases, the 92 of
