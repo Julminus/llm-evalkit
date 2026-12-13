@@ -679,7 +679,8 @@ cache-off Ollama 0.40.18 server ("prompt cache is disabled" once per run, 12 run
 - **Primary, as pre-registered: "no evidence of a difference at this size"** (p = 0.070, alpha
   0.05). qwen2.5:14b caught 10 of 26 under C against 4 under A: 7 answers caught only under C,
   1 only under A (qwen2.5:7b's English YIA answer, 2 → 3). With an exact test on 8 discordant
-  answers, 7 against 1 is not enough; the prereg said C needed at least 6 against none.
+  answers, 7 against 1 is not enough (6 against none, or 8 against 1, was the least that
+  rejects).
   A post hoc, approximate interval (Newcombe's paired method, not pre-registered) of +1.5 to
   +42 points just excludes zero where the pre-registered exact test does not: a reason to
   re-test, not evidence of a gain. The guard held: no correct answer was
@@ -696,8 +697,9 @@ cache-off Ollama 0.40.18 server ("prompt cache is disabled" once per run, 12 run
   C mostly turned 3s into 2s.
 - **The expectation was partly wrong.** A reproducing S6t's A (≥ 45 of 48): held (all usable).
   C catching 8 to 13 with qwen2.5:14b: held (10). McNemar rejecting: wrong (p = 0.070). False
-  flags rising but staying at or under 3/22: within the bound, with no rise (0 both). Named-but-≥ 3 falling to at most 2 under C: wrong for
-  qwen2.5:14b (4), held for gemma3:12b (2). gemma3:12b catching more than qwen2.5:14b under
+  flags rising but staying at or under 3/22: within the bound, with no rise (0 both).
+  Named-but-≥ 3 falling to at most 2 under C: wrong for qwen2.5:14b (4), held for gemma3:12b
+  (2). gemma3:12b catching more than qwen2.5:14b under
   both: held.
 - **Limits.** The same 48 answers a third time, and a scale written after seeing S6t's
   rationales, so the 7-vs-1 split is a reason to pre-register C on new answers, not a result.
@@ -1385,7 +1387,7 @@ numbers. `uv run --with langdetect==1.0.9 python scripts/measure_langdetect.py` 
 rows of the table, including the baseline's wrong guesses.
 
 **Engineering.** 4 providers, 11 check types, an LLM judge with agreement, consistency and
-position-bias tools, HTML and Markdown reports, 1,628 tests as of 2026-12-14 (3 of them opt-in live tests, 2 that run
+position-bias tools, HTML and Markdown reports, 1,630 tests as of 2026-12-14 (3 of them opt-in live tests, 2 that run
 only where SciPy and scikit-learn are installed, 1 POSIX-only), 99.29% branch coverage, strict
 mypy. Every provider is tested offline against the request and response shapes of its API (the
 Anthropic one through the real SDK with a mock transport), and
@@ -2184,7 +2186,7 @@ AI agents. The results that most need a person:
    4 (7 vs 1, p = 0.070: pre-registered, no evidence at this size), with no false flags, and
    scored 4 named errors at 3 or more instead of 10. It was the third use of these answers, so
    the next step is C pre-registered on new local-knowledge answers; and since the judge still
-   gave 10 flawed answers a 5, it doesn't notice most errors, which no scale fixes.
+   gave 10 of 26 flawed answers a 5 without naming the error, which no scale fixes.
 4. **More model families, and a judge from another one.** Since 2026-12-11 the benchmark has a
    third family ([gemma3:12b](#added-2026-12-11)), so the qwen judge isn't grading one qwen model
    against one other; it scored gemma3:12b about as high as qwen2.5:7b. What that can't show is

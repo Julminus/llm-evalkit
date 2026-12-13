@@ -79,6 +79,12 @@ class Rubric(_Strict):
         # prompt (and with it the cache key) doesn't depend on how YAML lists them.
         return [d for d in Dimension if d in dims]
 
+    @model_validator(mode="after")
+    def _strict_needs_faithfulness(self) -> Self:
+        if self.strict_faithfulness and Dimension.FAITHFULNESS not in self.dimensions:
+            raise ValueError("strict_faithfulness needs faithfulness among the dimensions")
+        return self
+
     @model_serializer(mode="wrap")
     def _omit_default_strict(self, handler: SerializerFunctionWrapHandler) -> dict[str, Any]:
         # Left out when off, so every existing suite's digest and cache key stay as they were.

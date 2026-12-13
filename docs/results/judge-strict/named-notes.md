@@ -1,8 +1,8 @@
 # Blind labeller's notes (S6u)
 
 The borderline items the blind labeller (a fresh Claude subagent that read only
-`named-blind.jsonl`) reported with its labels in `named-labels.json`, copied from its report
-after the run. 104 rationales: 58 labelled as naming an error, 46 not. Item ids join to judge,
+`named-blind.jsonl`) reported with its labels in `named-labels.json`, summarised from its report
+after the run; its instructions are in `named-prompt.md`. 104 rationales: 58 labelled as naming an error, 46 not. Item ids join to judge,
 condition and answer through `named-key.json`.
 
 - **r012, r029** (yes): "introduces incorrect information" about shuttle buses or taxis to the

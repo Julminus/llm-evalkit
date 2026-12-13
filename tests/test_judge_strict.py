@@ -143,3 +143,24 @@ def test_suite_c_loads_from_yaml_and_matches_the_c_runs():
             (ROOT / r.run_dir("qwen2.5:14b", "c", m, s.OUT) / "manifest.json").read_text("utf-8")
         )
         assert manifest["suite"]["digest"] == suite_digest(c)
+
+
+def test_default_prompt_is_pinned_to_the_pre_s6u_one():
+    import hashlib
+
+    # Hash of the prompt for one existing case, computed with the code before S6u (d87b0e4).
+    case = {x.id: x for x in load_suite(ROOT / r.SUITE_A).cases}["en-local-round-table"]
+    prompt = build_judge_prompt(case, "r")
+    digest = hashlib.sha256((prompt.system + "\n" + prompt.user).encode()).hexdigest()
+    assert digest == "f3b776fb86d3fc0a9c57cbc12f9b13e5b9de1f26efa7f3998f7f364ea55c1ed6"
+
+
+def test_strict_needs_the_faithfulness_dimension():
+    import pytest
+    from pydantic import ValidationError
+
+    from evalkit.schema import Rubric
+
+    with pytest.raises(ValidationError, match="strict_faithfulness needs faithfulness"):
+        Rubric(strict_faithfulness=True, dimensions=["helpfulness"])
+    assert Rubric(strict_faithfulness=False, dimensions=["helpfulness"])
