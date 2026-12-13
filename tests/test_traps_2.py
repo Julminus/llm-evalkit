@@ -30,8 +30,11 @@ def test_suite_shape_and_fresh_tasks() -> None:
     assert len(tasks) == 40
     assert all(langs == {"en", "id"} for langs in tasks.values())
     assert len(TRAPS) == len(SUITE.cases) == 80
-    old = {mt.task_of(c.id) for c in load_suite(ROOT / mt.SUITE).cases}
-    assert not set(tasks) & old
+    suites = (mt.SUITE, mt.S6_SUITE)  # S6o's and S6's task names, "trap-" or not
+    old = {
+        mt.task_of(c.id).removeprefix("trap-") for s in suites for c in load_suite(ROOT / s).cases
+    }
+    assert not {t.removeprefix("trap-") for t in tasks} & old
     for c in TRAPS:
         assert c.rubric is not None
         assert c.rubric.reference_answer is not None

@@ -159,3 +159,10 @@ right-scored answer line for such chains and hedges too, and lists any.
 post hoc re-count (`BY_READING`) of 4 llama3.1:8b Indonesian answers that state the right
 value in a last sentence with no label; it is reported as post hoc and does not change the
 primary test.
+
+**Errata and a timing note (2026-12-14, after the second review):** in "Where the hypothesis
+comes from", "8 of them llama3.1:8b's English answers ending ... $\boxed{2}$" should read 7:
+llama3.1:8b boxed 8 English answers in S6o (as section 1 says), but one of them (socks) was
+not right by reading. Timing: by this PC's clock git recorded the accepted push of this file
+at 00:29:55 and the answer step started at 00:30:05; the clock runs about 78 s behind
+GitHub's (Windows time service off), which logged the push at 17:31:21 UTC.

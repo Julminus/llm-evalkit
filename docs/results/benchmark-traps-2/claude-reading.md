@@ -22,9 +22,10 @@ or written-out chain ("200, 100, 50, 25") was counted right.
   syrup, spend-fractions.
 - **A wrong value with no label (4):** clock-angle (24), rope-fold (4), leap-birthdays (20),
   ages-sum (35).
-- **A wrong value on the `Jawaban:` line (11):** tunnel (410), fill-drain (108), digit-seven
-  (12, the trap), page-digits (102), knockout (63), brick (2,25), vat (98290, the trap's method with a slip), promo
-  (8, the trap), parking (11000, the trap), hour-hand (12), win-rate (2).
+- **A wrong value after a `Jawaban:` label (11; win-rate's label is mid-line):** tunnel (410),
+  fill-drain (108), digit-seven (12, the trap), page-digits (102), knockout (63), brick (2,25),
+  vat (98290, the trap's method with a slip), promo (8, the trap), parking (11000, the trap),
+  hour-hand (12), win-rate (2).
 
 **llama3.1:8b, English (9 wrong):** cucumbers (100), rope-fold (8, boxed), promo (8, boxed),
 parking (14500, boxed), ages-sum (35, the trap), third-monday (21, the trap), win-rate (works
