@@ -1,5 +1,6 @@
 """scripts/measure_traps_2.py (S6p): the lenient answer rule and the pre-registered tests."""
 
+import re
 import sys
 from pathlib import Path
 
@@ -54,6 +55,7 @@ def test_suite_shape_and_fresh_tasks() -> None:
         ("Answer: 4\nso \\boxed{9}", "4", "4"),  # a label beats a box
         ("Pada hari ke-47.", None, None),  # a plain sentence: still no answer
         ("The answer is 12", None, None),  # "answer is" is not a label
+        ("Answer:\n\\boxed{5}", "", ""),  # documented shortcut: an empty label, no box fallback
     ],
 )
 def test_lenient_rule(text: str, strict: str | None, lenient: str | None) -> None:
@@ -184,7 +186,7 @@ def test_by_reading_lists_only_lenient_misses_with_the_value_at_the_end() -> Non
         for i in ids:
             assert not is_correct(cases[i], final_answer_lenient(answers[model][i]))
             tail = answers[model][i].rstrip()[-40:]
-            assert cases[i].rubric.reference_answer in tail, (model, i, tail)
+            assert re.search(rf"\b{cases[i].rubric.reference_answer}\b", tail), (model, i, tail)
 
 
 def test_answers_path_named_after_the_folder() -> None:

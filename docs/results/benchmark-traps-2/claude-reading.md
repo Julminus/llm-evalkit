@@ -23,7 +23,7 @@ or written-out chain ("200, 100, 50, 25") was counted right.
 - **A wrong value with no label (4):** clock-angle (24), rope-fold (4), leap-birthdays (20),
   ages-sum (35).
 - **A wrong value on the `Jawaban:` line (11):** tunnel (410), fill-drain (108), digit-seven
-  (12, the trap), page-digits (102), knockout (63), brick (2,25), vat (98290: the trap's method, 89% of the price, with a slip), promo
+  (12, the trap), page-digits (102), knockout (63), brick (2,25), vat (98290, the trap's method with a slip), promo
   (8, the trap), parking (11000, the trap), hour-hand (12), win-rate (2).
 
 **llama3.1:8b, English (9 wrong):** cucumbers (100), rope-fold (8, boxed), promo (8, boxed),
@@ -46,7 +46,7 @@ Indonesian candle-stubs 26.
 
 The gap is not only format. Of llama3.1:8b's 24 Indonesian misses, 4 are the right value
 without a label; the other 20 are wrong values or loops. Its English replies are long and
-worked step by step (28 of 40 use "## Step" headings, median 739 characters); its Indonesian
+worked step by step (28 of 40 use "## Step" headings, median about 739 characters); its Indonesian
 ones are short and use no headings (median 244 characters), skip the working, and loop more
 (5 against 2). qwen2.5:7b (median 491 / 505 characters) and gemma3:12b (585 / 451) change
 little between the languages, and show no gap. That is a description of this run, not a

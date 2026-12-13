@@ -189,7 +189,11 @@ def final_answer_lenient(text: str) -> str | None:
     label anywhere in a line ("The final answer is: Answer: 70"), else the last LaTeX
     \\boxed{...}. final_answer (the strict rule) stays the default for every earlier result.
     On S6o's saved answers it finds 12 of the 13 answers Claude read as right off the line, no
-    other (a plain sentence, "hari ke-47", is still missed)."""
+    other (a plain sentence, "hari ke-47", is still missed).
+    shortcut: any "answer:" in prose counts as a label, a bare "Answer:" with the value on the
+    next line gives "" (wrong, and no \\boxed fallback), and a nested \\boxed{\\frac{1}{2}} is
+    not matched; none occurs in S6o's or S6p's answers (whole-number references). Upgrade if a
+    model starts writing them."""
     found = ANY_LABEL.findall(text) or BOXED.findall(text)
     return found[-1].strip(" \t*_") if found else None
 
