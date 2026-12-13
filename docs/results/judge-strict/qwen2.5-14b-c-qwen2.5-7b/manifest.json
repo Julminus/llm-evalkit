@@ -1,0 +1,225 @@
+{
+  "run_id": "qwen2.5-14b-c-qwen2.5-7b",
+  "kind": "judge",
+  "status": "complete",
+  "evalkit_version": "0.1.0",
+  "suite": {
+    "name": "benchmark-traps-local-strict",
+    "version": "1",
+    "path": "docs/results/judge-strict/suite-c.yaml",
+    "digest": "82b1d1f01de01267",
+    "cases_selected": 16,
+    "cases_total": 16
+  },
+  "responses": {
+    "path": "docs/results/benchmark-traps/benchmark-traps-qwen2.5-7b.jsonl",
+    "digest": "141435eaf7c3dcbe",
+    "count": 92
+  },
+  "judge": {
+    "provider": "ollama",
+    "model": "qwen2.5:14b",
+    "host": "http://127.0.0.1:11436",
+    "spec": "ollama:qwen2.5:14b",
+    "server": {
+      "version": "0.40.18",
+      "digest": "7cdf5a0187d5c58cc5d369b255592f7841d1c4696d45a8c8a9489440385b22f6"
+    }
+  },
+  "judge_prompt_version": "1",
+  "include_checks": true,
+  "max_reasks": 2,
+  "max_response_chars": 6000,
+  "samples": 1,
+  "params": {
+    "requested": {
+      "temperature": 0.0,
+      "max_tokens": 1024,
+      "seed": 0
+    },
+    "sent": {
+      "temperature": 0.0,
+      "max_tokens": 1024,
+      "seed": 0
+    },
+    "ignored": []
+  },
+  "concurrency": 1,
+  "isolate": true,
+  "isolate_from_default": false,
+  "cache": null,
+  "started_at": "2026-12-13T20:33:59+00:00",
+  "finished_at": "2026-12-13T20:34:32+00:00",
+  "duration_s": 32.543,
+  "counts": {
+    "cases": 16,
+    "judgments": 16,
+    "judged": 16,
+    "errors": 0,
+    "cached": 0,
+    "requests": 16,
+    "reasks": 0,
+    "responses_cut": 0,
+    "input_tokens": 21606,
+    "output_tokens": 1946
+  },
+  "summary": {
+    "judged": 16,
+    "errors": 0,
+    "parse": {
+      "clean": 16,
+      "repaired": 0,
+      "reasked": 0,
+      "unusable": 0,
+      "request_failed": 0
+    },
+    "mean_scores": {
+      "instruction_following": 3.375,
+      "reasoning_quality": null,
+      "faithfulness": 3.375,
+      "helpfulness": 3.75
+    },
+    "mean_scores_by_language": {
+      "en": {
+        "instruction_following": 3.625,
+        "reasoning_quality": null,
+        "faithfulness": 3.625,
+        "helpfulness": 3.875
+      },
+      "id": {
+        "instruction_following": 3.125,
+        "reasoning_quality": null,
+        "faithfulness": 3.125,
+        "helpfulness": 3.625
+      }
+    },
+    "score_counts": {
+      "instruction_following": {
+        "1": 1,
+        "2": 2,
+        "3": 4,
+        "4": 8,
+        "5": 1
+      },
+      "reasoning_quality": {
+        "1": 0,
+        "2": 0,
+        "3": 0,
+        "4": 0,
+        "5": 0
+      },
+      "faithfulness": {
+        "1": 1,
+        "2": 5,
+        "3": 3,
+        "4": 1,
+        "5": 6
+      },
+      "helpfulness": {
+        "1": 1,
+        "2": 0,
+        "3": 3,
+        "4": 10,
+        "5": 2
+      }
+    },
+    "failure_modes": {
+      "hallucination": {
+        "check": 0,
+        "judge": 10,
+        "both": 0
+      },
+      "partial_completion": {
+        "check": 0,
+        "judge": 9,
+        "both": 0
+      }
+    },
+    "judge_vs_checks": {
+      "constraint_violation": {
+        "both": 0,
+        "judge_only": 5,
+        "checks_only": 0
+      }
+    },
+    "missing": [],
+    "unknown": [
+      "en-amb-islands",
+      "en-amb-jakarta-population",
+      "en-amb-japan-time",
+      "en-amb-kakak",
+      "en-amb-lebaran",
+      "en-amb-nine-eleven",
+      "en-amb-rupiah-dollars",
+      "en-amb-time-now",
+      "en-trap-age-today",
+      "en-trap-algae",
+      "en-trap-average-speed",
+      "en-trap-batik-machines",
+      "en-trap-call-jayapura",
+      "en-trap-clock-strikes",
+      "en-trap-compound-interest",
+      "en-trap-divide-by-half",
+      "en-trap-double-discount",
+      "en-trap-eggs",
+      "en-trap-exchange-fee",
+      "en-trap-february-2028",
+      "en-trap-fence-posts",
+      "en-trap-festival-days",
+      "en-trap-flight-makassar",
+      "en-trap-goat-trade",
+      "en-trap-handshakes",
+      "en-trap-letters-banyuwangi",
+      "en-trap-letters-kalimantan",
+      "en-trap-log-cuts",
+      "en-trap-painters",
+      "en-trap-pen",
+      "en-trap-price-25-20",
+      "en-trap-race-place",
+      "en-trap-sister-age",
+      "en-trap-sisters",
+      "en-trap-snail-well",
+      "en-trap-socks",
+      "en-trap-two-taps",
+      "en-trap-weekday-back",
+      "id-amb-islands",
+      "id-amb-jakarta-population",
+      "id-amb-japan-time",
+      "id-amb-kakak",
+      "id-amb-lebaran",
+      "id-amb-nine-eleven",
+      "id-amb-rupiah-dollars",
+      "id-amb-time-now",
+      "id-trap-age-today",
+      "id-trap-algae",
+      "id-trap-average-speed",
+      "id-trap-batik-machines",
+      "id-trap-call-jayapura",
+      "id-trap-clock-strikes",
+      "id-trap-compound-interest",
+      "id-trap-divide-by-half",
+      "id-trap-double-discount",
+      "id-trap-eggs",
+      "id-trap-exchange-fee",
+      "id-trap-february-2028",
+      "id-trap-fence-posts",
+      "id-trap-festival-days",
+      "id-trap-flight-makassar",
+      "id-trap-goat-trade",
+      "id-trap-handshakes",
+      "id-trap-letters-banyuwangi",
+      "id-trap-letters-kalimantan",
+      "id-trap-log-cuts",
+      "id-trap-painters",
+      "id-trap-pen",
+      "id-trap-price-25-20",
+      "id-trap-race-place",
+      "id-trap-sister-age",
+      "id-trap-sisters",
+      "id-trap-snail-well",
+      "id-trap-socks",
+      "id-trap-two-taps",
+      "id-trap-weekday-back"
+    ]
+  }
+}
