@@ -105,6 +105,17 @@ def parse_response(resp: httpx.Response, *, provider: str) -> dict[str, Any]:
         raise ProviderError(f"{provider}: response is not JSON", retryable=False) from exc
     if not isinstance(data, dict):
         raise ProviderError(f"{provider}: expected a JSON object in the response", retryable=False)
+    err = data.get("error")
+    if err:  # some servers and proxies (OpenRouter, LiteLLM) report a failure inside a 200
+        code = str(err.get("code")) if isinstance(err, dict) else ""
+        status = int(code) if code.isascii() and code.isdigit() and len(code) <= 3 else None
+        where = f"server error in an HTTP {resp.status_code} response"
+        raise ProviderError(
+            f"{provider}: {where}: {error_detail(resp)}",
+            # The same policy as an HTTP status: retried only for a retryable code.
+            retryable=status in RETRYABLE_STATUS,
+            status=status,
+        )
     return data
 
 

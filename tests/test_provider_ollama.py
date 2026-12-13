@@ -154,6 +154,14 @@ def test_malformed_responses_are_not_retryable(response: httpx.Response) -> None
     assert info.value.retryable is False
 
 
+def test_an_ollama_error_inside_a_200_is_reported() -> None:
+    # S6r: used to fail as "response has no message content".
+    body = {"error": "model requires more system memory (9.2 GiB) than is available (4.1 GiB)"}
+    with pytest.raises(ProviderError, match=r"HTTP 200 response: model requires more") as info:
+        generate(provider(lambda req: httpx.Response(200, json=body)))
+    assert info.value.retryable is False
+
+
 def test_error_detail_falls_back_to_reason_phrase() -> None:
     with pytest.raises(ProviderError, match="HTTP 502: Bad Gateway"):
         generate(provider(lambda req: httpx.Response(502)))

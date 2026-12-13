@@ -132,6 +132,50 @@ def test_openai_error_shape() -> None:
     assert info.value.retryable is True
 
 
+# S6r: bodies in the shapes OpenRouter and LiteLLM document for an error sent
+# with HTTP 200. These used to fail as "response has no choices".
+@pytest.mark.parametrize(
+    ("body", "message", "retryable", "status"),
+    [
+        (
+            {"error": {"code": 502, "message": "Provider returned error", "metadata": {}}},
+            "Provider returned error",
+            True,
+            502,
+        ),
+        (
+            {"error": {"message": "Rate limit exceeded", "type": "None", "code": "429"}},
+            "Rate limit exceeded",
+            True,
+            429,
+        ),
+        (
+            {"error": {"code": 400, "message": "context length exceeded"}},
+            "context length exceeded",
+            False,
+            400,
+        ),
+        ({"error": {"message": "no code given"}}, "no code given", False, None),
+        ({"error": {"code": "rate_limit", "message": "slow down"}}, "slow down", False, None),
+        ({"error": {"code": "4290", "message": "odd code"}}, "odd code", False, None),
+    ],
+)
+def test_an_error_inside_a_200_is_reported(
+    body: dict[str, Any], message: str, retryable: bool, status: int | None
+) -> None:
+    with pytest.raises(
+        ProviderError, match=f"server error in an HTTP 200 response: {message}"
+    ) as info:
+        generate(lambda req: httpx.Response(200, json=body))
+    assert info.value.retryable is retryable
+    assert info.value.status == status
+
+
+@pytest.mark.parametrize("error", [None, "", {}])
+def test_an_empty_error_field_is_not_an_error(error: Any) -> None:
+    assert generate(lambda req: httpx.Response(200, json={**ok(), "error": error})).text == "Hello!"
+
+
 class TestConfig:
     def test_key_required_for_openai_itself(self, monkeypatch: pytest.MonkeyPatch) -> None:
         monkeypatch.delenv("OPENAI_API_KEY", raising=False)
