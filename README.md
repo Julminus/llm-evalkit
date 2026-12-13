@@ -1611,7 +1611,7 @@ run with the example labels (made by Claude, as the `labeler` column says, to sh
 `make run-ollama MODEL=llama3.1:8b` runs the smoke suite on Ollama and `make judge-ollama
 JUDGE=qwen2.5:14b` judges the example responses with it. Useful flags: `--json` (machine-readable
 output), `--strict` (exit code 1 if any case fails its checks; for `check`, also if a case has no
-response or a response matches no case; for CI), `-c N` (requests in flight, default 4), `--case ID` (repeatable), `--no-cache`. To grade
+response or a response matches no case; for CI), `-c N` (requests in flight, default 4; 1 when judging is isolated, which an `ollama:` judge is by default), `--case ID` (repeatable), `--no-cache`. To grade
 responses you already have: `uv run evalkit check SUITE responses.jsonl`. `uv run evalkit
 list-checks` lists the constraint types. To install the Anthropic SDK without the dev tools:
 `uv sync --no-dev --extra anthropic`. llm-evalkit is not on PyPI; without uv, `pip install -e .`
