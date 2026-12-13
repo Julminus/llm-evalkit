@@ -18,7 +18,8 @@ import unicodedata
 # ("don't") each count once, as a human would count them.
 _WORD_RE = re.compile(r"[^\W\d_]*+\d++(?:[.,]\d+)+|\w+(?:[-'’]\w+)*")  # possessive: no backtracking
 
-_FENCED_CODE_RE = re.compile(r"^\s*(```|~~~).*?^\s*\1[^\n]*$", re.MULTILINE | re.DOTALL)
+# "[^\S\n]*", not "\s*": "\s*" ran on through every blank line at each line start (quadratic).
+_FENCED_CODE_RE = re.compile(r"^[^\S\n]*(```|~~~).*?^[^\S\n]*\1[^\n]*$", re.MULTILINE | re.DOTALL)
 _INLINE_CODE_RE = re.compile(r"`[^`\n]+`")
 # Trailing punctuation is left outside the URL: in "see https://x.org/a." the
 # final dot ends the sentence.

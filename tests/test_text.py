@@ -151,3 +151,19 @@ def test_strip_code_removes_fences_inline_code_and_urls() -> None:
     assert "example" not in stripped
     assert stripped.startswith("Use code.")
     assert stripped.endswith("url end")
+
+
+@pytest.mark.parametrize("response", ["\n" * 50_000, "```\nx\n```" + "\n" * 50_000 + "y"])
+def test_many_blank_lines_are_quick(response: str) -> None:
+    # Found in the S6q audit: the fence pattern took 6 s here (quadratic in blank lines).
+    import time
+
+    start = time.perf_counter()
+    found = text.sentences(response)
+    assert time.perf_counter() - start < 0.5
+    assert found == ([] if response.startswith("\n") else ["y"])
+
+
+def test_a_fence_after_a_carriage_return_line_is_still_code() -> None:
+    # The old "\s*" took any whitespace before a fence; the new pattern does too, short of "\n".
+    assert text.strip_code("a\n\r```\nb\n```") == "a\n\n"
