@@ -246,6 +246,7 @@ def reproduction(
     ]
     return {
         "compared": len(pairs),
+        "unusable_in_both": sum(a[m][i] is None and s6o[m].get(i) is None for m in a for i in a[m]),
         "same_score": sum(x == y for x, y in pairs),
         "same_flag": sum(flagged(x) == flagged(y) for x, y in pairs),
     }
@@ -275,6 +276,33 @@ def summarise(out: Path = OUT, reading: Path = READING) -> dict[str, Any]:
                 flagged(s6o[m].get(i)) for m in mt.MODELS for i in flawed[m]
             )
             res["reproduction"] = rep
+    if len(res["judges"]) == len(JUDGES):
+        res["cross_judge_post_hoc"] = cross_judge(res["judges"])
+    return res
+
+
+def cross_judge(judges: dict[str, Any]) -> dict[str, Any]:
+    """Post hoc, not pre-registered: the secondary judge against the primary on the flawed
+    answers, per condition (exact McNemar), and catches per answering model."""
+    per = {j: judges[j]["per_answer"] for j in JUDGES}
+    bad = [k for k, v in per[JUDGES[0]].items() if v["flawed"]]
+    names = {"a": "primary", "b": "secondary", "a_only": "primary_only", "b_only": "secondary_only"}
+    res: dict[str, Any] = {"primary": JUDGES[0], "secondary": JUDGES[1]}
+    for c in CONDITIONS:
+        caught = {j: {k: flagged(per[j][k][c]) for k in bad} for j in JUDGES}
+        test = paired(caught[JUDGES[0]], caught[JUDGES[1]], bad)
+        res[f"condition {c}"] = {names.get(k, k): v for k, v in test.items()}
+    res["per_answering_model"] = {
+        m: {
+            "flawed": len(ks := [k for k in bad if k.startswith(f"{m}/")]),
+            **{
+                f"{j} {c}": sum(flagged(per[j][k][c]) for k in ks)
+                for j in JUDGES
+                for c in CONDITIONS
+            },
+        }
+        for m in mt.MODELS
+    }
     return res
 
 

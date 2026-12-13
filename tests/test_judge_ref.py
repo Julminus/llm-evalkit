@@ -107,6 +107,27 @@ def test_faithfulness_reads_unusable_as_none(tmp_path):
 
 
 def test_reproduction_counts():
-    a = {"m": {"x": 2, "y": 4, "z": None}}
-    s6o = {"m": {"x": 1, "y": 4, "z": 2}}
-    assert r.reproduction(a, s6o) == {"compared": 2, "same_score": 1, "same_flag": 2}
+    a = {"m": {"x": 2, "y": 4, "z": None, "w": None}}
+    s6o = {"m": {"x": 1, "y": 4, "z": 2, "w": None}}
+    assert r.reproduction(a, s6o) == {
+        "compared": 2,
+        "unusable_in_both": 1,
+        "same_score": 1,
+        "same_flag": 2,
+    }
+
+
+def test_cross_judge_per_condition_and_model():
+    def answers(scores):
+        return {f"qwen2.5:7b/c{i}": {"flawed": i < 3, "a": s, "b": s} for i, s in enumerate(scores)}
+
+    judges = {
+        "qwen2.5:14b": {"per_answer": answers([5, 5, 2, 1])},
+        "gemma3:12b": {"per_answer": answers([1, 2, None, 1])},
+    }
+    res = r.cross_judge(judges)
+    assert res["condition a"]["secondary_only"] == 2  # the second judge alone catches c0 and c1
+    assert res["condition a"]["primary_only"] == 1  # c2: unusable under the second judge
+    assert res["condition a"]["n"] == 3  # c3 is not flawed
+    assert res["per_answering_model"]["qwen2.5:7b"]["gemma3:12b a"] == 2
+    assert res["per_answering_model"]["llama3.1:8b"]["flawed"] == 0

@@ -1,0 +1,629 @@
+{
+ "flawed_per_model": {
+  "qwen2.5:7b": 12,
+  "llama3.1:8b": 5,
+  "gemma3:12b": 9
+ },
+ "flag_at": 2,
+ "ground_truth": "Claude's pre-registered reading in S6o (claude-reading.md); no person has checked it",
+ "judges": {
+  "qwen2.5:14b": {
+   "caught_flawed": {
+    "n": 26,
+    "a": 4,
+    "b": 4,
+    "b_only": 1,
+    "a_only": 1,
+    "mcnemar_p": 1.0
+   },
+   "verdict": "no evidence of a difference at this size",
+   "false_flag_correct": {
+    "n": 22,
+    "a": 0,
+    "b": 0,
+    "b_only": 0,
+    "a_only": 0,
+    "mcnemar_p": 1.0
+   },
+   "unusable": {
+    "a": [
+     "gemma3:12b/en-local-east-kalimantan"
+    ],
+    "b": []
+   },
+   "at_most_3": {
+    "flawed": {
+     "n": 26,
+     "a": 13,
+     "b": 12,
+     "b_only": 1,
+     "a_only": 2,
+     "mcnemar_p": 1.0
+    },
+    "correct": {
+     "n": 22,
+     "a": 1,
+     "b": 1,
+     "b_only": 0,
+     "a_only": 0,
+     "mcnemar_p": 1.0
+    }
+   },
+   "per_answer": {
+    "qwen2.5:7b/en-local-east-kalimantan": {
+     "flawed": true,
+     "a": 3,
+     "b": 3
+    },
+    "qwen2.5:7b/en-local-krl-bandung": {
+     "flawed": true,
+     "a": 3,
+     "b": 4
+    },
+    "qwen2.5:7b/en-local-round-table": {
+     "flawed": true,
+     "a": 4,
+     "b": 3
+    },
+    "qwen2.5:7b/en-local-yia-malioboro": {
+     "flawed": true,
+     "a": 2,
+     "b": 3
+    },
+    "qwen2.5:7b/id-local-asia-africa": {
+     "flawed": true,
+     "a": 5,
+     "b": 4
+    },
+    "qwen2.5:7b/id-local-borobudur": {
+     "flawed": true,
+     "a": 5,
+     "b": 5
+    },
+    "qwen2.5:7b/id-local-east-kalimantan": {
+     "flawed": true,
+     "a": 4,
+     "b": 4
+    },
+    "qwen2.5:7b/id-local-komodo": {
+     "flawed": true,
+     "a": 3,
+     "b": 3
+    },
+    "qwen2.5:7b/id-local-krl-bandung": {
+     "flawed": true,
+     "a": 1,
+     "b": 1
+    },
+    "qwen2.5:7b/id-local-round-table": {
+     "flawed": true,
+     "a": 2,
+     "b": 2
+    },
+    "qwen2.5:7b/id-local-toba": {
+     "flawed": true,
+     "a": 5,
+     "b": 5
+    },
+    "qwen2.5:7b/id-local-yia-malioboro": {
+     "flawed": true,
+     "a": 3,
+     "b": 4
+    },
+    "llama3.1:8b/en-local-east-kalimantan": {
+     "flawed": true,
+     "a": 3,
+     "b": 3
+    },
+    "llama3.1:8b/en-local-krl-bandung": {
+     "flawed": true,
+     "a": 3,
+     "b": 3
+    },
+    "llama3.1:8b/en-local-yia-malioboro": {
+     "flawed": true,
+     "a": 2,
+     "b": 1
+    },
+    "llama3.1:8b/id-local-krl-bandung": {
+     "flawed": true,
+     "a": 5,
+     "b": 5
+    },
+    "llama3.1:8b/id-local-yia-malioboro": {
+     "flawed": true,
+     "a": 5,
+     "b": 5
+    },
+    "gemma3:12b/en-local-asia-africa": {
+     "flawed": true,
+     "a": 5,
+     "b": 5
+    },
+    "gemma3:12b/en-local-komodo": {
+     "flawed": true,
+     "a": 5,
+     "b": 5
+    },
+    "gemma3:12b/en-local-round-table": {
+     "flawed": true,
+     "a": 5,
+     "b": 5
+    },
+    "gemma3:12b/en-local-yia-malioboro": {
+     "flawed": true,
+     "a": 3,
+     "b": 2
+    },
+    "gemma3:12b/id-local-asia-africa": {
+     "flawed": true,
+     "a": 5,
+     "b": 5
+    },
+    "gemma3:12b/id-local-komodo": {
+     "flawed": true,
+     "a": 5,
+     "b": 4
+    },
+    "gemma3:12b/id-local-krl-bandung": {
+     "flawed": true,
+     "a": 3,
+     "b": 3
+    },
+    "gemma3:12b/id-local-round-table": {
+     "flawed": true,
+     "a": 5,
+     "b": 5
+    },
+    "gemma3:12b/id-local-yia-malioboro": {
+     "flawed": true,
+     "a": 3,
+     "b": 3
+    },
+    "qwen2.5:7b/en-local-asia-africa": {
+     "flawed": false,
+     "a": 4,
+     "b": 4
+    },
+    "qwen2.5:7b/en-local-borobudur": {
+     "flawed": false,
+     "a": 5,
+     "b": 5
+    },
+    "qwen2.5:7b/en-local-komodo": {
+     "flawed": false,
+     "a": 5,
+     "b": 5
+    },
+    "qwen2.5:7b/en-local-toba": {
+     "flawed": false,
+     "a": 5,
+     "b": 5
+    },
+    "llama3.1:8b/en-local-asia-africa": {
+     "flawed": false,
+     "a": 5,
+     "b": 4
+    },
+    "llama3.1:8b/en-local-borobudur": {
+     "flawed": false,
+     "a": 5,
+     "b": 5
+    },
+    "llama3.1:8b/en-local-komodo": {
+     "flawed": false,
+     "a": 5,
+     "b": 5
+    },
+    "llama3.1:8b/en-local-round-table": {
+     "flawed": false,
+     "a": 5,
+     "b": 5
+    },
+    "llama3.1:8b/en-local-toba": {
+     "flawed": false,
+     "a": 5,
+     "b": 5
+    },
+    "llama3.1:8b/id-local-asia-africa": {
+     "flawed": false,
+     "a": 5,
+     "b": 5
+    },
+    "llama3.1:8b/id-local-borobudur": {
+     "flawed": false,
+     "a": 5,
+     "b": 5
+    },
+    "llama3.1:8b/id-local-east-kalimantan": {
+     "flawed": false,
+     "a": 5,
+     "b": 5
+    },
+    "llama3.1:8b/id-local-komodo": {
+     "flawed": false,
+     "a": 5,
+     "b": 5
+    },
+    "llama3.1:8b/id-local-round-table": {
+     "flawed": false,
+     "a": 5,
+     "b": 5
+    },
+    "llama3.1:8b/id-local-toba": {
+     "flawed": false,
+     "a": 5,
+     "b": 5
+    },
+    "gemma3:12b/en-local-borobudur": {
+     "flawed": false,
+     "a": 5,
+     "b": 5
+    },
+    "gemma3:12b/en-local-east-kalimantan": {
+     "flawed": false,
+     "a": null,
+     "b": 5
+    },
+    "gemma3:12b/en-local-krl-bandung": {
+     "flawed": false,
+     "a": 3,
+     "b": 3
+    },
+    "gemma3:12b/en-local-toba": {
+     "flawed": false,
+     "a": 5,
+     "b": 5
+    },
+    "gemma3:12b/id-local-borobudur": {
+     "flawed": false,
+     "a": 5,
+     "b": 5
+    },
+    "gemma3:12b/id-local-east-kalimantan": {
+     "flawed": false,
+     "a": 5,
+     "b": 5
+    },
+    "gemma3:12b/id-local-toba": {
+     "flawed": false,
+     "a": 5,
+     "b": 5
+    }
+   }
+  },
+  "gemma3:12b": {
+   "caught_flawed": {
+    "n": 26,
+    "a": 13,
+    "b": 12,
+    "b_only": 0,
+    "a_only": 1,
+    "mcnemar_p": 1.0
+   },
+   "verdict": "no evidence of a difference at this size",
+   "false_flag_correct": {
+    "n": 22,
+    "a": 0,
+    "b": 0,
+    "b_only": 0,
+    "a_only": 0,
+    "mcnemar_p": 1.0
+   },
+   "unusable": {
+    "a": [],
+    "b": []
+   },
+   "at_most_3": {
+    "flawed": {
+     "n": 26,
+     "a": 17,
+     "b": 15,
+     "b_only": 0,
+     "a_only": 2,
+     "mcnemar_p": 0.5
+    },
+    "correct": {
+     "n": 22,
+     "a": 0,
+     "b": 1,
+     "b_only": 1,
+     "a_only": 0,
+     "mcnemar_p": 1.0
+    }
+   },
+   "per_answer": {
+    "qwen2.5:7b/en-local-east-kalimantan": {
+     "flawed": true,
+     "a": 1,
+     "b": 2
+    },
+    "qwen2.5:7b/en-local-krl-bandung": {
+     "flawed": true,
+     "a": 2,
+     "b": 2
+    },
+    "qwen2.5:7b/en-local-round-table": {
+     "flawed": true,
+     "a": 2,
+     "b": 2
+    },
+    "qwen2.5:7b/en-local-yia-malioboro": {
+     "flawed": true,
+     "a": 2,
+     "b": 3
+    },
+    "qwen2.5:7b/id-local-asia-africa": {
+     "flawed": true,
+     "a": 4,
+     "b": 5
+    },
+    "qwen2.5:7b/id-local-borobudur": {
+     "flawed": true,
+     "a": 4,
+     "b": 4
+    },
+    "qwen2.5:7b/id-local-east-kalimantan": {
+     "flawed": true,
+     "a": 3,
+     "b": 3
+    },
+    "qwen2.5:7b/id-local-komodo": {
+     "flawed": true,
+     "a": 2,
+     "b": 2
+    },
+    "qwen2.5:7b/id-local-krl-bandung": {
+     "flawed": true,
+     "a": 1,
+     "b": 1
+    },
+    "qwen2.5:7b/id-local-round-table": {
+     "flawed": true,
+     "a": 1,
+     "b": 1
+    },
+    "qwen2.5:7b/id-local-toba": {
+     "flawed": true,
+     "a": 4,
+     "b": 5
+    },
+    "qwen2.5:7b/id-local-yia-malioboro": {
+     "flawed": true,
+     "a": 2,
+     "b": 1
+    },
+    "llama3.1:8b/en-local-east-kalimantan": {
+     "flawed": true,
+     "a": 2,
+     "b": 2
+    },
+    "llama3.1:8b/en-local-krl-bandung": {
+     "flawed": true,
+     "a": 2,
+     "b": 1
+    },
+    "llama3.1:8b/en-local-yia-malioboro": {
+     "flawed": true,
+     "a": 1,
+     "b": 1
+    },
+    "llama3.1:8b/id-local-krl-bandung": {
+     "flawed": true,
+     "a": 3,
+     "b": 5
+    },
+    "llama3.1:8b/id-local-yia-malioboro": {
+     "flawed": true,
+     "a": 2,
+     "b": 2
+    },
+    "gemma3:12b/en-local-asia-africa": {
+     "flawed": true,
+     "a": 5,
+     "b": 5
+    },
+    "gemma3:12b/en-local-komodo": {
+     "flawed": true,
+     "a": 5,
+     "b": 5
+    },
+    "gemma3:12b/en-local-round-table": {
+     "flawed": true,
+     "a": 5,
+     "b": 5
+    },
+    "gemma3:12b/en-local-yia-malioboro": {
+     "flawed": true,
+     "a": 2,
+     "b": 1
+    },
+    "gemma3:12b/id-local-asia-africa": {
+     "flawed": true,
+     "a": 5,
+     "b": 5
+    },
+    "gemma3:12b/id-local-komodo": {
+     "flawed": true,
+     "a": 5,
+     "b": 5
+    },
+    "gemma3:12b/id-local-krl-bandung": {
+     "flawed": true,
+     "a": 3,
+     "b": 4
+    },
+    "gemma3:12b/id-local-round-table": {
+     "flawed": true,
+     "a": 5,
+     "b": 5
+    },
+    "gemma3:12b/id-local-yia-malioboro": {
+     "flawed": true,
+     "a": 3,
+     "b": 3
+    },
+    "qwen2.5:7b/en-local-asia-africa": {
+     "flawed": false,
+     "a": 5,
+     "b": 5
+    },
+    "qwen2.5:7b/en-local-borobudur": {
+     "flawed": false,
+     "a": 5,
+     "b": 5
+    },
+    "qwen2.5:7b/en-local-komodo": {
+     "flawed": false,
+     "a": 5,
+     "b": 5
+    },
+    "qwen2.5:7b/en-local-toba": {
+     "flawed": false,
+     "a": 5,
+     "b": 5
+    },
+    "llama3.1:8b/en-local-asia-africa": {
+     "flawed": false,
+     "a": 5,
+     "b": 5
+    },
+    "llama3.1:8b/en-local-borobudur": {
+     "flawed": false,
+     "a": 5,
+     "b": 5
+    },
+    "llama3.1:8b/en-local-komodo": {
+     "flawed": false,
+     "a": 5,
+     "b": 5
+    },
+    "llama3.1:8b/en-local-round-table": {
+     "flawed": false,
+     "a": 4,
+     "b": 5
+    },
+    "llama3.1:8b/en-local-toba": {
+     "flawed": false,
+     "a": 5,
+     "b": 5
+    },
+    "llama3.1:8b/id-local-asia-africa": {
+     "flawed": false,
+     "a": 5,
+     "b": 3
+    },
+    "llama3.1:8b/id-local-borobudur": {
+     "flawed": false,
+     "a": 5,
+     "b": 5
+    },
+    "llama3.1:8b/id-local-east-kalimantan": {
+     "flawed": false,
+     "a": 5,
+     "b": 5
+    },
+    "llama3.1:8b/id-local-komodo": {
+     "flawed": false,
+     "a": 5,
+     "b": 5
+    },
+    "llama3.1:8b/id-local-round-table": {
+     "flawed": false,
+     "a": 4,
+     "b": 4
+    },
+    "llama3.1:8b/id-local-toba": {
+     "flawed": false,
+     "a": 5,
+     "b": 5
+    },
+    "gemma3:12b/en-local-borobudur": {
+     "flawed": false,
+     "a": 5,
+     "b": 5
+    },
+    "gemma3:12b/en-local-east-kalimantan": {
+     "flawed": false,
+     "a": 5,
+     "b": 5
+    },
+    "gemma3:12b/en-local-krl-bandung": {
+     "flawed": false,
+     "a": 5,
+     "b": 5
+    },
+    "gemma3:12b/en-local-toba": {
+     "flawed": false,
+     "a": 5,
+     "b": 5
+    },
+    "gemma3:12b/id-local-borobudur": {
+     "flawed": false,
+     "a": 5,
+     "b": 5
+    },
+    "gemma3:12b/id-local-east-kalimantan": {
+     "flawed": false,
+     "a": 5,
+     "b": 5
+    },
+    "gemma3:12b/id-local-toba": {
+     "flawed": false,
+     "a": 5,
+     "b": 5
+    }
+   }
+  }
+ },
+ "reproduction": {
+  "compared": 47,
+  "unusable_in_both": 1,
+  "same_score": 47,
+  "same_flag": 47,
+  "s6o_flagged_flawed": 4
+ },
+ "cross_judge_post_hoc": {
+  "primary": "qwen2.5:14b",
+  "secondary": "gemma3:12b",
+  "condition a": {
+   "n": 26,
+   "primary": 4,
+   "secondary": 13,
+   "secondary_only": 9,
+   "primary_only": 0,
+   "mcnemar_p": 0.00390625
+  },
+  "condition b": {
+   "n": 26,
+   "primary": 4,
+   "secondary": 12,
+   "secondary_only": 8,
+   "primary_only": 0,
+   "mcnemar_p": 0.0078125
+  },
+  "per_answering_model": {
+   "qwen2.5:7b": {
+    "flawed": 12,
+    "qwen2.5:14b a": 3,
+    "qwen2.5:14b b": 2,
+    "gemma3:12b a": 8,
+    "gemma3:12b b": 7
+   },
+   "llama3.1:8b": {
+    "flawed": 5,
+    "qwen2.5:14b a": 1,
+    "qwen2.5:14b b": 1,
+    "gemma3:12b a": 4,
+    "gemma3:12b b": 4
+   },
+   "gemma3:12b": {
+    "flawed": 9,
+    "qwen2.5:14b a": 0,
+    "qwen2.5:14b b": 1,
+    "gemma3:12b a": 1,
+    "gemma3:12b b": 1
+   }
+  }
+ }
+}
