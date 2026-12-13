@@ -25,7 +25,9 @@ def correct(rows: dict[str, list[tuple[bool, bool]]]) -> mt.Correct:
 
 
 EN_ONLY = [(True, False)] * 8 + [(True, True)] * 2  # p = 0.0078: rejected first by Holm
-SIX = [(True, False)] * 6 + [(True, True)] * 4  # p = 0.031: passes alone, not at Holm's 0.025
+SIX = [(True, False)] * 6 + [
+    (True, True)
+] * 4  # p = 0.031: passes alone, not at Holm's first step, 0.05 / 3
 FLAT = [(True, True)] * 10
 ID_ONLY = [(False, True)] * 8 + [(True, True)] * 2
 
@@ -38,6 +40,7 @@ ID_ONLY = [(False, True)] * 8 + [(True, True)] * 2
         (FLAT, EN_ONLY, FLAT, "not a llama-family pattern"),
         (FLAT, FLAT, FLAT, "not shown beyond llama3.1:8b"),
         (ID_ONLY, FLAT, FLAT, "not shown beyond llama3.1:8b"),  # a reversal is not the gap
+        (ID_ONLY, EN_ONLY, FLAT, "not a llama-family pattern"),
     ],
 )
 def test_family_reading(llama: list, qwen: list, gemma: list, reading: str) -> None:

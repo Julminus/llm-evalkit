@@ -510,7 +510,7 @@ tokens, fresh loads, private cache-off Ollama 0.40.18 server); no judge. Numbers
 [`docs/results/traps-2-small.json`](docs/results/traps-2-small.json); answers in
 [`docs/results/benchmark-traps-2-small/`](docs/results/benchmark-traps-2-small/).
 
-| Traps right, 40 per language | Lenient: English | Indonesian | Gap (95% interval) | McNemar, Holm-rejected? | Strict: English | Indonesian | McNemar, Holm-rejected? | Boxed EN / ID |
+| Traps right, 40 per language | Lenient: English | Indonesian | Gap (95% interval, unadjusted) | McNemar, Holm-rejected? | Strict: English | Indonesian | McNemar, Holm-rejected? | Boxed EN / ID |
 |---|---|---|---|---|---|---|---|---|
 | llama3.2:3b | 25 | 17 | +0.20 (+0.025 to +0.375) | p = 0.057 (11 vs 3), no | 25 | 16 | p = 0.035 (12 vs 3), no | 0 / 0 |
 | qwen2.5:3b | 30 | 22 | +0.20 (+0.05 to +0.35) | p = 0.039 (10 vs 2), no | 30 | 20 | **p = 0.006 (11 vs 1), yes** | 0 / 0 |
@@ -518,14 +518,17 @@ tokens, fresh loads, private cache-off Ollama 0.40.18 server); no judge. Numbers
 | S6p's llama3.1:8b, for comparison | 31 | 16 | +0.375 | p = 0.0003 (16 vs 1) | 9 | 14 | p = 0.27 | 25 / 0 |
 
 - **As pre-registered, the answer is "not shown beyond llama3.1:8b":** under the lenient
-  rule no model's test survives Holm. That is not evidence that the gap is llama3.1:8b's
-  alone: a 20-point gap would be missed about three times in four, and llama3.2:3b and
-  qwen2.5:3b both point the same way (+0.20 each). Pooled over the three, +0.15 (+0.06 to
+  rule no model's test survives Holm (the prereg's verdict wording, "no evidence of a gap at
+  this size", means "not significant after Holm" here). That is not evidence that the gap is
+  llama3.1:8b's alone: a 20-point gap would be missed about three times in four, and
+  llama3.2:3b and qwen2.5:3b both point the same way (+0.20 each; their unadjusted 95%
+  intervals exclude 0). Pooled over the three, +0.15 (+0.06 to
   +0.24, sign-flip p = 0.004): a descriptive number, not a pre-registered test.
-- **Nothing here looks like a llama-family pattern.** The other llama behaves like the qwen
-  model of its size, not like llama3.1:8b, and **none of the three boxes a single answer** in
-  either language: the format effect S6p found (boxed English answers the strict rule misses)
-  belongs to llama3.1:8b, not its family. So here the two rules almost agree (3 answers
+- **The other llama looks like the qwen model of its size, not like llama3.1:8b.** **None of
+  the three boxes a single answer** in either language. llama3.2:3b, the only other llama
+  tested (3B, a later generation), boxes none, so S6p's format effect (boxed English answers
+  the strict rule misses) is not shared by every llama; whether it is llama3.1:8b's alone or
+  comes with size can't be told from one model. So here the two rules almost agree (3 answers
   differ, all Indonesian, with the label mid-line), and under the strict rule qwen2.5:3b's
   gap survives Holm (a side result, not the decision).
 - **Post hoc (found after looking, not tested):** many Indonesian misses are a bare
@@ -537,13 +540,19 @@ tokens, fresh loads, private cache-off Ollama 0.40.18 server); no judge. Numbers
 - **The expectation was partly wrong.** llama3.2:3b boxing at least 10 English answers:
   wrong (none). A positive lenient gap for it with no Holm rejection, the other two boxing at
   most 2 per language and not rejecting, and the reading "not shown beyond llama3.1:8b":
-  held. Every model below its family's larger S6p model in both languages: failed by one
-  (llama3.2:3b 17 Indonesian against llama3.1:8b's 16).
+  held. "All three models answer fewer traps right than S6p's larger models in both
+  languages": failed. Against each family's larger model it fails by one (llama3.2:3b 17
+  Indonesian against llama3.1:8b's 16); against every S6p model, as written, more widely
+  (gemma3:4b's 34 English beats qwen2.5:7b's 33 and llama3.1:8b's 31; all three beat
+  llama3.1:8b's 16 in Indonesian).
 - **Limits.** S6p's limits (one suite by a non-native writer who knew the hypothesis, one
   Ollama build, temperature 0, one answer per case), plus: one other llama, at another size,
   so it can't separate family from size on its own; no person read the answers (the check for
-  hedged right-scored lines is mechanical: none holds more than one number). Peak RAM polled
-  during most of the run 15.95 GB (commit 28.3 GB); the watchdog took no action.
+  hedged right-scored lines is mechanical: none holds more than one number, though "3,4" or
+  a number in words would slip past it). Replies cut at 1,024 tokens: gemma3:4b 9 of 80,
+  llama3.2:3b 1, qwen2.5:3b 0 (`answers-meta.json`); a cut reply has no answer and counts as
+  wrong. The RAM watchdog took no action (peak 15.95 GB, commit 28.3 GB, polled by hand
+  during most of the run, not saved to a file).
 
 <a id="sailor2"></a>
 **Added 2026-12-12: does Southeast-Asian pretraining close the Indonesian gap?** Sailor2-8B
@@ -1221,7 +1230,7 @@ numbers. `uv run --with langdetect==1.0.9 python scripts/measure_langdetect.py` 
 rows of the table, including the baseline's wrong guesses.
 
 **Engineering.** 4 providers, 11 check types, an LLM judge with agreement, consistency and
-position-bias tools, HTML and Markdown reports, 1,607 tests as of 2026-12-14 (3 of them opt-in live tests, 2 that run
+position-bias tools, HTML and Markdown reports, 1,608 tests as of 2026-12-14 (3 of them opt-in live tests, 2 that run
 only where SciPy and scikit-learn are installed, 1 POSIX-only), 99.29% branch coverage, strict
 mypy. Every provider is tested offline against the request and response shapes of its API (the
 Anthropic one through the real SDK with a mock transport), and
@@ -1910,7 +1919,7 @@ result.
   lock file and run through ruff, mypy (strict) and pytest with coverage on Windows
   (`scripts/verify_staged.sh` from S2; the same steps without the script in S1). At v0.1.0,
   965 of its 971 tests ran there, 1,151 of the 1,157 after S31, 1,385 of the
-  1,391 after S32, 1,393 of the 1,399 on 2026-12-11 and 1,413 of the 1,419 that night (15 for the Ollama build in manifests, 5 for the cross-family judge), 1,416 of the 1,422 on 2026-12-12 (3 for the Indonesian gap), then 1,420 of the 1,426 (4 for the judge-order study), 1,425 of the 1,431 (4 for `--isolate`, 1 more for the study) and 1,428 of the 1,434 (3 more for `--isolate` after its review), then 1,431 of the 1,437 (`--isolate` for `run`, `consistency` and `pairwise`) and 1,432 of the 1,438 (the code check in every audit case), then 1,442 of the 1,448 on 2026-12-13 (the audit judged again), 1,445 of the 1,451 (its second review), 1,450 of the 1,456 (5 for the answer-order test) and 1,451 of the 1,457 (1 more after its second review), then 1,458 of the 1,464 (7 for the `consistency`/`pairwise` test), then 1,478 of the 1,484 (20 for isolating an Ollama judge by default), then 1,479 of the 1,485 (1 for `isolate_from_default` in manifests), then 1,485 of the 1,491 (6 for the two-per-family test) and 1,486 of the 1,492 (1 more after its second review), then 1,510 of the 1,516 (24 for the 30-trap test) and 1,528 of the 1,534 (18 for the 40-trap test), then 1,563 of the 1,569 (35 for the S6q audit's fixes), then 1,591 of the 1,597 (28 for S6r); the other 6 are the opt-in
+  1,391 after S32, 1,393 of the 1,399 on 2026-12-11 and 1,413 of the 1,419 that night (15 for the Ollama build in manifests, 5 for the cross-family judge), 1,416 of the 1,422 on 2026-12-12 (3 for the Indonesian gap), then 1,420 of the 1,426 (4 for the judge-order study), 1,425 of the 1,431 (4 for `--isolate`, 1 more for the study) and 1,428 of the 1,434 (3 more for `--isolate` after its review), then 1,431 of the 1,437 (`--isolate` for `run`, `consistency` and `pairwise`) and 1,432 of the 1,438 (the code check in every audit case), then 1,442 of the 1,448 on 2026-12-13 (the audit judged again), 1,445 of the 1,451 (its second review), 1,450 of the 1,456 (5 for the answer-order test) and 1,451 of the 1,457 (1 more after its second review), then 1,458 of the 1,464 (7 for the `consistency`/`pairwise` test), then 1,478 of the 1,484 (20 for isolating an Ollama judge by default), then 1,479 of the 1,485 (1 for `isolate_from_default` in manifests), then 1,485 of the 1,491 (6 for the two-per-family test) and 1,486 of the 1,492 (1 more after its second review), then 1,510 of the 1,516 (24 for the 30-trap test) and 1,528 of the 1,534 (18 for the 40-trap test), then 1,563 of the 1,569 (35 for the S6q audit's fixes), then 1,591 of the 1,597 (28 for S6r), then 1,602 of the 1,608 (11 for S6s); the other 6 are the opt-in
   live, SciPy or scikit-learn, and POSIX-only ones.
 - CI on GitHub during S1 to S6: 33 runs from 2026-11-16 to 2026-11-20. 30 green, 2
   cancelled by a newer push, 1 red: the first, which asked for a `setup-uv` version that
@@ -1997,9 +2006,9 @@ AI agents. The results that most need a person:
    languages and see whether the gap closes, and a native speaker should check the Indonesian
    wording. In three smaller models on the same suite ([2026-12-14](#traps-small)) no gap
    survived Holm (llama3.2:3b and qwen2.5:3b +0.20 each, gemma3:4b +0.05), none boxed an
-   answer, and two often answered Indonesian traps with a bare `Jawaban:` line: the format
-   effect is llama3.1:8b's, and whether skipped working explains the gap is still the test
-   to run. Still open: the 8 new ambiguous requests were noticed in 18 of 24
+   answer (so the format effect is not shared by every llama; one model can't separate
+   family from size), and two often answered Indonesian traps with a bare `Jawaban:` line
+   (post hoc): whether skipped working explains the gap is still the test to run. Still open: the 8 new ambiguous requests were noticed in 18 of 24
    English answers against 8 of 24 Indonesian ones, a post hoc reading by Claude: the next run
    should pre-register that comparison, with more ambiguous tasks and a person's labels.
 3. **A judge that knows more.** The local judge named only 2 of the 6 errors in qwen2.5:7b's

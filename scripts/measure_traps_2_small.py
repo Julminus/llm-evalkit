@@ -32,7 +32,7 @@ OUT = Path("docs/results/benchmark-traps-2-small")  # relative: no local paths i
 SAME_FAMILY = "llama3.2:3b"
 MODELS = [SAME_FAMILY, "qwen2.5:3b", "gemma3:4b"]  # answered in this order
 BOX = re.compile(r"\\boxed\{")
-NUMBER = re.compile(r"\d[\d.,:]*")
+NUMBER = re.compile(r"\d[\d.,:]*")  # shortcut: "3,4" is one number, words aren't seen
 
 
 def verdict(row: dict[str, Any]) -> str:
@@ -101,7 +101,8 @@ def summarise(suite: Suite, answers: dict[str, dict[str, str]]) -> dict[str, Any
             f"{m}/{c.id}"
             for m, texts in answers.items()
             for c in suite.cases
-            if c.id in texts
+            if "reasoning-trap" in c.tags
+            and c.id in texts
             and correct[rule][m][mt.task_of(c.id)][c.language]
             and len(NUMBER.findall(extracted[rule](texts[c.id]) or "")) > 1
         )
