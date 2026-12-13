@@ -131,3 +131,13 @@ def test_cross_judge_per_condition_and_model():
     assert res["condition a"]["n"] == 3  # c3 is not flawed
     assert res["per_answering_model"]["qwen2.5:7b"]["gemma3:12b a"] == 2
     assert res["per_answering_model"]["llama3.1:8b"]["flawed"] == 0
+
+
+def test_flawed_from_reading_ignores_other_tables():
+    text = (
+        "## Local knowledge\n| task | a | b | c | d | e | f |\n| toba | W: x | ok | ok | ok | ok | ok |\n"
+        "## Ambiguous\n| komodo | W | W | W | W | W | W |\n"
+    )
+    flawed = r.flawed_from_reading(text)
+    assert flawed["qwen2.5:7b"] == {"en-local-toba"}
+    assert sum(map(len, flawed.values())) == 1

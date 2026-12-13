@@ -101,3 +101,14 @@ rise by at most 2. gemma3:12b catches more than qwen2.5:14b in both conditions.
 Each judge run starts from a fresh load (everything unloaded), one model loaded at a time; a
 run is refused unless the server log shows the prompt cache off, and a run during which the RAM
 watchdog acts is invalid.
+
+**Timing note (2026-12-14, after the run; the text above is unchanged).** By this PC's clock
+git recorded the accepted push of this file (`0820783`) at 03:04:41 +07:00 and the judge step
+started at 03:04:54, 13 s later. The PC's clock runs about 80 s behind GitHub's (Windows time
+service off), so GitHub's own push time reads later than the start of the run; both times
+above come from the same clock, so the order holds.
+
+**Analysis edits after the data (2026-12-14), none changing a pre-registered number:**
+`summary` gained the reproduction's count of answers unusable in both runs and a post hoc
+cross-judge section (secondary judge against primary, labelled as not pre-registered);
+`flawed_from_reading` now reads only the local-knowledge table (review fix; same 26 cells).

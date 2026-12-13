@@ -85,7 +85,8 @@ def flawed_from_reading(text: str) -> dict[str, set[str]]:
     """model -> case ids with a wrong or invented fact ("W") in S6o's reading table."""
     models = list(mt.MODELS)
     res: dict[str, set[str]] = {m: set() for m in models}
-    for line in text.splitlines():
+    section = text.split("## Local knowledge", 1)[1].split("\n## ", 1)[0]  # that table only
+    for line in section.splitlines():
         cells = [c.strip() for c in line.strip().strip("|").split("|")]
         if len(cells) != 7 or cells[0].startswith(("task", "-", "**")):
             continue
