@@ -108,3 +108,92 @@ def test_read_utf8_strips_a_bom(tmp_path: Path) -> None:
     path = tmp_path / "x.txt"
     path.write_bytes(b"\xef\xbb\xbfhalo")
     assert files.read_utf8(path) == "halo"
+
+
+def test_atomic_write_fsyncs_the_data_before_the_rename(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    # S6r: without the fsync a power cut can leave the new name pointing at an
+    # empty file (a manifest, a cache entry), since the rename can reach the disk first.
+    events: list[str] = []
+    real_fsync, real_replace = files.os.fsync, files.replace_file
+
+    def fsync(fd: int) -> None:
+        events.append(f"fsync:{os.fstat(fd).st_size}")  # the bytes are written, not buffered
+        real_fsync(fd)
+
+    monkeypatch.setattr(files.os, "fsync", fsync)
+    monkeypatch.setattr(
+        files, "replace_file", lambda s, d: (events.append("replace"), real_replace(s, d))
+    )
+    monkeypatch.setattr(files, "_fsync_dir", lambda d: events.append(f"dir:{Path(d).name}"))
+    files.write_text_atomic(tmp_path / "x.json", "satu\n")
+    assert events == ["fsync:5", "replace", f"dir:{tmp_path.name}"]
+
+
+def test_a_failed_fsync_leaves_the_old_file_and_no_temp(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    target = tmp_path / "x.json"
+    target.write_text("old", encoding="utf-8")
+
+    def fsync(fd: int) -> None:
+        raise OSError(5, "I/O error")
+
+    monkeypatch.setattr(files.os, "fsync", fsync)
+    with pytest.raises(OSError, match="I/O error"):
+        files.write_text_atomic(target, "new")
+    assert target.read_text(encoding="utf-8") == "old"
+    assert [p.name for p in tmp_path.iterdir()] == ["x.json"]
+
+
+class FakeDirOs:
+    """Stands in for the directory calls, so both platforms test the POSIX path."""
+
+    def __init__(self, monkeypatch: pytest.MonkeyPatch, *, open_fails: bool, fsync_fails: bool):
+        self.calls: list[str] = []
+        self.open_fails, self.fsync_fails = open_fails, fsync_fails
+        monkeypatch.setattr(files.os, "O_DIRECTORY", 0x10000, raising=False)
+        monkeypatch.setattr(files.os, "open", self.open)
+        monkeypatch.setattr(files.os, "fsync", self.fsync)
+        monkeypatch.setattr(files.os, "close", lambda fd: self.calls.append(f"close:{fd}"))
+
+    def open(self, path: Any, flags: int) -> int:
+        self.calls.append(f"open:{flags & 0x10000 != 0}")
+        if self.open_fails:
+            raise PermissionError(13, "denied")
+        return 7
+
+    def fsync(self, fd: int) -> None:
+        self.calls.append(f"fsync:{fd}")
+        if self.fsync_fails:
+            raise OSError(22, "Invalid argument")
+
+
+@pytest.mark.parametrize(
+    ("open_fails", "fsync_fails", "calls"),
+    [
+        (False, False, ["open:True", "fsync:7", "close:7"]),
+        (False, True, ["open:True", "fsync:7", "close:7"]),  # refused: still closed, no error
+        (True, False, ["open:True"]),
+    ],
+)
+def test_the_directory_fsync_is_best_effort(
+    tmp_path: Path,
+    monkeypatch: pytest.MonkeyPatch,
+    open_fails: bool,
+    fsync_fails: bool,
+    calls: list[str],
+) -> None:
+    fake = FakeDirOs(monkeypatch, open_fails=open_fails, fsync_fails=fsync_fails)
+    files._fsync_dir(tmp_path)
+    assert fake.calls == calls
+
+
+def test_no_directory_fsync_without_o_directory(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    # Windows: os.open can't open a directory, so it isn't tried.
+    monkeypatch.delattr(files.os, "O_DIRECTORY", raising=False)
+    monkeypatch.setattr(files.os, "open", lambda *a: pytest.fail("os.open called"))
+    files._fsync_dir(tmp_path)

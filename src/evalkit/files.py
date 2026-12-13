@@ -7,7 +7,9 @@ file actually is, because the usual cause is Windows PowerShell 5.1, whose
 
 Outputs (cache entries, run logs, manifests) are written to a temp file next
 to the target and renamed into place, so a crash or Ctrl-C never leaves half
-a file, and two runs writing the same cache entry can't interleave.
+a file, and two runs writing the same cache entry can't interleave. The temp
+file is fsynced before the rename, so a power cut can't leave the new name
+pointing at an empty file either.
 """
 
 from __future__ import annotations
@@ -55,10 +57,35 @@ def write_text_atomic(path: Path, text: str) -> None:
     try:
         with fh:
             fh.write(text)
+            fh.flush()
+            os.fsync(fh.fileno())  # data on disk before the rename that publishes it
         replace_file(tmp, path)
     except BaseException:
         tmp.unlink(missing_ok=True)
         raise
+    _fsync_dir(path.parent)
+
+
+def _fsync_dir(directory: Path) -> None:
+    """Make the rename itself durable, where the platform allows it.
+
+    POSIX needs the directory fsynced for that. Windows can't open a directory
+    with ``os.open``, so there it is skipped. Best-effort: the file is already
+    in place and complete, so a failure here is not an error.
+    """
+    o_directory = getattr(os, "O_DIRECTORY", None)
+    if o_directory is None:  # Windows
+        return
+    try:
+        fd = os.open(directory, os.O_RDONLY | o_directory)
+    except OSError:
+        return
+    try:
+        os.fsync(fd)
+    except OSError:  # some file systems (e.g. some network mounts) refuse it
+        pass
+    finally:
+        os.close(fd)
 
 
 class NotUtf8Error(ValueError):
