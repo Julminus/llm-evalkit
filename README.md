@@ -21,7 +21,10 @@ A lightweight, bilingual (English / Bahasa Indonesia) harness for evaluating ins
 > (2026-12-12) [Sailor2-8B](#sailor2), a Southeast-Asian model, against its own base, and
 > [why the judge changes its mind on identical answers](#judge-order), with `evalkit judge --isolate`
 > as the fix, and [why a warm server's answers drift](#answer-drift), and (2026-12-13)
-> [30 traps per language](#more-traps), with no evidence of an English/Indonesian gap on them.
+> [30 traps per language](#more-traps), with no evidence of an English/Indonesian gap on them,
+> and (2026-12-14) [40 new traps](#traps-lenient), pre-registered, on which llama3.1:8b was
+> worse in Indonesian once the answer format is set aside (p = 0.0003), and the other two
+> models were not.
 
 ![evalkit report: qwen2.5:7b vs llama3.1:8b on the 40-case benchmark, judged by qwen2.5:14b](docs/img/benchmark-report.png)
 
@@ -421,6 +424,71 @@ small one.
   where it loops, price-25-20 in both languages and the Indonesian february-2028, and the
   English YIA answer, cut mid-table), llama3.1:8b on 3 (its 3
   Indonesian loops).
+
+<a id="traps-lenient"></a>
+**Added 2026-12-14: the post hoc llama3.1:8b gap, tested on 40 new traps.** S6o's re-count
+suggested that llama3.1:8b is worse at Indonesian traps once a right value stated off the
+`Answer:` line counts. That was found after looking, so it was tested again on new problems.
+First the scoring question, decided on S6o's saved answers only: the trap score should not
+also punish the answer format (the suite's `answer_line` check already records that), so a
+**lenient rule** (`final_answer_lenient`: the last `Answer:`/`Jawaban:` label anywhere in a
+line, else the last `\boxed{}`) is primary for this test and the strict rule is reported next
+to it. On S6o's answers the lenient rule finds 12 of the 13 answers Claude had read as right,
+no other, and turns no right answer wrong; S6o's recorded result and every earlier script keep
+the strict rule. Then a new suite,
+[`benchmark-traps-2.yaml`](examples/suites/benchmark-traps-2.yaml): 40 traps, none from S6 or
+S6o, each in English and Indonesian with the same numbers, written by Claude and checked twice
+by fresh Claude instances before the run (2 Indonesian wordings that changed the question, 4
+answers that working on the line could pass by accident, 3 near-duplicates of S6o: all fixed;
+no person has reviewed it). The hypothesis, the one primary test (exact McNemar on
+llama3.1:8b), power and an expectation were committed and pushed before any model answered
+([`docs/prereg-traps-2.md`](docs/prereg-traps-2.md), `25ec450`). The three models answered as
+in S6o (temperature 0, seed 0, 1,024 tokens, fresh loads, a private cache-off Ollama 0.40.18
+server); no judge. Numbers: [`docs/results/traps-2.json`](docs/results/traps-2.json)
+(`scripts/measure_traps_2.py summary`, no model needed); answers and Claude's reading in
+[`docs/results/benchmark-traps-2/`](docs/results/benchmark-traps-2/).
+
+**Power, computed first:** for llama3.1:8b alone (McNemar, alpha 0.05, S6o's rate of
+disagreement, 0.27), 40 tasks gave 97% power if the true gap were as large as S6o's post hoc
+estimate (27 points), 64% at 20 points, 35% at 15 and 14% at 10.
+
+| Traps right, 40 per language | Lenient: English | Indonesian | Gap (95% interval) | McNemar | Strict: English | Indonesian | p |
+|---|---|---|---|---|---|---|---|
+| **llama3.1:8b (primary)** | 31 | 16 | **+0.375 (+0.20 to +0.55)** | **p = 0.0003** (16 vs 1) | 9 | 14 | 0.27 |
+| qwen2.5:7b | 33 | 31 | +0.05 (−0.075 to +0.175) | p = 0.69 (4 vs 2) | 33 | 31 | 0.69 |
+| gemma3:12b | 37 | 39 | −0.05 (−0.15 to +0.05) | p = 0.63 (1 vs 3) | 37 | 39 | 0.63 |
+| Pooled, sign-flip (secondary) | 101/120 | 86/120 | +0.125 (+0.042 to +0.20) | p = 0.007 | 79/120 | 84/120 | 0.45 |
+
+- **Supported, as pre-registered: on these 40 traps llama3.1:8b answered the Indonesian
+  versions wrong more often than the same English ones (lenient rule),** 31 against 16; 16
+  tasks right only in English, 1 only in Indonesian. Neither secondary model shows a gap
+  (no Holm rejection), so the pooled result comes from llama3.1:8b.
+- **Under the strict rule the direction reverses (9 against 14, not significant):** 28 of
+  llama3.1:8b's 40 English replies have no `Answer:` line of their own (25 of them box the
+  answer: "The final answer is: $\boxed{...}$"). So the scoring rule decides what this model's result means, which is why it was fixed
+  before the run.
+- **The gap is not only format.** Claude read all 53 answers the lenient rule marked wrong
+  ([`claude-reading.md`](docs/results/benchmark-traps-2/claude-reading.md)). 4 of
+  llama3.1:8b's 24 Indonesian misses state the right value in a last sentence with no label;
+  counting them (post hoc) gives 31 against 20, 12 tasks against 1, p = 0.003. The other 20 are
+  wrong values or loops to the token limit (5, against 2 in English). Its English replies are
+  long and worked step by step (28 of 40 with "## Step" headings, median 739 characters); its
+  Indonesian ones skip the working (no headings, median 244 characters). qwen2.5:7b and
+  gemma3:12b change little between the languages. That is a description of this run, not a
+  tested cause. None of the 187 right-scored answer lines holds more than one number, so no
+  hedge was counted right.
+- **The expectation was partly wrong.** It said a gap of +0.05 to +0.20 with p < 0.05 a little
+  less likely than not; the gap was +0.375, larger than S6o's post hoc +0.27. It said the strict
+  rule would lower llama3.1:8b's English score by at least 3 tasks (it did, by 22) and change
+  its Indonesian score by at most 1 (it changed by 2: two answers with a mid-line `Jawaban:`).
+  "No secondary model rejects" held.
+- **Limits.** One suite, written by Claude without a native speaker, so some of the gap could
+  be the Indonesian wording rather than the language; one Ollama build; temperature 0, one
+  answer per case; three models. The lenient rule still misses a right value in a plain
+  sentence (listed, not counted), and a reply with a wrong `Answer:` line followed by a right
+  box would be scored by the line. The models answered in a fixed order (llama3.1:8b first),
+  each from a fresh load. Peak commit 34.9 GB (gemma3:12b loaded); the RAM watchdog took no
+  action.
 
 <a id="sailor2"></a>
 **Added 2026-12-12: does Southeast-Asian pretraining close the Indonesian gap?** Sailor2-8B
@@ -1098,7 +1166,7 @@ numbers. `uv run --with langdetect==1.0.9 python scripts/measure_langdetect.py` 
 rows of the table, including the baseline's wrong guesses.
 
 **Engineering.** 4 providers, 11 check types, an LLM judge with agreement, consistency and
-position-bias tools, HTML and Markdown reports, 1,516 tests as of 2026-12-14 (3 of them opt-in live tests, 2 that run
+position-bias tools, HTML and Markdown reports, 1,533 tests as of 2026-12-14 (3 of them opt-in live tests, 2 that run
 only where SciPy and scikit-learn are installed, 1 POSIX-only), 99.28% branch coverage, strict
 mypy. Every provider is tested offline against the request and response shapes of its API (the
 Anthropic one through the real SDK with a mock transport), and
@@ -1767,10 +1835,11 @@ the build log, which isn't public.
 | - | The sample audit judged again with those checks (and with S32's suite, to separate the server's effect), `measure_audit.py --rejudge` and `--compare` | 2026-12-13: 4 | another agent of that session | 1 |
 | - | Whether answers depend on the request before them with the cache off, and `run --isolate` on a live server (pre-registered), `measure_answer_order.py` | 2026-12-13: 4 | an agent started by an overnight session | 1 |
 | - | 30 traps per language, local-knowledge and ambiguous tasks (pre-registered), `measure_traps.py` | 2026-12-13: 3, 2026-12-14: 2 (the review fixes) | an agent started by an overnight session | 2, after a fact check of the suite |
+| - | 40 new traps, a lenient answer rule, the post hoc llama3.1:8b gap tested (pre-registered), `measure_traps_2.py` | 2026-12-14: REVIEWCOMMITS | an agent started by an overnight session | 2, after two fact checks of the suite |
 
 **What Claude wrote:** the code, the tests, the CI workflow and the Dockerfile, this README and
-`docs/`, the five suites in `examples/suites/` (the 40 benchmark cases, the 92 of
-`benchmark-traps.yaml` and the 54 audit cases among them), the example labels (`examples/human_labels.csv`, labeler `claude-template`;
+`docs/`, the six suites in `examples/suites/` (the 40 benchmark cases, the 92 of
+`benchmark-traps.yaml`, the 80 of `benchmark-traps-2.yaml` and the 54 audit cases among them), the example labels (`examples/human_labels.csv`, labeler `claude-template`;
 `examples/labels/`), the demo answers and judge replies of the smoke suite, the audit suite's
 known-good, known-bad and planted wrong answers (`tests/fixtures/id_audit_answers.yaml`,
 `id_audit_planted.yaml`), the sample audit report and its choice of findings, the language labels of the
@@ -1784,7 +1853,7 @@ result.
   lock file and run through ruff, mypy (strict) and pytest with coverage on Windows
   (`scripts/verify_staged.sh` from S2; the same steps without the script in S1). At v0.1.0,
   965 of its 971 tests ran there, 1,151 of the 1,157 after S31, 1,385 of the
-  1,391 after S32, 1,393 of the 1,399 on 2026-12-11 and 1,413 of the 1,419 that night (15 for the Ollama build in manifests, 5 for the cross-family judge), 1,416 of the 1,422 on 2026-12-12 (3 for the Indonesian gap), then 1,420 of the 1,426 (4 for the judge-order study), 1,425 of the 1,431 (4 for `--isolate`, 1 more for the study) and 1,428 of the 1,434 (3 more for `--isolate` after its review), then 1,431 of the 1,437 (`--isolate` for `run`, `consistency` and `pairwise`) and 1,432 of the 1,438 (the code check in every audit case), then 1,442 of the 1,448 on 2026-12-13 (the audit judged again), 1,445 of the 1,451 (its second review), 1,450 of the 1,456 (5 for the answer-order test) and 1,451 of the 1,457 (1 more after its second review), then 1,458 of the 1,464 (7 for the `consistency`/`pairwise` test), then 1,478 of the 1,484 (20 for isolating an Ollama judge by default), then 1,479 of the 1,485 (1 for `isolate_from_default` in manifests), then 1,485 of the 1,491 (6 for the two-per-family test) and 1,486 of the 1,492 (1 more after its second review); the other 6 are the opt-in
+  1,391 after S32, 1,393 of the 1,399 on 2026-12-11 and 1,413 of the 1,419 that night (15 for the Ollama build in manifests, 5 for the cross-family judge), 1,416 of the 1,422 on 2026-12-12 (3 for the Indonesian gap), then 1,420 of the 1,426 (4 for the judge-order study), 1,425 of the 1,431 (4 for `--isolate`, 1 more for the study) and 1,428 of the 1,434 (3 more for `--isolate` after its review), then 1,431 of the 1,437 (`--isolate` for `run`, `consistency` and `pairwise`) and 1,432 of the 1,438 (the code check in every audit case), then 1,442 of the 1,448 on 2026-12-13 (the audit judged again), 1,445 of the 1,451 (its second review), 1,450 of the 1,456 (5 for the answer-order test) and 1,451 of the 1,457 (1 more after its second review), then 1,458 of the 1,464 (7 for the `consistency`/`pairwise` test), then 1,478 of the 1,484 (20 for isolating an Ollama judge by default), then 1,479 of the 1,485 (1 for `isolate_from_default` in manifests), then 1,485 of the 1,491 (6 for the two-per-family test) and 1,486 of the 1,492 (1 more after its second review), then 1,510 of the 1,516 (24 for the 30-trap test) and 1,527 of the 1,533 (17 for the 40-trap test); the other 6 are the opt-in
   live, SciPy or scikit-learn, and POSIX-only ones.
 - CI on GitHub during S1 to S6: 33 runs from 2026-11-16 to 2026-11-20. 30 green, 2
   cancelled by a newer push, 1 red: the first, which asked for a `setup-uv` version that
@@ -1830,10 +1899,14 @@ AI agents. The results that most need a person:
    [30 traps per language](#more-traps), pre-registered, the English/Indonesian gap on traps was
    0.00 (−0.10 to +0.10) pooled over three models, so a gap of 20 points or more is unlikely;
    a 10-point gap would probably have been missed (about 30% power at the assumed disagreement
-   rate; post hoc, at the observed rate, 20 of 90 task-model pairs, it is about 50%). Two things are still open. Whether
-   llama3.1:8b is worse in Indonesian depends on how a reply that ignores the answer format is
-   scored (post hoc, by reading: 20/30 vs 13/30), which needs its own pre-registered test with
-   the scoring rule fixed first. And the 8 new ambiguous requests were noticed in 18 of 24
+   rate; post hoc, at the observed rate, 20 of 90 task-model pairs, it is about 50%). Whether
+   llama3.1:8b is worse in Indonesian, which depended on how a reply that ignores the answer
+   format is scored, was then tested with the rule fixed first
+   ([40 new traps](#traps-lenient), 2026-12-14): yes, 31/40 against 16/40 (p = 0.0003), not
+   only from format; why (its Indonesian replies skip the step-by-step working) is a
+   description, not yet a tested cause. A test of that would ask for the working in both
+   languages and see whether the gap closes, and a native speaker should check the Indonesian
+   wording. Still open: the 8 new ambiguous requests were noticed in 18 of 24
    English answers against 8 of 24 Indonesian ones, a post hoc reading by Claude: the next run
    should pre-register that comparison, with more ambiguous tasks and a person's labels.
 3. **A judge that knows more.** The local judge named only 2 of the 6 errors in qwen2.5:7b's
