@@ -30,7 +30,11 @@ A lightweight, bilingual (English / Bahasa Indonesia) harness for evaluating ins
 > stated; the gap with working +0.175 (p = 0.065), a change of −0.20 (−0.45 to +0.05, p = 0.17);
 > and with a neutral sentence of about the same length instead ([the control arm](#traps-neutral)),
 > Indonesian was 20 of 40, so the working sentence's lead, 22 against 20 (+0.05, −0.15 to
-> +0.25, p = 0.81), is unclear.
+> +0.25, p = 0.81), is unclear; on [120 new traps](#traps-larger) written by Claude (not
+> checked by a native speaker), pre-registered, the working sentence beat the neutral one in
+> Indonesian, 58 against 42 of 120 (+0.133, +0.025 to +0.242, p = 0.026; p = 0.090 without the
+> tasks with a cut reply), and Indonesian was again worse than English on the bare prompts
+> (44 against 77, p < 0.0001).
 
 ![evalkit report: qwen2.5:7b vs llama3.1:8b on the 40-case benchmark, judged by qwen2.5:14b](docs/img/benchmark-report.png)
 
@@ -717,7 +721,87 @@ paired, exact McNemar. Numbers:
   possible ones. Its Indonesian uses formal "Anda" (one suite prompt uses "kamu") and has not
   been checked by a native speaker. Run on a private cache-off Ollama 0.40.18 server (11436,
   "prompt cache is disabled" on both loads), stopped after; the RAM watchdog took no action
-  (peak 15.62 GB RAM, 30.89 GB commit, polled every 2 s).
+  (peak 15.62 GB RAM, 30.89 GB commit, polled every 2 s). Tested again on 120 new traps
+  ([S6x](#traps-larger)).
+
+<a id="traps-larger"></a>
+**Added 2026-12-14: the same question on 120 new traps.** S6w's 40 tasks were too few to tell
+the working sentence from the neutral one, so **Claude wrote 120 new trap pairs** for this
+([`benchmark-traps-3.yaml`](examples/suites/benchmark-traps-3.yaml): 30 each on time and rates,
+money and percentages, counting and logic, geometry and units; every reference a whole
+number). **No native speaker and no other person has checked them**, the Indonesian included;
+every check was by Claude instances (two fresh ones, which hadn't written them, recomputed all
+120 references and read the Indonesian against the English before the prereg, and their fixes
+are listed in it). Each task was asked three ways in one session: bare (S6p's form), with
+S6v's working sentence, and with S6w's neutral sentence, in the same place (+13.5 and +12.5
+tokens a prompt). Same model and digest (`46e0c10c...`), settings and scorers. Pre-registered
+and pushed before any answer ([`docs/prereg-traps-3.md`](docs/prereg-traps-3.md), `906b6a5`;
+the push finished at 22:06:58 and the answer step started at 22:07:21, both by the PC's clock;
+GitHub created the commit's CI run at 15:08:25 UTC). Primary test: Indonesian with the working
+sentence against Indonesian with the neutral one, paired, exact McNemar, lenient rule; a
+registered secondary: S6p's English/Indonesian gap on the bare prompts. The size came from a
+power calculation: at S6w's observed lead (+0.05) the power was only about 0.1 even at 120
+tasks; for a lead of 0.10, 0.33; for 0.15, 0.64. Numbers:
+[`docs/results/traps-3.json`](docs/results/traps-3.json); answers in
+[`benchmark-traps-3/`](docs/results/benchmark-traps-3/),
+[`-working/`](docs/results/benchmark-traps-3-working/) and
+[`-neutral/`](docs/results/benchmark-traps-3-neutral/).
+
+| llama3.1:8b, 120 new traps, lenient rule | English right | Indonesian right | Indonesian answer stated | Indonesian replies with at most 2 lines | Gap EN − ID (95% interval), McNemar |
+|---|---|---|---|---|---|
+| Bare prompt | 77 | 44 | 95 | 89 | +0.275 (+0.175 to +0.375), p < 0.0001 |
+| Neutral sentence | 79 | 42 | 96 | 72 | +0.308 (+0.208 to +0.408), p < 0.0001 |
+| Working sentence | 86 | 58 | 105 | 0 | +0.233 (+0.125 to +0.342), p = 0.0001 |
+
+- **As pre-registered, the reading is "the working sentence beats a neutral one".** In
+  Indonesian, 58 of 120 right with the working sentence and 42 with the neutral one: 31 tasks
+  right only with working, 15 only with neutral. The difference is +0.133 (+0.025 to +0.242),
+  McNemar p = 0.026. Neither layout qualifier fired (no Indonesian reply with working was bare;
+  72 of 120 with neutral were). One test at p = 0.026 is not a wide margin, and the checks
+  below show it is not robust to every cut.
+- **The registered secondary is "supported".** On the bare prompts, Indonesian traps were
+  answered wrong more often than the same English ones: 77 against 44 of 120 (41 vs 8, +0.275,
+  +0.175 to +0.375, p < 0.0001). This repeats S6p's finding on new tasks. It is about these
+  Claude-written Indonesian texts: it can't separate a gap in the language from the quality
+  of the translation.
+- **The neutral sentence did nothing here.** Against the bare prompts it left Indonesian at 42
+  against 44 (11 vs 13, p = 0.84) and English at 79 against 77 (p = 0.84). On S6p's suite it
+  had moved Indonesian from 16 to 20, so that "any sentence helps" pattern did not repeat. The
+  working sentence against the bare prompts: Indonesian 44 to 58 (30 vs 16, +0.117, +0.008 to
+  +0.225, p = 0.054), English 77 to 86 (18 vs 9, p = 0.12). The gap stayed with the working
+  sentence (+0.233, p = 0.0001). These are descriptive, not tests of the prereg.
+- **Part of the lead is the answer being stated.** Indonesian replies with an answer the
+  lenient rule finds: 105 with working, 96 with neutral (21 vs 12, p = 0.16; S6w's wording:
+  "unclear"). Post hoc (chosen after seeing the answers): of the 31 tasks right only with
+  working, the neutral reply stated no answer in 11 (the other way, 4 of 15); on the 84 tasks
+  where both replies stated an answer, working led 47 to 38 (20 vs 11, +0.107, −0.024 to
+  +0.238, p = 0.15), the same direction but not significant on its own.
+- **Checks, as pre-registered.** No case failed; "prompt cache is disabled" appeared once for
+  each of the 3 loads. 37 replies hit the 1,024-token limit (9 bare, 17 working, 11 neutral).
+  **Dropping the 26 tasks with a cut reply in any arm** leaves 94: working 48 against neutral
+  37 (23 vs 12, +0.117, 0.000 to +0.234, p = 0.090), which on its own would read "unclear";
+  the gap on those 94 stays clear (p = 0.0001). Under the strict rule the primary also reads
+  "the working sentence beats a neutral one" (58 vs 35, 35 vs 12, +0.192, +0.083 to +0.30,
+  p = 0.0011), while the strict gap on the bare prompts reverses (English 13, Indonesian 38,
+  p = 0.0001): llama3.1:8b boxed 79 of its 120 bare English answers (`$\boxed{}$`, a post hoc
+  count), which only the lenient rule reads. No reply thanked back. Pooled with S6w's 40
+  tasks (descriptive only: S6w's data suggested the question), working 80 against neutral 62
+  of 160 (41 vs 23, +0.113, +0.013 to +0.206, p = 0.033).
+- **The expectation was wrong in four places.** It said bare English 80-100 (77) and
+  Indonesian 50-75 (44), both wrong; the secondary rejecting (held); fewer than 20 bare
+  Indonesian replies with working (held, 0); Indonesian higher with working than bare (held);
+  the neutral layout qualifier not firing (held, 72 bare); working ahead by 5 to 15 tasks
+  (wrong, 16) and the primary not rejecting, "unclear" (wrong); fewer than 5 replies answering
+  the thanks (held, 0).
+- **Limits.** One model, one Ollama build, temperature 0, one answer per case, one working
+  sentence and one neutral sentence. The tasks, both Indonesian sentences and every check of
+  them are Claude's; no native speaker has read them. The result rests on one test at
+  p = 0.026, it weakens to p = 0.090 without the tasks with cut replies, and part of it is
+  the answer being stated rather than better reasoning. A second set of new traps, or a
+  native speaker's check of these, would test it. Answers took 20.6 minutes of GPU time
+  (364 s, 517 s and 352 s for the three arms) on a private cache-off Ollama 0.40.18 server
+  (11436), stopped after; the RAM watchdog took no action (peak 18.92 GB RAM, 34.42 GB
+  commit, polled every 2 s).
 
 <a id="judge-ref"></a>
 **Added 2026-12-14: does giving the judge the checked facts make it catch invented local
@@ -1546,7 +1630,7 @@ numbers. `uv run --with langdetect==1.0.9 python scripts/measure_langdetect.py` 
 rows of the table, including the baseline's wrong guesses.
 
 **Engineering.** 4 providers, 11 check types, an LLM judge with agreement, consistency and
-position-bias tools, HTML and Markdown reports, 1,660 tests as of 2026-12-14 (3 of them opt-in live tests, 2 that run
+position-bias tools, HTML and Markdown reports, 1,668 tests as of 2026-12-14 (3 of them opt-in live tests, 2 that run
 only where SciPy and scikit-learn are installed, 1 POSIX-only), 99.29% branch coverage, strict
 mypy. Every provider is tested offline against the request and response shapes of its API (the
 Anthropic one through the real SDK with a mock transport), and
@@ -2333,12 +2417,19 @@ AI agents. The results that most need a person:
    about the same length in its place, Indonesian was 20 of 40, against 22 with the working sentence
    (10 vs 8, +0.05, −0.15 to +0.25, p = 0.81), and answers stated 33 against 37 (6 vs 2,
    +0.10, −0.025 to +0.225, p = 0.29); the neutral sentence left most replies short (28 of 40
-   bare) and its gap stayed +0.275 (+0.125 to +0.425, p = 0.003). 40 tasks are too few to tell these apart. Next: a larger set of traps
-   (at 40 tasks the power to see the working sentence's lead was about 0.2 to 0.4), and a
-   native speaker's check of both Indonesian sentences. Still
-   open: the 8 new ambiguous requests were noticed in 18 of 24
-   English answers against 8 of 24 Indonesian ones, a post hoc reading by Claude: the next run
-   should pre-register that comparison, with more ambiguous tasks and a person's labels.
+   bare) and its gap stayed +0.275 (+0.125 to +0.425, p = 0.003). 40 tasks are too few to tell
+   these apart. **The larger set ([2026-12-14](#traps-larger)): the working sentence beats the
+   neutral one, narrowly.** On 120 new traps written by Claude (no native speaker has checked
+   them), pre-registered, Indonesian was 58 of 120 with the working sentence against 42 with
+   the neutral one (31 vs 15, +0.133, +0.025 to +0.242, p = 0.026), but p = 0.090 without the
+   26 tasks with a cut reply, and part of the lead is the answer being stated (post hoc, where
+   both replies stated one: 47 vs 38, p = 0.15). The neutral sentence did nothing against the
+   bare prompts (42 vs 44), and the bare-prompt gap was there again (77 vs 44, +0.275, p <
+   0.0001). Next: a native speaker's check of the 120 tasks and both sentences, then a second
+   new set (or another model) to see whether p = 0.026 holds up. Still open: the 8 new
+   ambiguous requests were noticed in 18 of 24 English answers against 8 of 24 Indonesian
+   ones, a post hoc reading by Claude; S6x added no ambiguous tasks, so it was not registered:
+   it needs more ambiguous tasks and a fixed way to score "noticed" (a person's labels).
 3. **A judge that knows more.** The local judge named only 2 of the 6 errors in qwen2.5:7b's
    answers that need world knowledge. A hosted judge on the same saved answers, compared with the
    same labels, would show how much of that is the judge's size. It costs money: these 80
