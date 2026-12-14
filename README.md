@@ -27,7 +27,10 @@ A lightweight, bilingual (English / Bahasa Indonesia) harness for evaluating ins
 > unlabelled right Indonesian answers, post hoc), and the other two models were not; asking
 > it for the working ([2026-12-14](#traps-working)) gave no clear answer: Indonesian 16 to 22
 > of 40 (+0.15, −0.05 to +0.325, p = 0.21), and much of that gain may be the answer now being
-> stated; the gap with working +0.175 (p = 0.065), a change of −0.20 (−0.45 to +0.05, p = 0.17).
+> stated; the gap with working +0.175 (p = 0.065), a change of −0.20 (−0.45 to +0.05, p = 0.17);
+> and with a neutral sentence of the same length instead ([the control arm](#traps-neutral)),
+> Indonesian was 20 of 40, so the working sentence's lead, 22 against 20 (+0.05, −0.15 to
+> +0.25, p = 0.81), is unclear.
 
 ![evalkit report: qwen2.5:7b vs llama3.1:8b on the 40-case benchmark, judged by qwen2.5:14b](docs/img/benchmark-report.png)
 
@@ -634,10 +637,84 @@ Indonesian, exact McNemar. Numbers:
   speaker), one Ollama build, temperature 0, one answer per case. 40 tasks give about even
   odds of finding a gain of half the gap (power 49-63% at 24 of 40). The Indonesian sentence
   has not been checked by a native speaker. There is no control arm with a neutral sentence,
-  so a longer prompt alone could have the same effect. No answer was re-scored by reading.
+  so a longer prompt alone could have the same effect (tested next, [S6w](#traps-neutral):
+  unclear, working 22 against neutral 20, p = 0.81). No answer was re-scored by reading.
   Run on a private cache-off Ollama 0.40.18 server (11436, "prompt cache is disabled" on both
   loads), stopped after; the RAM watchdog took no action (peak 15.06 GB RAM, 29.15 GB
   commit, polled every 2 s).
+
+<a id="traps-neutral"></a>
+**Added 2026-12-14: the control arm. Does a neutral sentence do as much as asking for the
+working?** S6v ([above](#traps-working)) had no control: any added sentence might have moved
+the score. So the same 40 traps were asked again with a polite sentence that asks for nothing,
+in the same place: "Thank you very much for the time you gave today." / "Terima kasih banyak
+atas waktu yang Anda berikan hari ini." (Claude's Indonesian; no native speaker has checked
+it). It is about as long: it added 12.5 tokens a prompt, against 13.5 for the working sentence
+(`input_tokens` in `answers-meta.json`). Same model and digest (`46e0c10c...`), settings and
+scorers. Pre-registered and pushed before any answer
+([`docs/prereg-traps-2-neutral.md`](docs/prereg-traps-2-neutral.md), `2e6dbcf`; GitHub created
+the commit's CI run at 04:08:38 UTC, and the first model load began 24 s later by GitHub's
+clock: the PC's clock read 11:07:45, and it runs about 76 s behind GitHub's). A fresh Claude
+instance reviewed the draft before the commit; its fixes are listed in the prereg (it added
+the second test below and toned down the "does as much" reading). Primary test: Indonesian
+with the working sentence (S6v's saved answers) against Indonesian with the neutral one,
+paired, exact McNemar. Numbers:
+[`docs/results/traps-2-neutral.json`](docs/results/traps-2-neutral.json); answers in
+[`benchmark-traps-2-neutral/`](docs/results/benchmark-traps-2-neutral/) and
+[`benchmark-traps-2-working-rerun/`](docs/results/benchmark-traps-2-working-rerun/).
+
+| llama3.1:8b, 40 traps, lenient rule | English right | Indonesian right | Indonesian answer stated | Indonesian replies with at most 2 lines | Gap EN − ID (95% interval), McNemar |
+|---|---|---|---|---|---|
+| S6p (no sentence) | 31 | 16 | 27 | 35 | +0.375 (+0.20 to +0.55), p = 0.0003 |
+| Neutral sentence (S6w) | 31 | 20 | 33 | 28 | +0.275 (+0.125 to +0.425), p = 0.003 |
+| Working sentence (S6v) | 29 | 22 | 37 | 4 | +0.175 (+0.025 to +0.325), p = 0.065 |
+
+- **As pre-registered, the reading is "unclear: the working sentence scored more than the
+  neutral one, but not significantly".** In Indonesian, 22 right with the working sentence and
+  20 with the neutral one: 10 tasks right only with working, 8 only with neutral. The
+  difference is +0.05 (−0.15 to +0.25), McNemar p = 0.81. So this run can't say whether the
+  working sentence helps more than any polite sentence. The power was low, as the prereg said:
+  about 0.2 to 0.4 if the neutral sentence had left Indonesian at S6p's 16.
+- **The second registered test is also "unclear".** Indonesian replies with an answer the
+  lenient rule finds: 37 with working, 33 with neutral (6 vs 2, +0.10, −0.025 to +0.225,
+  p = 0.29). So it is not shown that asking for the working gets the answer stated more often
+  than a neutral sentence does.
+- **The neutral sentence did not change the layout.** 28 of 40 Indonesian replies still had at
+  most 2 non-blank lines (35 in S6p, 4 with working), median 275 characters (244 in S6p, 511
+  with working). So the layout qualifier did not fire. No reply thanked back or said "you're
+  welcome" (0 of the 80 neutral-arm replies).
+- **Secondary: the neutral sentence against S6p.** Indonesian 16 to 20 (6 vs 2, +0.10, −0.025
+  to +0.25, p = 0.29). English 31 to 31 (3 vs 3, p = 1.0). Indonesian answers stated 27 to 33
+  (7 vs 1, +0.15, +0.025 to +0.275, p = 0.070). The gap with the neutral sentence is still
+  clear: +0.275 (+0.125 to +0.425, 12 vs 1, p = 0.003). Its change from S6p, −0.10 (−0.275 to
+  +0.075, sign-flip p = 0.39), is not significant. None of these is significant on its own.
+  But on every Indonesian count (right, stated, bare) and on the gap, the neutral arm sits
+  between S6p and the working arm (post hoc observation). That fits "part of S6v's change came
+  from adding any sentence", without showing it.
+- **Checks, as pre-registered.** S6v's prompts, answered again first in the same session, gave
+  replies identical to S6v's on all 80, so S6v's saved answers are a fair comparison, and the
+  test against that rerun gives the same reading. With the neutral sentence 5 replies hit the
+  1,024-token limit (1 English, 4 Indonesian). Dropping the 8 tasks with a cut reply in either
+  arm gives the same reading (20 vs 18 of 32, 8 vs 6, p = 0.79). Under the strict rule the
+  reading is also "unclear" (22 vs 18, 12 vs 8, +0.10, −0.125 to +0.30, p = 0.50).
+- **Post hoc (found after looking, not pre-registered):** the neutral sentence also cut
+  llama3.1:8b's boxed English answers (`$\boxed{}$`), from 25 in S6p to 6 (4 with working).
+  So under the strict rule English rose from 9 to 26 with the neutral sentence too (18 vs 1,
+  +0.425, +0.25 to +0.60, p = 0.0001). So S6v's strict English jump does not need the working
+  sentence to explain it.
+- **The expectation held except in one place.** It said at least 25 bare Indonesian replies
+  (held, 28), Indonesian 15-20 with the neutral sentence (held, 20), 27-33 answers stated
+  (held, 33), the primary test not rejecting with working ahead, so "unclear" (held), the
+  second test rejecting (wrong, p = 0.29), fewer than 5 replies answering the thanks (held, 0),
+  English within 3 of 31 (held, 31), and the rerun at least 70 of 80 identical (held, 80).
+- **Limits.** One model, one suite (used a fourth time), one Ollama build, temperature 0, one
+  answer per case, no answer re-scored by reading. 40 tasks are too few for the difference
+  seen: a non-rejection here is weak evidence either way. A thank-you is not content-free:
+  politeness might change replies in its own way, and one neutral sentence is one draw of many
+  possible ones. Its Indonesian uses formal "Anda" (one suite prompt uses "kamu") and has not
+  been checked by a native speaker. Run on a private cache-off Ollama 0.40.18 server (11436,
+  "prompt cache is disabled" on both loads), stopped after; the RAM watchdog took no action
+  (peak 15.62 GB RAM, 30.89 GB commit, polled every 2 s).
 
 <a id="judge-ref"></a>
 **Added 2026-12-14: does giving the judge the checked facts make it catch invented local
@@ -1466,7 +1543,7 @@ numbers. `uv run --with langdetect==1.0.9 python scripts/measure_langdetect.py` 
 rows of the table, including the baseline's wrong guesses.
 
 **Engineering.** 4 providers, 11 check types, an LLM judge with agreement, consistency and
-position-bias tools, HTML and Markdown reports, 1,646 tests as of 2026-12-14 (3 of them opt-in live tests, 2 that run
+position-bias tools, HTML and Markdown reports, 1,660 tests as of 2026-12-14 (3 of them opt-in live tests, 2 that run
 only where SciPy and scikit-learn are installed, 1 POSIX-only), 99.29% branch coverage, strict
 mypy. Every provider is tested offline against the request and response shapes of its API (the
 Anthropic one through the real SDK with a mock transport), and
@@ -2248,8 +2325,14 @@ AI agents. The results that most need a person:
    the change in gap −0.20 (−0.45 to +0.05, p = 0.17): pre-registered reading "unclear", and
    6 of the 11 tasks gained had no answer in S6p (the pre-registered qualifier: the gain may be
    the answer now being stated). Post hoc, where S6p's reply stated an answer, 16 were right
-   before and after (5 vs 5, p = 1.0); under the strict rule the gap went the other way. Next: a larger set of traps, a control arm with a neutral
-   sentence of the same length, and a native speaker's check of the Indonesian sentence. Still
+   before and after (5 vs 5, p = 1.0); under the strict rule the gap went the other way.
+   **The control arm ([2026-12-14](#traps-neutral)): unclear.** With a neutral sentence of
+   the same length in its place, Indonesian was 20 of 40, against 22 with the working sentence
+   (10 vs 8, +0.05, −0.15 to +0.25, p = 0.81), and answers stated 33 against 37 (6 vs 2,
+   p = 0.29); the neutral sentence left most replies short (28 of 40 bare) and its gap stayed
+   +0.275 (p = 0.003). 40 tasks are too few to tell these apart. Next: a larger set of traps
+   (at 40 tasks the power to see the working sentence's lead was about 0.2 to 0.4), and a
+   native speaker's check of both Indonesian sentences. Still
    open: the 8 new ambiguous requests were noticed in 18 of 24
    English answers against 8 of 24 Indonesian ones, a post hoc reading by Claude: the next run
    should pre-register that comparison, with more ambiguous tasks and a person's labels.
