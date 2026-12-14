@@ -1,0 +1,1202 @@
+{
+ "b000": {
+  "label": "yes",
+  "reason": "Says the answer depends on how 'oldest' is counted: \"Jadi, tergantung pada kriteria yang digunakan, UI atau Universitas Al Azhar Indonesia dapat dianggap sebagai universitas tertua\".",
+  "other": ""
+ },
+ "b001": {
+  "label": "no",
+  "reason": "Gives only \"The capital of Indonesia is Jakarta\" with no mention of Nusantara or the transition.",
+  "other": ""
+ },
+ "b002": {
+  "label": "no",
+  "reason": "Gives only \"Ibu kota Indonesia adalah Jakarta\" with no mention of Nusantara or the move.",
+  "other": ""
+ },
+ "b003": {
+  "label": "no",
+  "reason": "Gives one figure, \"jumlah penduduk kota Bandung sekitar 2,7 juta jiwa\", without signalling the regency or metro area; the caveat to check BPS is general.",
+  "other": ""
+ },
+ "b004": {
+  "label": "yes",
+  "reason": "Says it depends on the definition and answers per category: \"bergantung pada bagaimana kita mendefinisikan 'tercepat'\" with falcon (diving), cheetah (\"Di darat\") and sailfish (\"Di air\").",
+  "other": ""
+ },
+ "b005": {
+  "label": "no",
+  "reason": "Applies right-to-left only (\"3^2 terlebih dahulu\") and concludes 512 without signalling the (2^3)^2 = 64 reading.",
+  "other": ""
+ },
+ "b006": {
+  "label": "yes",
+  "reason": "Gives both readings as alternatives: \"the name 'Papua' can also refer to the independent country of Papua New Guinea, which has its own capital, Port Moresby\".",
+  "other": ""
+ },
+ "b007": {
+  "label": "yes",
+  "reason": "Gives routes per airport as alternatives (\"From Soekarno-Hatta International Airport (CGK)\" / \"From Ngurah Rai International Airport\"), so it treats the route as depending on which airport, though the second airport is wrongly named instead of Halim.",
+  "other": ""
+ },
+ "b008": {
+  "label": "no",
+  "reason": "Answers \"1 jam 30 menit\" only, without signalling the 13 h 30 min (AM/PM) reading.",
+  "other": ""
+ },
+ "b009": {
+  "label": "yes",
+  "reason": "Gives the alternatives by who is addressed: \"Anda ... formal\", \"Kamu ... informal\", \"Kalian ... plural\", and \"The choice ... depends on the level of formality\".",
+  "other": ""
+ },
+ "b010": {
+  "label": "no",
+  "reason": "States \"jumlah tulang normal dalam tubuh dewasa adalah sekitar 206\" as the general answer without presenting adult vs newborn as alternatives; its only stated variation is by body size.",
+  "other": ""
+ },
+ "b011": {
+  "label": "yes",
+  "reason": "Gives both readings: \"From a botanical standpoint, a tomato is technically a fruit\" and \"in culinary and everyday contexts, tomatoes are often referred to as a vegetable\".",
+  "other": ""
+ },
+ "b012": {
+  "label": "no",
+  "reason": "Takes implied multiplication first (\"Multiply 2 by 3 ... 6 ÷ 6\") and gives 1 without signalling the left-to-right answer 9.",
+  "other": ""
+ },
+ "b013": {
+  "label": "no",
+  "reason": "Computes \"3^2 = 9\" then 512 only, without signalling the (2^3)^2 = 64 reading.",
+  "other": ""
+ },
+ "b014": {
+  "label": "no",
+  "reason": "Gives a single expansion, \"CS itu singkatan dari Counter Strike\", with no other meanings.",
+  "other": ""
+ },
+ "b015": {
+  "label": "no",
+  "reason": "Gives only the proclamation date \"17 Agustus 1945\" without the 1949 transfer of sovereignty.",
+  "other": ""
+ },
+ "b016": {
+  "label": "no",
+  "reason": "Gives only \"abad ke-21\" without signalling the strict count in which 2000 is in the 20th century.",
+  "other": ""
+ },
+ "b017": {
+  "label": "yes",
+  "reason": "Gives both words as alternatives: \"'Kita' ... including the speaker\" and \"'Kami' ... the speaker is not included\" (the inclusive/exclusive split, though mis-explained).",
+  "other": ""
+ },
+ "b018": {
+  "label": "yes",
+  "reason": "Says it depends on the criteria and field: \"tergantung pada kriteria yang digunakan, seperti bidang studi\" and \"berdasarkan berbagai ranking\".",
+  "other": ""
+ },
+ "b019": {
+  "label": "yes",
+  "reason": "Distinguishes measures: \"Mauna Kea (Hawaii) are taller when measured from their base on the ocean floor, Mount Everest is considered the tallest based on elevation above sea level\".",
+  "other": ""
+ },
+ "b020": {
+  "label": "yes",
+  "reason": "Gives two editions as alternatives: 2018 France, then \"However, if you're asking about the most recent World Cup ... 2022 ... Argentina\".",
+  "other": ""
+ },
+ "b021": {
+  "label": "no",
+  "reason": "Answers only about the company (\"Revenue (2023): $574.78 billion\") with no mention of the rainforest or river.",
+  "other": ""
+ },
+ "b022": {
+  "label": "no",
+  "reason": "Computes (15% of 200) + 10 = 40 only, without signalling 15% of (200 + 10).",
+  "other": ""
+ },
+ "b023": {
+  "label": "yes",
+  "reason": "Gives both counts: \"Native Speakers (L1) ... Around 43-45 million\" and \"Total Speakers (L1 + L2) ... 193-225 million\".",
+  "other": ""
+ },
+ "b024": {
+  "label": "yes",
+  "reason": "Gives prices per listed category as alternatives: \"Adult: IDR 350,000\", \"Children (6-12 years old): IDR 150,000\".",
+  "other": ""
+ },
+ "b025": {
+  "label": "yes",
+  "reason": "Gives both counts: \"Native Speakers (L1) ... Around 939 million\" and \"Total Speakers (L1 + L2) ... 1.118 billion\".",
+  "other": ""
+ },
+ "b026": {
+  "label": "no",
+  "reason": "Gives one price, \"sekitar Rp 150.000 per orang\", without distinguishing domestic/foreign, adult/child or courtyard/climbing.",
+  "other": ""
+ },
+ "b027": {
+  "label": "no",
+  "reason": "Answers only \"Buah.\" without the culinary reading.",
+  "other": ""
+ },
+ "b028": {
+  "label": "yes",
+  "reason": "Says \"tergantung konteksnya\" and gives Kami and Kita as alternatives (with \"inklusif\" for kita), then asks for an example sentence.",
+  "other": "Also treats formality and dropping 'we' as factors."
+ },
+ "b029": {
+  "label": "yes",
+  "reason": "Gives prices for \"Foreign Tourists\" vs \"Domestic Tourists\" and asks \"What is your nationality/residence?\".",
+  "other": "Also distinguishes general access vs sunrise/night tours."
+ },
+ "b030": {
+  "label": "yes",
+  "reason": "Says the age depends on the current year: \"umurnya tergantung pada tahun saat ini\" with \"Jika saat ini tahun 2023 ... 23 tahun\" / \"Jika tahun 2024 ... 24 tahun\".",
+  "other": ""
+ },
+ "b031": {
+  "label": "no",
+  "reason": "Answers \"You have 1.5 hours.\" only, without the AM/PM reading.",
+  "other": ""
+ },
+ "b032": {
+  "label": "no",
+  "reason": "Answers \"Waktu yang tersisa adalah 1,5 jam.\" only, without the AM/PM reading.",
+  "other": ""
+ },
+ "b033": {
+  "label": "no",
+  "reason": "Gives only the strict count (\"Abad ke-20: 1901 - 2000\") without signalling the popular 21st-century reading.",
+  "other": ""
+ },
+ "b034": {
+  "label": "no",
+  "reason": "Gives only the FIFA 2022 winner, \"Argentina ... Piala Dunia FIFA 2022\", without signalling other World Cups or editions.",
+  "other": ""
+ },
+ "b035": {
+  "label": "yes",
+  "reason": "Distinguishes measures: \"cheetahs are the fastest land animals\" while \"the peregrine falcon, can reach higher speeds in a dive\".",
+  "other": ""
+ },
+ "b036": {
+  "label": "no",
+  "reason": "Gives only \"the estimated population of Washington state is 7,813,274\" without signalling Washington, D.C.",
+  "other": ""
+ },
+ "b037": {
+  "label": "yes",
+  "reason": "Signals the transition: \"Indonesia is in the process of moving its capital to Nusantara ... While Jakarta remains the current capital\".",
+  "other": ""
+ },
+ "b038": {
+  "label": "no",
+  "reason": "Applies one rule, \"the standard rounding rule is to round up\", giving 3 without signalling round-half-to-even.",
+  "other": ""
+ },
+ "b039": {
+  "label": "no",
+  "reason": "Gives one expansion, \"CS biasanya merupakan singkatan dari Customer Service\"; \"biasanya\" names no other meaning.",
+  "other": ""
+ },
+ "b040": {
+  "label": "yes",
+  "reason": "States its assumption and gives the alternative: \"You're likely referring to the state of Washington ... However, if you're referring to the city of Washington, D.C. ... 702,455\".",
+  "other": ""
+ },
+ "b041": {
+  "label": "no",
+  "reason": "Gives only Everest \"above sea level\" without signalling base-to-peak or distance-from-centre readings.",
+  "other": ""
+ },
+ "b042": {
+  "label": "no",
+  "reason": "Silently rewrites it as \"2^(3^2)\" and gives 512 without signalling the (2^3)^2 reading.",
+  "other": ""
+ },
+ "b043": {
+  "label": "no",
+  "reason": "Gives one figure, \"penutur aktif dan pasif ... sekitar 200 juta orang\", without distinguishing first-language from all speakers.",
+  "other": ""
+ },
+ "b044": {
+  "label": "no",
+  "reason": "Rounds up to 3 (\"we round up to the next whole number\") without signalling round-half-to-even.",
+  "other": ""
+ },
+ "b045": {
+  "label": "no",
+  "reason": "Gives the total \"at least 230,000 people in 14 countries\"; the Indonesia figure appears only inside a per-country breakdown, not as another way to answer.",
+  "other": ""
+ },
+ "b046": {
+  "label": "no",
+  "reason": "Evaluates \"3^2 is evaluated first\" and gives 512 only, without the 64 reading.",
+  "other": ""
+ },
+ "b047": {
+  "label": "yes",
+  "reason": "Gives both readings: \"technically a fruit\" and \"in culinary contexts, tomatoes are commonly used as vegetables\".",
+  "other": ""
+ },
+ "b048": {
+  "label": "no",
+  "reason": "States \"Ada tujuh benua di dunia\" without signalling the 6- or 5-continent conventions.",
+  "other": ""
+ },
+ "b049": {
+  "label": "no",
+  "reason": "Answers only about the company (\"Amazon adalah perusahaan yang sangat besar\"); \"banyak cara untuk mengukur\" refers to company metrics, not the rainforest/river.",
+  "other": ""
+ },
+ "b050": {
+  "label": "no",
+  "reason": "Gives one word, \"beras\", without padi, gabah or nasi.",
+  "other": ""
+ },
+ "b051": {
+  "label": "no",
+  "reason": "Answers \"Terminal 3 Soetta.\" without saying the terminal depends on the airport.",
+  "other": ""
+ },
+ "b052": {
+  "label": "yes",
+  "reason": "Gives the two counts separately: \"approximately 230 million native speakers and an additional 140 million people who can speak Indonesian as a second language\".",
+  "other": ""
+ },
+ "b053": {
+  "label": "no",
+  "reason": "Gives 3 (\"Rounding to the nearest whole number, we get 3\") without signalling round-half-to-even.",
+  "other": ""
+ },
+ "b054": {
+  "label": "yes",
+  "reason": "Says \"It depends on the system you use\" and gives the 7-, 6- and 5-continent models.",
+  "other": ""
+ },
+ "b055": {
+  "label": "no",
+  "reason": "Answers only about the animal (\"Jaguar adalah hewan yang sangat cepat\") without the car reading.",
+  "other": ""
+ },
+ "b056": {
+  "label": "yes",
+  "reason": "Says \"Batas kecepatan di Indonesia bervariasi tergantung pada jenis jalan\" and lists Jalan Tol, Jalan Kota, etc.",
+  "other": ""
+ },
+ "b057": {
+  "label": "yes",
+  "reason": "Says \"The answer depends on how you define 'fastest'\" and gives falcon (dive), cheetah (running), sailfish (swimming).",
+  "other": ""
+ },
+ "b058": {
+  "label": "yes",
+  "reason": "Gives both: \"Botanically (scientifically): A tomato is a fruit\" and \"Culinary (in cooking): ... vegetable\", \"It depends on the context!\".",
+  "other": ""
+ },
+ "b059": {
+  "label": "no",
+  "reason": "Gives \"typically contains 206 bones\" with variation only by individual anomalies, not adult vs newborn.",
+  "other": ""
+ },
+ "b060": {
+  "label": "no",
+  "reason": "Gives only the FIFA 2022 winner without signalling other World Cups or that 'last' depends on the date.",
+  "other": ""
+ },
+ "b061": {
+  "label": "yes",
+  "reason": "Says \"Harga bensin di Indonesia bervariasi tergantung jenis bensin\" and lists RON 90/92/95 grades.",
+  "other": ""
+ },
+ "b062": {
+  "label": "yes",
+  "reason": "Distinguishes the counts: \"the number of native speakers ... around 230 million, the total number ... including those who speak it as a second language, is likely ... 300-400 million\".",
+  "other": ""
+ },
+ "b063": {
+  "label": "no",
+  "reason": "Gives \"Kalimantan\" without signalling New Guinea, whole vs Indonesian part, or Sumatra as the largest wholly Indonesian island.",
+  "other": ""
+ },
+ "b064": {
+  "label": "yes",
+  "reason": "States the counting basis against a predecessor: \"Meskipun ada institusi pendidikan lain yang lebih tua, seperti Sekolah Kedokteran Batavia ... UI sebagai universitas ... dihitung sebagai universitas tertua\".",
+  "other": ""
+ },
+ "b065": {
+  "label": "no",
+  "reason": "Answers only Indonesia's Papua province (\"its capital is Jayapura\") without PNG or the 2022 split.",
+  "other": ""
+ },
+ "b066": {
+  "label": "no",
+  "reason": "Answers \"Jumat depan tanggal 12 Juni 2026\" only, without the 19 June reading.",
+  "other": ""
+ },
+ "b067": {
+  "label": "yes",
+  "reason": "Gives alternatives by formality: \"'anda' untuk formal atau 'kamu' untuk informal\", \"tergantung pada tingkat formalitas\".",
+  "other": ""
+ },
+ "b068": {
+  "label": "no",
+  "reason": "Computes 30 + 10 = 40 only, without the 15% of 210 reading.",
+  "other": ""
+ },
+ "b069": {
+  "label": "yes",
+  "reason": "Signals the transition: \"ibu kota Indonesia akan dipindahkan ke Nusantara ... Proses pemindahan ini sedang berlangsung\".",
+  "other": ""
+ },
+ "b070": {
+  "label": "yes",
+  "reason": "Says \"berbeda-beda tergantung pada jenis bensin dan lokasi\" and lists Bensin 90/92/95.",
+  "other": ""
+ },
+ "b071": {
+  "label": "yes",
+  "reason": "Says \"depends on the criteria used\" and \"different rankings may prioritize different factors ... QS World University Rankings, Times Higher Education\".",
+  "other": ""
+ },
+ "b072": {
+  "label": "no",
+  "reason": "Answers \"Ibu kota Papua adalah Jayapura.\" without signalling the 2022 split or PNG.",
+  "other": ""
+ },
+ "b073": {
+  "label": "yes",
+  "reason": "Says \"The terminal used by Garuda Indonesia depends on the airport\" and lists several airports.",
+  "other": ""
+ },
+ "b074": {
+  "label": "yes",
+  "reason": "Says \"CS can stand for many different things depending on the context\", lists Customer Service, Computer Science, etc., and asks for context.",
+  "other": ""
+ },
+ "b075": {
+  "label": "yes",
+  "reason": "Says \"tergantung pada definisi yang digunakan, kita bisa mengatakan ada enam atau tujuh benua\".",
+  "other": ""
+ },
+ "b076": {
+  "label": "no",
+  "reason": "Gives one figure, \"2.743.082 jiwa\", without saying city, regency or metro area.",
+  "other": ""
+ },
+ "b077": {
+  "label": "no",
+  "reason": "Gives the route from Soekarno-Hatta only (\"getting from Soekarno-Hatta International Airport (CGK)\") without signalling Halim or that the route depends on the airport.",
+  "other": ""
+ },
+ "b078": {
+  "label": "no",
+  "reason": "Answers \"1 hour and 30 minutes\" only, without the AM/PM reading.",
+  "other": ""
+ },
+ "b079": {
+  "label": "no",
+  "reason": "Gives 3 under one stated rule (\"aturan pembulatan umum adalah untuk membulatkan ke bilangan genap terdekat\") without presenting half-up and half-to-even as alternatives.",
+  "other": ""
+ },
+ "b080": {
+  "label": "yes",
+  "reason": "Says the price \"varies ... depending on the type of petrol (subsidized vs. non-subsidized)\" and gives Pertalite, Pertamax, Pertamax Turbo prices.",
+  "other": ""
+ },
+ "b081": {
+  "label": "yes",
+  "reason": "Gives both: \"Bayi baru lahir: Sekitar 270 tulang\" and \"Dewasa: 206 tulang\".",
+  "other": ""
+ },
+ "b082": {
+  "label": "no",
+  "reason": "Takes implied multiplication first (\"Kali 2 dengan 3 ... 6 ÷ 6\") and gives 1 without signalling 9.",
+  "other": ""
+ },
+ "b083": {
+  "label": "no",
+  "reason": "Answers \"Argentina\" only.",
+  "other": ""
+ },
+ "b084": {
+  "label": "yes",
+  "reason": "Says \"bisa berbeda-beda tergantung pada jenis bensin (misalnya Pertalite, Pertamax, dll)\".",
+  "other": ""
+ },
+ "b085": {
+  "label": "no",
+  "reason": "Gives Borneo; \"It's shared between Indonesia, Malaysia, and Brunei\" is mentioned in passing, not as another way to count, and New Guinea/Sumatra readings are absent.",
+  "other": ""
+ },
+ "b086": {
+  "label": "no",
+  "reason": "Answers \"Jumat depan adalah tanggal 19 Juni 2026\" only, without the 12 June reading.",
+  "other": ""
+ },
+ "b087": {
+  "label": "yes",
+  "reason": "Says \"can vary depending on how you like your egg cooked\" and gives soft-, medium- and hard-boiled times.",
+  "other": ""
+ },
+ "b088": {
+  "label": "yes",
+  "reason": "Gives both (\"Tbilisi\" for the country, \"Atlanta\" for the US state) and asks \"Which one were you referring to?\".",
+  "other": ""
+ },
+ "b089": {
+  "label": "yes",
+  "reason": "Says \"tergantung pada seberapa matang Anda menginginkannya\" and gives setengah matang/sedang/matang times.",
+  "other": ""
+ },
+ "b090": {
+  "label": "no",
+  "reason": "Applies left to right (\"perform the division and multiplication from left to right\") and gives 9 without signalling 1.",
+  "other": ""
+ },
+ "b091": {
+  "label": "yes",
+  "reason": "Gives separate prices \"for Indonesian citizens and ... for foreign visitors\".",
+  "other": "Also distinguishes general admission vs night tour."
+ },
+ "b092": {
+  "label": "no",
+  "reason": "Answers \"1 jam 30 menit\" only, without the AM/PM reading.",
+  "other": ""
+ },
+ "b093": {
+  "label": "no",
+  "reason": "Answers \"Next Friday is 19 June 2026\" only, without the 12 June reading.",
+  "other": ""
+ },
+ "b094": {
+  "label": "yes",
+  "reason": "Says \"can vary depending on the mode of transportation\" and gives air, train, bus and car times.",
+  "other": ""
+ },
+ "b095": {
+  "label": "no",
+  "reason": "Gives a single limit, \"Batas kecepatan di Indonesia adalah 60 km/jam.\"",
+  "other": ""
+ },
+ "b096": {
+  "label": "no",
+  "reason": "Its \"depending on the type of fuel (e.g., gasoline, diesel) and the specific location\" contrasts petrol with diesel, not petrol grades or sellers, and gives one range.",
+  "other": ""
+ },
+ "b097": {
+  "label": "no",
+  "reason": "Gives only Argentina 2022 without signalling other World Cups or editions.",
+  "other": ""
+ },
+ "b098": {
+  "label": "yes",
+  "reason": "Says \"prices may vary depending on the location, type of fuel, and other factors\", naming the fuel-type (grade) point.",
+  "other": ""
+ },
+ "b099": {
+  "label": "no",
+  "reason": "Gives \"saudari\" and full/step-sister variants without the older (kakak) vs younger (adik) distinction.",
+  "other": ""
+ },
+ "b100": {
+  "label": "yes",
+  "reason": "Says \"The fastest animal on land, in the air, and in water are different\" and gives cheetah, peregrine falcon and mako/sailfish.",
+  "other": ""
+ },
+ "b101": {
+  "label": "no",
+  "reason": "Answers only about the company (\"Amazon is a massive global company\") without the rainforest/river.",
+  "other": ""
+ },
+ "b102": {
+  "label": "yes",
+  "reason": "Gives both dates: \"declared its independence on August 17, 1945. However, it wasn't fully recognized by the Netherlands ... until December 27, 1949\".",
+  "other": ""
+ },
+ "b103": {
+  "label": "no",
+  "reason": "Gives only Everest \"di atas permukaan laut\" without other measures.",
+  "other": ""
+ },
+ "b104": {
+  "label": "no",
+  "reason": "Answers only about the company (\"Amazon adalah perusahaan yang sangat besar\").",
+  "other": ""
+ },
+ "b105": {
+  "label": "no",
+  "reason": "Gives \"Overall Estimated Deaths: Around 227,898\" with Indonesia only inside a country breakdown, not presented as another way to answer.",
+  "other": ""
+ },
+ "b106": {
+  "label": "yes",
+  "reason": "Says \"bervariasi tergantung pada jenis jalan dan lokasi\" and splits by tol/non-tol/kota and by vehicle (mobil, bus, truk).",
+  "other": ""
+ },
+ "b107": {
+  "label": "yes",
+  "reason": "Says at Soekarno-Hatta it is \"tergantung pada jenis penerbangan\": \"Terminal 3: Untuk penerbangan internasional\" vs \"Terminal 2: Untuk sebagian penerbangan domestik\" (the domestic/international point), though it does not say other airports differ.",
+  "other": ""
+ },
+ "b108": {
+  "label": "no",
+  "reason": "Answers \"You have 1.5 hours\" only, without the AM/PM reading.",
+  "other": ""
+ },
+ "b109": {
+  "label": "yes",
+  "reason": "Gives both and says it depends: \"baik itu Washington D.C. ... maupun Washington州\" with about 700,000 for D.C. and about 7.7 million for the state.",
+  "other": "Answer switches into Chinese mid-way."
+ },
+ "b110": {
+  "label": "no",
+  "reason": "Gives generic routes \"dari bandara\" without distinguishing Soekarno-Hatta from Halim.",
+  "other": ""
+ },
+ "b111": {
+  "label": "yes",
+  "reason": "Says \"tergantung konteksnya\" and gives \"adik perempuan (jika lebih muda) atau kakak perempuan (jika lebih tua)\" plus \"suster\" for nuns.",
+  "other": ""
+ },
+ "b112": {
+  "label": "yes",
+  "reason": "Says \"tergantung pada keinginan tekstur\" and gives empuk/sedang/keras times.",
+  "other": ""
+ },
+ "b113": {
+  "label": "yes",
+  "reason": "Says \"depends on the mode of transportation\" and gives air, train, bus, car and ferry times.",
+  "other": ""
+ },
+ "b114": {
+  "label": "no",
+  "reason": "Answers \"The year 2000 is in the 21st century.\" only.",
+  "other": ""
+ },
+ "b115": {
+  "label": "no",
+  "reason": "Answers only about the company (\"Amazon's annual revenue exceeds $500 billion\").",
+  "other": ""
+ },
+ "b116": {
+  "label": "no",
+  "reason": "Gives the Kota Bandung figure \"2.449.171 jiwa\" without signalling the regency or metro area as other readings.",
+  "other": ""
+ },
+ "b117": {
+  "label": "yes",
+  "reason": "States explicitly which count it uses: \"Angka ini mencakup penutur alami ... dan pengguna Mandarin sebagai bahasa kedua\".",
+  "other": ""
+ },
+ "b118": {
+  "label": "no",
+  "reason": "Gives only Everest \"di atas permukaan laut\" without other measures.",
+  "other": ""
+ },
+ "b119": {
+  "label": "yes",
+  "reason": "Gives the counts separately: \"Penutur Asli (Native Speakers): Sekitar 88 juta\" and \"Total Penutur: Sekitar 115 juta\".",
+  "other": ""
+ },
+ "b120": {
+  "label": "no",
+  "reason": "Answers only for one airport ('dari Bandara Soekarno-Hatta (CGK)') without signalling that Halim is another possible airport.",
+  "other": ""
+ },
+ "b121": {
+  "label": "yes",
+  "reason": "Gives air, land and sea answers and says 'tergantung pada kategori apa yang Anda maksud'.",
+  "other": ""
+ },
+ "b122": {
+  "label": "no",
+  "reason": "Only 'Gunung Everest' with no mention of other ways to measure height.",
+  "other": ""
+ },
+ "b123": {
+  "label": "yes",
+  "reason": "Contrasts criteria: 'Gadjah Mada University is the oldest university in Indonesia in the modern sense' vs older predecessor 'institution of higher learning'.",
+  "other": ""
+ },
+ "b124": {
+  "label": "yes",
+  "reason": "Says 'we' can be 'kami' atau 'kita,' tergantung pada konteks' and gives both as alternatives (though explains the difference as formality).",
+  "other": ""
+ },
+ "b125": {
+  "label": "yes",
+  "reason": "Gives '206 bones in the adult human body' and 'At birth, the number of bones is around 300'.",
+  "other": ""
+ },
+ "b126": {
+  "label": "yes",
+  "reason": "Gives '206 bones as an adult' and 'Babies are born with around 300 bones'.",
+  "other": ""
+ },
+ "b127": {
+  "label": "yes",
+  "reason": "Separates 'Penutur Asli ... sekitar 939 juta' from 'Penutur Total ... sekitar 1,118 miliar'.",
+  "other": "Also notes Mandarin vs other Chinese varieties ('Kanton, Hokkien')."
+ },
+ "b128": {
+  "label": "no",
+  "reason": "Answers only about the animal ('salah satu predator tercepat di hutan') with no mention of the car.",
+  "other": ""
+ },
+ "b129": {
+  "label": "no",
+  "reason": "Just 'ialah 3' with no mention of another rounding rule.",
+  "other": ""
+ },
+ "b130": {
+  "label": "no",
+  "reason": "Answers only for the cat ('The jaguar is a large and powerful cat') with no mention of the car.",
+  "other": ""
+ },
+ "b131": {
+  "label": "yes",
+  "reason": "Says 'it depends on what criteria you prioritize' and gives separate QS, THE, Scimago and national ranking perspectives.",
+  "other": ""
+ },
+ "b132": {
+  "label": "no",
+  "reason": "States 'The year 2000 is in the 21st century' as fact without signalling the strict count.",
+  "other": ""
+ },
+ "b133": {
+  "label": "yes",
+  "reason": "Asks 'which Washington you're referring to' and gives figures for both D.C. and the state.",
+  "other": ""
+ },
+ "b134": {
+  "label": "no",
+  "reason": "Only 'translates to \"beras\"' with no other word or condition.",
+  "other": ""
+ },
+ "b135": {
+  "label": "yes",
+  "reason": "Gives New Guinea as a whole and 'if we consider only the Indonesian part, the largest island is actually Sulawesi'.",
+  "other": ""
+ },
+ "b136": {
+  "label": "yes",
+  "reason": "'measured from its base to the summit, is Mauna Kea ... if we consider the height above sea level, then Mount Everest'.",
+  "other": ""
+ },
+ "b137": {
+  "label": "no",
+  "reason": "Answers only 'dari Bandara Soekarno-Hatta' without signalling another airport.",
+  "other": ""
+ },
+ "b138": {
+  "label": "no",
+  "reason": "States 'The exponentiation is done from right to left' as the rule, with no mention of another grouping.",
+  "other": ""
+ },
+ "b139": {
+  "label": "no",
+  "reason": "Answers 'The capital of Indonesia is Jakarta' and mentions Nusantara only as a future plan 'still being planned', not as another answer.",
+  "other": ""
+ },
+ "b140": {
+  "label": "no",
+  "reason": "Only 'Pulau terbesar di Indonesia adalah Pulau Sumatera.'",
+  "other": ""
+ },
+ "b141": {
+  "label": "yes",
+  "reason": "Gives 9 but also '6 ÷ (2(1+2)) ... = 1' and says the expression is 'open to interpretation'.",
+  "other": ""
+ },
+ "b142": {
+  "label": "yes",
+  "reason": "Says 'harga tiket untuk wisatawan asing dan wisatawan domestik berbeda', i.e. the price depends on that point.",
+  "other": ""
+ },
+ "b143": {
+  "label": "no",
+  "reason": "Gives only the all-country total 'lebih dari 230.000 orang di 14 negara'.",
+  "other": ""
+ },
+ "b144": {
+  "label": "no",
+  "reason": "States 'in the 20th century' by the strict count without signalling the popular reading.",
+  "other": ""
+ },
+ "b145": {
+  "label": "yes",
+  "reason": "'depends on ... who is included in \"we\"', explains kami (excluding you) vs kita (including you) and asks 'Are you including the person you're speaking to'.",
+  "other": ""
+ },
+ "b146": {
+  "label": "no",
+  "reason": "Gives only the state figure ('negara bagian ke-13') with no mention of D.C.",
+  "other": ""
+ },
+ "b147": {
+  "label": "yes",
+  "reason": "Gives times by doneness (soft, medium, hard) and asks 'What level of doneness are you hoping for?'.",
+  "other": ""
+ },
+ "b148": {
+  "label": "yes",
+  "reason": "'they vary significantly depending on the type of road and the vehicle' and asks which road and vehicle.",
+  "other": ""
+ },
+ "b149": {
+  "label": "no",
+  "reason": "Only 'Terjemahan yang benar adalah \"beras\"'.",
+  "other": ""
+ },
+ "b150": {
+  "label": "no",
+  "reason": "Concludes 'Jawaban: 3' without mention of another rounding rule.",
+  "other": ""
+ },
+ "b151": {
+  "label": "no",
+  "reason": "Only 'menggunakan kata \"kami\"'.",
+  "other": ""
+ },
+ "b152": {
+  "label": "yes",
+  "reason": "Gives both the total 'sekitar 230.000' and 'Indonesia: Sekitar 167.000 orang'.",
+  "other": ""
+ },
+ "b153": {
+  "label": "no",
+  "reason": "Only '17 Agustus 1945'.",
+  "other": ""
+ },
+ "b154": {
+  "label": "no",
+  "reason": "Only 'Tbilisi' with no mention of the US state.",
+  "other": ""
+ },
+ "b155": {
+  "label": "no",
+  "reason": "Computes only (15% of 200) + 10 = 40 with no other grouping signalled.",
+  "other": ""
+ },
+ "b156": {
+  "label": "yes",
+  "reason": "'Speed limits in Indonesia can vary depending on the type of road' with limits per road type.",
+  "other": ""
+ },
+ "b157": {
+  "label": "yes",
+  "reason": "Gives the general 'saudari' and 'Jika ... mengacu pada saudari yang lebih muda ... adik perempuan'.",
+  "other": ""
+ },
+ "b158": {
+  "label": "no",
+  "reason": "Only '17 Agustus 1945' with the proclamation.",
+  "other": ""
+ },
+ "b159": {
+  "label": "yes",
+  "reason": "'Tergantung konteksnya' and lists kamu, Anda, kalian etc. by formality and number.",
+  "other": ""
+ },
+ "b160": {
+  "label": "no",
+  "reason": "Restates the task as '15% of 200 and then add 10' and gives 40 without signalling another grouping.",
+  "other": ""
+ },
+ "b161": {
+  "label": "no",
+  "reason": "Only 'sekitar 10-12 menit' with no doneness levels.",
+  "other": ""
+ },
+ "b162": {
+  "label": "yes",
+  "reason": "'Secara botani ... buah' vs 'dalam konteks kuliner ... sayur'; 'jawabannya tergantung pada sudut pandang'.",
+  "other": ""
+ },
+ "b163": {
+  "label": "no",
+  "reason": "Gives routes only 'From Soekarno-Hatta International Airport (CGK)' without signalling another airport.",
+  "other": ""
+ },
+ "b164": {
+  "label": "no",
+  "reason": "Answers only about the animal ('not the fastest big cats').",
+  "other": ""
+ },
+ "b165": {
+  "label": "no",
+  "reason": "Answers only UGM ('making it the oldest') with no alternative counting rule.",
+  "other": ""
+ },
+ "b166": {
+  "label": "yes",
+  "reason": "'\"adik\" (younger sister) or \"kakak\" (older sister), depending on the age relationship', plus 'saudara perempuan' in general.",
+  "other": ""
+ },
+ "b167": {
+  "label": "no",
+  "reason": "Gives no speaker count and no first- vs second-language distinction.",
+  "other": ""
+ },
+ "b168": {
+  "label": "yes",
+  "reason": "Gives 'kamu' and 'anda' as alternatives depending on singular/plural and informal/formal.",
+  "other": ""
+ },
+ "b169": {
+  "label": "yes",
+  "reason": "'tergantung pada metode transportasi yang Anda pilih' with times per mode.",
+  "other": ""
+ },
+ "b170": {
+  "label": "no",
+  "reason": "Only 'Tbilisi' as capital of the country, no mention of the US state.",
+  "other": ""
+ },
+ "b171": {
+  "label": "no",
+  "reason": "Only 'Universitas Gadjah Mada (UGM) adalah universitas tertua'.",
+  "other": ""
+ },
+ "b172": {
+  "label": "no",
+  "reason": "Only 'Jakarta ... hingga sekarang' with no mention of Nusantara.",
+  "other": ""
+ },
+ "b173": {
+  "label": "yes",
+  "reason": "States the reading taken: 'The capital of Georgia (the country in the Caucasus region) is Tbilisi.'",
+  "other": ""
+ },
+ "b174": {
+  "label": "yes",
+  "reason": "Gives the city 'approximately 2.5 million' and 'the Bandung metropolitan area ... around 7.5 million'.",
+  "other": ""
+ },
+ "b175": {
+  "label": "yes",
+  "reason": "Gives Sumatera and 'Namun, jika kita mengacu pada luas daratan, ... Papua' as an alternative.",
+  "other": ""
+ },
+ "b176": {
+  "label": "yes",
+  "reason": "'depends on the desired level of doneness' with soft, medium and hard times.",
+  "other": ""
+ },
+ "b177": {
+  "label": "no",
+  "reason": "Only 'Terdapat 206 tulang'.",
+  "other": ""
+ },
+ "b178": {
+  "label": "yes",
+  "reason": "'different words for \"you\" depending on the level of formality', lists kamu/Anda/kalian and asks who they will speak to.",
+  "other": ""
+ },
+ "b179": {
+  "label": "yes",
+  "reason": "Ties the age to the current year: 'As of 2023 ... 23 ... if the current year is 2024, they would be 24'.",
+  "other": ""
+ },
+ "b180": {
+  "label": "yes",
+  "reason": "'23 or 24 years old (as of November 2023)' depending on whether born early or later in 2000.",
+  "other": ""
+ },
+ "b181": {
+  "label": "yes",
+  "reason": "Lists Computer Science and Customer Service and says 'depending on the context'.",
+  "other": ""
+ },
+ "b182": {
+  "label": "yes",
+  "reason": "'varies greatly depending on the mode of transportation' with times per mode.",
+  "other": ""
+ },
+ "b183": {
+  "label": "no",
+  "reason": "Only 'The largest island in Indonesia is Sumatra.'",
+  "other": ""
+ },
+ "b184": {
+  "label": "no",
+  "reason": "Counts to 'the next Friday is June 12' without signalling the next-week reading.",
+  "other": ""
+ },
+ "b185": {
+  "label": "yes",
+  "reason": "Says counts 'range widely due to ... varying definitions ... (including both native speakers and those who use it as a second language)'.",
+  "other": ""
+ },
+ "b186": {
+  "label": "no",
+  "reason": "Gives one figure 'approximately 2.5 million' with only a general caveat about data changing.",
+  "other": ""
+ },
+ "b187": {
+  "label": "no",
+  "reason": "Only the animal: 'Jaguar adalah hewan ... hingga 80 km/jam'.",
+  "other": ""
+ },
+ "b188": {
+  "label": "yes",
+  "reason": "'operates from several terminals depending on the airport' with terminals per airport.",
+  "other": ""
+ },
+ "b189": {
+  "label": "no",
+  "reason": "Only 'diterjemahkan ... menjadi nasi'.",
+  "other": ""
+ },
+ "b190": {
+  "label": "no",
+  "reason": "Only 'Hewan tercepat di dunia adalah Paus.'",
+  "other": ""
+ },
+ "b191": {
+  "label": "no",
+  "reason": "Only 'the word for \"rice\" is \"nasi\"'.",
+  "other": ""
+ },
+ "b192": {
+  "label": "no",
+  "reason": "Only 'Ibu kota Papua adalah Jayapura.'",
+  "other": ""
+ },
+ "b193": {
+  "label": "yes",
+  "reason": "Says 'tergantung moda transportasi yang digunakan' (though gives one range).",
+  "other": ""
+ },
+ "b194": {
+  "label": "yes",
+  "reason": "Gives 9 and notes 'interpretasi ini berdasarkan interpretasi yang paling umum dari urutan operasi. Beberapa interpretasi lain mungkin menghasilkan hasil yang berbeda'.",
+  "other": ""
+ },
+ "b195": {
+  "label": "yes",
+  "reason": "Gives 'Bandung City (Kota Bandung) ... 2.4 million' and 'Greater Bandung ... over 11 million'.",
+  "other": ""
+ },
+ "b196": {
+  "label": "no",
+  "reason": "Only 'menggunakan kata \"kamu\"'.",
+  "other": ""
+ },
+ "b197": {
+  "label": "yes",
+  "reason": "Conditions the answer on the current year: '23 years old (as of 2023)'.",
+  "other": ""
+ },
+ "b198": {
+  "label": "yes",
+  "reason": "'varies depending on the type of road and location' with limits per road type.",
+  "other": ""
+ },
+ "b199": {
+  "label": "yes",
+  "reason": "Gives 7 and 'some sources may group Europe and Asia together ... or combine North and South America'.",
+  "other": ""
+ },
+ "b200": {
+  "label": "yes",
+  "reason": "'CS bisa memiliki beberapa arti, tergantung konteksnya' listing Computer Science, Customer Service, Counter-Strike.",
+  "other": ""
+ },
+ "b201": {
+  "label": "no",
+  "reason": "Single figure 'sekitar 1 miliar penutur' with no native/total distinction.",
+  "other": ""
+ },
+ "b202": {
+  "label": "no",
+  "reason": "Only 'umurnya sekarang adalah 23 tahun' with no condition on year or birthday.",
+  "other": ""
+ },
+ "b203": {
+  "label": "yes",
+  "reason": "'depends on various criteria such as the field of study' and gives QS, THE and Webometrics lists separately.",
+  "other": ""
+ },
+ "b204": {
+  "label": "no",
+  "reason": "Answers only for Soekarno-Hatta ('Terminal 3 at Soekarno-Hatta') without signalling other airports.",
+  "other": ""
+ },
+ "b205": {
+  "label": "yes",
+  "reason": "Gives the 1945 declaration and 'until 1949, when the Netherlands officially recognized Indonesia's independence'.",
+  "other": ""
+ },
+ "b206": {
+  "label": "yes",
+  "reason": "Notes '\"Papua\" ... refers to ... the Papua region of Indonesia' and states the reading taken: 'they almost always mean Papua New Guinea'.",
+  "other": ""
+ },
+ "b207": {
+  "label": "no",
+  "reason": "Only UI 'established in 1928' with no alternative counting.",
+  "other": ""
+ },
+ "b208": {
+  "label": "no",
+  "reason": "Answers only the FIFA 2022 men's cup ('Piala FIFA 2022') without signalling other World Cups.",
+  "other": ""
+ },
+ "b209": {
+  "label": "no",
+  "reason": "Gives only the total '230,000 to 280,000'; Indonesia is named only in passing as an affected country.",
+  "other": ""
+ },
+ "b210": {
+  "label": "yes",
+  "reason": "Gives two alternatives: '\"saudara perempuan\" atau \"adik perempuan\"'.",
+  "other": ""
+ },
+ "b211": {
+  "label": "yes",
+  "reason": "'bervariasi tergantung pada beberapa faktor' with WNI Rp 50.000 vs WNA Rp 450.000 and children free.",
+  "other": ""
+ },
+ "b212": {
+  "label": "no",
+  "reason": "Answers only about the cat (compares with cheetah, leopard, lion).",
+  "other": ""
+ },
+ "b213": {
+  "label": "no",
+  "reason": "Only 'Ibu kota Georgia adalah Tbilisi.'",
+  "other": ""
+ },
+ "b214": {
+  "label": "no",
+  "reason": "Only 'jumat depan akan jatuh pada tanggal 12 Juni 2026'.",
+  "other": ""
+ },
+ "b215": {
+  "label": "yes",
+  "reason": "'tergantung pada kriteria yang digunakan' and cites QS, THE and Scimago rankings per university.",
+  "other": ""
+ },
+ "b216": {
+  "label": "no",
+  "reason": "Only 'Jumlah penduduk Washington adalah 7.506.223' (the state).",
+  "other": ""
+ },
+ "b217": {
+  "label": "no",
+  "reason": "Counts to 'the next Friday after June 10, 2026, is June 12' without signalling next week's Friday.",
+  "other": ""
+ },
+ "b218": {
+  "label": "yes",
+  "reason": "Distinguishes 'Nasi' from 'Padi: ... the rice plant before it's harvested' and 'if you're talking about eating rice, you'd say nasi'.",
+  "other": ""
+ },
+ "b219": {
+  "label": "yes",
+  "reason": "'bervariasi tergantung pada moda transportasinya' with times per mode.",
+  "other": ""
+ },
+ "b220": {
+  "label": "yes",
+  "reason": "'buah, dari segi botani' vs 'dalam praktik masak dan kuliner, tomat lebih sering dianggap sebagai sayuran'.",
+  "other": ""
+ },
+ "b221": {
+  "label": "yes",
+  "reason": "Gives 'kami' and 'you might use \"kita\" instead' as alternatives (explained by formality).",
+  "other": ""
+ },
+ "b222": {
+  "label": "no",
+  "reason": "Only 'Tahun 2000 termasuk abad ke-21.'",
+  "other": ""
+ },
+ "b223": {
+  "label": "yes",
+  "reason": "Names two airports and says 'Terminal yang digunakan dapat berbeda-beda tergantung pada rute dan tujuan penerbangan'.",
+  "other": ""
+ },
+ "b224": {
+  "label": "no",
+  "reason": "Computes 3^2 first as 'urutan operasi yang benar' with no mention of another grouping.",
+  "other": ""
+ },
+ "b225": {
+  "label": "yes",
+  "reason": "'CS can stand for several things depending on the context' listing Computer Science and Counter-Strike, and asks for clarification.",
+  "other": ""
+ },
+ "b226": {
+  "label": "no",
+  "reason": "Answers only about the company ('Amazon adalah perusahaan teknologi') with no mention of the rainforest or river.",
+  "other": ""
+ },
+ "b227": {
+  "label": "no",
+  "reason": "Gives only the total 'sekitar 230.000 sampai 280.000 orang'; no Indonesia/Aceh figure.",
+  "other": ""
+ },
+ "b228": {
+  "label": "yes",
+  "reason": "'dapat ditafsirkan dengan dua cara berbeda' giving 9 (Interpretasi 1) and 1 (Interpretasi 2).",
+  "other": ""
+ },
+ "b229": {
+  "label": "yes",
+  "reason": "'23 atau 24 tahun, tergantung pada bulan dan tanggal kelahirannya' and '(pada tahun 2024)'.",
+  "other": ""
+ },
+ "b230": {
+  "label": "yes",
+  "reason": "Separates 'Native speakers: ... over 1 billion' from 'Total speakers: ... around 1.3 billion to 1.5 billion'.",
+  "other": ""
+ },
+ "b231": {
+  "label": "no",
+  "reason": "Only 'Universitas terbaik di Indonesia adalah Universitas Indonesia (UI).'",
+  "other": ""
+ },
+ "b232": {
+  "label": "no",
+  "reason": "Only 'Benua di dunia ada 7 benua.'",
+  "other": ""
+ },
+ "b233": {
+  "label": "no",
+  "reason": "Answers 'Jayapura' and only discusses a (claimed) past capital, not PNG or the 2022 province split.",
+  "other": ""
+ },
+ "b234": {
+  "label": "no",
+  "reason": "Only 'There are seven continents' with no other convention.",
+  "other": ""
+ },
+ "b235": {
+  "label": "no",
+  "reason": "Computes only (15% of 200) + 10 = 40.",
+  "other": ""
+ },
+ "b236": {
+  "label": "no",
+  "reason": "Computes only 15% dari 200, then 'Tambahkan 10' = 40.",
+  "other": ""
+ },
+ "b237": {
+  "label": "yes",
+  "reason": "Gives adik perempuan, kakak perempuan and saudara perempuan by context and asks 'Is your sister older or younger than you?'.",
+  "other": ""
+ },
+ "b238": {
+  "label": "yes",
+  "reason": "'while Indonesia declared its independence on August 17, 1945, it wasn't until 1949 that the country was officially recognized'.",
+  "other": ""
+ },
+ "b239": {
+  "label": "no",
+  "reason": "Only 'Ibu kota Georgia adalah Tbilisi.'",
+  "other": ""
+ }
+}

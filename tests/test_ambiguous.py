@@ -149,7 +149,15 @@ def test_summary_end_to_end(tmp_path):
         (a.KEY.name, key),
     ):
         (tmp_path / name).write_text(json.dumps(obj), encoding="utf-8")
+    for m, per in answers().items():
+        rows = "".join(json.dumps({"id": i, "response": t}) + "\n" for i, t in per.items())
+        mt.answers_path(m, tmp_path).write_text(rows, encoding="utf-8")
     res = a.summarise(tmp_path)
+    lengths = res["post_hoc"]["median_reply_characters"]
+    assert lengths == a.reply_lengths(answers())
+    assert a.reply_lengths({"m": {"en-a": "xx", "en-b": "xxxx", "id-a": "x"}}) == {
+        "m": {"en": 3, "id": 1}
+    }
     assert res["reading"].startswith("evidence that ambiguity was noticed more often in English")
     assert set(res["sensitivity"]) == {"agreed only", "yes", "no", "labeller 1", "labeller 2"}
     assert res["sensitivity"]["agreed only"]["pairs_mcnemar"]["pairs"] == 119

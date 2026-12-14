@@ -24,6 +24,7 @@ import asyncio
 import json
 import random
 from pathlib import Path
+from statistics import median
 from typing import Any
 
 import measure_judge_strict_2 as s2
@@ -266,7 +267,19 @@ def summarise(out: Path = OUT) -> dict[str, Any]:
         for rule in ("agreed only", "yes", "no", "labeller 1", "labeller 2")
     }
     res["by_tag"] = by_tag(labels)
+    res["post_hoc"] = {
+        "note": "post hoc: chosen after seeing the answers; not a test of the prereg",
+        "median_reply_characters": reply_lengths(mt.load_answers(MODELS, out)),
+    }
     return res
+
+
+def reply_lengths(answers: dict[str, dict[str, str]]) -> dict[str, dict[str, float]]:
+    """Median reply length in characters per model and language."""
+    return {
+        m: {lg: median(len(t) for i, t in a.items() if i[:2] == lg) for lg in ("en", "id")}
+        for m, a in answers.items()
+    }
 
 
 def by_tag(labels: dict[str, dict[str, str]]) -> dict[str, dict[str, int]]:

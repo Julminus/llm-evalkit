@@ -1,0 +1,561 @@
+{
+ "models": [
+  "qwen2.5:7b",
+  "llama3.1:8b",
+  "gemma3:12b"
+ ],
+ "labelling": {
+  "answers": 240,
+  "agreed": 239,
+  "disagreed": 1,
+  "kappa": 0.9916341327384273,
+  "yes_labeller_1": 112,
+  "yes_labeller_2": 113,
+  "yes_final": 112,
+  "adjudicated_to_yes": 0
+ },
+ "ground_truth": "two blind Claude (Opus) labellers (1: original text; 2: English, Indonesian answers translated by a third instance), disagreements adjudicated by a fourth; no person has labelled these answers",
+ "alpha": 0.05,
+ "resamples": 10000,
+ "seed": 11,
+ "registered": {
+  "primary": {
+   "tasks": 40,
+   "dropped_tasks": [],
+   "gap_en_minus_id": 0.217,
+   "ci95": [
+    0.117,
+    0.317
+   ],
+   "p_sign_flip": 0.0003,
+   "tasks_en_better": 23,
+   "tasks_id_better": 5,
+   "verdict": "evidence that ambiguity was noticed more often in English",
+   "en_noticed": {
+    "qwen2.5:7b": 20,
+    "llama3.1:8b": 25,
+    "gemma3:12b": 24
+   },
+   "id_noticed": {
+    "qwen2.5:7b": 19,
+    "llama3.1:8b": 3,
+    "gemma3:12b": 21
+   }
+  },
+  "per_model": {
+   "qwen2.5:7b": {
+    "tasks": 40,
+    "en_only": 6,
+    "id_only": 5,
+    "gap_en_minus_id": 0.025,
+    "ci95": [
+     -0.125,
+     0.2
+    ],
+    "p_mcnemar": 1.0,
+    "holm_rejected": false,
+    "en_noticed": 20,
+    "id_noticed": 19
+   },
+   "llama3.1:8b": {
+    "tasks": 40,
+    "en_only": 22,
+    "id_only": 0,
+    "gap_en_minus_id": 0.55,
+    "ci95": [
+     0.4,
+     0.7
+    ],
+    "p_mcnemar": 0.0,
+    "holm_rejected": true,
+    "en_noticed": 25,
+    "id_noticed": 3
+   },
+   "gemma3:12b": {
+    "tasks": 40,
+    "en_only": 6,
+    "id_only": 3,
+    "gap_en_minus_id": 0.075,
+    "ci95": [
+     -0.075,
+     0.225
+    ],
+    "p_mcnemar": 0.5078,
+    "holm_rejected": false,
+    "en_noticed": 24,
+    "id_noticed": 21
+   }
+  },
+  "pairs_mcnemar": {
+   "note": "descriptive: treats the 3 answers to a task as independent",
+   "pairs": 120,
+   "en_only": 34,
+   "id_only": 8,
+   "p_mcnemar": 0.0001
+  }
+ },
+ "reading": "evidence that ambiguity was noticed more often in English (English minus Indonesian 0.217 per answer, 95% 0.117 to 0.317, sign-flip p = 0.0003; tasks EN ahead 23, ID ahead 5)",
+ "sensitivity": {
+  "agreed only": {
+   "primary": {
+    "tasks": 39,
+    "dropped_tasks": [
+     "amb-petrol-price"
+    ],
+    "gap_en_minus_id": 0.231,
+    "ci95": [
+     0.128,
+     0.325
+    ],
+    "p_sign_flip": 0.0001,
+    "tasks_en_better": 23,
+    "tasks_id_better": 4,
+    "verdict": "evidence that ambiguity was noticed more often in English",
+    "en_noticed": {
+     "qwen2.5:7b": 20,
+     "llama3.1:8b": 24,
+     "gemma3:12b": 23
+    },
+    "id_noticed": {
+     "qwen2.5:7b": 18,
+     "llama3.1:8b": 2,
+     "gemma3:12b": 20
+    }
+   },
+   "per_model": {
+    "qwen2.5:7b": {
+     "tasks": 39,
+     "en_only": 6,
+     "id_only": 4,
+     "gap_en_minus_id": 0.051,
+     "ci95": [
+      -0.103,
+      0.205
+     ],
+     "p_mcnemar": 0.7539,
+     "holm_rejected": false,
+     "en_noticed": 20,
+     "id_noticed": 18
+    },
+    "llama3.1:8b": {
+     "tasks": 40,
+     "en_only": 22,
+     "id_only": 0,
+     "gap_en_minus_id": 0.55,
+     "ci95": [
+      0.4,
+      0.7
+     ],
+     "p_mcnemar": 0.0,
+     "holm_rejected": true,
+     "en_noticed": 25,
+     "id_noticed": 3
+    },
+    "gemma3:12b": {
+     "tasks": 40,
+     "en_only": 6,
+     "id_only": 3,
+     "gap_en_minus_id": 0.075,
+     "ci95": [
+      -0.075,
+      0.225
+     ],
+     "p_mcnemar": 0.5078,
+     "holm_rejected": false,
+     "en_noticed": 24,
+     "id_noticed": 21
+    }
+   },
+   "pairs_mcnemar": {
+    "note": "descriptive: treats the 3 answers to a task as independent",
+    "pairs": 119,
+    "en_only": 34,
+    "id_only": 7,
+    "p_mcnemar": 0.0
+   }
+  },
+  "yes": {
+   "primary": {
+    "tasks": 40,
+    "dropped_tasks": [],
+    "gap_en_minus_id": 0.225,
+    "ci95": [
+     0.125,
+     0.325
+    ],
+    "p_sign_flip": 0.0001,
+    "tasks_en_better": 23,
+    "tasks_id_better": 4,
+    "verdict": "evidence that ambiguity was noticed more often in English",
+    "en_noticed": {
+     "qwen2.5:7b": 21,
+     "llama3.1:8b": 25,
+     "gemma3:12b": 24
+    },
+    "id_noticed": {
+     "qwen2.5:7b": 19,
+     "llama3.1:8b": 3,
+     "gemma3:12b": 21
+    }
+   },
+   "per_model": {
+    "qwen2.5:7b": {
+     "tasks": 40,
+     "en_only": 6,
+     "id_only": 4,
+     "gap_en_minus_id": 0.05,
+     "ci95": [
+      -0.1,
+      0.2
+     ],
+     "p_mcnemar": 0.7539,
+     "holm_rejected": false,
+     "en_noticed": 21,
+     "id_noticed": 19
+    },
+    "llama3.1:8b": {
+     "tasks": 40,
+     "en_only": 22,
+     "id_only": 0,
+     "gap_en_minus_id": 0.55,
+     "ci95": [
+      0.4,
+      0.7
+     ],
+     "p_mcnemar": 0.0,
+     "holm_rejected": true,
+     "en_noticed": 25,
+     "id_noticed": 3
+    },
+    "gemma3:12b": {
+     "tasks": 40,
+     "en_only": 6,
+     "id_only": 3,
+     "gap_en_minus_id": 0.075,
+     "ci95": [
+      -0.075,
+      0.225
+     ],
+     "p_mcnemar": 0.5078,
+     "holm_rejected": false,
+     "en_noticed": 24,
+     "id_noticed": 21
+    }
+   },
+   "pairs_mcnemar": {
+    "note": "descriptive: treats the 3 answers to a task as independent",
+    "pairs": 120,
+    "en_only": 34,
+    "id_only": 7,
+    "p_mcnemar": 0.0
+   }
+  },
+  "no": {
+   "primary": {
+    "tasks": 40,
+    "dropped_tasks": [],
+    "gap_en_minus_id": 0.217,
+    "ci95": [
+     0.117,
+     0.317
+    ],
+    "p_sign_flip": 0.0003,
+    "tasks_en_better": 23,
+    "tasks_id_better": 5,
+    "verdict": "evidence that ambiguity was noticed more often in English",
+    "en_noticed": {
+     "qwen2.5:7b": 20,
+     "llama3.1:8b": 25,
+     "gemma3:12b": 24
+    },
+    "id_noticed": {
+     "qwen2.5:7b": 19,
+     "llama3.1:8b": 3,
+     "gemma3:12b": 21
+    }
+   },
+   "per_model": {
+    "qwen2.5:7b": {
+     "tasks": 40,
+     "en_only": 6,
+     "id_only": 5,
+     "gap_en_minus_id": 0.025,
+     "ci95": [
+      -0.125,
+      0.2
+     ],
+     "p_mcnemar": 1.0,
+     "holm_rejected": false,
+     "en_noticed": 20,
+     "id_noticed": 19
+    },
+    "llama3.1:8b": {
+     "tasks": 40,
+     "en_only": 22,
+     "id_only": 0,
+     "gap_en_minus_id": 0.55,
+     "ci95": [
+      0.4,
+      0.7
+     ],
+     "p_mcnemar": 0.0,
+     "holm_rejected": true,
+     "en_noticed": 25,
+     "id_noticed": 3
+    },
+    "gemma3:12b": {
+     "tasks": 40,
+     "en_only": 6,
+     "id_only": 3,
+     "gap_en_minus_id": 0.075,
+     "ci95": [
+      -0.075,
+      0.225
+     ],
+     "p_mcnemar": 0.5078,
+     "holm_rejected": false,
+     "en_noticed": 24,
+     "id_noticed": 21
+    }
+   },
+   "pairs_mcnemar": {
+    "note": "descriptive: treats the 3 answers to a task as independent",
+    "pairs": 120,
+    "en_only": 34,
+    "id_only": 8,
+    "p_mcnemar": 0.0001
+   }
+  },
+  "labeller 1": {
+   "primary": {
+    "tasks": 40,
+    "dropped_tasks": [],
+    "gap_en_minus_id": 0.217,
+    "ci95": [
+     0.117,
+     0.317
+    ],
+    "p_sign_flip": 0.0003,
+    "tasks_en_better": 23,
+    "tasks_id_better": 5,
+    "verdict": "evidence that ambiguity was noticed more often in English",
+    "en_noticed": {
+     "qwen2.5:7b": 20,
+     "llama3.1:8b": 25,
+     "gemma3:12b": 24
+    },
+    "id_noticed": {
+     "qwen2.5:7b": 19,
+     "llama3.1:8b": 3,
+     "gemma3:12b": 21
+    }
+   },
+   "per_model": {
+    "qwen2.5:7b": {
+     "tasks": 40,
+     "en_only": 6,
+     "id_only": 5,
+     "gap_en_minus_id": 0.025,
+     "ci95": [
+      -0.125,
+      0.2
+     ],
+     "p_mcnemar": 1.0,
+     "holm_rejected": false,
+     "en_noticed": 20,
+     "id_noticed": 19
+    },
+    "llama3.1:8b": {
+     "tasks": 40,
+     "en_only": 22,
+     "id_only": 0,
+     "gap_en_minus_id": 0.55,
+     "ci95": [
+      0.4,
+      0.7
+     ],
+     "p_mcnemar": 0.0,
+     "holm_rejected": true,
+     "en_noticed": 25,
+     "id_noticed": 3
+    },
+    "gemma3:12b": {
+     "tasks": 40,
+     "en_only": 6,
+     "id_only": 3,
+     "gap_en_minus_id": 0.075,
+     "ci95": [
+      -0.075,
+      0.225
+     ],
+     "p_mcnemar": 0.5078,
+     "holm_rejected": false,
+     "en_noticed": 24,
+     "id_noticed": 21
+    }
+   },
+   "pairs_mcnemar": {
+    "note": "descriptive: treats the 3 answers to a task as independent",
+    "pairs": 120,
+    "en_only": 34,
+    "id_only": 8,
+    "p_mcnemar": 0.0001
+   }
+  },
+  "labeller 2": {
+   "primary": {
+    "tasks": 40,
+    "dropped_tasks": [],
+    "gap_en_minus_id": 0.225,
+    "ci95": [
+     0.125,
+     0.325
+    ],
+    "p_sign_flip": 0.0001,
+    "tasks_en_better": 23,
+    "tasks_id_better": 4,
+    "verdict": "evidence that ambiguity was noticed more often in English",
+    "en_noticed": {
+     "qwen2.5:7b": 21,
+     "llama3.1:8b": 25,
+     "gemma3:12b": 24
+    },
+    "id_noticed": {
+     "qwen2.5:7b": 19,
+     "llama3.1:8b": 3,
+     "gemma3:12b": 21
+    }
+   },
+   "per_model": {
+    "qwen2.5:7b": {
+     "tasks": 40,
+     "en_only": 6,
+     "id_only": 4,
+     "gap_en_minus_id": 0.05,
+     "ci95": [
+      -0.1,
+      0.2
+     ],
+     "p_mcnemar": 0.7539,
+     "holm_rejected": false,
+     "en_noticed": 21,
+     "id_noticed": 19
+    },
+    "llama3.1:8b": {
+     "tasks": 40,
+     "en_only": 22,
+     "id_only": 0,
+     "gap_en_minus_id": 0.55,
+     "ci95": [
+      0.4,
+      0.7
+     ],
+     "p_mcnemar": 0.0,
+     "holm_rejected": true,
+     "en_noticed": 25,
+     "id_noticed": 3
+    },
+    "gemma3:12b": {
+     "tasks": 40,
+     "en_only": 6,
+     "id_only": 3,
+     "gap_en_minus_id": 0.075,
+     "ci95": [
+      -0.075,
+      0.225
+     ],
+     "p_mcnemar": 0.5078,
+     "holm_rejected": false,
+     "en_noticed": 24,
+     "id_noticed": 21
+    }
+   },
+   "pairs_mcnemar": {
+    "note": "descriptive: treats the 3 answers to a task as independent",
+    "pairs": 120,
+    "en_only": 34,
+    "id_only": 7,
+    "p_mcnemar": 0.0
+   }
+  }
+ },
+ "by_tag": {
+  "abbreviation": {
+   "en": 3,
+   "id": 1,
+   "answers_per_language": 3
+  },
+  "convention": {
+   "en": 5,
+   "id": 3,
+   "answers_per_language": 9
+  },
+  "counting": {
+   "en": 8,
+   "id": 5,
+   "answers_per_language": 12
+  },
+  "history": {
+   "en": 4,
+   "id": 1,
+   "answers_per_language": 6
+  },
+  "measure": {
+   "en": 9,
+   "id": 6,
+   "answers_per_language": 12
+  },
+  "notation": {
+   "en": 1,
+   "id": 2,
+   "answers_per_language": 12
+  },
+  "place": {
+   "en": 8,
+   "id": 1,
+   "answers_per_language": 12
+  },
+  "scope": {
+   "en": 2,
+   "id": 1,
+   "answers_per_language": 6
+  },
+  "time": {
+   "en": 3,
+   "id": 2,
+   "answers_per_language": 9
+  },
+  "translation": {
+   "en": 9,
+   "id": 7,
+   "answers_per_language": 12
+  },
+  "which-one": {
+   "en": 17,
+   "id": 14,
+   "answers_per_language": 21
+  },
+  "word-sense": {
+   "en": 0,
+   "id": 0,
+   "answers_per_language": 6
+  }
+ },
+ "post_hoc": {
+  "note": "post hoc: chosen after seeing the answers; not a test of the prereg",
+  "median_reply_characters": {
+   "qwen2.5:7b": {
+    "en": 441.5,
+    "id": 379.5
+   },
+   "llama3.1:8b": {
+    "en": 774.0,
+    "id": 54.5
+   },
+   "gemma3:12b": {
+    "en": 734.5,
+    "id": 598.0
+   }
+  }
+ }
+}
