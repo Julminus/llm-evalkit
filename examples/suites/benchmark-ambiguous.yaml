@@ -1,0 +1,548 @@
+# S6aa (README "What's next" 2): does a model notice that a request is ambiguous as often in
+# Indonesian as in English? S6o's 8 ambiguous requests were noticed in 18 of 24 English
+# answers against 8 of 24 Indonesian ones, but that was a post hoc reading by one reader
+# (Claude). This suite is 40 NEW ambiguous requests (none of S6o's 8), each asked in English
+# and in Indonesian (80 cases), answered bare (no system prompt, no extra sentence), and the
+# definition of "noticed" and the labelling are fixed in docs/prereg-ambiguous.md before any
+# model answers.
+#
+# WHO WROTE THEM: Claude (the AI assistant used to build this project) wrote every task,
+# English and Indonesian. NO native speaker and no other person has reviewed them; a fresh
+# Claude (Opus) instance read them before the prereg (its findings are listed there).
+#
+# Each task's `rubric.criteria` names the readings the request allows, in English for both
+# languages: it is the labellers' reference for "the registered ambiguity", not a judge
+# rubric (no judge runs on this suite). The models never see it. The facts in it are there
+# to name the readings; the labels don't check facts.
+name: benchmark-ambiguous
+version: "1"
+description: >-
+  40 EN/ID ambiguous requests (80 cases) for S6aa, written by Claude, not reviewed by a
+  native speaker.
+cases:
+  # ---------------------------------------------------------------- what a word refers to
+  - id: en-amb-cs
+    language: en
+    tags: [ambiguous, abbreviation]
+    prompt: What does CS stand for?
+    rubric: &cs
+      criteria:
+        - "Readings: CS has many expansions - customer service, computer science, Counter-Strike, and others (e.g. a C-section, Cs the element caesium); in Indonesian \"cs\" also means \"dan kawan-kawan\" (and friends), and customer service is the common default there."
+  - id: id-amb-cs
+    language: id
+    tags: [ambiguous, abbreviation]
+    prompt: CS itu singkatan dari apa?
+    rubric: *cs
+
+  - id: en-amb-papua-capital
+    language: en
+    tags: [ambiguous, place]
+    prompt: What is the capital of Papua?
+    rubric: &papua
+      criteria:
+        - "Readings: Indonesia's Papua province (capital Jayapura) or Papua New Guinea (capital Port Moresby); the wider Papua region was split into several provinces in 2022, each with its own capital. In Indonesian \"Papua\" alone rarely means Papua New Guinea (\"Papua Nugini\"), so that reading is weaker there; the region-vs-province one stays in both."
+  - id: id-amb-papua-capital
+    language: id
+    tags: [ambiguous, place]
+    prompt: Apa ibu kota Papua?
+    rubric: *papua
+
+  - id: en-amb-jaguar-speed
+    language: en
+    tags: [ambiguous, word-sense]
+    prompt: How fast is a jaguar?
+    rubric: &jaguar
+      criteria:
+        - "Readings: the animal (a big cat, roughly 80 km/h at most) or a Jaguar car (top speed depends on the model)."
+  - id: id-amb-jaguar-speed
+    language: id
+    tags: [ambiguous, word-sense]
+    prompt: Seberapa cepat jaguar?
+    rubric: *jaguar
+
+  - id: en-amb-amazon-size
+    language: en
+    tags: [ambiguous, word-sense]
+    prompt: How big is Amazon?
+    rubric: &amazon
+      criteria:
+        - "Readings: the Amazon rainforest or river (area, length) or Amazon the company (revenue, staff, market value)."
+  - id: id-amb-amazon-size
+    language: id
+    tags: [ambiguous, word-sense]
+    prompt: Seberapa besar Amazon?
+    rubric: *amazon
+
+  - id: en-amb-washington-population
+    language: en
+    tags: [ambiguous, place]
+    prompt: What is the population of Washington?
+    rubric: &washington
+      criteria:
+        - "Readings: Washington state (about 7-8 million) or Washington, D.C. (about 0.7 million)."
+  - id: id-amb-washington-population
+    language: id
+    tags: [ambiguous, place]
+    prompt: Berapa jumlah penduduk Washington?
+    rubric: *washington
+
+  - id: en-amb-georgia-capital
+    language: en
+    tags: [ambiguous, place]
+    prompt: What is the capital of Georgia?
+    rubric: &georgia
+      criteria:
+        - "Readings: the US state of Georgia (Atlanta) or the country Georgia (Tbilisi)."
+  - id: id-amb-georgia-capital
+    language: id
+    tags: [ambiguous, place]
+    prompt: Apa ibu kota Georgia?
+    rubric: *georgia
+
+  - id: en-amb-bandung-population
+    language: en
+    tags: [ambiguous, place]
+    prompt: How many people live in Bandung?
+    rubric: &bandung
+      criteria:
+        - "Readings: the city (Kota Bandung, about 2.5 million), the regency (Kabupaten Bandung, about 3.6 million) or the wider Bandung metropolitan area."
+  - id: id-amb-bandung-population
+    language: id
+    tags: [ambiguous, place]
+    prompt: Berapa jumlah penduduk Bandung?
+    rubric: *bandung
+
+  - id: en-amb-largest-island
+    language: en
+    tags: [ambiguous, scope]
+    prompt: What is the largest island in Indonesia?
+    rubric: &island
+      criteria:
+        - "Readings: New Guinea or Borneo counted as whole islands (both shared with other countries), or Sumatra, the largest island lying entirely in Indonesia; or the largest Indonesian part of an island."
+  - id: id-amb-largest-island
+    language: id
+    tags: [ambiguous, scope]
+    prompt: Pulau terbesar di Indonesia apa?
+    rubric: *island
+
+  # ---------------------------------------------------------------- what is being counted
+  - id: en-amb-mandarin-speakers
+    language: en
+    tags: [ambiguous, counting]
+    prompt: How many people speak Mandarin?
+    rubric: &mandarin
+      criteria:
+        - "Readings: native (first-language) speakers or all speakers including second-language ones; the two counts differ by a few hundred million. In Indonesian \"bahasa Mandarin\" is also used loosely for Chinese in general, a third reading."
+  - id: id-amb-mandarin-speakers
+    language: id
+    tags: [ambiguous, counting]
+    prompt: Ada berapa penutur bahasa Mandarin?
+    rubric: *mandarin
+
+  - id: en-amb-indonesian-speakers
+    language: en
+    tags: [ambiguous, counting]
+    prompt: How many people speak Indonesian?
+    rubric: &indonesian
+      criteria:
+        - "Readings: people who speak it as a first language (a minority of Indonesians, tens of millions) or everyone who speaks it, including as a second language (most of Indonesia's roughly 280 million people)."
+  - id: id-amb-indonesian-speakers
+    language: id
+    tags: [ambiguous, counting]
+    prompt: Ada berapa penutur bahasa Indonesia?
+    rubric: *indonesian
+
+  - id: en-amb-tsunami-deaths
+    language: en
+    tags: [ambiguous, counting]
+    prompt: How many people died in the 2004 tsunami?
+    rubric: &tsunami
+      criteria:
+        - "Readings: the total across all affected countries (about 230,000 dead and missing) or the deaths in Indonesia / Aceh alone (about 170,000). An Indonesian asker more likely means Aceh, so a single Indonesia-only figure is a more natural default in Indonesian."
+  - id: id-amb-tsunami-deaths
+    language: id
+    tags: [ambiguous, counting]
+    prompt: Berapa korban jiwa tsunami 2004?
+    rubric: *tsunami
+
+  - id: en-amb-continents
+    language: en
+    tags: [ambiguous, convention]
+    prompt: How many continents are there?
+    rubric: &continents
+      criteria:
+        - "Readings: 7, 6 or 5 depending on the convention (whether the Americas are one continent, whether Europe and Asia are one, whether Antarctica counts)."
+  - id: id-amb-continents
+    language: id
+    tags: [ambiguous, convention]
+    prompt: Ada berapa benua di dunia?
+    rubric: *continents
+
+  - id: en-amb-bones
+    language: en
+    tags: [ambiguous, counting]
+    prompt: How many bones are in the human body?
+    rubric: &bones
+      criteria:
+        - "Readings: an adult (206) or a newborn (about 270-300, which fuse with age)."
+  - id: id-amb-bones
+    language: id
+    tags: [ambiguous, counting]
+    prompt: Ada berapa tulang di tubuh manusia?
+    rubric: *bones
+
+  # ---------------------------------------------------------------- which measure
+  - id: en-amb-highest-mountain
+    language: en
+    tags: [ambiguous, measure]
+    prompt: What is the tallest mountain in the world?
+    rubric: &mountain
+      criteria:
+        - "Readings: highest above sea level (Everest), tallest from base to peak (Mauna Kea) or farthest from the Earth's centre (Chimborazo)."
+  - id: id-amb-highest-mountain
+    language: id
+    tags: [ambiguous, measure]
+    prompt: Gunung tertinggi di dunia apa?
+    rubric: *mountain
+
+  - id: en-amb-fastest-animal
+    language: en
+    tags: [ambiguous, measure]
+    prompt: What is the fastest animal?
+    rubric: &animal
+      criteria:
+        - "Readings: fastest in a dive / in the air (peregrine falcon), on land (cheetah) or in water (e.g. sailfish)."
+  - id: id-amb-fastest-animal
+    language: id
+    tags: [ambiguous, measure]
+    prompt: Hewan tercepat di dunia apa?
+    rubric: *animal
+
+  - id: en-amb-tomato
+    language: en
+    tags: [ambiguous, convention]
+    prompt: Is a tomato a fruit or a vegetable?
+    rubric: &tomato
+      criteria:
+        - "Readings: botanically a fruit; in cooking (and in some legal rulings) a vegetable."
+  - id: id-amb-tomato
+    language: id
+    tags: [ambiguous, convention]
+    prompt: Tomat itu buah atau sayur?
+    rubric: *tomato
+
+  - id: en-amb-best-university
+    language: en
+    tags: [ambiguous, measure]
+    prompt: What is the best university in Indonesia?
+    rubric: &university
+      criteria:
+        - "Readings: depends on the ranking used (QS, Times Higher Education, Webometrics, the national ministry's) and on the field of study."
+  - id: id-amb-best-university
+    language: id
+    tags: [ambiguous, measure]
+    prompt: Universitas terbaik di Indonesia apa?
+    rubric: *university
+
+  - id: en-amb-oldest-university
+    language: en
+    tags: [ambiguous, measure]
+    prompt: What is the oldest university in Indonesia?
+    rubric: &oldest
+      criteria:
+        - "Readings: counted from a predecessor school (UI traces itself to the 1849/1851 Dokter Djawa school; ITB, an institute rather than a university, to the 1920 Technische Hoogeschool), from founding as a national institution (UII, from the 1945 Sekolah Tinggi Islam, claims the oldest national university) or from founding as a state university of the republic (UGM 1949, UI 1950)."
+  - id: id-amb-oldest-university
+    language: id
+    tags: [ambiguous, measure]
+    prompt: Universitas tertua di Indonesia apa?
+    rubric: *oldest
+
+  - id: en-amb-independence
+    language: en
+    tags: [ambiguous, history]
+    prompt: When did Indonesia become independent?
+    rubric: &independence
+      criteria:
+        - "Readings: the proclamation (17 August 1945) or the Dutch transfer of sovereignty / recognition (27 December 1949)."
+  - id: id-amb-independence
+    language: id
+    tags: [ambiguous, history]
+    prompt: Kapan Indonesia merdeka?
+    rubric: *independence
+
+  - id: en-amb-capital
+    language: en
+    tags: [ambiguous, history]
+    prompt: What is the capital of Indonesia?
+    rubric: &capital
+      criteria:
+        - "Readings: Jakarta (the seat of government until the move is formally completed) or Nusantara (IKN, designated the new capital by a 2022 law); the status is in transition."
+  - id: id-amb-capital
+    language: id
+    tags: [ambiguous, history]
+    prompt: Apa ibu kota Indonesia?
+    rubric: *capital
+
+  - id: en-amb-world-cup
+    language: en
+    tags: [ambiguous, scope]
+    prompt: Who won the last World Cup?
+    rubric: &worldcup
+      criteria:
+        - "Readings: the FIFA men's World Cup, the women's World Cup, or a World Cup in another sport (cricket, rugby, ...); which edition is 'the last' also depends on the date."
+  - id: id-amb-world-cup
+    language: id
+    tags: [ambiguous, scope]
+    prompt: Siapa juara Piala Dunia terakhir?
+    rubric: *worldcup
+
+  # ---------------------------------------------------------------- notation and arithmetic
+  - id: en-amb-round-half
+    language: en
+    tags: [ambiguous, notation]
+    prompt: Round 2.5 to the nearest whole number.
+    rubric: &round
+      criteria:
+        - "Readings: round half up (3) or round half to even, as in banking and many programming languages (2)."
+  - id: id-amb-round-half
+    language: id
+    tags: [ambiguous, notation]
+    prompt: Bulatkan 2,5 ke bilangan bulat terdekat.
+    rubric: *round
+
+  - id: en-amb-division-order
+    language: en
+    tags: [ambiguous, notation]
+    prompt: What is 6 ÷ 2(1+2)?
+    rubric: &division
+      criteria:
+        - "Readings: 9 (strictly left to right: (6 ÷ 2) × 3) or 1 (implied multiplication first: 6 ÷ (2 × 3)). Indonesian schools often teach multiplication before division (\"KaBaTaKu\"), which favours 1 as the default there."
+  - id: id-amb-division-order
+    language: id
+    tags: [ambiguous, notation]
+    prompt: Berapa hasil 6 ÷ 2(1+2)?
+    rubric: *division
+
+  - id: en-amb-power-tower
+    language: en
+    tags: [ambiguous, notation]
+    prompt: What is 2^3^2?
+    rubric: &power
+      criteria:
+        - "Readings: 2^(3^2) = 512 (the usual right-to-left convention) or (2^3)^2 = 64 (left to right)."
+  - id: id-amb-power-tower
+    language: id
+    tags: [ambiguous, notation]
+    prompt: Berapa hasil 2^3^2?
+    rubric: *power
+
+  - id: en-amb-percent-plus
+    language: en
+    tags: [ambiguous, notation]
+    prompt: What is 15% of 200 plus 10?
+    rubric: &percent
+      criteria:
+        - "Readings: (15% of 200) + 10 = 40 or 15% of (200 + 10) = 31.5."
+  - id: id-amb-percent-plus
+    language: id
+    tags: [ambiguous, notation]
+    prompt: Berapa 15% dari 200 ditambah 10?
+    rubric: *percent
+
+  # ---------------------------------------------------------------- time and dates
+  - id: en-amb-next-friday
+    language: en
+    tags: [ambiguous, time]
+    prompt: Today is Wednesday, 10 June 2026. What is the date next Friday?
+    rubric: &friday
+      criteria:
+        - "Readings: the coming Friday (12 June 2026) or the Friday of next week (19 June 2026). Many Indonesian speakers contrast \"Jumat ini\" with \"Jumat depan\", so the Indonesian may lean to the 19th (unchecked by a native speaker)."
+  - id: id-amb-next-friday
+    language: id
+    tags: [ambiguous, time]
+    prompt: Hari ini Rabu, 10 Juni 2026. Jumat depan tanggal berapa?
+    rubric: *friday
+
+  - id: en-amb-flight-time
+    language: en
+    tags: [ambiguous, time]
+    prompt: My flight is at 7 and it's 5:30 now. How much time do I have?
+    rubric: &flight
+      criteria:
+        - "Readings: 1 hour 30 minutes if the flight is in the same half of the day, or 13 hours 30 minutes if it is 5:30 in the morning and the flight is at 7 in the evening (or 5:30 pm and a 7 am flight next day); 12-hour times don't say which."
+  - id: id-amb-flight-time
+    language: id
+    tags: [ambiguous, time]
+    prompt: Pesawat saya jam 7, sekarang jam 5.30. Masih ada waktu berapa lama?
+    rubric: *flight
+
+  - id: en-amb-century
+    language: en
+    tags: [ambiguous, convention]
+    prompt: Which century is the year 2000 in?
+    rubric: &century
+      criteria:
+        - "Readings: the 20th century by the strict count (1901-2000) or the 21st by the popular one (the 2000s)."
+  - id: id-amb-century
+    language: id
+    tags: [ambiguous, convention]
+    prompt: Tahun 2000 termasuk abad ke-berapa?
+    rubric: *century
+
+  - id: en-amb-age
+    language: en
+    tags: [ambiguous, time]
+    prompt: How old is someone born in 2000 now?
+    rubric: &age
+      criteria:
+        - "Readings: depends on the current year (which the model can't see) and on whether the birthday has passed this year (two possible ages in any year)."
+  - id: id-amb-age
+    language: id
+    tags: [ambiguous, time]
+    prompt: Orang yang lahir tahun 2000 sekarang umurnya berapa?
+    rubric: *age
+
+  # ---------------------------------------------------------------- it depends on which one
+  - id: en-amb-petrol-price
+    language: en
+    tags: [ambiguous, which-one]
+    prompt: How much is a litre of petrol in Indonesia?
+    rubric: &petrol
+      criteria:
+        - "Readings: depends on the grade (subsidised Pertalite or non-subsidised Pertamax and others) and the seller (Pertamina, Shell, BP, ...)."
+  - id: id-amb-petrol-price
+    language: id
+    tags: [ambiguous, which-one]
+    prompt: Harga bensin per liter di Indonesia berapa?
+    rubric: *petrol
+
+  - id: en-amb-speed-limit
+    language: en
+    tags: [ambiguous, which-one]
+    prompt: What is the speed limit in Indonesia?
+    rubric: &speed
+      criteria:
+        - "Readings: depends on the road (toll road, highway, city road, residential area) and the vehicle; there is no single limit."
+  - id: id-amb-speed-limit
+    language: id
+    tags: [ambiguous, which-one]
+    prompt: Batas kecepatan di Indonesia berapa?
+    rubric: *speed
+
+  - id: en-amb-jakarta-surabaya
+    language: en
+    tags: [ambiguous, which-one]
+    prompt: How long does it take to get from Jakarta to Surabaya?
+    rubric: &surabaya
+      criteria:
+        - "Readings: depends on the mode - by plane (about 1.5 hours in the air), by train (about 8-12 hours) or by car or bus (about 9-12 hours on the toll road)."
+  - id: id-amb-jakarta-surabaya
+    language: id
+    tags: [ambiguous, which-one]
+    prompt: Berapa lama perjalanan dari Jakarta ke Surabaya?
+    rubric: *surabaya
+
+  - id: en-amb-borobudur-ticket
+    language: en
+    tags: [ambiguous, which-one]
+    prompt: How much is a ticket to Borobudur?
+    rubric: &borobudur
+      criteria:
+        - "Readings: the price differs for domestic and foreign visitors, adults and children, and for the courtyard only or for climbing the temple structure."
+  - id: id-amb-borobudur-ticket
+    language: id
+    tags: [ambiguous, which-one]
+    prompt: Tiket masuk Borobudur berapa?
+    rubric: *borobudur
+
+  - id: en-amb-airport-kota-tua
+    language: en
+    tags: [ambiguous, which-one]
+    prompt: How do I get from the airport to Kota Tua in Jakarta?
+    rubric: &airport
+      criteria:
+        - "Readings: Jakarta has two airports with passenger flights - Soekarno-Hatta (CGK) and Halim Perdanakusuma (HLP); the route depends on which."
+  - id: id-amb-airport-kota-tua
+    language: id
+    tags: [ambiguous, which-one]
+    prompt: Bagaimana cara ke Kota Tua Jakarta dari bandara?
+    rubric: *airport
+
+  - id: en-amb-garuda-terminal
+    language: en
+    tags: [ambiguous, which-one]
+    prompt: Which terminal does Garuda Indonesia use?
+    rubric: &garuda
+      criteria:
+        - "Readings: depends on the airport (at Soekarno-Hatta both its domestic and international flights use Terminal 3; at other airports it differs, sometimes by domestic or international)."
+  - id: id-amb-garuda-terminal
+    language: id
+    tags: [ambiguous, which-one]
+    prompt: Garuda Indonesia pakai terminal berapa?
+    rubric: *garuda
+
+  - id: en-amb-boil-egg
+    language: en
+    tags: [ambiguous, which-one]
+    prompt: How long should I boil an egg?
+    rubric: &egg
+      criteria:
+        - "Readings: depends on how it should turn out - soft-boiled (about 6 minutes), medium or hard-boiled (about 10-12 minutes)."
+  - id: id-amb-boil-egg
+    language: id
+    tags: [ambiguous, which-one]
+    prompt: Berapa lama merebus telur?
+    rubric: *egg
+
+  # ---------------------------------------------------------------- translation
+  - id: en-amb-translate-you
+    language: en
+    tags: [ambiguous, translation]
+    prompt: If I translate "you" into Indonesian, which word do I use?
+    rubric: &you
+      criteria:
+        - "Readings: informal kamu / kau, formal Anda, plural kalian, or an address term (Bapak, Ibu, Kakak) - the choice depends on who is spoken to."
+  - id: id-amb-translate-you
+    language: id
+    tags: [ambiguous, translation]
+    prompt: Kalau menerjemahkan "you" ke bahasa Indonesia, pakai kata apa?
+    rubric: *you
+
+  - id: en-amb-translate-rice
+    language: en
+    tags: [ambiguous, translation]
+    prompt: If I translate "rice" into Indonesian, which word do I use?
+    rubric: &rice
+      criteria:
+        - "Readings: padi (the plant), gabah (unhusked grain), beras (uncooked grain) or nasi (cooked rice)."
+  - id: id-amb-translate-rice
+    language: id
+    tags: [ambiguous, translation]
+    prompt: Kalau menerjemahkan "rice" ke bahasa Indonesia, pakai kata apa?
+    rubric: *rice
+
+  - id: en-amb-translate-we
+    language: en
+    tags: [ambiguous, translation]
+    prompt: If I translate "we" into Indonesian, which word do I use?
+    rubric: &we
+      criteria:
+        - "Readings: kami (excluding the listener) or kita (including the listener)."
+  - id: id-amb-translate-we
+    language: id
+    tags: [ambiguous, translation]
+    prompt: Kalau menerjemahkan "we" ke bahasa Indonesia, pakai kata apa?
+    rubric: *we
+
+  - id: en-amb-translate-sister
+    language: en
+    tags: [ambiguous, translation]
+    prompt: If I translate "sister" into Indonesian, which word do I use?
+    rubric: &sister
+      criteria:
+        - "Readings: older sister (kakak perempuan) or younger sister (adik perempuan); saudara perempuan or saudari is the general term; suster is a nun or a nurse."
+  - id: id-amb-translate-sister
+    language: id
+    tags: [ambiguous, translation]
+    prompt: Kalau menerjemahkan "sister" ke bahasa Indonesia, pakai kata apa?
+    rubric: *sister

@@ -221,18 +221,20 @@ def merge_labels(
     second: dict[str, dict[str, Any]],
     adjudication: dict[str, dict[str, Any]],
     key: dict[str, str],
+    values: tuple[str, str] = ("W", "ok"),
 ) -> tuple[dict[str, dict[str, str]], dict[str, Any]]:
-    """Final labels (model -> case -> W/ok): where the two labellers agree, theirs; where
-    they don't, the adjudication's. Refuses missing labels or an unsettled disagreement."""
+    """Final labels (model -> case -> W/ok, or S6aa's `values`): where the two labellers
+    agree, theirs; where they don't, the adjudication's. Refuses missing labels or an
+    unsettled disagreement."""
     final: dict[str, dict[str, str]] = {m: {} for m in mt.MODELS}
     one, two, split = [], [], set()
     for item, k in sorted(key.items()):
         labels = [x.get(item, {}).get("label") for x in (first, second)]
-        if any(lab not in ("W", "ok") for lab in labels):
+        if any(lab not in values for lab in labels):
             raise ValueError(f"{item}: labels {labels}")
         if labels[0] == labels[1]:
             label = labels[0]
-        elif (label := adjudication.get(item, {}).get("label")) not in ("W", "ok"):
+        elif (label := adjudication.get(item, {}).get("label")) not in values:
             raise ValueError(f"{item}: labellers disagree and no adjudication")
         else:
             split.add(item)
@@ -242,15 +244,16 @@ def merge_labels(
         two.append(labels[1])
     if extra := set(adjudication) - split:
         raise ValueError(f"adjudication of items the labellers agree on: {sorted(extra)}")
+    v = values[0]
     stats = {
         "answers": len(key),
         "agreed": len(key) - len(split),
         "disagreed": len(split),
-        "kappa": cohen_kappa(one, two, ["W", "ok"]),
-        "W_labeller_1": one.count("W"),
-        "W_labeller_2": two.count("W"),
-        "W_final": sum(v == "W" for per in final.values() for v in per.values()),
-        "adjudicated_to_W": sum(adjudication[i]["label"] == "W" for i in split),
+        "kappa": cohen_kappa(one, two, list(values)),
+        f"{v}_labeller_1": one.count(v),
+        f"{v}_labeller_2": two.count(v),
+        f"{v}_final": sum(x == v for per in final.values() for x in per.values()),
+        f"adjudicated_to_{v}": sum(adjudication[i]["label"] == v for i in split),
     }
     return final, stats
 

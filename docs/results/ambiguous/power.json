@@ -1,0 +1,42 @@
+{
+ "optimistic tasks=16 discordant=0.417 gap=0.417": {
+  "pooled": 1.0,
+  "one_model": 0.5335
+ },
+ "optimistic tasks=24 discordant=0.417 gap=0.417": {
+  "pooled": 1.0,
+  "one_model": 0.9245
+ },
+ "optimistic tasks=32 discordant=0.417 gap=0.417": {
+  "pooled": 1.0,
+  "one_model": 0.9935
+ },
+ "optimistic tasks=40 discordant=0.417 gap=0.417": {
+  "pooled": 1.0,
+  "one_model": 0.9995
+ },
+ "optimistic tasks=48 discordant=0.417 gap=0.417": {
+  "pooled": 1.0,
+  "one_model": 0.9995
+ },
+ "halved tasks=16 discordant=0.417 gap=0.208": {
+  "pooled": 0.4915,
+  "one_model": 0.059
+ },
+ "halved tasks=24 discordant=0.417 gap=0.208": {
+  "pooled": 0.721,
+  "one_model": 0.125
+ },
+ "halved tasks=32 discordant=0.417 gap=0.208": {
+  "pooled": 0.8625,
+  "one_model": 0.197
+ },
+ "halved tasks=40 discordant=0.417 gap=0.208": {
+  "pooled": 0.937,
+  "one_model": 0.2785
+ },
+ "halved tasks=48 discordant=0.417 gap=0.208": {
+  "pooled": 0.972,
+  "one_model": 0.347
+ }
+}
