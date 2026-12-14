@@ -217,3 +217,15 @@ label.
 Each model phase holds the sprint's GPU lock (`logs/gpu.lock`, created exclusively) and records
 its peak RAM and commit charge (polled every 2 s). The main server (11434) is left alone; the
 private one is stopped at the end.
+
+**Timing note (2026-12-15, after the run; the text above is unchanged).** Step 1 (`4b16a5d`)
+was pushed at 23:26:38 by the PC's clock, which ran about 87 s behind GitHub's (api.github.com's
+Date header), so about 16:28:06 UTC; GitHub created its CI run at 16:28:07 UTC; the answer step
+started at 23:27:11 PC time. Step 2 (`63d30fd`) was pushed at 23:48:37 PC time (about 16:50:04
+UTC; CI run created 16:50:05 UTC) and the judge step started at 23:48:54 PC time, 17 s later by
+the same clock. The optional gemma3:12b judge ran 23:58:20-00:08:09, before the 01:45 limit.
+
+**Analysis edits after the data, none changing a pre-registered number:** `summary` gained a
+post hoc block comparing C at <= 2 with A at <= 3 (`post_hoc_c2_vs_a3`, labelled as not
+pre-registered) and a Wilson interval for C's false-flag rate, and now summarises a judge only
+when all six of its runs exist (it had tried to summarise gemma3:12b's half-finished runs).

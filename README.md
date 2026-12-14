@@ -35,7 +35,11 @@ A lightweight, bilingual (English / Bahasa Indonesia) harness for evaluating ins
 > Indonesian, 58 against 42 of 120 (+0.133, +0.025 to +0.242, p = 0.026; p = 0.090 without the
 > tasks with a cut reply, p = 0.11 when Claude's post hoc reading counts right answers given
 > without a "Jawaban:" line), and Indonesian was again worse than English on the bare prompts
-> (44 against 77, p < 0.0001).
+> (44 against 77, p < 0.0001); and (2026-12-15) [a stricter faithfulness scale on new
+> answers](#judge-strict-2), pre-registered: on 144 new answers to 24 new local-knowledge tasks,
+> labelled by two blind Claude labellers before judging (no person checked them), the judge
+> caught 49 of 109 answers with a wrong or invented fact against 14 with the default scale
+> (p < 0.0001), flagging 3 of 35 correct answers against 1.
 
 ![evalkit report: qwen2.5:7b vs llama3.1:8b on the 40-case benchmark, judged by qwen2.5:14b](docs/img/benchmark-report.png)
 
@@ -412,7 +416,8 @@ small one.
   one per model) held. The judge gave `faithfulness` 1 or 2 (the pre-registered count) to only
   4 of those 26 answers, and 5 to 11 of them; with a cut-off of 3 or less, chosen after seeing
   the data, 13 of 26. As in S6, the local judge misses most local-fact errors (given the
-  checked facts too, [2026-12-14](#judge-ref); a stricter scale, [2026-12-14](#judge-strict)).
+  checked facts too, [2026-12-14](#judge-ref); a stricter scale, [2026-12-14](#judge-strict),
+  and that scale on new answers, [2026-12-15](#judge-strict-2)).
 - **Ambiguous requests: by Claude's post hoc reading, noticed more often in English**
   (one reader, not pre-registered): 18 of
   24 English answers asked or covered the readings, 8 of 24 Indonesian ones; on the 24
@@ -968,6 +973,84 @@ cache-off Ollama 0.40.18 server ("prompt cache is disabled" once per run, 12 run
   labelled no, "contradicts the given criteria" labelled yes). One Ollama build, one sample per
   judgment, 8 tasks. Peak RAM 15.98 GB, commit 34.07 GB (gemma3:12b loaded; polled every 3 s
   during its runs, not saved); the watchdog took no action.
+
+<a id="judge-strict-2"></a>
+**Added 2026-12-15: the stricter scale on new answers, pre-registered.** S6u's 7-vs-1
+([above](#judge-strict)) came from answers used for the third time and a scale written after
+reading them, so it was tested again from scratch: **24 new local-knowledge tasks**
+([`benchmark-local-2.yaml`](examples/suites/benchmark-local-2.yaml), EN and ID, 48 cases: Kelimutu,
+Prambanan, the Youth Pledge, Toraja, Bromo, Pancasila, Nyepi, the MRT and the airport, Batik Day,
+the proclamation, Rafflesia, the Gilis, the Wallace Line, the 2004 tsunami, Krakatau, Ijen, the
+Minangkabau, Yogyakarta's governor, Bunaken, Merapi, ondel-ondel, Dieng, Majapahit, Srivijaya),
+**new answers** from S6o's three models (same digests and settings, 144 answers), and **labels
+made before any judge call**: two blind Claude labellers (the model hidden) read every answer
+against the task's fact sheet and marked it W (at least one wrong or invented fact) or ok; they
+agreed on 136 of 144 (kappa 0.85), and Claude, running the session, settled the 8
+disagreements. Claude wrote the tasks; two fresh Claude instances with web search checked the
+fact sheets (their fixes are listed in the prereg). **No native speaker or other person has
+checked the tasks, the facts or the labels.** The prereg was pushed in two steps: the tasks,
+facts, procedure, test and power before any answer (`4b16a5d`), the answers and labels before
+any judge call (`63d30fd`; push finished at 23:48:37 by the PC's clock, which ran about 87 s
+behind GitHub's, so about 16:50:04 UTC; GitHub created the commit's CI run at 16:50:05 UTC;
+the judge step started at 23:48:54 PC time) ([`docs/prereg-judge-strict-2.md`](docs/prereg-judge-strict-2.md)).
+Primary: qwen2.5:14b, faithfulness ≤ 2 on the flawed answers, C (the strict scale) against A
+(the default), exact McNemar; guard: C flagging more than 15% of the clean answers turns a win
+into "catches more but also flags correct answers". Judged as in S6u (`--isolate --no-cache`,
+temperature 0, seed 0, fresh loads, private cache-off Ollama 0.40.18 server). Numbers:
+[`docs/results/judge-strict-2.json`](docs/results/judge-strict-2.json)
+(`scripts/measure_judge_strict_2.py summary`, no model needed); answers, labels and runs in
+[`docs/results/judge-strict-2/`](docs/results/judge-strict-2/).
+
+| Faithfulness ≤ 2 | Flawed caught, A | C | McNemar (C only vs A only) | C − A (95% interval) | Correct flagged, A | C |
+|---|---|---|---|---|---|---|
+| qwen2.5:14b (primary) | 14/109 | 49/109 | p < 0.0001 (36 vs 1) | +0.32 (+0.23 to +0.41) | 1/35 | 3/35 |
+| gemma3:12b (secondary) | 30/109 | 39/109 | p = 0.022 (11 vs 2) | +0.08 (+0.02 to +0.15) | 2/35 | 3/35 |
+
+- **As pre-registered: "C catches more flawed answers than A".** 109 of the 144 answers had at
+  least one wrong or invented fact (qwen2.5:7b 44 of 48, gemma3:12b 37, llama3.1:8b 28).
+  qwen2.5:14b caught 14 of them with the default scale and 49 with the strict one: 36 answers
+  caught only under C, 1 only under A (exact McNemar p = 5.5 × 10⁻¹⁰; Newcombe interval for
+  the difference +0.23 to +0.41). **The guard held:** C flagged 3 of the 35 clean answers (9%,
+  under the 15% bar), A 1 (2 vs 0, p = 0.5). The registered check on only the 136 answers both
+  labellers agreed on gives the same reading (104 flawed: 14 vs 49; 32 clean: 1 vs 2).
+- **What it did, in scores.** On the flawed answers, A gave 45 threes and 10 twos; C gave 11
+  threes and 45 twos. So C mostly turned the default scale's "one clear wrong claim, but the
+  core is right" (3) into a 2, as S6u suggested; at ≤ 3 the counts barely move (59 under A,
+  60 under C, descriptive). Per answering model (C against A): qwen2.5:7b 22 vs 6 of 44,
+  llama3.1:8b 17 vs 5 of 28, gemma3:12b 10 vs 3 of 37; per language, English 22 vs 7 of 57,
+  Indonesian 27 vs 7 of 52; all 3 clean answers C flagged were Indonesian (3 of 20).
+- **Is it more than a lower cut-off? (post hoc, not pre-registered.)** Since C mostly moves
+  3s to 2s, the obvious alternative is keeping the default scale and flagging at ≤ 3. That
+  catches more flawed answers than C at ≤ 2 (59 against 49; 13 vs 3, p = 0.021) but also
+  flags more clean ones (9 of 35 against 3; 6 vs 0, p = 0.031). So on these answers the strict
+  scale traded some catches for far fewer false flags; one comparison chosen after seeing the
+  data, on 35 clean answers.
+- **The secondary judge points the same way** (registered as optional and reported
+  separately, not combined): gemma3:12b caught 39 of 109 with C against 30 with A (11 vs 2,
+  p = 0.022), flagging 3 of 35 clean answers against 2. It gained less than qwen2.5:14b because
+  it already caught more under A. Under C it caught 6 of the 37 flawed answers written by its
+  own family (gemma3:12b), 24 of qwen2.5:7b's 44 and 9 of llama3.1:8b's 28 (descriptive). Post
+  hoc, its default scale at ≤ 3 would catch 53 and flag 6 clean answers.
+- **What it can't fix.** Under C, qwen2.5:14b still gave a 5 to 35 of the 109 flawed answers
+  (29 under A): there it didn't notice the error, and no scale wording catches that. With C,
+  more than half the flawed answers (60 of 109) still pass the registered cut-off.
+- **The expectation was partly wrong.** It said 50-80 answers W (wrong: 109, three in four),
+  the labellers agreeing on at least 80% (held, 94%), A catching 15-30% (wrong: 13%), C
+  catching more with the test rejecting (held), false flags under C at most 15% (held, 9%),
+  qwen2.5:7b with the most W answers and llama3.1:8b the fewest (held), and more W in
+  Indonesian than English (wrong: 52 against 57).
+- **Limits.** One primary judge, one domain (Indonesian local facts), one Ollama build,
+  temperature 0, one sample per judgment. The ground truth is two AI labellers and an AI
+  adjudicator, not people: they checked most claims against the fact sheets and searched the
+  web for few others (claims they couldn't settle could not make an answer W), so some W
+  labels may be wrong and some errors missed. With only 35 clean answers, the false-flag rate
+  is loosely measured (3/35 has a Wilson 95% interval of 3% to 22%). The scale is still opt-in
+  (`rubric.strict_faithfulness: true`); this is evidence for it on fact-heavy suites with this
+  judge, not a reason to change the default. Answers took 7.9 minutes
+  (23:27:11-23:35:03) the primary judge 9.2 minutes (6 runs, 86-95 s each) and the secondary 9.8, on a private
+  cache-off server (11436; "prompt cache is disabled" on every load), stopped after; the RAM
+  watchdog took no action (peaks, polled every 2 s by the script: answers 19.00 GB RAM,
+  38.44 GB commit; qwen2.5:14b judge 17.98 GB, 36.88 GB; gemma3:12b judge 18.41 GB, 37.41 GB).
 
 <a id="sailor2"></a>
 **Added 2026-12-12: does Southeast-Asian pretraining close the Indonesian gap?** Sailor2-8B
@@ -1645,7 +1728,7 @@ numbers. `uv run --with langdetect==1.0.9 python scripts/measure_langdetect.py` 
 rows of the table, including the baseline's wrong guesses.
 
 **Engineering.** 4 providers, 11 check types, an LLM judge with agreement, consistency and
-position-bias tools, HTML and Markdown reports, 1,670 tests as of 2026-12-14 (3 of them opt-in live tests, 2 that run
+position-bias tools, HTML and Markdown reports, 1,681 tests as of 2026-12-15 (3 of them opt-in live tests, 2 that run
 only where SciPy and scikit-learn are installed, 1 POSIX-only), 99.29% branch coverage, strict
 mypy. Every provider is tested offline against the request and response shapes of its API (the
 Anthropic one through the real SDK with a mock transport), and
@@ -2461,9 +2544,16 @@ AI agents. The results that most need a person:
    faithfulness scale ([2026-12-14](#judge-strict)):** with `rubric.strict_faithfulness`
    (any wrong or invented claim caps faithfulness at 2), qwen2.5:14b caught 10 of 26 against
    4 (7 vs 1, p = 0.070: pre-registered, no evidence at this size), with no false flags, and
-   scored 4 named errors at 3 or more instead of 10. It was the third use of these answers, so
-   the next step is C pre-registered on new local-knowledge answers; and since the judge still
-   gave 10 of 26 flawed answers a 5 without naming the error, which no scale fixes.
+   scored 4 named errors at 3 or more instead of 10. It was the third use of these answers.
+   **Tested on new answers ([2026-12-15](#judge-strict-2)): the strict scale catches more.**
+   On 24 new tasks, 144 new answers and labels fixed before judging (two blind Claude
+   labellers, no person), pre-registered, qwen2.5:14b caught 49 of 109 flawed answers with C
+   against 14 with the default scale (36 vs 1, p < 0.0001), and flagged 3 of 35 clean answers
+   against 1 (the guard held). Post hoc, flagging at ≤ 3 on the default scale would catch more
+   (59) but flag 9 clean answers. Next: a person's labels for a sample of these answers, the
+   same test with another judge family, and what neither scale fixes: 35 of the 109 flawed
+   answers still got a 5, because the judge didn't notice the error (a prompt that has it
+   check each claim, or a stronger judge, is the next thing to try).
 4. **More model families, and a judge from another one.** Since 2026-12-11 the benchmark has a
    third family ([gemma3:12b](#added-2026-12-11)), so the qwen judge isn't grading one qwen model
    against one other; it scored gemma3:12b about as high as qwen2.5:7b. What that can't show is
