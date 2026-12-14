@@ -24,7 +24,9 @@ A lightweight, bilingual (English / Bahasa Indonesia) harness for evaluating ins
 > [30 traps per language](#more-traps), with no evidence of an English/Indonesian gap on them,
 > and (2026-12-14) [40 new traps](#traps-lenient), pre-registered, on which llama3.1:8b was
 > worse in Indonesian under a lenient answer rule (p = 0.0003; p = 0.003 also counting 4
-> unlabelled right Indonesian answers, post hoc), and the other two models were not.
+> unlabelled right Indonesian answers, post hoc), and the other two models were not; asking
+> it for the working ([2026-12-14](#traps-working)) gave no clear answer: Indonesian 16 to 22
+> of 40 (p = 0.21), the gap +0.375 to +0.175 (p = 0.065).
 
 ![evalkit report: qwen2.5:7b vs llama3.1:8b on the 40-case benchmark, judged by qwen2.5:14b](docs/img/benchmark-report.png)
 
@@ -559,6 +561,76 @@ tokens, fresh loads, private cache-off Ollama 0.40.18 server); no judge. Numbers
   llama3.2:3b 1, qwen2.5:3b 0 (`answers-meta.json`); a cut reply has no answer and counts as
   wrong. The RAM watchdog took no action (peak 15.95 GB, commit 28.3 GB, polled by hand
   during most of the run, not saved to a file).
+
+<a id="traps-working"></a>
+**Added 2026-12-14: does asking for the working close llama3.1:8b's gap?** In S6p
+llama3.1:8b's English trap replies were laid out step by step and its Indonesian ones were
+short (35 of 40 Indonesian replies had at most 2 non-blank lines, against 7 of 40 English).
+A suggested reason for the gap was that the Indonesian replies skip the working. So the same
+40 traps were asked again with one sentence added before the answer-format sentence: "Show
+your working step by step first." / "Tunjukkan cara pengerjaannya langkah demi langkah
+terlebih dahulu." (Claude's Indonesian; no native speaker has checked it). Same model and
+digest (`46e0c10c...`), same settings and scorers as S6p; S6p's saved answers are the paired
+baseline. Pre-registered and pushed before any answer
+([`docs/prereg-traps-2-working.md`](docs/prereg-traps-2-working.md), `7a8b5e6`; by the PC's
+clock the push finished at 10:37:54 and the answer step started at 10:38:36. That clock runs
+about 81 s behind GitHub's, which created the commit's CI run at 03:39:22 UTC, i.e. 10:39:22
+local). A fresh Claude instance reviewed the draft before the commit; its fixes are listed in
+the prereg (the first wording, "before the answer line", also reminded the model of the
+format, so it was dropped). Primary test: Indonesian right with working against S6p's
+Indonesian, exact McNemar. Numbers:
+[`docs/results/traps-2-working.json`](docs/results/traps-2-working.json); answers in
+[`benchmark-traps-2-working/`](docs/results/benchmark-traps-2-working/) and
+[`benchmark-traps-2-rerun/`](docs/results/benchmark-traps-2-rerun/).
+
+| llama3.1:8b, 40 traps, lenient rule | English right | Indonesian right | Gap EN − ID (95% interval) | McNemar, EN vs ID |
+|---|---|---|---|---|
+| S6p (no sentence) | 31 | 16 | +0.375 (+0.20 to +0.55) | p = 0.0003 (16 vs 1) |
+| With the working asked for | 29 | 22 | +0.175 (+0.025 to +0.325) | p = 0.065 (9 vs 2) |
+
+- **As pre-registered, the reading is "unclear: no evidence the working helps Indonesian,
+  nor of a gap with it".** Indonesian rose from 16 to 22 of 40 (11 tasks gained, 5 lost),
+  +0.15 (−0.05 to +0.325), McNemar p = 0.21: not significant. The gap with working, +0.175,
+  is not significant either (p = 0.065), though its interval stays just above 0. The change in
+  gap, −0.20 (−0.45 to +0.05, sign-flip p = 0.17), is not significant. English barely moved
+  (31 to 29, 3 vs 5, p = 0.73). So the run points toward a smaller gap, but can't tell a real
+  narrowing from chance.
+- **The sentence did get the working.** Indonesian replies with at most 2 non-blank lines fell
+  from 35 to 4 of 40, and their median length rose from 244 to 511 characters (English 739 to
+  803). The working stayed in Indonesian ("Langkah 1: ..."; no Indonesian reply had more
+  English marker words than Indonesian ones). So the manipulation check passed.
+- **Pre-registered qualifier: most of the gain may be the answer now being stated.** 6 of the
+  11 Indonesian tasks gained had no answer the lenient rule could find in S6p. With working,
+  37 of 40 Indonesian replies give one, against 27 in S6p.
+- **Post hoc (found after looking, not tested):** split by S6p's replies, the whole Indonesian
+  gain is in the 13 tasks where S6p gave no answer: 6 of 13 now right (6 vs 0, p = 0.031).
+  In the 27 tasks where S6p did state an answer, 16 were right before and 16 after (5 gained,
+  5 lost, p = 1.0; −0.22 to +0.22). So on this run, asking for the working made llama3.1:8b
+  state an Indonesian answer more often, with no evidence that it reasoned better when it did.
+  Asking for the working also cut its boxed English answers from 25 to 4, so English replies
+  with no `Answer:` line fell from 28 to 7; under the strict rule English rose from 9 to 27.
+- **Checks, as pre-registered.** The unchanged prompts, answered again first in the same
+  session, gave replies identical to S6p's on all 80, so S6p's saved answers are a fair
+  baseline (the rerun's 7 truncations, so S6p's too, were 2 English and 5 Indonesian). With
+  working, 6 replies hit the 1,024-token limit (3 English, 3 Indonesian); dropping those 5
+  tasks gives the same
+  reading (Indonesian 15 to 22 of 35, 11 vs 4, p = 0.12). Counting S6p's 4 post hoc
+  by-reading answers right (20/40), Indonesian moves 20 to 22 (7 vs 5, p = 0.77). Under the
+  strict rule the reading is also "unclear" (Indonesian 14 to 22, p = 0.096).
+- **The expectation was partly wrong.** It said at most 10 bare Indonesian replies (held, 4),
+  Indonesian 22-28 (held, 22) with the primary test rejecting (wrong, p = 0.21), fewer than
+  half the gains from replies with no answer (wrong, 6 of 11), English within 3 of 31 (held,
+  29), a remaining gap of +0.05 to +0.20 whose test doesn't reject (held, +0.175, p = 0.065),
+  "closes" or "narrows" (wrong, "unclear"), the rerun at least 70 of 80 identical (held, 80),
+  and more truncations, mostly English (wrong, 6, 3 each).
+- **Limits.** One model, one suite (used a third time, written by Claude without a native
+  speaker), one Ollama build, temperature 0, one answer per case. 40 tasks give about even
+  odds of finding a gain of half the gap (power 49-63% at 24 of 40). The Indonesian sentence
+  has not been checked by a native speaker. There is no control arm with a neutral sentence,
+  so a longer prompt alone could have the same effect. No answer was re-scored by reading.
+  Run on a private cache-off Ollama 0.40.18 server (11436, "prompt cache is disabled" on both
+  loads), stopped after; the RAM watchdog took no action (peak 15.06 GB RAM, 29.15 GB
+  commit, polled every 2 s).
 
 <a id="judge-ref"></a>
 **Added 2026-12-14: does giving the judge the checked facts make it catch invented local
@@ -1387,7 +1459,7 @@ numbers. `uv run --with langdetect==1.0.9 python scripts/measure_langdetect.py` 
 rows of the table, including the baseline's wrong guesses.
 
 **Engineering.** 4 providers, 11 check types, an LLM judge with agreement, consistency and
-position-bias tools, HTML and Markdown reports, 1,630 tests as of 2026-12-14 (3 of them opt-in live tests, 2 that run
+position-bias tools, HTML and Markdown reports, 1,646 tests as of 2026-12-14 (3 of them opt-in live tests, 2 that run
 only where SciPy and scikit-learn are installed, 1 POSIX-only), 99.29% branch coverage, strict
 mypy. Every provider is tested offline against the request and response shapes of its API (the
 Anthropic one through the real SDK with a mock transport), and
@@ -2158,14 +2230,19 @@ AI agents. The results that most need a person:
    format is scored, was then tested with the rule fixed first
    ([40 new traps](#traps-lenient), 2026-12-14): yes under the lenient rule, 31/40 against
    16/40 (p = 0.0003), and not only from format (by Claude's post hoc reading, counting 4
-   unlabelled right Indonesian answers: p = 0.003). A possible reason, not tested: its
-   Indonesian replies skip the step-by-step working. A test of that would ask for the working in both
-   languages and see whether the gap closes, and a native speaker should check the Indonesian
-   wording. In three smaller models on the same suite ([2026-12-14](#traps-small)) no gap
-   survived Holm (llama3.2:3b and qwen2.5:3b +0.20 each, gemma3:4b +0.05), none boxed an
-   answer (so the format effect is not shared by every llama; one model can't separate
-   family from size), and two often answered Indonesian traps with a bare `Jawaban:` line
-   (post hoc): whether skipped working explains the gap is still the test to run. Still open: the 8 new ambiguous requests were noticed in 18 of 24
+   unlabelled right Indonesian answers: p = 0.003). In three smaller models on the same suite
+   ([2026-12-14](#traps-small)) no gap survived Holm (llama3.2:3b and qwen2.5:3b +0.20 each,
+   gemma3:4b +0.05), none boxed an answer (so the format effect is not shared by every llama;
+   one model can't separate family from size), and two often answered Indonesian traps with a
+   bare `Jawaban:` line (post hoc). **Whether skipped working explains the gap: tested
+   ([2026-12-14](#traps-working)), not settled.** Asked for the working, llama3.1:8b laid out
+   its Indonesian replies in steps (bare replies 35 to 4 of 40), Indonesian went from 16 to 22
+   of 40 (+0.15, −0.05 to +0.325, p = 0.21) and the gap from +0.375 to +0.175 (+0.025 to
+   +0.325, p = 0.065): pre-registered reading "unclear". Post hoc, the whole Indonesian gain
+   came from tasks where S6p's reply stated no answer (6 of 13, p = 0.031); where it stated
+   one, 16 right before and after. Next: a larger set of traps, a control arm with a neutral
+   sentence of the same length, and a native speaker's check of the Indonesian sentence. Still
+   open: the 8 new ambiguous requests were noticed in 18 of 24
    English answers against 8 of 24 Indonesian ones, a post hoc reading by Claude: the next run
    should pre-register that comparison, with more ambiguous tasks and a person's labels.
 3. **A judge that knows more.** The local judge named only 2 of the 6 errors in qwen2.5:7b's
