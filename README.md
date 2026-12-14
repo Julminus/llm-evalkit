@@ -40,7 +40,10 @@ A lightweight, bilingual (English / Bahasa Indonesia) harness for evaluating ins
 > labelled by two blind Claude labellers before judging (no person checked them), the judge
 > caught 49 of 109 answers with a wrong or invented fact against 14 with the default scale
 > (p < 0.0001), flagging 3 of 35 correct answers against 1, mostly by scoring errors it
-> already named at 2 instead of 3.
+> already named at 2 instead of 3; on the same answers, [a neutral rewording of the default
+> scale](#judge-strict-3) caught 13 (no change in the catch rate, though it changed 26 of 144
+> scores), so the strict scale's gain is more than a rewording (49 vs 13, p < 0.0001), and a
+> prompt that has the judge list and check each claim first caught 41, not more (p = 0.057).
 
 ![evalkit report: qwen2.5:7b vs llama3.1:8b on the 40-case benchmark, judged by qwen2.5:14b](docs/img/benchmark-report.png)
 
@@ -418,7 +421,8 @@ small one.
   4 of those 26 answers, and 5 to 11 of them; with a cut-off of 3 or less, chosen after seeing
   the data, 13 of 26. As in S6, the local judge misses most local-fact errors (given the
   checked facts too, [2026-12-14](#judge-ref); a stricter scale, [2026-12-14](#judge-strict),
-  and that scale on new answers, [2026-12-15](#judge-strict-2)).
+  and that scale on new answers, [2026-12-15](#judge-strict-2), with a rewording control and
+  a claim check, [2026-12-15](#judge-strict-3)).
 - **Ambiguous requests: by Claude's post hoc reading, noticed more often in English**
   (one reader, not pre-registered): 18 of
   24 English answers asked or covered the readings, 8 of 24 Indonesian ones; on the 24
@@ -1077,6 +1081,86 @@ temperature 0, seed 0, fresh loads, private cache-off Ollama 0.40.18 server). Nu
   cache-off server (11436; "prompt cache is disabled" on every load), stopped after; the RAM
   watchdog took no action (peaks, polled every 2 s by the script: answers 19.00 GB RAM,
   38.44 GB commit; qwen2.5:14b judge 17.98 GB, 36.88 GB; gemma3:12b judge 18.41 GB, 37.41 GB).
+
+<a id="judge-strict-3"></a>
+**Added 2026-12-15: is the strict scale more than a rewording, and does a claim check help?
+Pre-registered.** Two questions S6y left open, on **the same 144 answers and labels (their
+second use; C against A was already known)**: does any rewording of the prompt move the catch
+rate as much (a control), and does asking the judge to check each claim make it notice errors it
+scored 5? Four conditions, qwen2.5:14b, all re-run tonight under S6y's settings: **A** (default
+scale), **A′** (the default faithfulness question and anchors reworded, same criteria, 545
+characters against 528, run through `scripts/evalkit_reworded.py`), **C** (strict scale) and
+**D** (C plus the new opt-in `rubric.claim_check: true`: the judge first lists each factual claim
+as supported, unsupported or wrong, then scores; 1,536 tokens). Primaries: A′ vs A, C vs A′, D vs
+C, exact McNemar with Holm across the three; guard: a condition flagging more than 5 of the 35
+clean answers doesn't count as an improvement. The prereg (wordings, rules, power) was pushed
+before any judge call (`7e41158`, about 18:14:05 UTC; CI run created 18:14:13 UTC; judging started
+at about 18:14:24 UTC by the PC's clock, corrected) ([`docs/prereg-judge-strict-3.md`](docs/prereg-judge-strict-3.md)).
+Numbers: [`docs/results/judge-strict-3.json`](docs/results/judge-strict-3.json)
+(`scripts/measure_judge_strict_3.py summary`, no model needed); runs in
+[`docs/results/judge-strict-3/`](docs/results/judge-strict-3/).
+
+| Faithfulness ≤ 2, qwen2.5:14b | A | A′ | C | D |
+|---|---|---|---|---|
+| Flawed caught (of 109) | 14 | 13 | 49 | 41 |
+| Clean flagged (of 35) | 1 | 1 | 3 | 5 |
+
+| Primary (Holm across the three) | Only first vs only second | Exact McNemar p | Difference (95% interval) | Verdict |
+|---|---|---|---|---|
+| A′ vs A | 1 vs 2 | 1.0 | −0.01 (−0.05 to +0.03) | no evidence of a difference |
+| C vs A′ | 37 vs 1 | 2.8 × 10⁻¹⁰ | +0.33 (+0.23 to +0.42) | **C catches more than A′** |
+| D vs C | 3 vs 11 | 0.057 | −0.07 (−0.14 to −0.01) | no evidence of a difference |
+
+- **The rewording control: as pre-registered, C's gain is more than a neutral rewording gives,
+  and the rewording showed no effect on the catch rate.** A′ caught 13 of 109 against A's 14
+  (1 vs 2, p = 1.0), and its 95% interval (−0.05 to +0.03) lies inside ±0.10, so by the
+  registered rule the rewording moved the catch rate by less than 10 points. C against A′: 49
+  against 13 (37 vs 1, p = 2.8 × 10⁻¹⁰, rejected after Holm), with C flagging 3 of 35 clean
+  answers (the guard held). **But the rewording did move scores:** A and A′ gave a different
+  faithfulness score to 26 of the 144 answers, though only 3 crossed the cut-off; C moved 58
+  scores and 39 flags (`score_changes`). So prompt sensitivity is real at the level of single
+  scores, and small at the level of the ≤ 2 flag this test uses.
+- **The claim check: no evidence it helps, and if anything it caught fewer.** D caught 41 of 109
+  against C's 49 (3 vs 11, p = 0.057, not rejected; raw p is above 0.05 too, so Holm doesn't
+  decide it). The paired interval (−0.14 to −0.01) leans toward D catching fewer; the exact test
+  doesn't reject, so that is a lean, not a finding. D flagged 5 of 35 clean answers, exactly at
+  the guard's limit. **It did not make the judge notice:** every reply had a claims list (7.2
+  claims on average), but of the 35 flawed answers C scored 5, D caught 1 and marked a claim
+  "wrong" in 1. D marked at least one claim "wrong" in 55 answers (50 of them flawed) and still
+  scored 9 of those above 2, against its own strict scale. On the flawed answers, D moved 11 of
+  C's 2s up (7 to 3, 2 to 4, 2 to 5) and 3 the other way (a 3 or a 5 down to 2)
+  (`flawed_score_moves_c_to_d`).
+- **Reproduction:** tonight's A and C gave exactly S6y's faithfulness score on all 144 answers
+  each (same server build, `--isolate`, cache off), so the A′ and D differences are the prompts,
+  not run-to-run noise.
+- **Registered checks.** On only the 136 answers both labellers agreed on (104 flawed), the three
+  verdicts are the same (A′ 13 vs A 14; C 49 vs A′ 13; D 41 vs C 49). D ran as designed by the
+  registered rule (fewer than 15 problems): 2 of 144 judgments unusable, 12 re-asked; 11 of the
+  12 re-asks were for an empty failure-mode name (`[""]`) and one for an invented mode
+  (`unsupported_claim`); no reply was cut (every one of D's 158 replies ends its JSON; one
+  re-asked judgment's summed tokens reach the cap, which the registered count counts, see the
+  prereg's analysis note). A, A′ and C had no unusable judgments or re-asks.
+- **The expectation was partly wrong.** It said A′ ≈ A (held: 3 discordant), C beats A′ (held),
+  D catches 5-12 more than C (wrong: 8 fewer, n.s.), D flags at most 5 clean answers (held, at
+  5), at most 5 D judgments unusable or capped (held: 2 unusable, 1 by the summed-token count),
+  and A and C reproducing S6y on at least 140 of 144 (held: all 144).
+- **Per group (descriptive).** C against D by answering model: qwen2.5:7b 22 vs 19 of 44,
+  llama3.1:8b 17 vs 13 of 28, gemma3:12b 10 vs 9 of 37; by language, English 22 vs 16 of 57,
+  Indonesian 27 vs 25 of 52 (`caught_flawed_by_group`).
+- **Limits.** One judge, one rewording (another could move more), one claim-check wording, one
+  domain, and the same answers and labels as S6y (two AI labellers and an AI adjudicator; no
+  person checked them). D's text was written after seeing S6y's results; it was not tried on
+  any answer before the prereg was pushed. The parser ignores D's claims list, so D's score is
+  still the judge's own, not one computed from the list; a variant where code caps the score at
+  2 whenever a claim is marked "wrong" would flag those 9 inconsistent answers too; all 9 are
+  flawed (50 flawed answers had a claim marked "wrong" and D caught 41, all with one), so it
+  would have caught 50 of 109, about C's 49, with the same 5 clean flags (post hoc arithmetic,
+  not registered). Power for D vs C was low for
+  a modest effect (about a third at 10 extra catches), so "no evidence" here is weak evidence
+  against a small gain, though the direction was the other way. Judging took 26 minutes
+  (01:13:04-01:39:06 by the PC's clock; A, A′ and C runs 86-95 s each, D runs 206-305 s) on a
+  private cache-off server (11436; "prompt cache is disabled" on every load), stopped after; the
+  RAM watchdog took no action; peaks (polled every 2 s): 18.60 GB RAM, 38.32 GB commit.
 
 <a id="sailor2"></a>
 **Added 2026-12-12: does Southeast-Asian pretraining close the Indonesian gap?** Sailor2-8B
@@ -1754,7 +1838,7 @@ numbers. `uv run --with langdetect==1.0.9 python scripts/measure_langdetect.py` 
 rows of the table, including the baseline's wrong guesses.
 
 **Engineering.** 4 providers, 11 check types, an LLM judge with agreement, consistency and
-position-bias tools, HTML and Markdown reports, 1,683 tests as of 2026-12-15 (3 of them opt-in live tests, 2 that run
+position-bias tools, HTML and Markdown reports, 1,696 tests as of 2026-12-15 (3 of them opt-in live tests, 2 that run
 only where SciPy and scikit-learn are installed, 1 POSIX-only), 99.29% branch coverage, strict
 mypy. Every provider is tested offline against the request and response shapes of its API (the
 Anthropic one through the real SDK with a mock transport), and
@@ -2578,11 +2662,16 @@ AI agents. The results that most need a person:
    against 1 (the guard held); gemma3:12b, the secondary, 39 against 30 (p = 0.022). Mostly the
    judge now scores at 2 errors it already named and used to score 3 (31 of the 36, a
    reviewer's post hoc reading). Post hoc, flagging at ≤ 3 on the default scale would catch
-   more (59) but flag 9 clean answers. Next: a person's labels for a sample of these answers,
-   a rerun of A with a neutral wording change to size how much any prompt change moves the
-   scores, and what neither scale fixes: 35 of the 109 flawed answers still got a 5 with no
-   error named (a prompt that has the judge check each claim, or a stronger judge, is the next
-   thing to try).
+   more (59) but flag 9 clean answers. **The control and the claim check
+   ([2026-12-15](#judge-strict-3)):** a neutral rewording of the default scale caught 13 of the
+   109 against 14 (it changed 26 of 144 scores, but only 3 flags), so the strict scale's gain
+   is more than a rewording gives (49 vs 13, 37 vs 1, p < 0.0001, pre-registered, Holm); a
+   prompt that has the judge list each claim as supported, unsupported or wrong before scoring
+   (`rubric.claim_check`) caught 41 against the strict scale's 49 (3 vs 11, p = 0.057: no
+   evidence of a difference) and noticed 1 of the 35 errors scored 5. Next: a person's labels
+   for a sample of these answers, a stronger (hosted) judge for the errors the local one
+   doesn't notice, and, post hoc, letting code cap the score when the judge itself marks a
+   claim wrong (it would have caught 50 here; untested on new answers).
 4. **More model families, and a judge from another one.** Since 2026-12-11 the benchmark has a
    third family ([gemma3:12b](#added-2026-12-11)), so the qwen judge isn't grading one qwen model
    against one other; it scored gemma3:12b about as high as qwen2.5:7b. What that can't show is
