@@ -26,7 +26,8 @@ A lightweight, bilingual (English / Bahasa Indonesia) harness for evaluating ins
 > worse in Indonesian under a lenient answer rule (p = 0.0003; p = 0.003 also counting 4
 > unlabelled right Indonesian answers, post hoc), and the other two models were not; asking
 > it for the working ([2026-12-14](#traps-working)) gave no clear answer: Indonesian 16 to 22
-> of 40 (p = 0.21), the gap +0.375 to +0.175 (p = 0.065).
+> of 40 (+0.15, −0.05 to +0.325, p = 0.21), and much of that gain may be the answer now being
+> stated; the gap with working +0.175 (p = 0.065), a change of −0.20 (−0.45 to +0.05, p = 0.17).
 
 ![evalkit report: qwen2.5:7b vs llama3.1:8b on the 40-case benchmark, judged by qwen2.5:14b](docs/img/benchmark-report.png)
 
@@ -591,10 +592,12 @@ Indonesian, exact McNemar. Numbers:
 - **As pre-registered, the reading is "unclear: no evidence the working helps Indonesian,
   nor of a gap with it".** Indonesian rose from 16 to 22 of 40 (11 tasks gained, 5 lost),
   +0.15 (−0.05 to +0.325), McNemar p = 0.21: not significant. The gap with working, +0.175,
-  is not significant either (p = 0.065), though its interval stays just above 0. The change in
-  gap, −0.20 (−0.45 to +0.05, sign-flip p = 0.17), is not significant. English barely moved
-  (31 to 29, 3 vs 5, p = 0.73). So the run points toward a smaller gap, but can't tell a real
-  narrowing from chance.
+  is not significant either (McNemar p = 0.065, which decides per the prereg; its bootstrap
+  interval, +0.025 to +0.325, stays just above 0). The change in gap, −0.20 (−0.45 to +0.05,
+  sign-flip p = 0.17), is not significant. English barely moved (31 to 29, 3 vs 5, −0.05,
+  −0.20 to +0.075, p = 0.73). So under the lenient rule the run points toward a smaller gap,
+  but can't tell a real narrowing from chance; under the strict rule it points the other way
+  (below).
 - **The sentence did get the working.** Indonesian replies with at most 2 non-blank lines fell
   from 35 to 4 of 40, and their median length rose from 244 to 511 characters (English 739 to
   803). The working stayed in Indonesian ("Langkah 1: ..."; no Indonesian reply had more
@@ -602,21 +605,25 @@ Indonesian, exact McNemar. Numbers:
 - **Pre-registered qualifier: most of the gain may be the answer now being stated.** 6 of the
   11 Indonesian tasks gained had no answer the lenient rule could find in S6p. With working,
   37 of 40 Indonesian replies give one, against 27 in S6p.
-- **Post hoc (found after looking, not tested):** split by S6p's replies, the whole Indonesian
-  gain is in the 13 tasks where S6p gave no answer: 6 of 13 now right (6 vs 0, p = 0.031).
-  In the 27 tasks where S6p did state an answer, 16 were right before and 16 after (5 gained,
-  5 lost, p = 1.0; −0.22 to +0.22). So on this run, asking for the working made llama3.1:8b
-  state an Indonesian answer more often, with no evidence that it reasoned better when it did.
-  Asking for the working also cut its boxed English answers from 25 to 4, so English replies
-  with no `Answer:` line fell from 28 to 7; under the strict rule English rose from 9 to 27.
+- **Post hoc (found after looking, not pre-registered):** split by S6p's replies, 6 of the 13
+  tasks where S6p gave no Indonesian answer are now right (they could only gain, so no test is
+  given); in the 27 where it gave one, 16 were right before and 16 after (5 gained, 5 lost,
+  p = 1.0; −0.22 to +0.22). Indonesian replies with an answer the lenient rule finds rose
+  from 27 to 37 (12 tasks vs 2, +0.25, +0.075 to +0.425, p = 0.013). So on this run the
+  sentence made llama3.1:8b state an Indonesian answer more often, with no evidence that it
+  reasoned better when it did. It also cut the boxed English answers from 25 to 4.
 - **Checks, as pre-registered.** The unchanged prompts, answered again first in the same
   session, gave replies identical to S6p's on all 80, so S6p's saved answers are a fair
   baseline (the rerun's 7 truncations, so S6p's too, were 2 English and 5 Indonesian). With
   working, 6 replies hit the 1,024-token limit (3 English, 3 Indonesian); dropping those 5
   tasks gives the same
-  reading (Indonesian 15 to 22 of 35, 11 vs 4, p = 0.12). Counting S6p's 4 post hoc
-  by-reading answers right (20/40), Indonesian moves 20 to 22 (7 vs 5, p = 0.77). Under the
-  strict rule the reading is also "unclear" (Indonesian 14 to 22, p = 0.096).
+  reading (Indonesian 15 to 22 of 35, 11 vs 4, 0.0 to +0.40, p = 0.12). Counting S6p's 4 post
+  hoc by-reading answers right (20/40), Indonesian moves 20 to 22 (7 vs 5, −0.125 to +0.225,
+  p = 0.77). Under the strict rule the reading is also "unclear" (Indonesian 14 to 22, 0.0 to
+  +0.40, p = 0.096), but English rose from 9 to 27 (19 vs 1, +0.45, +0.275 to +0.625,
+  p < 0.0001: English replies with no `Answer:` line fell from 28 to 7), so the strict gap
+  went the other way, −0.125 to +0.125 (change +0.25, 0.0 to +0.50, sign-flip p = 0.099): the
+  direction depends on the rule.
 - **The expectation was partly wrong.** It said at most 10 bare Indonesian replies (held, 4),
   Indonesian 22-28 (held, 22) with the primary test rejecting (wrong, p = 0.21), fewer than
   half the gains from replies with no answer (wrong, 6 of 11), English within 3 of 31 (held,
@@ -2237,10 +2244,11 @@ AI agents. The results that most need a person:
    bare `Jawaban:` line (post hoc). **Whether skipped working explains the gap: tested
    ([2026-12-14](#traps-working)), not settled.** Asked for the working, llama3.1:8b laid out
    its Indonesian replies in steps (bare replies 35 to 4 of 40), Indonesian went from 16 to 22
-   of 40 (+0.15, −0.05 to +0.325, p = 0.21) and the gap from +0.375 to +0.175 (+0.025 to
-   +0.325, p = 0.065): pre-registered reading "unclear". Post hoc, the whole Indonesian gain
-   came from tasks where S6p's reply stated no answer (6 of 13, p = 0.031); where it stated
-   one, 16 right before and after. Next: a larger set of traps, a control arm with a neutral
+   of 40 (+0.15, −0.05 to +0.325, p = 0.21), the gap with working was +0.175 (p = 0.065) and
+   the change in gap −0.20 (−0.45 to +0.05, p = 0.17): pre-registered reading "unclear", and
+   6 of the 11 tasks gained had no answer in S6p (the pre-registered qualifier: the gain may be
+   the answer now being stated). Post hoc, where S6p's reply stated an answer, 16 were right
+   before and after (5 vs 5, p = 1.0); under the strict rule the gap went the other way. Next: a larger set of traps, a control arm with a neutral
    sentence of the same length, and a native speaker's check of the Indonesian sentence. Still
    open: the 8 new ambiguous requests were noticed in 18 of 24
    English answers against 8 of 24 Indonesian ones, a post hoc reading by Claude: the next run
