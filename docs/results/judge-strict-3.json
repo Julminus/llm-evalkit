@@ -18,11 +18,8 @@
    ],
    "holm_p": 1.0,
    "holm_rejected": false,
-   "holm_level": 0.05,
-   "ci_at_holm_level": [
-    -0.0537,
-    0.0335
-   ],
+   "holm_level": null,
+   "ci_at_holm_level": null,
    "verdict": "no evidence of a difference at this size"
   },
   "c_vs_a2": {
@@ -130,11 +127,8 @@
    ],
    "holm_p": 1.0,
    "holm_rejected": false,
-   "holm_level": 0.05,
-   "ci_at_holm_level": [
-    -0.0559,
-    0.0349
-   ],
+   "holm_level": null,
+   "ci_at_holm_level": null,
    "verdict": "no evidence of a difference at this size"
   },
   "c_vs_a2": {
@@ -230,8 +224,8 @@
    "replies_not_closed": 0,
    "max_output_tokens_summed": 161,
    "max_input_tokens_summed": 2346,
-   "max_input_tokens_one_request": 2346,
-   "max_output_tokens_one_request": 161
+   "max_input_tokens_no_reask": 2346,
+   "max_output_tokens_no_reask": 161
   },
   "a2": {
    "unusable": [],
@@ -241,8 +235,8 @@
    "replies_not_closed": 0,
    "max_output_tokens_summed": 150,
    "max_input_tokens_summed": 2350,
-   "max_input_tokens_one_request": 2350,
-   "max_output_tokens_one_request": 150
+   "max_input_tokens_no_reask": 2350,
+   "max_output_tokens_no_reask": 150
   },
   "c": {
    "unusable": [],
@@ -252,8 +246,8 @@
    "replies_not_closed": 0,
    "max_output_tokens_summed": 182,
    "max_input_tokens_summed": 2379,
-   "max_input_tokens_one_request": 2379,
-   "max_output_tokens_one_request": 182
+   "max_input_tokens_no_reask": 2379,
+   "max_output_tokens_no_reask": 182
   },
   "d": {
    "unusable": [
@@ -266,8 +260,8 @@
    "replies_not_closed": 0,
    "max_output_tokens_summed": 1605,
    "max_input_tokens_summed": 8503,
-   "max_input_tokens_one_request": 2310,
-   "max_output_tokens_one_request": 841
+   "max_input_tokens_no_reask": 2310,
+   "max_output_tokens_no_reask": 841
   }
  },
  "claims": {

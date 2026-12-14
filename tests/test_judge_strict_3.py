@@ -157,6 +157,8 @@ def test_primaries_holm_and_the_registered_wording():
     assert got["d_vs_c"]["holm_p"] == pytest.approx(2 * 2 / 64)
     assert got["d_vs_c"]["holm_level"] == 0.025
     assert got["a2_vs_a"]["holm_p"] == 1.0
+    assert got["a2_vs_a"]["holm_level"] is None  # Holm stopped at D vs C
+    assert got["a2_vs_a"]["ci_at_holm_level"] is None
     lo, hi = got["d_vs_c"]["ci_at_holm_level"]
     assert lo < got["d_vs_c"]["d_minus_c_ci95"][0]  # wider than the 95% interval
     assert hi > got["d_vs_c"]["d_minus_c_ci95"][1]
@@ -209,8 +211,8 @@ def test_score_changes_and_run_health():
         "replies_not_closed": 1,
         "max_output_tokens_summed": 1536,
         "max_input_tokens_summed": 9,
-        "max_input_tokens_one_request": 0,
-        "max_output_tokens_one_request": 0,
+        "max_input_tokens_no_reask": 0,
+        "max_output_tokens_no_reask": 0,
     }
 
 

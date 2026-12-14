@@ -1096,8 +1096,8 @@ same criteria, 545 characters against 528, run through `scripts/evalkit_reworded
 each factual claim as supported, unsupported or wrong, then scores; 1,536 tokens). Primaries: A′
 vs A, C vs A′, D vs C, exact McNemar with Holm across the three; guard: a condition flagging more
 than 5 of the 35 clean answers doesn't count as an improvement. The prereg (wordings, rules,
-power) was pushed before any judge call (`7e41158`; GitHub logged the push at 18:14:10 UTC and
-created its CI run at 18:14:13 UTC; judging started at about 18:14:24 UTC, from the PC's clock
+power) was pushed before any judge call (`7e41158`; GitHub's activity API logs the push at
+18:14:10 UTC, and GitHub created its CI run at 18:14:13 UTC; judging started at about 18:14:24 UTC, from the PC's clock
 corrected by its 80 s lag) ([`docs/prereg-judge-strict-3.md`](docs/prereg-judge-strict-3.md)).
 Numbers: [`docs/results/judge-strict-3.json`](docs/results/judge-strict-3.json)
 (`scripts/measure_judge_strict_3.py summary`, no model needed); runs and a reviewer's post hoc
@@ -1111,7 +1111,7 @@ reading of D's claims lists ([`review-notes.md`](docs/results/judge-strict-3/rev
 
 | Primary | Only first vs only second | Exact McNemar p (Holm-adjusted) | Difference (95% interval; at Holm's level) | Verdict |
 |---|---|---|---|---|
-| A′ vs A | 1 vs 2 | 1.0 (1.0) | −0.01 (−0.05 to +0.03; same, at 0.05) | no evidence of a difference |
+| A′ vs A | 1 vs 2 | 1.0 (1.0) | −0.01 (−0.05 to +0.03; Holm stopped before it) | no evidence of a difference |
 | C vs A′ | 37 vs 1 | 2.8 × 10⁻¹⁰ (8.5 × 10⁻¹⁰) | +0.33 (+0.23 to +0.42; +0.21 to +0.44 at 0.017) | **C catches more than A′** |
 | D vs C | 3 vs 11 | 0.057 (0.11) | −0.07 (−0.14 to −0.005; −0.15 to +0.004 at 0.025) | no evidence of a difference |
 
@@ -1130,20 +1130,22 @@ reading of D's claims lists ([`review-notes.md`](docs/results/judge-strict-3/rev
 - **The claim check: no evidence it helps; if anything it caught fewer.** D caught 41 of 109
   against C's 49 (3 vs 11, p = 0.057, Holm-adjusted 0.11, not rejected). The unadjusted 95%
   interval (−0.14 to −0.005) only just excludes 0 and the one at Holm's level (−0.15 to +0.004)
-  does not, so the lean toward fewer is not a finding; but either interval rules out the gain
-  the expectation named (5 to 12 more catches, +0.05 to +0.11). D flagged 5 of 35 clean answers,
+  does not, so the lean toward fewer is not a finding; read post hoc (the prereg allowed an
+  interval reading only for A′ vs A), either interval rules out the gain the expectation named
+  (5 to 12 more catches, +0.05 to +0.11). D flagged 5 of 35 clean answers,
   exactly at the guard's limit (the paired test on them: 5 vs 3, p = 0.73). **It did not make
   the judge notice:** every judgment's final reply had a claims list (7.2 claims on average),
   but of the 35 flawed answers C scored 5, D caught 1 (1 of the 33 with a usable D score), and
-  that one on a claim that is true. **Why, by a reviewer's post hoc reading** (review notes): in
+  that one, by the reviewer's reading, on a claim that is true (review notes). **Why, by a reviewer's post hoc reading** (review notes): in
   at least 29 of the 36 flawed answers D scored 5, the labelled error is in D's own list,
   marked "supported", so the judge finds the false claim and then endorses it; of the 11
   answers C caught and D did not, 3 had the error listed as "unsupported" (which the strict
   scale scores 3), 2 had it marked "supported" while the rationale named it, and 1 marked it
   "wrong" and still scored 3. D marked at least one claim "wrong" in 55 answers (50 of them
-  flawed) and still scored 9 of those above 2, against its own strict scale; and its "wrong"
-  marks are not all errors (in 11 of the 55 answers no mark hits a labelled error; all 5 clean
-  flags rest on claims the labellers accepted). On the flawed answers, D moved 11 of C's 2s up
+  flawed) and still scored 9 of those above 2, against its own strict scale; and, by the
+  reviewer's reading, its "wrong" marks are not all errors (in 11 of the 55 answers no mark
+  hits a labelled error; all 5 clean flags rest on claims the labellers accepted; review
+  notes). On the flawed answers, D moved 11 of C's 2s up
   (7 to 3, 2 to 4, 2 to 5) and 3 the other way (a 3 or a 5 down to 2)
   (`flawed_score_moves_c_to_d`).
 - **Reproduction:** tonight's A and C gave exactly S6y's faithfulness score on all 144 answers
@@ -1155,8 +1157,10 @@ reading of D's claims lists ([`review-notes.md`](docs/results/judge-strict-3/rev
   problems): 2 of 144 judgments unusable (both scored 5 in every reply, so counting them as not
   caught changes nothing), 12 re-asked (14 re-asks); 11 of the 12 re-asked judgments were for an
   empty failure-mode name (`[""]`), one for an invented mode (`unsupported_claim`). No reply was
-  cut: all 158 of D's replies end their JSON, and the longest single request was 2,310 tokens
-  in and 841 out, inside the 4,096-token context; the registered cap count gives 1, one of the
+  cut: all 158 of D's replies end their JSON, and among the 132 D judgments that were not
+  re-asked the longest request was 2,310 tokens in and 841 out, inside the 4,096-token context
+  (a re-asked request quotes the previous reply and can be longer; those token counts are only
+  kept summed, so it is not shown that they fit); the registered cap count gives 1, one of the
   two unusable judgments, whose tokens summed over its 3 requests reach 1,605 (prereg's
   analysis note). A, A′ and C had no unusable judgments or re-asks.
 - **The expectation was partly wrong.** It said A′ ≈ A (held: 3 discordant), C beats A′ (held),

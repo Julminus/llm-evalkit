@@ -149,20 +149,22 @@ def run_primaries(
     out: dict[str, Any] = {}
     for name, (b, o) in PRIMARIES.items():
         guard = sum(caught[o][k] for k in ok) > s.GUARD * len(ok)
-        # added after the run (review): the interval at the level Holm tested this one at
+        # added after the run (review): the interval at the level Holm tested this one at;
+        # None when Holm stopped before reaching it
+        reached = all(rejected[n] for n in ps if rank[n] < rank[name])
         level = mt.ALPHA / (len(ps) - rank[name])
-        z = NormalDist().inv_cdf(1 - level / 2)
         a, x = caught[b], caught[o]
         cells = (
             sum(a[k] and x[k] for k in bad),
             sum(x[k] and not a[k] for k in bad),
             sum(a[k] and not x[k] for k in bad),
         )
+        z = NormalDist().inv_cdf(1 - level / 2)
         out[name] = tests[name] | {
             "holm_p": adjusted[name],
             "holm_rejected": rejected[name],
-            "holm_level": round(level, 4),
-            "ci_at_holm_level": r.newcombe_paired(*cells, len(bad), z),
+            "holm_level": round(level, 4) if reached else None,
+            "ci_at_holm_level": r.newcombe_paired(*cells, len(bad), z) if reached else None,
             "verdict": verdict(tests[name], b, o, rejected[name], guard),
         }
     return out
@@ -219,12 +221,13 @@ def run_health(recs: dict[str, dict[str, Any]], cap: int) -> dict[str, Any]:
         "replies_not_closed": sum(not x.strip().endswith("}") for x in replies),
         "max_output_tokens_summed": max((v.get("output_tokens") or 0) for v in recs.values()),
         "max_input_tokens_summed": max((v.get("input_tokens") or 0) for v in recs.values()),
-        # one request only (no re-ask), so these are single prompts and replies
-        "max_input_tokens_one_request": max(
+        # judgments with one request only (no re-ask): single prompts and replies; a
+        # re-asked request quotes the previous reply, so it can be longer
+        "max_input_tokens_no_reask": max(
             ((v.get("input_tokens") or 0) for v in recs.values() if not v.get("reasks")),
             default=0,
         ),
-        "max_output_tokens_one_request": max(
+        "max_output_tokens_no_reask": max(
             ((v.get("output_tokens") or 0) for v in recs.values() if not v.get("reasks")),
             default=0,
         ),

@@ -196,7 +196,7 @@ three descriptive blocks: how many of D's "wrong"-marked answers are flawed, cat
 answering model and per language, and how each flawed answer's score moved from C to D.
 
 **Errata and review notes (2026-12-15, after the run, from the two reviews; the registered
-text, suites and verdict code are unchanged).**
+text and suites are unchanged, and so is every verdict outcome).**
 
 - Section 4's last sentence says a gain of "about 10 more catches" for d = 0.15 at 3:1; that
   scenario is a net gain of about 8 (0.075 × 109).
@@ -210,3 +210,9 @@ text, suites and verdict code are unchanged).**
   more trips it); section 3 did not say.
 - A reviewer's post hoc, item-level reading of D's claims lists is in
   `docs/results/judge-strict-3/review-notes.md`.
+- GitHub's activity API logs the push of `7e41158` at 18:14:10 UTC (the timing note's "about
+  18:14:05" was estimated from the PC's clock); the judge step started about 15 s after it.
+- The token maxima for one request (`max_*_tokens_no_reask`) cover only the 132 D judgments
+  that were not re-asked; a re-asked request quotes the previous reply and can be longer (one
+  re-asked judgment averaged about 2,834 input tokens per request), so whether those stayed
+  inside the 4,096-token context is not shown; all their replies still ended their JSON.
