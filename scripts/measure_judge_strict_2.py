@@ -25,6 +25,7 @@ import random
 import sys
 import threading
 import time
+from collections import Counter
 from collections.abc import Callable, Iterator
 from contextlib import contextmanager
 from datetime import datetime
@@ -109,7 +110,8 @@ def commit_gb() -> float | None:
 
     info = Info()
     info.cb = ctypes.sizeof(Info)
-    ctypes.windll.psapi.GetPerformanceInfo(ctypes.byref(info), info.cb)  # type: ignore[attr-defined]
+    if not ctypes.windll.psapi.GetPerformanceInfo(ctypes.byref(info), info.cb):  # type: ignore[attr-defined]
+        raise OSError("GetPerformanceInfo failed: can't read the commit charge")  # never gate on 0
     return info.commit * info.page / 2**30
 
 
@@ -325,6 +327,9 @@ def summarise(out: Path = OUT) -> dict[str, Any]:
             for c in CONDS
         }
         js = r.judge_summary(scores, bad, CONDS)
+        labelled = {f"{m}/{i}" for m, per in labels.items() for i in per}
+        if set(js["per_answer"]) != labelled:  # a missing judgment must count, not vanish
+            raise ValueError(f"{judge}: judged answers differ from the labelled ones")
         js["registered_verdict"] = registered_verdict(js)
         sub = r.judge_summary(restrict(scores, agreed), bad, CONDS)
         js["agreed_labels_only"] = {
@@ -345,6 +350,9 @@ def summarise(out: Path = OUT) -> dict[str, Any]:
             for m in mt.MODELS
         }
         js["post_hoc_c2_vs_a3"] = cut_off_vs_scale(js["per_answer"])
+        # descriptive: how each flawed answer's faithfulness moved from A to C ("3->2": n)
+        moves = Counter(f"{v['a']}->{v['c']}" for v in js["per_answer"].values() if v["flawed"])
+        js["flawed_score_moves_a_to_c"] = dict(sorted(moves.items()))
         ff = js["false_flag_correct"]
         js["false_flag_c_wilson95"] = [round(x, 4) for x in r.wilson(ff["c"], ff["n"])]
         res["judges"][judge] = js

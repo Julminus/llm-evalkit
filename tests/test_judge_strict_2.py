@@ -168,3 +168,63 @@ def test_judge_runs_needs_all_six_runs(tmp_path):
     r.run_dir("gemma3:12b", "a", mt.MODELS[0], tmp_path).mkdir(parents=True)
     (r.run_dir("gemma3:12b", "a", mt.MODELS[0], tmp_path) / "judgments.jsonl").write_text("")
     assert s.judge_runs(tmp_path) == ["qwen2.5:14b"]
+
+
+def test_cmd_judge_passes_ids_answers_and_gates_each_load(tmp_path, monkeypatch):
+    import json
+
+    calls: list[list[str]] = []
+    gates: list[str] = []
+
+    async def no_server(host):
+        gates.append("unload")
+
+    def fake_run(cmd, **kw):
+        calls.append(cmd)
+        out = tmp_path / cmd[cmd.index("--run-id") + 1]
+        out.mkdir()
+        manifest = {"status": "complete", "isolate": True, "counts": {}, "duration_s": 1}
+        (out / "manifest.json").write_text(json.dumps(manifest), encoding="utf-8")
+        return type("Done", (), {"returncode": 0, "stderr": ""})()
+
+    log = tmp_path / "server.log"
+    log.write_text("", encoding="utf-8")
+    monkeypatch.setattr(r, "fresh", no_server)
+    monkeypatch.setattr(r.subprocess, "run", fake_run)
+    monkeypatch.setattr(r, "read_from", lambda path, at: "prompt cache is disabled" * (path == log))
+    monkeypatch.setattr(r.mt, "WATCHDOG_LOG", tmp_path / "none.log")
+    suites = {"a": Path("a.yaml"), "c": Path("c.yaml")}
+    answers = tmp_path / "answers-dir"
+    r.cmd_judge(
+        "http://h", log, "qwen2.5:14b", mt.MODELS[:1], suites, tmp_path, ["x1", "x2"],
+        answers, lambda: gates.append("gate"),
+    )  # fmt: skip
+    assert len(calls) == 2
+    for cmd in calls:
+        assert cmd[cmd.index("--case") + 1] == "x1"
+        assert cmd.count("--case") == 2
+        assert mt.answers_path(mt.MODELS[0], answers).as_posix() in cmd
+    assert gates == ["unload", "gate", "unload", "gate", "unload"]  # gate after each unload
+
+
+def test_summary_refuses_a_labelled_answer_without_judgment(tmp_path):
+    import json
+
+    m = mt.MODELS[0]
+    labels = {m: {"en-local-x": "W", "en-local-y": "ok", "en-local-z": "W"}}
+    labels |= {x: {} for x in mt.MODELS[1:]}  # z has no judgment in either condition
+    (tmp_path / "labels.json").write_text(json.dumps(labels), encoding="utf-8")
+    meta = {"stats": {}, "agreed_answers": []}
+    (tmp_path / "labels-meta.json").write_text(json.dumps(meta), encoding="utf-8")
+    for c in s.CONDS:
+        for model in mt.MODELS:
+            d = r.run_dir("qwen2.5:14b", c, model, tmp_path)
+            d.mkdir(parents=True)
+            rows = [
+                {"id": i, "scores": {"faithfulness": 2}} for i in ("en-local-x", "en-local-y")
+            ] * (model == m)
+            (d / "judgments.jsonl").write_text(
+                "".join(json.dumps(x) + "\n" for x in rows), encoding="utf-8"
+            )
+    with pytest.raises(ValueError, match="differ from the labelled"):
+        s.summarise(tmp_path)

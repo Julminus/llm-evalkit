@@ -118,7 +118,7 @@ def cmd_judge(
     out_dir: Path = OUT,
     ids: list[str] | None = None,
     answers: Path = mt.OUT,
-    before_load: Callable[[], None] | None = None,
+    before_load: Callable[[], object] | None = None,
 ) -> None:
     """measure_traps.cmd_judge for one judge, each condition (default A and B), the 16 local
     cases only (or `ids`): `evalkit judge --isolate --no-cache`, each answer set (from

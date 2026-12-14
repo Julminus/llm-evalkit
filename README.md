@@ -39,7 +39,8 @@ A lightweight, bilingual (English / Bahasa Indonesia) harness for evaluating ins
 > answers](#judge-strict-2), pre-registered: on 144 new answers to 24 new local-knowledge tasks,
 > labelled by two blind Claude labellers before judging (no person checked them), the judge
 > caught 49 of 109 answers with a wrong or invented fact against 14 with the default scale
-> (p < 0.0001), flagging 3 of 35 correct answers against 1.
+> (p < 0.0001), flagging 3 of 35 correct answers against 1, mostly by scoring errors it
+> already named at 2 instead of 3.
 
 ![evalkit report: qwen2.5:7b vs llama3.1:8b on the 40-case benchmark, judged by qwen2.5:14b](docs/img/benchmark-report.png)
 
@@ -1012,7 +1013,13 @@ temperature 0, seed 0, fresh loads, private cache-off Ollama 0.40.18 server). Nu
   caught only under C, 1 only under A (exact McNemar p = 5.5 × 10⁻¹⁰; Newcombe interval for
   the difference +0.23 to +0.41). **The guard held:** C flagged 3 of the 35 clean answers (9%,
   under the 15% bar), A 1 (2 vs 0, p = 0.5). The registered check on only the 136 answers both
-  labellers agreed on gives the same reading (104 flawed: 14 vs 49; 32 clean: 1 vs 2).
+  labellers agreed on gives the same reading (104 flawed: 14 vs 49; 32 clean: 1 vs 2). No
+  judgment was unusable. **What changed is the scoring more than the noticing** (post hoc, one
+  reviewer's reading after the run, item by item in
+  [`review-notes.md`](docs/results/judge-strict-2/review-notes.md)): in 31 of the 36 answers
+  caught only under C, the default-scale rationale already named the same error and scored it
+  3; in one, C named an error A had said was absent; and about 4 of the 36 were caught for a
+  reason that is not an error (the answers are flawed in other ways, so they still count).
 - **What it did, in scores.** On the flawed answers, A gave 45 threes and 10 twos; C gave 11
   threes and 45 twos. So C mostly turned the default scale's "one clear wrong claim, but the
   core is right" (3) into a 2, as S6u suggested; at ≤ 3 the counts barely move (59 under A,
@@ -1027,13 +1034,19 @@ temperature 0, seed 0, fresh loads, private cache-off Ollama 0.40.18 server). Nu
   data, on 35 clean answers.
 - **The secondary judge points the same way** (registered as optional and reported
   separately, not combined): gemma3:12b caught 39 of 109 with C against 30 with A (11 vs 2,
-  p = 0.022), flagging 3 of 35 clean answers against 2. It gained less than qwen2.5:14b because
-  it already caught more under A. Under C it caught 6 of the 37 flawed answers written by its
-  own family (gemma3:12b), 24 of qwen2.5:7b's 44 and 9 of llama3.1:8b's 28 (descriptive). Post
-  hoc, its default scale at ≤ 3 would catch 53 and flag 6 clean answers.
-- **What it can't fix.** Under C, qwen2.5:14b still gave a 5 to 35 of the 109 flawed answers
-  (29 under A): there it didn't notice the error, and no scale wording catches that. With C,
-  more than half the flawed answers (60 of 109) still pass the registered cut-off.
+  p = 0.022), flagging 3 of 35 clean answers against 2. It gained less than qwen2.5:14b,
+  possibly because it already caught more under A. Under C it caught 6 of the 37 flawed answers
+  written by its own family (gemma3:12b), 24 of qwen2.5:7b's 44 and 9 of llama3.1:8b's 28
+  (descriptive; it was judging its own family's answers too). Post hoc, its default scale at
+  ≤ 3 would catch 53 and flag 6 clean answers.
+- **What it can't fix, and what it changed the other way.** Under C, qwen2.5:14b gave a 5 to
+  35 of the 109 flawed answers (29 under A), and none of those 35 rationales names a labelled
+  error (review notes): there the judge didn't notice the error, and a scale only changes how
+  a noticed error is scored. C is also not uniformly stricter: it scored 11 flawed answers
+  higher than A did, 8 of them up to a 5 (`flawed_score_moves_a_to_c`), so part of the A/C
+  difference is the reply simply changing with the prompt; how much was not measured (a rerun
+  of A with a neutral wording change would size it). With C, more than half the flawed answers
+  (60 of 109) still pass the registered cut-off.
 - **The expectation was partly wrong.** It said 50-80 answers W (wrong: 109, three in four),
   the labellers agreeing on at least 80% (held, 94%), A catching 15-30% (wrong: 13%), C
   catching more with the test rejecting (held), false flags under C at most 15% (held, 9%),
@@ -1041,13 +1054,26 @@ temperature 0, seed 0, fresh loads, private cache-off Ollama 0.40.18 server). Nu
   Indonesian than English (wrong: 52 against 57).
 - **Limits.** One primary judge, one domain (Indonesian local facts), one Ollama build,
   temperature 0, one sample per judgment. The ground truth is two AI labellers and an AI
-  adjudicator, not people: they checked most claims against the fact sheets and searched the
-  web for few others (claims they couldn't settle could not make an answer W), so some W
-  labels may be wrong and some errors missed. With only 35 clean answers, the false-flag rate
-  is loosely measured (3/35 has a Wilson 95% interval of 3% to 22%). The scale is still opt-in
+  adjudicator, not people. Each labeller instance took about 6 minutes for its 72 answers,
+  checked most claims against the fact sheets and searched the web for few others, and left
+  98 and 100 claims "unverified" (which under the rule can't make an answer W), so some "ok"
+  answers may hold errors and some W labels may be wrong. The blinding rests on the labellers'
+  brief ([`label-prompt.md`](docs/results/judge-strict-2/label-prompt.md)): the key was in the
+  same folder, and the adjudicator saw the models. The labels apply the rule unevenly in
+  places, by the reviewer's reading (a made-up island name counted, made-up ondel-ondel names did
+  not); counting two more
+  answers W gives 50 against 14 (37 vs 1), so the reading doesn't depend on them. Of the 3
+  "clean" answers C flagged, one was marked down for leaving things out and two contain
+  specifics no one could settle, so they are not clear false flags either. With only 35 clean
+  answers the false-flag rate is loosely measured (3/35 has a Wilson 95% interval of 3% to
+  22%). Three fact-sheet details turned out wrong or incomplete (2024 ogoh-ogoh, Gili e-bikes,
+  TransJakarta airport buses; errata in the prereg); no label rests on them alone, as far as
+  the review found. Achieved power at 109 flawed answers (prereg): 0.997 at S6u's split, 0.82
+  at a 3:1 split, 0.60 and 0.27 at weaker ones. The scale is still opt-in
   (`rubric.strict_faithfulness: true`); this is evidence for it on fact-heavy suites with this
-  judge, not a reason to change the default. Answers took 7.9 minutes
-  (23:27:11-23:35:03) the primary judge 9.2 minutes (6 runs, 86-95 s each) and the secondary 9.8, on a private
+  judge, not a reason to change the default. Answers took 7.9 minutes (23:27:11-23:35:03;
+  `answers-meta.json` keeps only the last model's call record, as each model ran in its own
+  call), the primary judge 9.2 minutes (6 runs, 86-95 s each) and the secondary 9.8, on a private
   cache-off server (11436; "prompt cache is disabled" on every load), stopped after; the RAM
   watchdog took no action (peaks, polled every 2 s by the script: answers 19.00 GB RAM,
   38.44 GB commit; qwen2.5:14b judge 17.98 GB, 36.88 GB; gemma3:12b judge 18.41 GB, 37.41 GB).
@@ -1728,7 +1754,7 @@ numbers. `uv run --with langdetect==1.0.9 python scripts/measure_langdetect.py` 
 rows of the table, including the baseline's wrong guesses.
 
 **Engineering.** 4 providers, 11 check types, an LLM judge with agreement, consistency and
-position-bias tools, HTML and Markdown reports, 1,681 tests as of 2026-12-15 (3 of them opt-in live tests, 2 that run
+position-bias tools, HTML and Markdown reports, 1,683 tests as of 2026-12-15 (3 of them opt-in live tests, 2 that run
 only where SciPy and scikit-learn are installed, 1 POSIX-only), 99.29% branch coverage, strict
 mypy. Every provider is tested offline against the request and response shapes of its API (the
 Anthropic one through the real SDK with a mock transport), and
@@ -2549,11 +2575,14 @@ AI agents. The results that most need a person:
    On 24 new tasks, 144 new answers and labels fixed before judging (two blind Claude
    labellers, no person), pre-registered, qwen2.5:14b caught 49 of 109 flawed answers with C
    against 14 with the default scale (36 vs 1, p < 0.0001), and flagged 3 of 35 clean answers
-   against 1 (the guard held). Post hoc, flagging at ≤ 3 on the default scale would catch more
-   (59) but flag 9 clean answers. Next: a person's labels for a sample of these answers, the
-   same test with another judge family, and what neither scale fixes: 35 of the 109 flawed
-   answers still got a 5, because the judge didn't notice the error (a prompt that has it
-   check each claim, or a stronger judge, is the next thing to try).
+   against 1 (the guard held); gemma3:12b, the secondary, 39 against 30 (p = 0.022). Mostly the
+   judge now scores at 2 errors it already named and used to score 3 (31 of the 36, a
+   reviewer's post hoc reading). Post hoc, flagging at ≤ 3 on the default scale would catch
+   more (59) but flag 9 clean answers. Next: a person's labels for a sample of these answers,
+   a rerun of A with a neutral wording change to size how much any prompt change moves the
+   scores, and what neither scale fixes: 35 of the 109 flawed answers still got a 5 with no
+   error named (a prompt that has the judge check each claim, or a stronger judge, is the next
+   thing to try).
 4. **More model families, and a judge from another one.** Since 2026-12-11 the benchmark has a
    third family ([gemma3:12b](#added-2026-12-11)), so the qwen judge isn't grading one qwen model
    against one other; it scored gemma3:12b about as high as qwen2.5:7b. What that can't show is

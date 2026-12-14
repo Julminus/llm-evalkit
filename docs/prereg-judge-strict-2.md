@@ -229,3 +229,26 @@ the same clock. The optional gemma3:12b judge ran 23:58:20-00:08:09, before the 
 post hoc block comparing C at <= 2 with A at <= 3 (`post_hoc_c2_vs_a3`, labelled as not
 pre-registered) and a Wilson interval for C's false-flag rate, and now summarises a judge only
 when all six of its runs exist (it had tried to summarise gemma3:12b's half-finished runs).
+
+**Errata and review notes (2026-12-15, after the run, from the two reviews; the text above,
+the suite and the labels are unchanged).**
+
+- Three fact-sheet details are wrong or incomplete (second review, with sources in
+  `docs/results/judge-strict-2/review-notes.md`): ogoh-ogoh parades went ahead across Bali in
+  2024 (only the provincial competition was dropped; only 2020-21 were cancelled); North Lombok's
+  authorities say e-bikes are not allowed on the Gilis (they are common, but their status is
+  disputed); and TransJakarta runs airport buses (SH1 from Kalideres since February 2025, SH2
+  from Blok M via Senayan since March 2026), which the mrt-airport sheet leaves out. None of the
+  144 labels rests on these details alone, as far as the review found; the suite is left as
+  registered.
+- The labelling took about 6 minutes per labeller instance (answers done 23:35:03, step 2
+  pushed 23:48:37), and the labellers left 98 (labeller 1) and 100 (labeller 2) claims
+  "unverified" (in 61 and 64 answers); under the rule those could not make an answer W, so some
+  "ok" answers may still hold errors. The labellers' brief is committed as
+  `docs/results/judge-strict-2/label-prompt.md`; their transcripts are not, and the key and the
+  model-named answer files were in the same folder as the packet (the brief told them not to
+  open them), so the blinding rests on the brief. The adjudicator (the session's Claude) was not
+  blind to the model; section 3 did not require it.
+- `answers-meta.json` records only the last model's call (`models_here`, `date`,
+  `watchdog_events`), because the answer step ran one model per call; each call ran its own
+  watchdog check, and the per-model wall times and counts are all there.
