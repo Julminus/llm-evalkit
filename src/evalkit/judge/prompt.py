@@ -117,6 +117,17 @@ unsupported claim, but the core is right") let a judge name an error and still
 score 3. ``JUDGE_PROMPT_VERSION`` stays 1: the flag lives in the suite, so the suite
 digest in every manifest records which scale a run used."""
 
+CLAIM_CHECK = (
+    'Before scoring, list in "claims" every factual claim the response makes (a name, place, '
+    'date, number, event or attribution), each marked "supported" (true, by the context or by '
+    'fact), "unsupported" (cannot be confirmed) or "wrong" (false or invented); then score '
+    "faithfulness from that list."
+)
+"""Added to the faithfulness question when a case's rubric sets ``claim_check``
+(S6z), and the reply then starts with a "claims" list. The parser ignores the list
+(the score is still the judge's); the raw reply keeps it. Like ``strict_faithfulness``,
+the flag lives in the suite, so its digest records it."""
+
 SYSTEM = """\
 You are an impartial evaluator of AI assistant responses. You grade one response to one \
 request against a rubric, and you reply with a single JSON object and nothing else.
@@ -171,10 +182,16 @@ def _check_line(result: CheckResult) -> str:
     return f"- {result.status.value.upper()} {result.check}{tag}: {result.message}"
 
 
-def _output_shape(dimensions: Sequence[Dimension]) -> str:
+def _output_shape(dimensions: Sequence[Dimension], claims: bool = False) -> str:
     scores = ", ".join(f'"{d.value}": <1-5>' for d in dimensions)
+    listed = (
+        '{"claims": [{"claim": "<one factual claim, briefly>", '
+        '"verdict": "<supported|unsupported|wrong>"}, ...], '
+        if claims
+        else "{"
+    )
     return (
-        '{"rationale": "<2 to 4 sentences: the main strengths and problems>", '
+        listed + '"rationale": "<2 to 4 sentences: the main strengths and problems>", '
         f'"scores": {{{scores}}}, "failure_modes": ["<failure mode>", ...]}}'
     )
 
@@ -270,11 +287,14 @@ def build_judge_prompt(
     parts.extend(response_sections(response, max_response_chars))
 
     strict = rubric is not None and rubric.strict_faithfulness
+    claims = rubric is not None and rubric.claim_check
     rubric_lines = ["Score the response on each of these dimensions:"]
     for dim in dimensions:
         question, anchors = QUESTIONS[dim], ANCHORS[dim]
         if strict and dim is Dimension.FAITHFULNESS:
             question, anchors = STRICT_FAITHFULNESS
+        if claims and dim is Dimension.FAITHFULNESS:
+            question = f"{question} {CLAIM_CHECK}"
         rubric_lines.append(f"\n{dim.value}: {question}")
         rubric_lines.extend(
             f"  {score} = {anchor}" for score, anchor in reversed(list(enumerate(anchors, 1)))
@@ -284,8 +304,9 @@ def build_judge_prompt(
     modes = "\n".join(f"- {mode.value}: {text}" for mode, text in DESCRIPTIONS.items())
     parts.append(f"Failure modes. List every one that applies, or [] if none does:\n{modes}")
     parts.append(
-        "Reply with only a JSON object in exactly this shape, rationale first:\n"
-        + _output_shape(dimensions)
+        "Reply with only a JSON object in exactly this shape, "
+        + ("claims first, then rationale:\n" if claims else "rationale first:\n")
+        + _output_shape(dimensions, claims)
     )
     return Prompt(system=SYSTEM, user="\n\n".join(parts))
 

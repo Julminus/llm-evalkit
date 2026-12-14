@@ -72,6 +72,11 @@ class Rubric(_Strict):
     claim caps the score at 2 (by default one clear wrong claim can still score 3).
     Measured in S6u (docs/prereg-judge-strict.md); off by default."""
 
+    claim_check: bool = False
+    """Opt in to a claim check: the judge first lists each factual claim in the
+    response, marked supported, unsupported or wrong, then scores faithfulness
+    from that list (S6z, docs/prereg-judge-strict-3.md); off by default."""
+
     @field_validator("dimensions")
     @classmethod
     def _canonical_order(cls, dims: list[Dimension]) -> list[Dimension]:
@@ -81,18 +86,21 @@ class Rubric(_Strict):
 
     @model_validator(mode="after")
     def _strict_needs_faithfulness(self) -> Self:
-        if self.strict_faithfulness and Dimension.FAITHFULNESS not in self.dimensions:
-            raise ValueError("strict_faithfulness needs faithfulness among the dimensions")
+        if Dimension.FAITHFULNESS not in self.dimensions:
+            for name in ("strict_faithfulness", "claim_check"):
+                if getattr(self, name):
+                    raise ValueError(f"{name} needs faithfulness among the dimensions")
         return self
 
     @model_serializer(mode="wrap")
     def _omit_default_strict(self, handler: SerializerFunctionWrapHandler) -> dict[str, Any]:
-        # Left out when off, so every existing suite's digest and cache key stay as they were.
+        # Both left out when off, so every existing suite's digest and cache key stay as they were.
         # shortcut: the dict return type hides Rubric's fields from a serialization-mode JSON
         # schema; nothing exports one today, so type it per field if one is ever needed.
         data: dict[str, Any] = handler(self)
-        if not self.strict_faithfulness:
-            data.pop("strict_faithfulness", None)
+        for name in ("strict_faithfulness", "claim_check"):
+            if not getattr(self, name):
+                data.pop(name, None)
         return data
 
 

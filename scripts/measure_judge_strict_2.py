@@ -136,14 +136,18 @@ def wait_for_commit(
 
 @contextmanager
 def gpu_lock(
-    path: Path = LOCK, every: float = 60, wait_max: float = 1800, sleep: Callable = time.sleep
+    path: Path = LOCK,
+    every: float = 60,
+    wait_max: float = 1800,
+    sleep: Callable = time.sleep,
+    owner: str = "S6y",
 ) -> Iterator[None]:
     """Hold the sprint's GPU lock (created exclusively) for one model phase."""
     waited = 0.0
     while True:
         try:
             with path.open("x", encoding="utf-8") as f:
-                f.write(f"evalkit S6y {datetime.now().isoformat(timespec='seconds')}\n")
+                f.write(f"evalkit {owner} {datetime.now().isoformat(timespec='seconds')}\n")
             break
         except FileExistsError:
             if waited >= wait_max:
@@ -157,7 +161,9 @@ def gpu_lock(
 
 
 @contextmanager
-def memory_peaks(phase: str, every: float = 2.0) -> Iterator[dict[str, float]]:
+def memory_peaks(
+    phase: str, every: float = 2.0, log: Path = MEM_LOG, owner: str = "S6y"
+) -> Iterator[dict[str, float]]:
     """Poll RAM in use and the commit charge every `every` s; the peaks land in the dict."""
     peaks = {"ram_gb": 0.0, "commit_gb": 0.0}
     stop = threading.Event()
@@ -176,9 +182,9 @@ def memory_peaks(phase: str, every: float = 2.0) -> Iterator[dict[str, float]]:
     finally:
         stop.set()
         t.join()
-        line = f"{datetime.now().isoformat(timespec='seconds')} S6y {phase}: peak RAM "
+        line = f"{datetime.now().isoformat(timespec='seconds')} {owner} {phase}: peak RAM "
         line += f"{peaks['ram_gb']:.2f} GB, commit {peaks['commit_gb']:.2f} GB\n"
-        with MEM_LOG.open("a", encoding="utf-8") as f:
+        with log.open("a", encoding="utf-8") as f:
             f.write(line)
         print(line, end="", flush=True)
 

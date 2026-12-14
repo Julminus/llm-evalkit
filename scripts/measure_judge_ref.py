@@ -119,11 +119,15 @@ def cmd_judge(
     ids: list[str] | None = None,
     answers: Path = mt.OUT,
     before_load: Callable[[], object] | None = None,
+    entry: dict[str, list[str]] | None = None,
+    max_tokens: dict[str, int] | None = None,
 ) -> None:
     """measure_traps.cmd_judge for one judge, each condition (default A and B), the 16 local
     cases only (or `ids`): `evalkit judge --isolate --no-cache`, each answer set (from
     `answers`) from a fresh load, refused unless the server log shows the prompt cache off.
-    `before_load` runs after each unload, before the judge loads (S6y: a commit-charge gate)."""
+    `before_load` runs after each unload, before the judge loads (S6y: a commit-charge gate).
+    S6z: `entry` gives a condition its own command in place of `python -m evalkit` (a
+    reworded prompt), `max_tokens` its own token cap (default 1,024)."""
     ids = local_ids() if ids is None else ids
     for cond, suite in (suites or {"a": SUITE_A, "b": SUITE_B}).items():
         for model in models:
@@ -134,10 +138,12 @@ def cmd_judge(
             if before_load is not None:
                 before_load()
             log_at, dog_at = size(log), size(mt.WATCHDOG_LOG)
-            cmd = [sys.executable, "-m", "evalkit", "judge", suite.as_posix()]
+            cmd = [*(entry or {}).get(cond, [sys.executable, "-m", "evalkit"]), "judge"]
+            cmd += [suite.as_posix()]
             cmd += [mt.answers_path(model, answers).as_posix(), "-j", f"ollama:{judge}"]
             cmd += ["--base-url", host, "--temperature", "0", "--seed", "0"]
-            cmd += ["--max-tokens", "1024", "--isolate", "--no-cache", "--out", out_dir.as_posix()]
+            cap = str((max_tokens or {}).get(cond, 1024))
+            cmd += ["--max-tokens", cap, "--isolate", "--no-cache", "--out", out_dir.as_posix()]
             cmd += ["--run-id", out.name, "--json"]
             for i in ids:
                 cmd += ["--case", i]
