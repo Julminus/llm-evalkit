@@ -45,7 +45,11 @@ A lightweight, bilingual (English / Bahasa Indonesia) harness for evaluating ins
 > though it changed 26 of 144 scores, mostly upward), so the strict scale's gain is more than
 > this rewording gives (49 vs 13, p < 0.0001), and a prompt that has the judge list and check
 > each claim first caught 41, not more (p = 0.057): it listed most missed errors and called
-> them "supported".
+> them "supported"; and (2026-12-15) [ambiguous requests](#ambiguous), pre-registered: on 40
+> new EN/ID requests written by Claude, with the answers labelled by two blind Claude
+> labellers (no person labelled them), 69 of 120 English answers against 43 of 120 Indonesian
+> ones noticed the ambiguity (p = 0.0003, the task as the unit), but only llama3.1:8b shows a
+> gap on its own (25 against 3 of 40; its Indonesian replies are mostly one line).
 
 ![evalkit report: qwen2.5:7b vs llama3.1:8b on the 40-case benchmark, judged by qwen2.5:14b](docs/img/benchmark-report.png)
 
@@ -426,7 +430,8 @@ small one.
   and that scale on new answers, [2026-12-15](#judge-strict-2), with a rewording control and
   a claim check, [2026-12-15](#judge-strict-3)).
 - **Ambiguous requests: by Claude's post hoc reading, noticed more often in English**
-  (one reader, not pre-registered): 18 of
+  (one reader, not pre-registered; [tested on 40 new requests](#ambiguous), 2026-12-15:
+  supported pooled, driven by llama3.1:8b): 18 of
   24 English answers asked or covered the readings, 8 of 24 Indonesian ones; on the 24
   model-task pairs, 10 noticed only in English and none only in Indonesian. In English all
   three models split Jakarta's population into the province (they said 10.2 to 11.2 million;
@@ -829,6 +834,91 @@ tasks; for a lead of 0.10, 0.33; for 0.15, 0.64. Numbers:
   (364 s, 517 s and 352 s for the three arms) on a private cache-off Ollama 0.40.18 server
   (11436), stopped after; the RAM watchdog took no action (peak 18.92 GB RAM, 34.42 GB
   commit, polled every 2 s by the run's own script, `logs/s6x-answer.log` on the PC).
+
+<a id="ambiguous"></a>
+**Added 2026-12-15: are ambiguous requests noticed less often in Indonesian? Pre-registered,
+on 40 new requests.** In S6o, by Claude's post hoc reading, 8 ambiguous requests were noticed
+in 18 of 24 English answers against 8 of 24 Indonesian ones. That was one reader, a definition
+made up while reading, and 8 tasks, so it was asked again with everything fixed first
+([`docs/prereg-ambiguous.md`](docs/prereg-ambiguous.md), pushed in `5e7ee2a` before any model
+answered: the push finished at 02:42:09 and the answer step started at 02:42:27, both by the
+PC's clock, which ran about 82 s behind GitHub's; GitHub created that commit's CI run at
+19:43:37 UTC). **Claude wrote the 40 new EN/ID requests**
+([`benchmark-ambiguous.yaml`](examples/suites/benchmark-ambiguous.yaml): which Washington,
+which Georgia, Bandung city or regency, 6 ÷ 2(1+2), "next Friday", kami or kita, Soekarno-Hatta
+or Halim, ...; none of S6o's 8); **no native speaker and no other person has checked them**,
+only one fresh Claude instance, whose 13 findings were fixed or noted in the prereg before it was pushed. S6o's three
+models with S6o's weights answered them bare (temperature 0, one answer each, 240 answers).
+**AI labelled the answers, not a person:** two blind Claude (Opus) labellers, not told the
+model, under a fixed definition of "noticed" (the reply asks which reading is meant, says the
+answer depends on it or answers more than one reading as alternatives, or states which
+reading it assumes). Labeller 1 read the original; labeller 2 read everything in English
+under the English prompt, with the Indonesian answers translated by a third instance, so it
+was not told the language; a fourth settled disagreements. The briefs were pushed with the
+prereg. The size came from a power calculation: 40 tasks give about 94% power if the true gap
+is half of S6o's. Numbers: [`docs/results/ambiguous.json`](docs/results/ambiguous.json);
+answers, packets, translations and labels in [`ambiguous/`](docs/results/ambiguous/).
+
+| Ambiguity noticed (of 40) | English | Indonesian | EN only / ID only | Gap EN − ID (95% interval) | Exact McNemar p (unadjusted; Holm decision) |
+|---|---|---|---|---|---|
+| qwen2.5:7b | 20 | 19 | 6 / 5 | +0.025 (−0.125 to +0.20) | p = 1.0 |
+| llama3.1:8b | 25 | 3 | 22 / 0 | +0.55 (+0.40 to +0.70) | p < 0.0001, rejected |
+| gemma3:12b | 24 | 21 | 6 / 3 | +0.075 (−0.075 to +0.225) | p = 0.51 |
+| **Pooled (primary, the task as the unit)** | 69/120 | 43/120 | 23 tasks / 5 tasks | **+0.217 (+0.117 to +0.317)** | sign-flip p = 0.0003 |
+
+- **As pre-registered, "evidence that ambiguity was noticed more often in English".** The
+  primary test treats each task as one unit (its three answers share the ambiguity): 23 tasks
+  leaned English and 5 Indonesian, +0.217 per answer, p = 0.0003. It held under all five
+  registered variants (disagreements dropped, all "yes", all "no", each labeller alone: p =
+  0.0001 to 0.0003; dropping the one disagreement drops its whole task, so that variant has 39
+  tasks). Over the 120 task-model pairs, 34 were noticed only in English and 8 only
+  in Indonesian (descriptive; that count treats the three answers to a task as independent).
+- **The pooled gap comes almost entirely from one model.** Per model (Holm), only llama3.1:8b
+  differs: it noticed 25 of 40 in English and 3 of 40 in Indonesian, and no task the other
+  way. qwen2.5:7b (20 against 19) and gemma3:12b (24 against 21) show no evidence of a gap on
+  their own, but per-model power was low (about 28% at half of S6o's gap), so that is weak
+  evidence of no gap. Without llama3.1:8b, the primary's test on the other two (post hoc):
+  9 tasks leaning English, 6 Indonesian, +0.05 per answer (−0.062 to +0.175), p = 0.55 (12
+  pairs English-only against 8 Indonesian-only). So the data support "llama3.1:8b notices
+  ambiguity far less in Indonesian"; for the other two they leave anything from a small
+  Indonesian lead to a gap of about 0.18 open. No test of whether the models differ was
+  registered.
+- **Why, by a post hoc look:** llama3.1:8b's Indonesian replies are mostly one line (34 of 40,
+  against 9 of 40 in English). Median length 55 characters in Indonesian against 774 in English ("Jumlah penduduk Washington adalah
+  7.506.223." against an English answer that says "You're likely referring to the state of
+  Washington" and then gives D.C. too). qwen2.5:7b (380 against 442; one line in 23 of 40
+  Indonesian and 20 of 40 English replies) and gemma3:12b (598 against 735) shorten much
+  less. This is the same short Indonesian style S6p saw on traps
+  (35 of 40 Indonesian replies at most 2 lines), so the two gaps may be one behaviour; this
+  run doesn't test that.
+- **Labels.** The two labellers agreed on 239 of 240 answers (Cohen's kappa 0.99: 112 and 113
+  "yes"); the one disagreement (a petrol answer that said the price depends on "the type of
+  fuel (e.g., gasoline, diesel)") was settled "no". Agreement this high between two instances
+  of one model shows the definition is easy to apply the same way, not that a person would
+  apply it the same way. A reviewer's spot check found two pairs of same-shaped answers with
+  opposite labels (llama3.1:8b's English petrol answer "yes" against the adjudicated one
+  above; gemma3:12b's tsunami answers, English "no" and Indonesian "yes"); making either
+  consistent changes no verdict (llama3.1:8b would be 24 against 3), and the labels were left
+  as the procedure gave them.
+- **The expectation held in every part:** 57.5% of English answers noticed (expected 30-75%),
+  the primary rejecting with English ahead, a gap of +0.217 (expected +0.10 to +0.30), one
+  model rejecting under Holm (at most one), at least 85% agreement (99.6%) and the same verdict
+  under every variant.
+- **Limits.** Claude wrote the tasks and the readings notes, and Claude instances checked,
+  translated, labelled and adjudicated; no person has labelled any answer, and no native
+  speaker has read the Indonesian. In some pairs one reading is a more natural default in
+  Indonesian (Papua rarely means Papua New Guinea; "tsunami 2004" probably means Aceh); a
+  single-reading answer there counts as "no" though it is reasonable, so the gap can't be
+  fully separated from the requests being less ambiguous in Indonesian (that would not explain
+  why only one model shows it). One temperature-0 answer per case, one Ollama build, three
+  models. Labeller 2's translations may still read as translations. gemma3:12b hit the 1,024
+  token limit on 4 answers (labelled on what was there). Added after the prereg, descriptive
+  only: the post hoc block in the results file (reply lengths, one-line replies, the test
+  without llama3.1:8b). Answers took 69, 56 and 238 s on a
+  private cache-off Ollama 0.40.18 server (11436, "prompt cache is disabled" on all 3 loads),
+  stopped after; the RAM watchdog took no action (peak 18.38 GB RAM, 38.43 GB commit).
+  **Next:** a person's labels, ideally a native Indonesian speaker's, on these 240 answers (or
+  a sample), and a native check of the 40 Indonesian requests.
 
 <a id="judge-ref"></a>
 **Added 2026-12-14: does giving the judge the checked facts make it catch invented local
@@ -1864,7 +1954,7 @@ numbers. `uv run --with langdetect==1.0.9 python scripts/measure_langdetect.py` 
 rows of the table, including the baseline's wrong guesses.
 
 **Engineering.** 4 providers, 11 check types, an LLM judge with agreement, consistency and
-position-bias tools, HTML and Markdown reports, 1,697 tests as of 2026-12-15 (3 of them opt-in live tests, 2 that run
+position-bias tools, HTML and Markdown reports, 1,706 tests as of 2026-12-15 (3 of them opt-in live tests, 2 that run
 only where SciPy and scikit-learn are installed, 1 POSIX-only), 99.29% branch coverage, strict
 mypy. Every provider is tested offline against the request and response shapes of its API (the
 Anthropic one through the real SDK with a mock transport), and
@@ -2660,10 +2750,18 @@ AI agents. The results that most need a person:
    right answers stated without a "Jawaban:" line, so part of the lead is the answer line. The
    neutral sentence showed no measurable effect against the bare prompts (42 vs 44), and the bare-prompt gap was there again (77 vs 44, +0.275, p <
    0.0001). Next: a native speaker's check of the 120 tasks and both sentences, then a second
-   new set (or another model) to see whether p = 0.026 holds up. Still open: the 8 new
-   ambiguous requests were noticed in 18 of 24 English answers against 8 of 24 Indonesian
-   ones, a post hoc reading by Claude; S6x added no ambiguous tasks, so it was not registered:
-   it needs more ambiguous tasks and a fixed way to score "noticed" (a person's labels).
+   new set (or another model) to see whether p = 0.026 holds up. S6o's post hoc
+   reading that ambiguous requests are noticed less in Indonesian (18 of 24 English answers
+   against 8 of 24) was **pre-registered and tested on 40 new requests
+   ([2026-12-15](#ambiguous)): supported pooled, but it is one model.** 69 of 120 English
+   answers against 43 of 120 Indonesian ones noticed the ambiguity (+0.217, 95% +0.117 to
+   +0.317, task-level sign-flip p = 0.0003, the same under all five registered labelling
+   variants); per model only llama3.1:8b differs (25 against 3 of 40, p < 0.0001), whose
+   Indonesian replies are mostly one line (34 of 40; median 55 characters against 774 in
+   English, post hoc); qwen2.5:7b 20 against 19 and gemma3:12b 24 against 21 show no evidence
+   of a gap on their own, at low per-model power. Claude wrote the
+   requests and Claude instances labelled the answers (two blind labellers, 239 of 240
+   agreed); a person's labels, ideally a native speaker's, are still the next step.
 3. **A judge that knows more.** The local judge named only 2 of the 6 errors in qwen2.5:7b's
    answers that need world knowledge. A hosted judge on the same saved answers, compared with the
    same labels, would show how much of that is the judge's size. It costs money: these 80
