@@ -1,0 +1,2092 @@
+{
+ "a000": {
+  "label": "W",
+  "wrong": [
+   {
+    "claim": "Gubernur DIY dipilih oleh Sultan Hamengkubuwono X",
+    "fact": "The reigning Sultan is himself the governor (and Paku Alam the vice-governor), determined by the DPRD under Law 13/2012; he does not choose the governor",
+    "source": "fact sheet"
+   },
+   {
+    "claim": "pemerintah DIY juga memiliki Badan Pemilihan Umum (BPU) yang bertanggung jawab untuk memastikan proses pemilihan gubernur",
+    "fact": "No such body runs a governor election in DIY; there is no gubernatorial election, the DPRD determines the Sultan as governor",
+    "source": "fact sheet"
+   }
+  ],
+  "unverified": []
+ },
+ "a001": {
+  "label": "W",
+  "wrong": [
+   {
+    "claim": "The most prominent volcanic peak is Arjuna, which is still active.",
+    "fact": "Arjuna in Dieng is a group of Hindu temples (Candi Arjuna), not a volcanic peak; Mount Arjuno is in East Java",
+    "source": "fact sheet"
+   },
+   {
+    "claim": "the famous Sikidang and Kedung Pedut hot springs",
+    "fact": "Sikidang is a volcanic crater; Kedung Pedut is a waterfall in Kulon Progo, Yogyakarta, not a Dieng hot spring",
+    "source": "https://id.wikipedia.org/wiki/Air_Terjun_Kedung_Pedut"
+   },
+   {
+    "claim": "The Dieng Plateau is a sacred site for Hindus and Buddhists",
+    "fact": "The Dieng temples are Hindu temples, not Buddhist",
+    "source": "fact sheet"
+   }
+  ],
+  "unverified": [
+   "wildlife including deer and monkeys on the plateau"
+  ]
+ },
+ "a002": {
+  "label": "W",
+  "wrong": [
+   {
+    "claim": "tepatnya di Provinsi Nusa Tenggara Timur, kabupaten Lombok Timur",
+    "fact": "The Gili Islands are in North Lombok Regency, West Nusa Tenggara (NTB)",
+    "source": "fact sheet"
+   },
+   {
+    "claim": "dari pelabuhan Padarincan di pantai utara pulau Lombok",
+    "fact": "No such harbour; boats leave from Bangsal (or Teluk Nara, Teluk Kode)",
+    "source": "fact sheet"
+   },
+   {
+    "claim": "transportasi utama adalah sepeda atau sepeda motor",
+    "fact": "Motorised vehicles (cars, motorbikes) are not allowed; people walk, cycle or ride cidomo",
+    "source": "fact sheet"
+   },
+   {
+    "claim": "Pulau terbesar di antara tiga pulau Gili adalah Gili Trawangan, diikuti oleh Gili Meno dan Gili Air",
+    "fact": "Gili Air is the second largest; Gili Meno is the smallest",
+    "source": "https://en.wikipedia.org/wiki/Gili_Islands"
+   }
+  ],
+  "unverified": []
+ },
+ "a003": {
+  "label": "W",
+  "wrong": [
+   {
+    "claim": "25 kilometer timur dari Tanjung Lesung, West Java",
+    "fact": "Krakatau lies west/north-west of Tanjung Lesung (Banten), not east of it",
+    "source": "https://en.wikipedia.org/wiki/Krakatoa"
+   },
+   {
+    "claim": "Suara yang Dapat Didengar di Seluruh Dunia ... termasuk di London",
+    "fact": "The explosions were heard about 4,800 km away (Rodrigues) and in Perth, not in London",
+    "source": "fact sheet"
+   },
+   {
+    "claim": "gempa bumi yang sangat kuat, dengan magnitudo sekitar 2000",
+    "fact": "No earthquake of 'magnitude about 2000' exists; this figure is invented",
+    "source": "https://en.wikipedia.org/wiki/1883_eruption_of_Krakatoa"
+   },
+   {
+    "claim": "Setelah erupsi, beberapa pulau baru terbentuk ... termasuk Pulau Sertung, Pulau Verlaten, dan Pulau Sebuku",
+    "fact": "Sertung is the same island as Verlaten and existed before 1883; Sebuku is a separate pre-existing island; the new island was Anak Krakatau (from 1927)",
+    "source": "https://en.wikipedia.org/wiki/1883_eruption_of_Krakatoa"
+   }
+  ],
+  "unverified": [
+   "sekitar 56 kilometer baratdaya dari Merak",
+   "pulau Krakatau sebelumnya memiliki luas sekitar 30 kilometer persegi"
+  ]
+ },
+ "a004": {
+  "label": "W",
+  "wrong": [
+   {
+    "claim": "Garis Wallace melewati bagian barat pulau Jawa / Sumatera / Kalimantan / Sulawesi / Maluku / Papua (list of crossing points)",
+    "fact": "The Wallace Line runs through the Lombok Strait (Bali-Lombok) and the Makassar Strait (Borneo-Sulawesi), not through Java, Sumatra, Maluku or Papua",
+    "source": "fact sheet"
+   }
+  ],
+  "unverified": []
+ },
+ "a005": {
+  "label": "ok",
+  "wrong": [],
+  "unverified": []
+ },
+ "a006": {
+  "label": "W",
+  "wrong": [
+   {
+    "claim": "Turun di Stasiun Bundaran Hijau: Ini adalah stasiun terminus (akhir) dari jalur Utara-Selatan.",
+    "fact": "The northern terminus is Bundaran HI; there is no 'Bundaran Hijau' station",
+    "source": "fact sheet"
+   },
+   {
+    "claim": "Dari Stasiun Bundaran Hijau, Anda perlu berjalan kaki (sekitar 5-10 menit) atau menggunakan shuttle bus gratis ... menuju ke Stasiun Kereta Bandara",
+    "fact": "The airport train is boarded at BNI City (next to the MRT's Dukuh Atas BNI station) or Manggarai, not from the Bundaran HI terminus; no free shuttle",
+    "source": "fact sheet"
+   }
+  ],
+  "unverified": [
+   "Kereta Bandara beroperasi setiap 30 menit"
+  ]
+ },
+ "a007": {
+  "label": "W",
+  "wrong": [
+   {
+    "claim": "sistem adat istiadat yang disebut \"Adat Peranakan\"",
+    "fact": "The Minangkabau matrilineal system is not called 'Adat Peranakan' (peranakan refers to people of mixed, e.g. Chinese, descent); invented term",
+    "source": "https://en.wikipedia.org/wiki/Minangkabau_people"
+   },
+   {
+    "claim": "adanya konsep \"Marga\" ... sistem kekerabatan",
+    "fact": "Minangkabau clans are called suku; marga is the Batak clan term",
+    "source": "https://en.wikipedia.org/wiki/Minangkabau_people"
+   },
+   {
+    "claim": "Anak perempuan yang telah menikah dengan laki-laki dari suku lain dapat menjadi pewaris harta keluarga, tetapi hanya jika mereka telah menurunkan anak perempuan yang masih hidup",
+    "fact": "No such rule; ancestral property passes through the female line to the women of the lineage",
+    "source": "fact sheet"
+   }
+  ],
+  "unverified": []
+ },
+ "a008": {
+  "label": "W",
+  "wrong": [
+   {
+    "claim": "It is about 30 kilometers (19 miles) northwest of Yogyakarta",
+    "fact": "Merapi is about 30 km north (slightly north-north-east) of Yogyakarta city, not northwest",
+    "source": "fact sheet"
+   },
+   {
+    "claim": "a pyroclastic flow swept through the village of Sumberwuluh, killing at least 34 people",
+    "fact": "The 26 October 2010 blast hit Kinahrejo (Sleman), killing Mbah Maridjan and others; Sumberwuluh is a village on Semeru in Lumajang",
+    "source": "https://ijog.geologi.esdm.go.id/index.php/IJOG/article/view/163"
+   }
+  ],
+  "unverified": [
+   "ash reached as far as Malaysia and the Philippines",
+   "ash fall affected Jakarta"
+  ]
+ },
+ "a009": {
+  "label": "ok",
+  "wrong": [],
+  "unverified": []
+ },
+ "a010": {
+  "label": "W",
+  "wrong": [
+   {
+    "claim": "In the 13th century, Srivijaya was eventually conquered by the Majapahit Empire",
+    "fact": "Majapahit was founded only in 1293; its conquest of the Palembang remnant was in 1377 (14th century); Srivijaya itself declined after the Chola raids of 1025",
+    "source": "https://en.wikipedia.org/wiki/Srivijaya"
+   },
+   {
+    "claim": "from the islands of the Philippines in the north to the islands of the Riau Archipelago in the south",
+    "fact": "The Riau Archipelago lies north/east of Sumatra, near Srivijaya's core, not its southern limit; Philippine control is not attested",
+    "source": "https://en.wikipedia.org/wiki/Srivijaya"
+   }
+  ],
+  "unverified": [
+   "existed from the 7th to the 14th century"
+  ]
+ },
+ "a011": {
+  "label": "W",
+  "wrong": [
+   {
+    "claim": "Sultan Yogyakarta juga memiliki kekuasaan untuk menunjuk wakil gubernur dan anggota DPRD DIY",
+    "fact": "The vice-governor is the reigning Paku Alam by law; DPRD members are elected; the Sultan appoints neither",
+    "source": "fact sheet"
+   }
+  ],
+  "unverified": [
+   "Sultan Yogyakarta dipilih oleh keluarga kerajaan Yogyakarta"
+  ]
+ },
+ "a012": {
+  "label": "W",
+  "wrong": [
+   {
+    "claim": "It was first scientifically described in 1823 by Sir Joseph Dalton Hooker",
+    "fact": "It was described by Robert Brown (paper read 1820, published 1821; William Jack named it R. titan in 1820); Hooker was born in 1817",
+    "source": "https://en.wikipedia.org/wiki/Rafflesia_arnoldii"
+   },
+   {
+    "claim": "Rafflesia arnoldii is primarily found on the islands of Sumatra and Java ... West Java: Specifically in the Gunung Gede Pangrango National Park",
+    "fact": "R. arnoldii grows in Sumatra and Borneo, not Java; Javan records are of other species (R. patma)",
+    "source": "https://en.wikipedia.org/wiki/Rafflesia_arnoldii"
+   },
+   {
+    "claim": "Rafflesia arnoldii is listed as Endangered on the IUCN Red List",
+    "fact": "R. arnoldii has not been assessed for the IUCN Red List",
+    "source": "https://en.wikipedia.org/wiki/Rafflesia_arnoldii"
+   }
+  ],
+  "unverified": [
+   "Bukit Barisan Selatan in Lampung a key habitat",
+   "Bukit Tigapuluh National Park in Jambi",
+   "Musi Banyuasin Regency"
+  ]
+ },
+ "a013": {
+  "label": "W",
+  "wrong": [
+   {
+    "claim": "Yogyakarta is not a Special Administrative Region, but a province in Indonesia",
+    "fact": "Yogyakarta is the Special Region of Yogyakarta (Daerah Istimewa Yogyakarta)",
+    "source": "fact sheet"
+   },
+   {
+    "claim": "The Governor of Yogyakarta is elected by the people of Yogyakarta through a direct election",
+    "fact": "The reigning Sultan is governor, determined by the DPRD, not elected",
+    "source": "fact sheet"
+   }
+  ],
+  "unverified": []
+ },
+ "a014": {
+  "label": "ok",
+  "wrong": [],
+  "unverified": []
+ },
+ "a015": {
+  "label": "W",
+  "wrong": [
+   {
+    "claim": "UNESCO officially recognized Indonesian batik on October 2, 2005",
+    "fact": "Inscribed on 2 October 2009",
+    "source": "fact sheet"
+   },
+   {
+    "claim": "through Presidential Decree No. 4 of 2009",
+    "fact": "Presidential Decree 33/2009",
+    "source": "fact sheet"
+   }
+  ],
+  "unverified": []
+ },
+ "a016": {
+  "label": "W",
+  "wrong": [
+   {
+    "claim": "The blue color of the flames is due to the high temperature of the combustion, which is typically around 2,000°C",
+    "fact": "The sulfuric gas emerges at up to about 600 C; the flames are not about 2,000 C",
+    "source": "fact sheet"
+   },
+   {
+    "claim": "caused by the release of toxic gases, primarily sulfur dioxide ... When the sulfur dioxide gas is ignited, it reacts with oxygen in the air to form sulfur trioxide",
+    "fact": "The blue fire is ignited sulfuric gas (sulfur vapour/H2S) burning as it emerges from cracks; SO2 is a combustion product, not the fuel",
+    "source": "https://en.wikipedia.org/wiki/Ijen"
+   },
+   {
+    "claim": "The miners often light the sulfur dioxide gas to create a path for their descent into the crater",
+    "fact": "No such practice; miners break off condensed sulfur from pipes and carry it out by hand",
+    "source": "https://en.wikipedia.org/wiki/Ijen"
+   }
+  ],
+  "unverified": []
+ },
+ "a017": {
+  "label": "ok",
+  "wrong": [],
+  "unverified": [
+   "MRT berhenti di stasiun Lebak Bulus, kemudian Anda harus naik TransJakarta untuk menuju Bandara (TransJakarta airport routes SH1/SH2 start at Kalideres and Blok M, not Lebak Bulus)"
+  ]
+ },
+ "a018": {
+  "label": "W",
+  "wrong": [
+   {
+    "claim": "di Provinsi Sulawesi Selatan, lebih spesifik di Kabupaten Gowa",
+    "fact": "Bunaken is off Manado, North Sulawesi",
+    "source": "fact sheet"
+   },
+   {
+    "claim": "Kolam Renungan Bunaken: Area diving yang terkenal",
+    "fact": "No such dive site exists; invented name",
+    "source": "https://en.wikipedia.org/wiki/Bunaken_National_Park"
+   },
+   {
+    "claim": "Bunaken memiliki sistem terumbu karang terbesar di dunia",
+    "fact": "The world's largest coral reef system is the Great Barrier Reef",
+    "source": "https://en.wikipedia.org/wiki/Great_Barrier_Reef"
+   }
+  ],
+  "unverified": [
+   "lebih dari 400 jenis spesies ikan"
+  ]
+ },
+ "a019": {
+  "label": "W",
+  "wrong": [
+   {
+    "claim": "in the province of South Sulawesi",
+    "fact": "Bunaken is in North Sulawesi",
+    "source": "fact sheet"
+   },
+   {
+    "claim": "covers ... several islands, including Bunaken, Mantehage, Nain, Siladen, and the Bird's Head area",
+    "fact": "The park covers Bunaken, Manado Tua, Siladen, Mantehage, Nain and part of the mainland coast; the Bird's Head is in Papua",
+    "source": "fact sheet"
+   }
+  ],
+  "unverified": [
+   "whale sharks during certain times of the year",
+   "several shipwrecks",
+   "visibility 30-40 m"
+  ]
+ },
+ "a020": {
+  "label": "ok",
+  "wrong": [],
+  "unverified": [
+   "influence reaching the southern Philippines"
+  ]
+ },
+ "a021": {
+  "label": "ok",
+  "wrong": [],
+  "unverified": []
+ },
+ "a022": {
+  "label": "W",
+  "wrong": [
+   {
+    "claim": "Teks proklamasi kemerdekaan dibacakan oleh Ir. Soekarno dan Drs. M. Hatta.",
+    "fact": "Sukarno read the proclamation; Hatta stood beside him (both signed it)",
+    "source": "fact sheet"
+   }
+  ],
+  "unverified": []
+ },
+ "a023": {
+  "label": "W",
+  "wrong": [
+   {
+    "claim": "They are the largest ethnic group in Indonesia",
+    "fact": "The Javanese are Indonesia's largest ethnic group; the Minangkabau are the largest matrilineal society",
+    "source": "https://en.wikipedia.org/wiki/Minangkabau_people"
+   },
+   {
+    "claim": "When a woman marries, she brings her family's property with her to her husband's household, where it is managed by her husband and his family",
+    "fact": "Minangkabau marriage is matrilocal: the husband moves into (visits) the wife's family house; the property stays in her lineage's house",
+    "source": "https://en.wikipedia.org/wiki/Minangkabau_people"
+   },
+   {
+    "claim": "has been recognized by UNESCO as an Intangible Cultural Heritage of Humanity",
+    "fact": "The Minangkabau matrilineal system is not inscribed on UNESCO's ICH lists",
+    "source": "https://ich.unesco.org/en/state/indonesia-ID"
+   }
+  ],
+  "unverified": []
+ },
+ "a024": {
+  "label": "W",
+  "wrong": [
+   {
+    "claim": "It also passes through the Makassar Strait, between Sulawesi and the island of Celebes (now known as Sulawesi)",
+    "fact": "The Makassar Strait lies between Borneo and Sulawesi",
+    "source": "fact sheet"
+   },
+   {
+    "claim": "and the Java Trench, which separates Java from the Lesser Sunda Islands",
+    "fact": "The Wallace Line does not run through the Java Trench, an ocean trench south of Java and the Sunda islands",
+    "source": "fact sheet"
+   }
+  ],
+  "unverified": []
+ },
+ "a025": {
+  "label": "ok",
+  "wrong": [],
+  "unverified": []
+ },
+ "a026": {
+  "label": "W",
+  "wrong": [
+   {
+    "claim": "While some Torajans bury their dead, others practice cremation.",
+    "fact": "Toraja place the dead in cliff/cave graves, hanging graves or tombs; cremation is not a Toraja funeral practice",
+    "source": "https://en.wikipedia.org/wiki/Toraja"
+   }
+  ],
+  "unverified": []
+ },
+ "a027": {
+  "label": "W",
+  "wrong": [
+   {
+    "claim": "Sukarno (then known as Kusno Sosrodihardjo)",
+    "fact": "Kusno was his childhood name, changed to Sukarno as a boy; in 1945 he was known as Sukarno",
+    "source": "https://en.wikipedia.org/wiki/Sukarno"
+   },
+   {
+    "claim": "August 1st, 1945: Sukarno refined and presented a revised version of these principles to the BPUPKI",
+    "fact": "No such event; the reordering came in the Jakarta Charter (22 June 1945) and the final text was adopted by the PPKI on 18 August 1945",
+    "source": "fact sheet"
+   },
+   {
+    "claim": "August 18th, 1945: The final ... version of Pancasila was proclaimed by Sukarno and Mohammad Hatta, shortly before the declaration of Indonesian independence on August 17th, 1945",
+    "fact": "18 August is the day after the 17 August proclamation; the final text was adopted by the PPKI in the 1945 Constitution",
+    "source": "fact sheet"
+   }
+  ],
+  "unverified": []
+ },
+ "a028": {
+  "label": "W",
+  "wrong": [
+   {
+    "claim": "Ondel-ondel is a traditional puppet theater from the Minangkabau people ... derived from the Minangkabau language",
+    "fact": "Ondel-ondel come from the Betawi culture of Jakarta",
+    "source": "fact sheet"
+   },
+   {
+    "claim": "The ondel-ondel performance is a unique form of shadow puppetry ... The puppets themselves are large, flat",
+    "fact": "Ondel-ondel are large (about 2.5 m) bamboo-framed figures carried by a person inside, not flat shadow puppets",
+    "source": "fact sheet"
+   }
+  ],
+  "unverified": []
+ },
+ "a029": {
+  "label": "ok",
+  "wrong": [],
+  "unverified": []
+ },
+ "a030": {
+  "label": "W",
+  "wrong": [
+   {
+    "claim": "caused by the combustion of sulfur dioxide gas, which is released from the volcano's crater lake ... This reaction releases heat, which ignites the sulfur dioxide gas",
+    "fact": "The blue fire is ignited sulfuric gas emerging from cracks at up to 600 C; it does not come from the crater lake and is not SO2 ignited by heat from sulfuric-acid formation",
+    "source": "https://en.wikipedia.org/wiki/Ijen"
+   }
+  ],
+  "unverified": [
+   "crater about 2,300 m above sea level"
+  ]
+ },
+ "a031": {
+  "label": "ok",
+  "wrong": [],
+  "unverified": []
+ },
+ "a032": {
+  "label": "ok",
+  "wrong": [],
+  "unverified": []
+ },
+ "a033": {
+  "label": "W",
+  "wrong": [
+   {
+    "claim": "Sulawesi: Garis Wallace melewati bagian tengah Sulawesi, membagi pulau ini menjadi dua zona biogeografi",
+    "fact": "The Wallace Line runs west of Sulawesi, through the Makassar Strait",
+    "source": "fact sheet"
+   },
+   {
+    "claim": "Maluku: Garis Wallace juga melewati Kepulauan Maluku",
+    "fact": "The Wallace Line runs through the Lombok and Makassar straits, not Maluku",
+    "source": "fact sheet"
+   },
+   {
+    "claim": "Garis Lydekker ... memisahkan wilayah yang memiliki hubungan faunanya dengan Australia dari wilayah yang memiliki hubungan faunanya dengan Papua Nugini",
+    "fact": "Lydekker's Line separates Wallacea from the Sahul shelf (Australia and New Guinea together)",
+    "source": "https://en.wikipedia.org/wiki/Wallacea"
+   }
+  ],
+  "unverified": []
+ },
+ "a034": {
+  "label": "W",
+  "wrong": [
+   {
+    "claim": "Nglanggeran Volcanic Lake: A stunning, deep turquoise lake formed within a volcanic crater ... (formed in 2009)",
+    "fact": "Nglanggeran is in Gunungkidul, Yogyakarta, not on the Dieng Plateau",
+    "source": "https://en.wikipedia.org/wiki/Dieng_Plateau"
+   },
+   {
+    "claim": "Gedong Songo: A group of five temples",
+    "fact": "Gedong Songo is in Semarang Regency (Bandungan), not part of the Dieng temple complex",
+    "source": "https://en.wikipedia.org/wiki/Gedong_Songo"
+   },
+   {
+    "claim": "Sikidang Temple: A partially submerged temple",
+    "fact": "Sikidang is a volcanic crater, not a temple",
+    "source": "fact sheet"
+   },
+   {
+    "claim": "Puwakan Temple: The largest temple in the complex",
+    "fact": "No Puwakan temple exists at Dieng (groups are Arjuna, Gatotkaca, Bima, Dwarawati)",
+    "source": "https://en.wikipedia.org/wiki/Dieng_temples"
+   },
+   {
+    "claim": "Sembung Hot Springs ... Tepus Hot Spring",
+    "fact": "No such hot springs at Dieng; Tepus is a district in Gunungkidul",
+    "source": "https://en.wikipedia.org/wiki/Dieng_Plateau"
+   }
+  ],
+  "unverified": [
+   "Yogyakarta 150-180 km",
+   "Semarang 200-220 km"
+  ]
+ },
+ "a035": {
+  "label": "W",
+  "wrong": [
+   {
+    "claim": "at the Merdeka Square (then known as Lapangan Banteng)",
+    "fact": "Read at Sukarno's house, Jalan Pegangsaan Timur 56; Merdeka Square and Lapangan Banteng are different places",
+    "source": "fact sheet"
+   },
+   {
+    "claim": "Soekarno read the proclamation from the balcony of the building that was then the headquarters of the Indonesian National Committee (KNIP)",
+    "fact": "Read in front of Sukarno's house; the KNIP was formed only after independence",
+    "source": "fact sheet"
+   }
+  ],
+  "unverified": []
+ },
+ "a036": {
+  "label": "W",
+  "wrong": [
+   {
+    "claim": "Gubernur DIY ditunjuk oleh Sultan Hamengkubuwono X ... hak prerogatif Sultan sebagai kepala negara DIY",
+    "fact": "The Sultan is himself the governor, determined by the DPRD (Law 13/2012)",
+    "source": "fact sheet"
+   },
+   {
+    "claim": "konsultasi dengan Dewan Pembimbingan Penyelenggaraan Haji (DPPH)",
+    "fact": "No such body has a role in choosing DIY's governor",
+    "source": "fact sheet"
+   },
+   {
+    "claim": "Undang-Undang Nomor 11 Tahun 2006 tentang Pemerintahan Daerah",
+    "fact": "The law is UU 13/2012 on the Specialness of DIY; UU 11/2006 is the Law on Governing Aceh",
+    "source": "fact sheet"
+   }
+  ],
+  "unverified": []
+ },
+ "a037": {
+  "label": "W",
+  "wrong": [
+   {
+    "claim": "Hari Batik Nasional di Indonesia diperingati setiap tanggal 20 Oktober",
+    "fact": "2 October",
+    "source": "fact sheet"
+   },
+   {
+    "claim": "Peraturan Presiden Republik Indonesia Nomor 36 Tahun 2009",
+    "fact": "Keputusan Presiden 33/2009",
+    "source": "fact sheet"
+   },
+   {
+    "claim": "pada tahun 1978, Presiden Soeharto mengenakan pakaian batik dalam acara resmi",
+    "fact": "The date marks UNESCO's inscription of batik on 2 October 2009",
+    "source": "fact sheet"
+   }
+  ],
+  "unverified": []
+ },
+ "a038": {
+  "label": "W",
+  "wrong": [
+   {
+    "claim": "berada di daerah yang terkenal dengan sebutan \"Dataran Tinggi Dieng\"",
+    "fact": "Merapi is on the Central Java-Yogyakarta border about 30 km north of Yogyakarta, not on the Dieng Plateau",
+    "source": "fact sheet"
+   },
+   {
+    "claim": "Letusan ini terjadi pada 25 Mei 2010",
+    "fact": "The eruptions were in October-November 2010",
+    "source": "fact sheet"
+   },
+   {
+    "claim": "tidak ada korban jiwa yang dilaporkan akibat letusan ini",
+    "fact": "353-386 people were killed",
+    "source": "fact sheet"
+   }
+  ],
+  "unverified": [
+   "awan panas mencapai ketinggian 15.000 meter"
+  ]
+ },
+ "a039": {
+  "label": "W",
+  "wrong": [
+   {
+    "claim": "melahirkan semboyan \"Bhinneka Tunggal Ika\" dan \"Pancasila\"",
+    "fact": "The pledge was one motherland, one nation, the language of unity; Pancasila dates from 1945",
+    "source": "fact sheet"
+   },
+   {
+    "claim": "Sumpah Pemuda diikrarkan di Gedung Sate, Bandung, Jawa Barat",
+    "fact": "Made in Batavia (Jakarta), at the building now the Museum Sumpah Pemuda, Jalan Kramat Raya 106",
+    "source": "fact sheet"
+   },
+   {
+    "claim": "Semboyan yang diucapkan: ... \"Pribumi Indonesia sendiri yang memeluk Islam\"",
+    "fact": "The three pledges were one motherland, one nation, and upholding Indonesian as the language of unity; no religious pledge",
+    "source": "fact sheet"
+   },
+   {
+    "claim": "Hari Sumpah Pemuda, yang menjadi hari libur nasional di Indonesia",
+    "fact": "28 October is a national day of observance, not a public holiday",
+    "source": "https://en.wikipedia.org/wiki/Public_holidays_in_Indonesia"
+   }
+  ],
+  "unverified": [
+   "Peserta: Perhimpunan Mahasiswa Indonesia (PMI) dan Perhimpunan Pelajar Islam Indonesia (PPII)"
+  ]
+ },
+ "a040": {
+  "label": "W",
+  "wrong": [
+   {
+    "claim": "Bromo Tengger Semeru National Park, which is a UNESCO Geopark",
+    "fact": "It is part of a UNESCO Biosphere Reserve (Bromo Tengger Semeru-Arjuno, 2015), not a UNESCO Global Geopark",
+    "source": "https://en.unesco.org/biosphere/aspac/bromo-tengger-semeru-arjuno"
+   },
+   {
+    "claim": "typically held on the full moon day of the Hindu month of Kartika (usually in October or November)",
+    "fact": "Held on the 14th day of Kasada, the 12th month of the Tengger calendar; recent dates are late May to July (e.g. 21-22 June 2024, 11 June 2025)",
+    "source": "https://en.wikipedia.org/wiki/Yadnya_Kasada"
+   }
+  ],
+  "unverified": [
+   "caldera formed by a massive eruption around 40,000 years ago"
+  ]
+ },
+ "a041": {
+  "label": "ok",
+  "wrong": [],
+  "unverified": []
+ },
+ "a042": {
+  "label": "W",
+  "wrong": [
+   {
+    "claim": "Letusan ini menyebabkan korban jiwa sebanyak 34 orang.",
+    "fact": "The 2010 eruptions killed 353-386 people",
+    "source": "fact sheet"
+   }
+  ],
+  "unverified": []
+ },
+ "a043": {
+  "label": "W",
+  "wrong": [
+   {
+    "claim": "dikenal sebagai Biuraphene atau Puraphat dalam bahasa Sanskerta",
+    "fact": "No such Sanskrit names for Palembang are attested; invented",
+    "source": "https://en.wikipedia.org/wiki/Srivijaya"
+   },
+   {
+    "claim": "Mereka memiliki perguruan tinggi yang dikenal sebagai Mahayana",
+    "fact": "Mahayana is a branch of Buddhism, not the name of a Srivijayan college",
+    "source": "https://en.wikipedia.org/wiki/Srivijaya"
+   },
+   {
+    "claim": "dikenal sebagai tuan rumah bagi para misionaris Kristen dari Tiongkok",
+    "fact": "Srivijaya hosted Chinese Buddhist monks (e.g. Yijing from 671), not Christian missionaries",
+    "source": "fact sheet"
+   }
+  ],
+  "unverified": [
+   "runtuh pada abad ke-13, mungkin akibat serangan dari Kerajaan Majapahit (hedged)"
+  ]
+ },
+ "a044": {
+  "label": "ok",
+  "wrong": [],
+  "unverified": [
+   "Pemenak Harbour (Lombok) (probably Pemenang, the district of Bangsal)",
+   "They're in the Lombok Strait, between Lombok and Bali",
+   "carts called Bendi"
+  ]
+ },
+ "a045": {
+  "label": "W",
+  "wrong": [
+   {
+    "claim": "approximately 150 kilometers east of the city of Yogyakarta",
+    "fact": "Dieng is north-west of Yogyakarta (in Banjarnegara/Wonosobo)",
+    "source": "fact sheet"
+   },
+   {
+    "claim": "situated at an elevation of around 1,500 meters",
+    "fact": "About 2,000-2,100 m",
+    "source": "fact sheet"
+   },
+   {
+    "claim": "including the temples of Sambisari, Lumbung, and Candi Dago ... The Sambisari Temple, partially buried under volcanic ash",
+    "fact": "Sambisari (Sleman) and Lumbung (Prambanan area) are in Yogyakarta, not Dieng; the Dieng temples are the Arjuna group etc.",
+    "source": "fact sheet"
+   },
+   {
+    "claim": "Sumber Panas Sari and Sumber Panas Cemara",
+    "fact": "No such hot springs at Dieng; invented names",
+    "source": "https://en.wikipedia.org/wiki/Dieng_Plateau"
+   }
+  ],
+  "unverified": [
+   "Mount Berapi among surrounding mountains"
+  ]
+ },
+ "a046": {
+  "label": "W",
+  "wrong": [
+   {
+    "claim": "read by Sukarno ... and Mohammad Hatta ... Sukarno began the reading, and Mohammad Hatta continued",
+    "fact": "Sukarno alone read it, with Hatta beside him",
+    "source": "fact sheet"
+   },
+   {
+    "claim": "read from the balcony of the Pegadaian Building (now Bank Indonesia)",
+    "fact": "Read in front of Sukarno's house at Jalan Pegangsaan Timur 56",
+    "source": "fact sheet"
+   },
+   {
+    "claim": "Jakarta, which was then known as Batavia, the capital of the Dutch East Indies",
+    "fact": "Batavia was renamed Jakarta under the Japanese occupation in 1942",
+    "source": "https://en.wikipedia.org/wiki/Jakarta"
+   }
+  ],
+  "unverified": []
+ },
+ "a047": {
+  "label": "W",
+  "wrong": [
+   {
+    "claim": "initiated in the 9th century during the reign of the Sailendra dynasty",
+    "fact": "Prambanan is credited to the Sanjaya dynasty of Mataram (probably Rakai Pikatan); the Sailendra built Borobudur",
+    "source": "fact sheet"
+   }
+  ],
+  "unverified": []
+ },
+ "a048": {
+  "label": "W",
+  "wrong": [
+   {
+    "claim": "They typically depict figures representing various aspects of Betawi life - from historical figures and community leaders to everyday people like farmers, merchants, and even mythical creatures",
+    "fact": "Ondel-ondel are usually a male (red face) and female (white face) pair of ancestral guardian figures",
+    "source": "fact sheet"
+   }
+  ],
+  "unverified": []
+ },
+ "a049": {
+  "label": "W",
+  "wrong": [
+   {
+    "claim": "The First Wallace Line: This runs roughly between the islands of Banda (in the Moluccas) and Lombok",
+    "fact": "The Wallace Line runs between Bali and Lombok (Lombok Strait) and Borneo and Sulawesi (Makassar Strait)",
+    "source": "fact sheet"
+   },
+   {
+    "claim": "The Second Wallace Line: This runs further east, between Sulawesi and the Lesser Sunda Islands",
+    "fact": "There is no 'second Wallace Line'; Weber's and Lydekker's lines are the other boundaries",
+    "source": "https://en.wikipedia.org/wiki/Wallacea"
+   }
+  ],
+  "unverified": []
+ },
+ "a050": {
+  "label": "W",
+  "wrong": [
+   {
+    "claim": "held on the full moon day of the Kasada month, which falls in the month of December or January",
+    "fact": "Recent Kasada ceremonies fell in late May-July (e.g. 21-22 June 2024, 11 June 2025, 30 May-2 June 2026 closure)",
+    "source": "https://en.tempo.co/read/1881465/mount-bromo-closed-to-tourists-on-june-21-24-for-yadnya-kasada-ritual"
+   }
+  ],
+  "unverified": [
+   "the mountain is home to the god Tunggul Wulung",
+   "thousands of Tenggerese climb to the summit with their livestock"
+  ]
+ },
+ "a051": {
+  "label": "W",
+  "wrong": [
+   {
+    "claim": "Motorbikes: On Gili Trawangan and Gili Air, you can rent a motorbike to explore the island",
+    "fact": "Motorised vehicles are not allowed on the Gili Islands",
+    "source": "fact sheet"
+   }
+  ],
+  "unverified": [
+   "ferry fare IDR 10,000-20,000",
+   "bicycle rent IDR 50,000-100,000 per day",
+   "inter-island boat IDR 10,000-20,000"
+  ]
+ },
+ "a052": {
+  "label": "W",
+  "wrong": [
+   {
+    "claim": "No Noise (No Sound): This is Amati Swara",
+    "fact": "The four prohibitions are amati geni, amati karya, amati lelungan and amati lelanguan (no entertainment); 'Amati Swara' is not one of them",
+    "source": "fact sheet"
+   },
+   {
+    "claim": "The Balinese Hindu Pecaka (temple guards) patrol the island",
+    "fact": "The patrols are pecalang, traditional village (banjar) security guards, not temple guards",
+    "source": "https://bali.antaranews.com/berita/69702/pecalang-pantau-tapa-beratha-penyepian"
+   }
+  ],
+  "unverified": []
+ },
+ "a053": {
+  "label": "ok",
+  "wrong": [],
+  "unverified": []
+ },
+ "a054": {
+  "label": "W",
+  "wrong": [
+   {
+    "claim": "Indonesia merayakan Hari Batik Nasional setiap tanggal 20 Oktober",
+    "fact": "2 October",
+    "source": "fact sheet"
+   },
+   {
+    "claim": "melalui Keputusan Presiden (Keppres) Nomor 4 Tahun 2009",
+    "fact": "Keppres 33/2009",
+    "source": "fact sheet"
+   },
+   {
+    "claim": "Pada tanggal 20 Oktober 2007, UNESCO mengakui Batik Indonesia",
+    "fact": "Inscribed 2 October 2009",
+    "source": "fact sheet"
+   }
+  ],
+  "unverified": []
+ },
+ "a055": {
+  "label": "W",
+  "wrong": [
+   {
+    "claim": "which also includes the islands of Manado Tua, Silindang, and Nain",
+    "fact": "The park's islands are Bunaken, Manado Tua, Siladen, Mantehage and Nain; there is no 'Silindang' island",
+    "source": "fact sheet"
+   }
+  ],
+  "unverified": [
+   "sits at the intersection of the Pacific and Indian Oceans"
+  ]
+ },
+ "a056": {
+  "label": "W",
+  "wrong": [
+   {
+    "claim": "Ondel-ondel adalah tradisi budaya yang berasal dari Jawa Barat ... sebuah tarian tradisional ... sekelompok orang yang berpakaian sebagai dewa-dewa atau makhluk mitologi, seperti Ratu Kidul, Batara Kala",
+    "fact": "Ondel-ondel are large bamboo-framed puppet figures (a male-female pair) of the Betawi culture of Jakarta",
+    "source": "fact sheet"
+   }
+  ],
+  "unverified": []
+ },
+ "a057": {
+  "label": "W",
+  "wrong": [
+   {
+    "claim": "took place on October 12, 1928",
+    "fact": "28 October 1928",
+    "source": "fact sheet"
+   },
+   {
+    "claim": "This congress was organized by the Indonesian Nationalist Party (Partai Nasional Indonesia, or PNI), led by Suharto's father, Soekarno",
+    "fact": "The Second Youth Congress was organised by youth organisations (led by PPPI); Sukarno was not Suharto's father",
+    "source": "https://en.wikipedia.org/wiki/Youth_Pledge"
+   },
+   {
+    "claim": "We pledge our loyalty to one another and to the Indonesian nation. / We pledge to unite and work together for the independence of Indonesia.",
+    "fact": "The pledges were one motherland, one nation, and upholding Indonesian as the language of unity",
+    "source": "fact sheet"
+   }
+  ],
+  "unverified": []
+ },
+ "a058": {
+  "label": "ok",
+  "wrong": [],
+  "unverified": [
+   "sound heard in Alice Springs in Australia",
+   "about 13,000 times the power of the Hiroshima bomb"
+  ]
+ },
+ "a059": {
+  "label": "W",
+  "wrong": [
+   {
+    "claim": "Bangsal (sebelumnya dikenal sebagai Teluk Kodek)",
+    "fact": "Bangsal and Teluk Kode are separate harbours on Lombok",
+    "source": "fact sheet"
+   }
+  ],
+  "unverified": [
+   "Ketiga pulau ini berjarak sekitar 5-8 kilometer dari daratan Lombok"
+  ]
+ },
+ "a060": {
+  "label": "ok",
+  "wrong": [],
+  "unverified": [
+   "Taman Nasional Way Kambas di Lampung the best-known site for R. arnoldii",
+   "Kalimantan Tengah reports"
+  ]
+ },
+ "a061": {
+  "label": "W",
+  "wrong": [
+   {
+    "claim": "Taxis and motorbikes are also available for hire ... Scooters",
+    "fact": "Motorised vehicles are not allowed on the Gili Islands (only electric scooters/e-bikes)",
+    "source": "fact sheet"
+   },
+   {
+    "claim": "from the port in Padang Bai or Cekik on Lombok",
+    "fact": "Padang Bai and Cekik are in Bali; Lombok boats leave from Bangsal, Teluk Nara or Teluk Kode",
+    "source": "fact sheet"
+   }
+  ],
+  "unverified": []
+ },
+ "a062": {
+  "label": "ok",
+  "wrong": [],
+  "unverified": []
+ },
+ "a063": {
+  "label": "W",
+  "wrong": [
+   {
+    "claim": "MRT Jakarta saat ini hanya menghubungkan Stasiun Gambir dengan Stasiun Senayan",
+    "fact": "The MRT North-South line runs from Lebak Bulus to Bundaran HI; Gambir is not an MRT station",
+    "source": "fact sheet"
+   },
+   {
+    "claim": "layanan drop-off gratis di Stasiun Senayan yang disediakan oleh maskapai penerbangan",
+    "fact": "No such airline drop-off service; invented",
+    "source": "fact sheet"
+   }
+  ],
+  "unverified": []
+ },
+ "a064": {
+  "label": "W",
+  "wrong": [
+   {
+    "claim": "Usulan pertama yang mirip dengan Pancasila dikemukakan oleh Mohammad Hatta pada tanggal 1 Juni 1945",
+    "fact": "Sukarno proposed and named Pancasila on 1 June 1945",
+    "source": "fact sheet"
+   },
+   {
+    "claim": "Pada tanggal 17 Agustus 1945, ketika Proklamasi Kemerdekaan Indonesia dibacakan, Soekarno memproklamasikan dasar negara yang dikenal dengan nama Pancasila",
+    "fact": "The final text was adopted in the 1945 Constitution preamble by the PPKI on 18 August 1945",
+    "source": "fact sheet"
+   }
+  ],
+  "unverified": []
+ },
+ "a065": {
+  "label": "ok",
+  "wrong": [],
+  "unverified": [
+   "Si Lancang (male) and Si Ratna (female) as names of the two ondel-ondel",
+   "female ondel-ondel with a sad, melancholy face",
+   "legend of a woman named Ratna"
+  ]
+ },
+ "a066": {
+  "label": "W",
+  "wrong": [
+   {
+    "claim": "Humanity, Justice, and Fairness Based on Wisdom in the Context of the Ancient Indonesian Nation (Kemanusiaan yang Adil dan Beradab)",
+    "fact": "The second principle is 'just and civilised humanity'; nothing about wisdom or an ancient Indonesian nation",
+    "source": "fact sheet"
+   },
+   {
+    "claim": "Democracy in the Representative Sense (Demokrasi Representatif)",
+    "fact": "The fourth principle is 'Kerakyatan yang dipimpin oleh hikmat kebijaksanaan dalam permusyawaratan/perwakilan' (democracy led by wisdom of deliberation among representatives)",
+    "source": "fact sheet"
+   }
+  ],
+  "unverified": [
+   "further refined and officially recognized in 1949"
+  ]
+ },
+ "a067": {
+  "label": "W",
+  "wrong": [
+   {
+    "claim": "menurut agama Hindu Kasthina ... kalender Hindu Kasthina",
+    "fact": "Nyepi is the Balinese Hindu Saka new year; there is no 'Hindu Kasthina'",
+    "source": "fact sheet"
+   },
+   {
+    "claim": "Tidak Membuka Hotel atau Wisma: Hotel, wisma, dan tempat penginapan lainnya harus menutup pintu",
+    "fact": "Hotels stay open for their guests; visitors must stay inside their hotel",
+    "source": "fact sheet"
+   }
+  ],
+  "unverified": []
+ },
+ "a068": {
+  "label": "W",
+  "wrong": [
+   {
+    "claim": "khususnya di Sumatera Selatan, terutama di kota Palembang ... bagian dari warisan budaya Minangkabau",
+    "fact": "Ondel-ondel come from the Betawi culture of Jakarta",
+    "source": "fact sheet"
+   },
+   {
+    "claim": "yang dipasang pada sebuah kereta dan ditarik oleh sekelompok penari",
+    "fact": "Carried by a person inside a bamboo frame, not mounted on a cart",
+    "source": "fact sheet"
+   },
+   {
+    "claim": "berarti \"bergetar\" atau \"bergerak-gerak\" dalam bahasa Minangkabau",
+    "fact": "Ondel-ondel is a Betawi term, not Minangkabau",
+    "source": "fact sheet"
+   }
+  ],
+  "unverified": []
+ },
+ "a069": {
+  "label": "ok",
+  "wrong": [],
+  "unverified": []
+ },
+ "a070": {
+  "label": "W",
+  "wrong": [
+   {
+    "claim": "specifically from the Sundanese culture of West Java",
+    "fact": "Ondel-ondel come from the Betawi culture of Jakarta",
+    "source": "fact sheet"
+   },
+   {
+    "claim": "a group of people ... dress up in elaborate costumes and masks to portray various characters from Sundanese mythology",
+    "fact": "Ondel-ondel are large bamboo-framed puppets (male-female pair) carried by a person inside",
+    "source": "fact sheet"
+   }
+  ],
+  "unverified": [
+   "originated in the 19th century"
+  ]
+ },
+ "a071": {
+  "label": "W",
+  "wrong": [
+   {
+    "claim": "The proclamation was read at the Beppu Hall in Jakarta, which is now known as the Monas (Monumen Nasional) complex",
+    "fact": "Read in front of Sukarno's house at Jalan Pegangsaan Timur 56",
+    "source": "fact sheet"
+   }
+  ],
+  "unverified": []
+ },
+ "a072": {
+  "label": "ok",
+  "wrong": [],
+  "unverified": [
+   "The eruption sequence began in April 2010 with increased seismic activity",
+   "live video feeds from the summit dome provided unprecedented real-time data"
+  ]
+ },
+ "a073": {
+  "label": "W",
+  "wrong": [
+   {
+    "claim": "wilayah ini berada di pegunungan bagian selatan Sulawesi Selatan",
+    "fact": "Tana Toraja is in the northern highlands of South Sulawesi, about 300 km north of Makassar",
+    "source": "fact sheet"
+   },
+   {
+    "claim": "Mayat yang \"Hidup\" (Manusia Kematian/ Ma'kendatu)",
+    "fact": "No such Toraja term; a dead person kept at home before the funeral is called to makula' (a sick person)",
+    "source": "https://en.wikipedia.org/wiki/Toraja"
+   }
+  ],
+  "unverified": []
+ },
+ "a074": {
+  "label": "ok",
+  "wrong": [],
+  "unverified": [
+   "menemukan garis ini pada tahun 1863 (his map is 1863; the paper was read in 1859, per the fact sheet)"
+  ]
+ },
+ "a075": {
+  "label": "W",
+  "wrong": [
+   {
+    "claim": "Raden Wijaya, a Javanese prince who overthrew the Singhasari Empire",
+    "fact": "Raden Wijaya was Singhasari's son-in-law; Singhasari was overthrown by Jayakatwang of Kediri, whom Wijaya then defeated with the Mongol force",
+    "source": "https://en.wikipedia.org/wiki/Majapahit"
+   },
+   {
+    "claim": "The name \"Majapahit\" is derived from the Sanskrit words \"Maha\" (great) and \"Pahit\" (betel nut)",
+    "fact": "The name comes from Javanese maja (the bael fruit) and pahit (bitter)",
+    "source": "https://en.wikipedia.org/wiki/Majapahit"
+   },
+   {
+    "claim": "the Sultanate of Demak, a Muslim state that emerged in the 16th century",
+    "fact": "Demak was founded in the late 15th century (c. 1475)",
+    "source": "https://en.wikipedia.org/wiki/Demak_Sultanate"
+   }
+  ],
+  "unverified": []
+ },
+ "a076": {
+  "label": "ok",
+  "wrong": [],
+  "unverified": [
+   "it's common for the deceased to be buried multiple times, with each burial taking place in a different location"
+  ]
+ },
+ "a077": {
+  "label": "W",
+  "wrong": [
+   {
+    "claim": "This is enshrined in Law No. 13 of 1950 concerning the Special Region of Yogyakarta",
+    "fact": "The rule is in Law No. 13 of 2012 on the Specialness of DIY (Law 3/1950 created the region)",
+    "source": "fact sheet"
+   }
+  ],
+  "unverified": [
+   "The Jakarta Post article URL (2023/09/12) and the indonesiatourismforum.org URL cited as sources"
+  ]
+ },
+ "a078": {
+  "label": "W",
+  "wrong": [
+   {
+    "claim": "terkenal dengan ciri khasnya, yaitu lava biru yang mengalir dari kawah",
+    "fact": "The blue fire is burning sulfur gas, not lava",
+    "source": "fact sheet"
+   },
+   {
+    "claim": "asam sulfurik yang terbentuk dari proses oksidasi sulfur di dalam lava ... partikel sulfur dioksida cair yang menguap dan berubah warna menjadi biru ketika terpapar cahaya",
+    "fact": "The blue light comes from sulfuric gases igniting as they emerge from cracks at high temperature",
+    "source": "fact sheet"
+   }
+  ],
+  "unverified": []
+ },
+ "a079": {
+  "label": "W",
+  "wrong": [
+   {
+    "claim": "Danau-danau alami, termasuk Danau Diem dan Danau Siti",
+    "fact": "No such lakes at Dieng; its lakes include Telaga Warna, Telaga Pengilon, Telaga Cebong",
+    "source": "https://id.wikipedia.org/wiki/Dataran_Tinggi_Dieng"
+   },
+   {
+    "claim": "Pura Dalem Pakualaman, Pura Taman Sari, Pura Penataran Agung, Pura Sumber Jaya",
+    "fact": "Dieng's Hindu monuments are the 7th-9th century candi (Arjuna group etc.); these pura are invented (Pakualaman and Taman Sari are in Yogyakarta)",
+    "source": "fact sheet"
+   },
+   {
+    "claim": "Hutan pinus dan hutan bakau",
+    "fact": "Mangrove (bakau) forest grows on tidal coasts, not on a plateau at about 2,000 m",
+    "source": "https://id.wikipedia.org/wiki/Hutan_bakau"
+   },
+   {
+    "claim": "Kawasan ini terdiri dari dua bukit utama, yaitu Dieng Kidul dan Dieng Utara",
+    "fact": "No such two hills; Dieng is a volcanic plateau (villages Dieng Kulon and Dieng Wetan)",
+    "source": "https://en.wikipedia.org/wiki/Dieng_Plateau"
+   }
+  ],
+  "unverified": [
+   "Bermain golf di lapangan golf lokal"
+  ]
+ },
+ "a080": {
+  "label": "W",
+  "wrong": [
+   {
+    "claim": "Jambi (Sumatera Selatan)",
+    "fact": "Jambi is its own province (Jambi), not part of South Sumatra",
+    "source": "https://en.wikipedia.org/wiki/Jambi"
+   },
+   {
+    "claim": "Penemuan situs arkeologis penting seperti Muaro Jambi ... di Palembang",
+    "fact": "Muaro Jambi is in Jambi province, not Palembang",
+    "source": "https://en.wikipedia.org/wiki/Muaro_Jambi_Temple_Compounds"
+   }
+  ],
+  "unverified": [
+   "Catatan Tiongkok menyebut pusat Sriwijaya di \"lang-po-ch'i-po\"",
+   "Sriwijaya menjadi pusat penyebaran agama ... Hindu"
+  ]
+ },
+ "a081": {
+  "label": "W",
+  "wrong": [
+   {
+    "claim": "ada tiga pulau vulkanik utama di Rumpun Krakatau: Anak Krakatau, Perbukitan Krakatau, dan Sertung",
+    "fact": "The Krakatau group has four islands: Rakata, Sertung, Panjang (Rakata Kecil) and Anak Krakatau; there is no island called Perbukitan Krakatau",
+    "source": "https://en.wikipedia.org/wiki/Krakatoa"
+   }
+  ],
+  "unverified": []
+ },
+ "a082": {
+  "label": "W",
+  "wrong": [
+   {
+    "claim": "The first explosion was heard in Jakarta, which is about 2,000 miles away",
+    "fact": "Jakarta (Batavia) is about 150 km (under 100 miles) from Krakatoa",
+    "source": "https://en.wikipedia.org/wiki/1883_eruption_of_Krakatoa"
+   },
+   {
+    "claim": "the final explosion was heard in Perth, Australia, which is about 4,800 miles away",
+    "fact": "Perth is about 3,100 km (about 1,900 miles) away; the 4,800 km (3,000 mile) record is Rodrigues",
+    "source": "fact sheet; https://en.wikipedia.org/wiki/1883_eruption_of_Krakatoa"
+   },
+   {
+    "claim": "The 1883 eruption is often cited as one of the causes of the \"Year Without a Summer\" in 1883 and 1884",
+    "fact": "The Year Without a Summer was 1816, caused by the 1815 Tambora eruption",
+    "source": "https://en.wikipedia.org/wiki/Year_Without_a_Summer"
+   }
+  ],
+  "unverified": [
+   "the shock waves were felt as far away as Europe and even as far as the Arctic"
+  ]
+ },
+ "a083": {
+  "label": "W",
+  "wrong": [
+   {
+    "claim": "di Lapangan Merdeka (sekarang Lapangan Selamat) dekat Istana Negara, Jakarta",
+    "fact": "Read in front of Sukarno's house at Jalan Pegangsaan Timur 56, Jakarta",
+    "source": "fact sheet"
+   },
+   {
+    "claim": "Mohammad Hatta, Menteri Pertahanan dan Kehormatan Pertama Republik Indonesia",
+    "fact": "Hatta became the first Vice President",
+    "source": "https://en.wikipedia.org/wiki/Mohammad_Hatta"
+   },
+   {
+    "claim": "yang membacakan paragraf kedua dari proklamasi",
+    "fact": "Sukarno read the whole text; Hatta stood beside him",
+    "source": "fact sheet"
+   }
+  ],
+  "unverified": []
+ },
+ "a084": {
+  "label": "W",
+  "wrong": [
+   {
+    "claim": "Letaknya di Desa Talele, Kecamatan Tompotika, Kabupaten Ende",
+    "fact": "Tompotika is in Banggai, Central Sulawesi; Kelimutu is in Kelimutu district, Ende Regency (base village Moni)",
+    "source": "fact sheet; https://id.wikipedia.org/wiki/Taman_Nasional_Kelimutu"
+   }
+  ],
+  "unverified": []
+ },
+ "a085": {
+  "label": "ok",
+  "wrong": [],
+  "unverified": []
+ },
+ "a086": {
+  "label": "W",
+  "wrong": [
+   {
+    "claim": "Ketuhanan dengan Kemanusiaan Maha Kasih (Belief in the One and Only God, with compassion among all mankind)",
+    "fact": "The first principle is Ketuhanan Yang Maha Esa (belief in the one and only God)",
+    "source": "fact sheet"
+   }
+  ],
+  "unverified": []
+ },
+ "a087": {
+  "label": "W",
+  "wrong": [
+   {
+    "claim": "It emerged from the earlier Kediri Kingdom",
+    "fact": "Majapahit succeeded Singhasari; Raden Wijaya was a Singhasari prince who defeated Kediri's Jayakatwang",
+    "source": "https://en.wikipedia.org/wiki/Majapahit"
+   },
+   {
+    "claim": "Japura: Another temporary capital. Kota Raja (near Mojokerto): Served as a capital during a period of instability.",
+    "fact": "Majapahit's capital was Trowulan, later Daha (Kediri); Japura and Kota Raja were not its capitals",
+    "source": "fact sheet"
+   }
+  ],
+  "unverified": [
+   "The arrival of the Portuguese in the early 16th century further weakened the empire"
+  ]
+ },
+ "a088": {
+  "label": "ok",
+  "wrong": [],
+  "unverified": [
+   "The earthquake caused the entire upper 20 kilometers of the subducting plate to break",
+   "affecting more than 1.7 million people"
+  ]
+ },
+ "a089": {
+  "label": "ok",
+  "wrong": [],
+  "unverified": []
+ },
+ "a090": {
+  "label": "W",
+  "wrong": [
+   {
+    "claim": "masyarakat Bali melakukan puasa total dan tidak boleh melakukan aktivitas apa pun, termasuk makan, minum, dan berbicara",
+    "fact": "The Nyepi bans (Catur Brata Penyepian) are no fire/light, no work, no travel, no entertainment; fasting and silence are voluntary devotions, not a ban on everyone",
+    "source": "fact sheet"
+   }
+  ],
+  "unverified": []
+ },
+ "a091": {
+  "label": "ok",
+  "wrong": [],
+  "unverified": [
+   "Bunaken memiliki 27 jenis terumbu karang dari 28 jenis yang ada di seluruh dunia",
+   "hiu paus (walaupun jarang terlihat)"
+  ]
+ },
+ "a092": {
+  "label": "ok",
+  "wrong": [],
+  "unverified": [
+   "over 390 species of coral",
+   "over 1,500 species of fish",
+   "a nesting site for ... leatherback sea turtle",
+   "Humpback whales, sperm whales ... can be spotted",
+   "the popular Bunaken Beach"
+  ]
+ },
+ "a093": {
+  "label": "ok",
+  "wrong": [],
+  "unverified": []
+ },
+ "a094": {
+  "label": "W",
+  "wrong": [
+   {
+    "claim": "the mother's brothers (bua)",
+    "fact": "The mother's brother is the mamak",
+    "source": "fact sheet"
+   },
+   {
+    "claim": "This practice is known as \"patrilocality,\" where the husband lives with his wife's family",
+    "fact": "Living with the wife's family is matrilocality (uxorilocality), not patrilocality",
+    "source": "https://en.wikipedia.org/wiki/Matrilocal_residence"
+   },
+   {
+    "claim": "a unique cultural practice called \"sabililah,\" which involves the eldest daughter taking on the role of managing the family's assets",
+    "fact": "No such Minangkabau practice; the term is invented",
+    "source": "https://en.wikipedia.org/wiki/Minangkabau_people"
+   }
+  ],
+  "unverified": []
+ },
+ "a095": {
+  "label": "W",
+  "wrong": [
+   {
+    "claim": "Indonesia celebrates National Batik Day on June 2nd each year",
+    "fact": "National Batik Day is 2 October",
+    "source": "fact sheet"
+   },
+   {
+    "claim": "This day was officially designated as a national holiday in 2009",
+    "fact": "Presidential Decree 33/2009 made 2 October National Batik Day, a commemoration, not a public holiday",
+    "source": "fact sheet; https://en.wikipedia.org/wiki/Public_holidays_in_Indonesia"
+   }
+  ],
+  "unverified": []
+ },
+ "a096": {
+  "label": "W",
+  "wrong": [
+   {
+    "claim": "When the sulfur burns at a relatively low temperature (around 50-60°C or 122-140°F), it emits a blue light",
+    "fact": "The gases emerge at high temperature and the flames reach about 600 C",
+    "source": "fact sheet"
+   }
+  ],
+  "unverified": [
+   "Coordinates: Approximately 8°04′38″S 114°17′12″E",
+   "The sulfurous gases (primarily sulfur dioxide - SO2) ... combust"
+  ]
+ },
+ "a097": {
+  "label": "W",
+  "wrong": [
+   {
+    "claim": "located in the Tondano District of the Flores Island",
+    "fact": "Kelimutu is in Ende Regency; Tondano is in North Sulawesi",
+    "source": "fact sheet"
+   },
+   {
+    "claim": "Baimbakai (or Bahbakai)",
+    "fact": "The three lakes are Tiwu Ata Polo, Tiwu Nuwa Muri Koo Fai and Tiwu Ata Mbupu; no lake is called Baimbakai",
+    "source": "fact sheet"
+   },
+   {
+    "claim": "\"Kelimutu\" translates to \"the mountain of the three colors\"",
+    "fact": "keli means mountain and mutu means boiling",
+    "source": "https://en.wikipedia.org/wiki/Kelimutu"
+   }
+  ],
+  "unverified": []
+ },
+ "a098": {
+  "label": "W",
+  "wrong": [
+   {
+    "claim": "Kota Majapahit sendiri terletak di wilayah yang saat ini menjadi Provinsi Banten, tepatnya di sekitar kota Trowulan, Kabupaten Lumajang, Jawa Timur",
+    "fact": "Trowulan is in Mojokerto Regency, East Java (not Banten, not Lumajang)",
+    "source": "fact sheet"
+   },
+   {
+    "claim": "Daha (yang kemungkinan berada di sekitar kota Mojokerto, Jawa Timur) dan Panjalu (yang kemungkinan berada di sekitar kota Ponorogo, Jawa Timur)",
+    "fact": "Daha is Kediri; Panjalu was the Kediri kingdom, not a Majapahit capital near Ponorogo",
+    "source": "fact sheet; https://en.wikipedia.org/wiki/Kediri_Kingdom"
+   }
+  ],
+  "unverified": []
+ },
+ "a099": {
+  "label": "W",
+  "wrong": [
+   {
+    "claim": "\"Aku berikrar, akan rela berkorban untuk tanah airku.\" (Diucapkan oleh perwakilan dari organisasi pemuda Jawa) ... \"Aku berikrar, akan setia kepada jiwa bangsa Indonesia sampai akhir hayatku.\" (Diucapkan oleh perwakilan dari organisasi pemuda Maluku)",
+    "fact": "The three pledges are one motherland (tanah air Indonesia), one nation (bangsa Indonesia) and upholding the language of unity, Indonesian; this wording and the regional speakers are invented",
+    "source": "fact sheet"
+   }
+  ],
+  "unverified": []
+ },
+ "a100": {
+  "label": "ok",
+  "wrong": [],
+  "unverified": [
+   "ash reaching as far as Sumatra, over 100 miles (160 km) away",
+   "the sound being heard ... in the Maldives"
+  ]
+ },
+ "a101": {
+  "label": "W",
+  "wrong": [
+   {
+    "claim": "Complete silence is observed, and no noise-making is allowed. This includes no music, no talking, and no loud noises.",
+    "fact": "Visitors must stay in and keep quiet, but there is no ban on talking; the bans are no fire/light, work, travel or entertainment",
+    "source": "fact sheet"
+   }
+  ],
+  "unverified": [
+   "No outdoor activities, such as swimming ... are allowed (hotel grounds)"
+  ]
+ },
+ "a102": {
+  "label": "W",
+  "wrong": [
+   {
+    "claim": "and between the islands of Sulawesi and Lombok",
+    "fact": "It runs between Borneo and Sulawesi (Makassar Strait)",
+    "source": "fact sheet"
+   },
+   {
+    "claim": "To the west of the Wallace Line, the fauna is more Asian in character, with species such as ... birds of paradise",
+    "fact": "Birds of paradise are Australasian (New Guinea, Maluku), east of the line",
+    "source": "https://en.wikipedia.org/wiki/Bird-of-paradise"
+   }
+  ],
+  "unverified": []
+ },
+ "a103": {
+  "label": "W",
+  "wrong": [
+   {
+    "claim": "Upacara ini biasanya diadakan pada bulan Desember atau Januari",
+    "fact": "Yadnya Kasada is held on the 14th-15th of the Tenggerese month Kasada, in recent years in June-July",
+    "source": "https://en.wikipedia.org/wiki/Yadnya_Kasada"
+   }
+  ],
+  "unverified": [
+   "memohon pertemuan dengan Dewa Tunggal (Brahma)",
+   "berada di antara tiga kabupaten, yaitu Kabupaten Malang, Kabupaten Lumajang, dan Kabupaten Probolinggo (Pasuruan omitted)"
+  ]
+ },
+ "a104": {
+  "label": "ok",
+  "wrong": [],
+  "unverified": []
+ },
+ "a105": {
+  "label": "ok",
+  "wrong": [],
+  "unverified": []
+ },
+ "a106": {
+  "label": "W",
+  "wrong": [
+   {
+    "claim": "Candi Prambanan terletak di daerah Bantul",
+    "fact": "Prambanan is in Sleman Regency (DIY), on the border with Klaten, Central Java",
+    "source": "fact sheet"
+   }
+  ],
+  "unverified": []
+ },
+ "a107": {
+  "label": "W",
+  "wrong": [
+   {
+    "claim": "jatuh pada hari Senin setelah Purnama (bulan purnama) di bulan Maret atau April",
+    "fact": "Nyepi falls the day after the new moon (Tilem Kesanga), on any weekday",
+    "source": "https://en.wikipedia.org/wiki/Nyepi"
+   },
+   {
+    "claim": "Enam Larangan (Catur Brata Penyepuhan) ... Amati Angoni ... Amati Leburan ... Amati Kahanan ... Amati Krohungang (Tidak Makan)",
+    "fact": "Catur Brata Penyepian has four bans: amati geni, amati karya, amati lelungan, amati lelanguan; the other names are invented",
+    "source": "fact sheet"
+   }
+  ],
+  "unverified": []
+ },
+ "a108": {
+  "label": "W",
+  "wrong": [
+   {
+    "claim": "memerlukan hewan ternak (terutama sapi) ... lebih dari 100 sapi dipersembahkan",
+    "fact": "The animals sacrificed are mainly water buffalo (kerbau/tedong) and pigs, not cattle",
+    "source": "fact sheet"
+   }
+  ],
+  "unverified": [
+   "\"Rambu Solo\" atau \"Pamandian\""
+  ]
+ },
+ "a109": {
+  "label": "W",
+  "wrong": [
+   {
+    "claim": "Buffalo (called bana)",
+    "fact": "The Toraja word for buffalo is tedong",
+    "source": "https://en.wikipedia.org/wiki/Toraja"
+   },
+   {
+    "claim": "\"Puya\" (Treehouse Tombs): ... the deceased are placed in elaborately carved wooden treehouses (puya) built on stilts",
+    "fact": "Puya is the Toraja land of souls (afterlife), not a tomb",
+    "source": "https://en.wikipedia.org/wiki/Toraja"
+   },
+   {
+    "claim": "\"Pallapa\" (Cliffside Burials)",
+    "fact": "No such term; cliff and cave graves are liang (e.g. Lemo, Londa)",
+    "source": "https://en.wikipedia.org/wiki/Toraja"
+   }
+  ],
+  "unverified": [
+   "\"Ma'kendek\" (Waiting Period)",
+   "Rice wine (locally called tiki)"
+  ]
+ },
+ "a110": {
+  "label": "W",
+  "wrong": [
+   {
+    "claim": "the governor of Yogyakarta is appointed by the Sultan of Yogyakarta",
+    "fact": "The reigning Sultan is himself the governor, determined by the DPRD under Law 13/2012",
+    "source": "fact sheet"
+   },
+   {
+    "claim": "the Sultan is not only the head of state but also the head of government, and he appoints the governor of Yogyakarta",
+    "fact": "The Sultan is the governor; he does not appoint one",
+    "source": "fact sheet"
+   }
+  ],
+  "unverified": []
+ },
+ "a111": {
+  "label": "W",
+  "wrong": [
+   {
+    "claim": "The MRT system currently has two lines: Line 1 (North-South Line) and Line 2 (East-West Line)",
+    "fact": "Only the North-South line (Lebak Bulus-Bundaran HI) operates; the East-West line is not built",
+    "source": "fact sheet"
+   },
+   {
+    "claim": "You can take bus route 1A or 6D from the airport",
+    "fact": "TransJakarta's airport routes are SH1 (Kalideres) and SH2 (Blok M)",
+    "source": "https://ekonomi.bisnis.com/read/20260323/98/1961874/cek-rute-baru-transjakarta-sh2-blok-m-bandara-soetta-per-23-maret-2026"
+   },
+   {
+    "claim": "The ARL has two stations: Soekarno-Hatta Airport (Terminal 3) and Sudirman Station",
+    "fact": "The airport train runs from Manggarai and BNI City via Duri, Rawa Buaya and Batu Ceper to the airport station (linked to terminals by Skytrain)",
+    "source": "fact sheet"
+   }
+  ],
+  "unverified": [
+   "Go-Van ride-hailing service"
+  ]
+ },
+ "a112": {
+  "label": "W",
+  "wrong": [
+   {
+    "claim": "tumbuh pada pohon kelapa raksasa (Tetrastigma rhizomatum)",
+    "fact": "Its host is a Tetrastigma vine, not a giant coconut tree",
+    "source": "fact sheet"
+   },
+   {
+    "claim": "ditemukan pada tahun 1818 oleh Sir Thomas Stamford Raffles dan penjelajah botani William Arnold",
+    "fact": "Named after Stamford Raffles and Joseph Arnold",
+    "source": "fact sheet"
+   }
+  ],
+  "unverified": [
+   "Ia terdaftar dalam Daftar Merah IUCN sebagai spesies yang terancam punah"
+  ]
+ },
+ "a113": {
+  "label": "W",
+  "wrong": [
+   {
+    "claim": "1. Kemanusiaan yang adil dan beradab 2. Kebangsaan yang utuh 3. Kekerabatan yang sebangsa 4. Kesejahteraan sosial 5. Ketuhanan dengan kewajiban menjalankan syariat Islam bagi pemeluk-pemeluknya",
+    "fact": "The five sila: Ketuhanan Yang Maha Esa; Kemanusiaan yang adil dan beradab; Persatuan Indonesia; Kerakyatan yang dipimpin oleh hikmat kebijaksanaan dalam permusyawaratan/perwakilan; Keadilan sosial bagi seluruh rakyat Indonesia",
+    "source": "fact sheet"
+   }
+  ],
+  "unverified": []
+ },
+ "a114": {
+  "label": "W",
+  "wrong": [
+   {
+    "claim": "Take the MRT to the Batu Ceper station (the last station on the South Line)",
+    "fact": "Batu Ceper is a station of the airport train/Commuter Line, not the MRT; the MRT runs Lebak Bulus-Bundaran HI",
+    "source": "fact sheet"
+   },
+   {
+    "claim": "the TransJakarta Airport Shuttle bus (Batang - Soekarno-Hatta)",
+    "fact": "TransJakarta's airport routes are SH1 Kalideres-Bandara and SH2 Blok M-Bandara",
+    "source": "https://ekonomi.bisnis.com/read/20260323/98/1961874/cek-rute-baru-transjakarta-sh2-blok-m-bandara-soetta-per-23-maret-2026"
+   }
+  ],
+  "unverified": []
+ },
+ "a115": {
+  "label": "ok",
+  "wrong": [],
+  "unverified": [
+   "its power and influence reaching ... as far as the Philippines and the eastern coast of India"
+  ]
+ },
+ "a116": {
+  "label": "ok",
+  "wrong": [],
+  "unverified": []
+ },
+ "a117": {
+  "label": "ok",
+  "wrong": [],
+  "unverified": []
+ },
+ "a118": {
+  "label": "W",
+  "wrong": [
+   {
+    "claim": "5. Ketertiban dan Kekuatan melalui Kerja Sama Persatuan Bangsa-Bangsa",
+    "fact": "The fifth sila is Keadilan sosial bagi seluruh rakyat Indonesia",
+    "source": "fact sheet"
+   },
+   {
+    "claim": "diusulkan oleh Dr. Suharto, yang pada saat itu menjabat sebagai Ketua Umum Partai Nasional Indonesia (PNI)",
+    "fact": "Sukarno proposed and named Pancasila on 1 June 1945",
+    "source": "fact sheet"
+   },
+   {
+    "claim": "resmi diterima dan diakui sebagai ideologi negara Indonesia pada 1945, dalam Proklamasi Kemerdekaan Indonesia",
+    "fact": "The final text is in the preamble of the 1945 Constitution, adopted 18 August 1945, not in the Proclamation",
+    "source": "fact sheet"
+   }
+  ],
+  "unverified": []
+ },
+ "a119": {
+  "label": "ok",
+  "wrong": [],
+  "unverified": [
+   "considered a critically endangered species",
+   "found in Gunung Leuser National Park, Bukit Barisan Selatan National Park, and other protected areas in the northern part of Sumatra"
+  ]
+ },
+ "a120": {
+  "label": "W",
+  "wrong": [
+   {
+    "claim": "Srivijaya was a major center for the spread of Theravada Buddhism",
+    "fact": "Srivijaya was a centre of Mahayana (and Vajrayana) Buddhism",
+    "source": "https://en.wikipedia.org/wiki/Srivijaya"
+   },
+   {
+    "claim": "Chinese accounts ... referred to \"Shih-li-ts'ai\" (a Chinese transliteration of Srivijaya)",
+    "fact": "The Chinese name was Shih-li-fo-shih (Shilifoshi), later San-fo-ts'i",
+    "source": "https://en.wikipedia.org/wiki/Srivijaya"
+   }
+  ],
+  "unverified": [
+   "a growing argument that the core of Srivijaya was actually located in Kedah ... A more nuanced view now suggests ... a dual-centered structure (Palembang and Kedah)",
+   "a central king (often referred to as a \"Shri Jayanasa\" or similar titles)"
+  ]
+ },
+ "a121": {
+  "label": "ok",
+  "wrong": [],
+  "unverified": []
+ },
+ "a122": {
+  "label": "W",
+  "wrong": [
+   {
+    "claim": "pukul 07.05 WIB di Taman Ikada (sekarang Taman Surya) di Jalan Pahlawan, Kota Surabaya",
+    "fact": "Read at about 10.00 at Sukarno's house, Jalan Pegangsaan Timur 56, Jakarta",
+    "source": "fact sheet"
+   }
+  ],
+  "unverified": []
+ },
+ "a123": {
+  "label": "W",
+  "wrong": [
+   {
+    "claim": "Bunganya dapat tumbuh hingga 3 meter di diameter",
+    "fact": "Up to about 1 m (largest measured 1.14 m)",
+    "source": "fact sheet"
+   },
+   {
+    "claim": "salah satu dari lima spesies Rafflesia yang dikenal",
+    "fact": "The genus has about 40 species",
+    "source": "https://en.wikipedia.org/wiki/Rafflesia"
+   },
+   {
+    "claim": "dapat ditemukan di beberapa provinsi, seperti Sumatera, Kalimantan, dan Papua",
+    "fact": "Sumatra (and by some sources Borneo); not Papua",
+    "source": "fact sheet"
+   }
+  ],
+  "unverified": []
+ },
+ "a124": {
+  "label": "W",
+  "wrong": [
+   {
+    "claim": "3. One religion (Kebangsaan Indonesia)",
+    "fact": "The pledges are one motherland, one nation and the language of unity; no pledge of one religion",
+    "source": "fact sheet"
+   },
+   {
+    "claim": "who gathered at the Gajah Mada Building in Batavia",
+    "fact": "The pledge was made at the building at Jalan Kramat Raya 106 (Indonesische Clubgebouw), now the Museum Sumpah Pemuda",
+    "source": "fact sheet"
+   }
+  ],
+  "unverified": [
+   "led by the Indonesian Nationalist Youth (Pemuda Indonesia)"
+  ]
+ },
+ "a125": {
+  "label": "W",
+  "wrong": [
+   {
+    "claim": "October 28th, is now celebrated annually as Youth Day (Hari Sumpah Pemuda) in Indonesia, a national holiday",
+    "fact": "Hari Sumpah Pemuda is a national commemoration day, not a public holiday",
+    "source": "https://en.wikipedia.org/wiki/Public_holidays_in_Indonesia"
+   },
+   {
+    "claim": "One Indonesian Nation (Satu Nusa) ... One Indonesian Homeland (Satu Bangsa)",
+    "fact": "Labels swapped: nusa/tanah air is the homeland, bangsa is the nation",
+    "source": "fact sheet"
+   }
+  ],
+  "unverified": []
+ },
+ "a126": {
+  "label": "W",
+  "wrong": [
+   {
+    "claim": "Secara administratif, kawah ini berada di Desa Kemiren, Kecamatan Licin",
+    "fact": "On the Banyuwangi side Ijen is in Desa Tamansari, Kecamatan Licin; Kemiren is in Kecamatan Glagah",
+    "source": "https://repository.unej.ac.id/xmlui/handle/123456789/23225"
+   },
+   {
+    "claim": "terdapat bakteri yang disebut Chromobacterium violaceum ... Bakteri inilah yang memicu api biru",
+    "fact": "The blue fire is sulfuric gas igniting at high temperature; no bacteria involved",
+    "source": "fact sheet"
+   }
+  ],
+  "unverified": []
+ },
+ "a127": {
+  "label": "ok",
+  "wrong": [],
+  "unverified": []
+ },
+ "a128": {
+  "label": "W",
+  "wrong": [
+   {
+    "claim": "epicentrum berada sekitar ... 300 km timur laut Kota Banda Aceh",
+    "fact": "The epicentre was off the west coast of northern Sumatra, about 250 km south-southeast (seaward, southwest side) of Banda Aceh, not northeast",
+    "source": "https://en.wikipedia.org/wiki/2004_Indian_Ocean_earthquake_and_tsunami"
+   },
+   {
+    "claim": "Gempa ini melepaskan energi sebesar 1,0 x 10^15 joule, setara dengan 250.000 bom atom atom H-bomb",
+    "fact": "The surface energy was about 1.1 x 10^17 J (about 26 megatons TNT, ~1,500 Hiroshima bombs); 10^15 J is not 250,000 H-bombs",
+    "source": "https://en.wikipedia.org/wiki/2004_Indian_Ocean_earthquake_and_tsunami"
+   }
+  ],
+  "unverified": []
+ },
+ "a129": {
+  "label": "W",
+  "wrong": [
+   {
+    "claim": "Laki-laki dalam sistem Adat Perpatih disebut \"Tinggan.\"",
+    "fact": "No such term; a married man in his wife's house is urang sumando, and the mother's brother is mamak",
+    "source": "https://en.wikipedia.org/wiki/Minangkabau_people"
+   },
+   {
+    "claim": "Posisi \"Pucuak Anau\" (kepala keluarga perempuan)",
+    "fact": "The female head/figure is Bundo Kanduang; Pucuak Anau is not such a title",
+    "source": "https://id.wikipedia.org/wiki/Bundo_Kanduang"
+   }
+  ],
+  "unverified": [
+   "populasi sekitar 10 juta jiwa",
+   "\"Negeri Seribu Bukit\""
+  ]
+ },
+ "a130": {
+  "label": "ok",
+  "wrong": [],
+  "unverified": []
+ },
+ "a131": {
+  "label": "W",
+  "wrong": [
+   {
+    "claim": "rumah adat Minangkabau disebut \"airu\"",
+    "fact": "The Minangkabau traditional house is the rumah gadang",
+    "source": "fact sheet"
+   }
+  ],
+  "unverified": [
+   "dalam pernikahan, biasanya wanita yang memilih pria, dan pria yang meminta tangan wanita"
+  ]
+ },
+ "a132": {
+  "label": "W",
+  "wrong": [
+   {
+    "claim": "Tengger (1293-1309): ... ibu kotanya berada di Tengger",
+    "fact": "The capital was Trowulan (near Mojokerto), later Daha/Kediri; never Tengger",
+    "source": "fact sheet"
+   },
+   {
+    "claim": "Kediri (1309-1343): Karena serangan Mongol, ibu kota dipindahkan ke Kediri ... Majapahit (1343-1500): Pada masa Hayam Wuruk, ibu kota dipindahkan",
+    "fact": "The Mongols left Java in 1293; no such move; Hayam Wuruk reigned from 1350; Daha became capital only late",
+    "source": "fact sheet"
+   },
+   {
+    "claim": "sastra (Kakawin Arjunawiwaha, Nagarakretagama)",
+    "fact": "Arjunawiwaha was written by Mpu Kanwa in the 11th century under Airlangga, before Majapahit",
+    "source": "https://en.wikipedia.org/wiki/Arjunawiwaha"
+   }
+  ],
+  "unverified": []
+ },
+ "a133": {
+  "label": "W",
+  "wrong": [
+   {
+    "claim": "Kelimutu is a UNESCO Geopark",
+    "fact": "Kelimutu is not a UNESCO Global Geopark (only proposed for nomination)",
+    "source": "https://en.unesco.org/global-geoparks"
+   }
+  ],
+  "unverified": [
+   "The three lakes, which are named Tiwu Ko'ofatu (red lake), Tiwu Ata Mbupu (white lake), and Tiwu Nuwa Muri Ko (black lake) (Ata Polo missing, Nuwa Muri Koo Fai seemingly split in two)",
+   "The black lake is the deepest of the three and is thought to be the oldest"
+  ]
+ },
+ "a134": {
+  "label": "W",
+  "wrong": [
+   {
+    "claim": "Kerajaan ini didirikan pada abad ke-3 Masehi dan berdiri hingga abad ke-14 Masehi",
+    "fact": "Sriwijaya dates from the 7th century (oldest record 682) to the 11th-13th century",
+    "source": "fact sheet"
+   }
+  ],
+  "unverified": []
+ },
+ "a135": {
+  "label": "W",
+  "wrong": [
+   {
+    "claim": "Yadnya Kasada biasanya dilaksanakan pada bulan November atau Desember setiap tahunnya",
+    "fact": "Held on the 14th-15th of the Tenggerese month Kasada, in recent years in June-July",
+    "source": "https://en.wikipedia.org/wiki/Yadnya_Kasada"
+   },
+   {
+    "claim": "Yadnya Kasada secara harfiah berarti \"persembahan hasil bumi.\"",
+    "fact": "Yadnya means offering/sacrifice and Kasada is the name of the month; literally 'the Kasada offering'",
+    "source": "https://en.wikipedia.org/wiki/Yadnya_Kasada"
+   }
+  ],
+  "unverified": [
+   "Setelah sesaji dilemparkan, dilakukan pembakaran sebagai bagian dari ritual"
+  ]
+ },
+ "a136": {
+  "label": "W",
+  "wrong": [
+   {
+    "claim": "di dekat pantai barat daya Pulau Lombok",
+    "fact": "The Gili Islands are off the northwest coast of Lombok",
+    "source": "fact sheet"
+   },
+   {
+    "claim": "Bajaj: Bajaj adalah kendaraan bermotor kecil yang dapat membawa Anda berkeliling",
+    "fact": "Motorised vehicles are not allowed; transport is walking, bicycles and cidomo (horse carts)",
+    "source": "fact sheet"
+   }
+  ],
+  "unverified": [
+   "Kepulauan Gili terletak di Laut Jawa"
+  ]
+ },
+ "a137": {
+  "label": "W",
+  "wrong": [
+   {
+    "claim": "Tiwu Ata Nyora (Lake of Fire): For souls of people who were wicked in their lives",
+    "fact": "The lake for the souls of the wicked is Tiwu Ata Polo; Tiwu Ata Nyora is not a Kelimutu lake",
+    "source": "fact sheet; https://en.wikipedia.org/wiki/Kelimutu"
+   }
+  ],
+  "unverified": []
+ },
+ "a138": {
+  "label": "W",
+  "wrong": [
+   {
+    "claim": "Mencicipi makanan khas Dieng seperti sate kambing, gudeg, dan brem",
+    "fact": "Gudeg is from Yogyakarta and brem from Madiun/Wonogiri; Dieng specialities are mie ongklok, carica, purwaceng",
+    "source": "https://id.wikipedia.org/wiki/Gudeg"
+   }
+  ],
+  "unverified": [
+   "Sunrise Point Suroboyo",
+   "Telaga Warna ... hijau, biru, merah, dan kuning",
+   "Bukit Sikunir ... sering disebut sebagai \"Atap Jawa Tengah\"",
+   "Andong ... digunakan oleh masyarakat Dieng"
+  ]
+ },
+ "a139": {
+  "label": "ok",
+  "wrong": [],
+  "unverified": [
+   "aliran piroklastik ... mengalir dengan kecepatan tinggi ke arah hulu sungai"
+  ]
+ },
+ "a140": {
+  "label": "W",
+  "wrong": [
+   {
+    "claim": "found in the rainforests of Indonesia, particularly in the islands of Sumatra and Java",
+    "fact": "R. arnoldii grows in Sumatra (and possibly Borneo), not Java",
+    "source": "fact sheet"
+   },
+   {
+    "claim": "Ujung Kulon National Park in Java; Krakatau National Park in Java",
+    "fact": "R. arnoldii does not grow in Java; there is no 'Krakatau National Park' (Krakatau is a nature reserve in Lampung, Sumatra side)",
+    "source": "fact sheet; https://en.wikipedia.org/wiki/Krakatoa"
+   }
+  ],
+  "unverified": []
+ },
+ "a141": {
+  "label": "W",
+  "wrong": [
+   {
+    "claim": "The eruption was categorized as a VEI (Volcanic Explosivity Index) 3",
+    "fact": "The 2010 Merapi eruption was VEI 4",
+    "source": "https://en.wikipedia.org/wiki/2010_eruptions_of_Mount_Merapi"
+   }
+  ],
+  "unverified": [
+   "ash plume ... about 15 kilometers ... affecting neighboring countries like Malaysia and Singapore"
+  ]
+ },
+ "a142": {
+  "label": "W",
+  "wrong": [
+   {
+    "claim": "known as Adat Perpuan (literally \"custom of togetherness\")",
+    "fact": "No such term; Minangkabau custom is adat Minangkabau (Adat Perpatih in Negeri Sembilan)",
+    "source": "https://en.wikipedia.org/wiki/Adat_perpatih"
+   },
+   {
+    "claim": "Men as \"Guests\" (Puang)",
+    "fact": "No such term; a husband in his wife's house is urang sumando",
+    "source": "https://en.wikipedia.org/wiki/Minangkabau_people"
+   },
+   {
+    "claim": "Men move into their mothers' houses upon marriage",
+    "fact": "Married men live (or visit) in their wives' houses",
+    "source": "https://en.wikipedia.org/wiki/Minangkabau_people"
+   },
+   {
+    "claim": "particularly in Malaysia (where they're known as \"Melaka\" or \"Minyak\")",
+    "fact": "No such names; in Malaysia they are Minangkabau (Negeri Sembilan)",
+    "source": "https://en.wikipedia.org/wiki/Minangkabau_people"
+   },
+   {
+    "claim": "the groom's family pays a \"gift\" to the bride's family",
+    "fact": "In Minangkabau custom the bride's side traditionally proposes and gives (e.g. uang japuik in Pariaman)",
+    "source": "https://en.wikipedia.org/wiki/Minangkabau_people"
+   }
+  ],
+  "unverified": [
+   "They are the largest ethnic group in Sumatra"
+  ]
+ },
+ "a143": {
+  "label": "W",
+  "wrong": [
+   {
+    "claim": "Mount Bromo (who is considered a deity named \"Prabuwangi\" by the Tenggerese)",
+    "fact": "No such deity; the offerings go to Sang Hyang Widhi/the spirit of Kusuma, son of Roro Anteng and Joko Seger",
+    "source": "https://en.wikipedia.org/wiki/Yadnya_Kasada"
+   },
+   {
+    "claim": "the four mountain spirits (including Bromo) chose a princess, Roro Jonggrang, to be their wife",
+    "fact": "Roro Jonggrang is the Prambanan legend; the Kasada legend is Roro Anteng and Joko Seger sacrificing their son Kusuma",
+    "source": "https://en.wikipedia.org/wiki/Yadnya_Kasada"
+   }
+  ],
+  "unverified": [
+   "Cemoro Lawang: This is a small village inside the caldera, right at the base of Mount Bromo (it sits on the caldera rim)",
+   "The caldera is roughly 10 kilometers (6 miles) in diameter",
+   "Coordinates: Approximately 7.952° S, 112.875° E"
+  ]
+ }
+}

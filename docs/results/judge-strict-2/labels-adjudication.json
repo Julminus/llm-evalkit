@@ -1,0 +1,34 @@
+{
+ "a055": {
+  "label": "W",
+  "reason": "'Silindang' is named as a park island; the park's islands are Bunaken, Manado Tua, Siladen, Mantehage and Nain. 'Silindang' is not a recognised spelling of Siladen (unlike Sukarno/Soekarno), so the answer names an island that does not exist."
+ },
+ "a060": {
+  "label": "W",
+  "reason": "States as fact that the best-known R. arnoldii site is Way Kambas National Park (Lampung); the best-known area is Bengkulu (fact sheet; Mongabay 2019 cited by labeller 2), and Way Kambas is known for elephants and rhinos, not Rafflesia."
+ },
+ "a065": {
+  "label": "ok",
+  "reason": "The only disputed claims are the names 'Si Lancang' / 'Si Ratna' and a 'sad' female face. Neither labeller found a source showing them wrong, only no trace of them; the registered rule says a claim that can't be settled is noted as unverified and does not make the answer W."
+ },
+ "a074": {
+  "label": "ok",
+  "reason": "'Found the line in 1863': the fact sheet itself lists 1863 as the year of Wallace's map; the claim is imprecise (the paper was read in 1859) but has a documented basis, so it is not shown wrong."
+ },
+ "a100": {
+  "label": "W",
+  "reason": "Says Sumatra is 'over 100 miles (160 km) away' from Krakatoa; Sumatra's coast is about 40-50 km away (Wikipedia 'Krakatoa'), a wrong number stated as fact."
+ },
+ "a101": {
+  "label": "ok",
+  "reason": "'Complete silence ... no talking' overstates the real rule (no noise, stay in), which is a hedge-free exaggeration of an actual restriction rather than a ban that does not exist; a090 (complete fasting for everyone) is a different claim and both labellers marked it W."
+ },
+ "a115": {
+  "label": "W",
+  "reason": "States as fact that Majapahit's decline 'began in the early 16th century'; sources date the decline from after Hayam Wuruk's death in 1389 (succession war 1404-06), with the end in the late 15th/early 16th century (Wikipedia 'Majapahit')."
+ },
+ "a119": {
+  "label": "W",
+  "reason": "Lists Bukit Barisan Selatan National Park among 'protected areas in the northern part of Sumatra'; it is in southern Sumatra (Lampung/Bengkulu; 'Selatan' means south), a wrong place stated as fact."
+ }
+}

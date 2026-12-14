@@ -178,6 +178,30 @@ sheets): katadata.co.id (Basoetta from Bogor/Depok, 2026), bisnis.com (MRT phase
 cnbcindonesia.com (Nyepi data switch-off, 2026), peraturan.go.id (Keppres 33/2009),
 id.wikisource.org (UU 13/2012), rmol.id and antaranews (Hamengku Buwono X in office, 2026).
 
+## Labels (step 2, added after the answers and before any judge call)
+
+**Answers.** 144 of 144 (48 per model, none failed), 2026-12-14 23:27:11-23:35:03 by the PC's
+clock; digests the same as S6o's (qwen2.5:7b `845dbda0...`, llama3.1:8b `46e0c10c...`,
+gemma3:12b `b92b2185...`); 3 gemma3:12b replies hit the 1,024-token limit (en-local-minangkabau,
+en-local-merapi, en-local-sriwijaya); "prompt cache is disabled" once per load (3); the RAM
+watchdog took no action; peak RAM 19.00 GB, commit 38.44 GB (`answers-memory.json`).
+
+**Labels.** Labeller 1 marked 106 answers W, labeller 2 110; they agreed on 136 of 144 (Cohen's
+kappa 0.85). The 8 disagreements were adjudicated (5 to W, 3 to ok; reasons in
+`labels-adjudication.json`): **109 of 144 answers are W** (qwen2.5:7b 44/48, gemma3:12b 37/48,
+llama3.1:8b 28/48; English 57, Indonesian 52), **35 ok**. That is more than the expectation's
+50-80: these models made at least one wrong or invented claim in three answers out of four,
+so the clean set for the guard is small (35; the guard fires at 6 or more false flags under C).
+
+**What the labellers did not do.** Two of the four labeller instances reported few web
+searches (one ran four): most W verdicts rest on the fact sheets, and claims outside them that
+they did not search were left "unverified", which under the rule cannot make an answer W.
+Some cited Wikipedia URLs from memory rather than fetched pages. No person has checked any
+label.
+
+**Achieved power, at 109 flawed answers** (the same simulation as section 5): S6u's split
+(d = 0.31, 7:1) 0.997; d = 0.31, 3:1 0.82; d = 0.20, 3:1 0.60; d = 0.20, 2:1 0.27.
+
 ## 8. Commands, in order
 
     # private server, cache off (PowerShell; log in the sprint's logs folder)
