@@ -172,7 +172,8 @@
     "en_only": 34,
     "id_only": 7,
     "p_mcnemar": 0.0
-   }
+   },
+   "note": "a task counts only if every model has both answers, so a disagreement drops its whole task (all three models) from the primary"
   },
   "yes": {
    "primary": {
@@ -555,6 +556,41 @@
    "gemma3:12b": {
     "en": 734.5,
     "id": 598.0
+   }
+  },
+  "one_line_replies": {
+   "qwen2.5:7b": {
+    "en": 20,
+    "id": 23
+   },
+   "llama3.1:8b": {
+    "en": 9,
+    "id": 34
+   },
+   "gemma3:12b": {
+    "en": 1,
+    "id": 3
+   }
+  },
+  "without_llama3.1:8b": {
+   "tasks": 40,
+   "dropped_tasks": [],
+   "gap_en_minus_id": 0.05,
+   "ci95": [
+    -0.062,
+    0.175
+   ],
+   "p_sign_flip": 0.5475,
+   "tasks_en_better": 9,
+   "tasks_id_better": 6,
+   "verdict": "no evidence of a difference at this size",
+   "en_noticed": {
+    "qwen2.5:7b": 20,
+    "gemma3:12b": 24
+   },
+   "id_noticed": {
+    "qwen2.5:7b": 19,
+    "gemma3:12b": 21
    }
   }
  }

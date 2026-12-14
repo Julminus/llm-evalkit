@@ -200,7 +200,8 @@ def tests(labels: dict[str, dict[str, str]]) -> dict[str, Any]:
         t for t in sorted(set().union(*c.values())) if all(len(c[m].get(t, {})) == 2 for m in c)
     ]
     sums = [sum(c[m][t]["en"] - c[m][t]["id"] for m in c) for t in full]  # as trap_stats
-    p["verdict"] = verdict(p["gap_en_minus_id"], mt.sign_flip_p([x for x in sums if x]))
+    gap = sum(sums) if full else None  # its sign, unrounded
+    p["verdict"] = verdict(gap, mt.sign_flip_p([x for x in sums if x]))
     p["en_noticed"], p["id_noticed"] = p.pop("en_right"), p.pop("id_right")
     for row in st["per_model"].values():
         row["en_noticed"], row["id_noticed"] = row.pop("en_right"), row.pop("id_right")
@@ -266,10 +267,29 @@ def summarise(out: Path = OUT) -> dict[str, Any]:
         rule: tests(with_disagreements(one, two, key, rule))
         for rule in ("agreed only", "yes", "no", "labeller 1", "labeller 2")
     }
+    res["sensitivity"]["agreed only"]["note"] = (
+        "a task counts only if every model has both answers, so a disagreement drops its "
+        "whole task (all three models) from the primary"
+    )
     res["by_tag"] = by_tag(labels)
+    answers = mt.load_answers(MODELS, out)
     res["post_hoc"] = {
         "note": "post hoc: chosen after seeing the answers; not a test of the prereg",
-        "median_reply_characters": reply_lengths(mt.load_answers(MODELS, out)),
+        "median_reply_characters": reply_lengths(answers),
+        "one_line_replies": {  # one non-blank line
+            m: {
+                lg: sum(
+                    len([x for x in t.splitlines() if x.strip()]) == 1
+                    for i, t in a.items()
+                    if i[:2] == lg
+                )
+                for lg in ("en", "id")
+            }
+            for m, a in answers.items()
+        },
+        "without_llama3.1:8b": tests({m: v for m, v in labels.items() if m != "llama3.1:8b"})[
+            "primary"
+        ],
     }
     return res
 
@@ -331,10 +351,8 @@ def main() -> None:
         write_text_atomic(OUT / "adjudicate.jsonl", jsonl(rows))
         print(len(rows), "disagreements")
     elif args.command == "labels":
-        one, two, adj = (
-            json.loads(p.read_text("utf-8")) if p.exists() else {}
-            for p in (*LABELLERS, ADJUDICATION)
-        )
+        one, two = (json.loads(p.read_text("utf-8")) for p in LABELLERS)  # both required
+        adj = json.loads(ADJUDICATION.read_text("utf-8")) if ADJUDICATION.exists() else {}
         key = json.loads(KEY.read_text("utf-8"))
         final, stats = s2.merge_labels(one, two, adj, key, values=VALUES)
         write_text_atomic(LABELS, json.dumps(final, indent=1) + "\n")

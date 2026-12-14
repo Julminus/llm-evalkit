@@ -91,6 +91,8 @@ def test_registered_tests_and_verdicts():
     assert p["verdict"] == "evidence that ambiguity was noticed more often in English"
     assert st["pairs_mcnemar"] == {**st["pairs_mcnemar"], "pairs": 120, "en_only": 30}
     assert all(r["holm_rejected"] for r in st["per_model"].values())
+    trap = mt.trap_stats(a.noticed(labels(20, 10)))["primary"]
+    assert st["primary"]["p_sign_flip"] == trap["p_sign_flip"]  # the same sums
     st = a.tests(labels(10, 20))
     assert (
         st["primary"]["verdict"] == "evidence that ambiguity was noticed more often in Indonesian"
@@ -163,6 +165,12 @@ def test_summary_end_to_end(tmp_path):
     assert res["sensitivity"]["agreed only"]["pairs_mcnemar"]["pairs"] == 119
     assert sum(r["answers_per_language"] for r in res["by_tag"].values()) == 120
     assert sum(r["en"] for r in res["by_tag"].values()) == 60
+    assert res["post_hoc"]["without_llama3.1:8b"]["en_noticed"] == {
+        "qwen2.5:7b": 20,
+        "gemma3:12b": 20,
+    }
+    assert res["post_hoc"]["one_line_replies"]["qwen2.5:7b"] == {"en": 40, "id": 40}
+    assert "note" in res["sensitivity"]["agreed only"]
 
 
 def test_disagreements_packet():
