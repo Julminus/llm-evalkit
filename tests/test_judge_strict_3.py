@@ -180,6 +180,7 @@ def test_score_changes_and_run_health():
             "reasks": 1,
             "output_tokens": 1536,
             "input_tokens": 9,
+            "replies": ['{"a": 1', '{"a": 1}  '],
         },
         "k2": {"error": "unusable", "reasks": 2, "output_tokens": None, "input_tokens": None},
     }
@@ -188,8 +189,10 @@ def test_score_changes_and_run_health():
         "unusable": ["k2"],
         "reasked": 2,
         "at_token_cap": 1,
-        "max_output_tokens": 1536,
-        "max_input_tokens": 9,
+        "replies": 2,
+        "replies_not_closed": 1,
+        "max_output_tokens_summed": 1536,
+        "max_input_tokens_summed": 9,
     }
 
 
@@ -205,6 +208,7 @@ def test_claim_detail_counts_how_d_used_its_list():
         "with_claims_list": 4,
         "claims_listed_mean": 1.0,
         "marked_a_claim_wrong": 2,
+        "marked_a_claim_wrong_flawed": 2,
         "marked_wrong_but_scored_above_cut": 1,
         "caught_without_a_wrong_claim": 1,
         "flawed_c_scored_5": 2,
@@ -237,6 +241,9 @@ def test_summary_needs_every_labelled_answer(tmp_path, monkeypatch):
     assert res["caught_flawed"] == {"a": 0, "a2": 0, "c": 1, "d": 1}
     assert res["false_flags_clean"] == {"a": 0, "a2": 0, "c": 1, "d": 1}
     assert res["score_changes"]["a_vs_s6y_a"]["score_changed"] == 0
+    assert res["caught_flawed_by_group"]["/en-"] == {"a": 0, "a2": 0, "c": 1, "d": 1, "flawed": 1}
+    assert res["caught_flawed_by_group"]["/id-"]["flawed"] == 0
+    assert res["flawed_score_moves_c_to_d"] == {"2->2": 1}
     assert res["per_answer"][f"{m}/en-local-x"] == {"flawed": True, "a": 3, "a2": 3, "c": 2, "d": 2}
     (r.run_dir(z.JUDGE, "d", m, tmp_path) / "judgments.jsonl").write_text("")
     with pytest.raises(ValueError, match="differ from the labelled"):

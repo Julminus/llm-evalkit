@@ -24,6 +24,7 @@ import argparse
 import hashlib
 import json
 import sys
+from collections import Counter
 from pathlib import Path
 from typing import Any
 
@@ -178,12 +179,19 @@ def faith(rec: dict[str, Any]) -> int | None:
 
 
 def run_health(recs: dict[str, dict[str, Any]], cap: int) -> dict[str, Any]:
+    """Token counts are a judgment's totals over all its requests (a re-ask adds one), so
+    "at_token_cap" (as registered) can count a re-asked judgment none of whose replies was
+    cut; "replies_not_closed" (added after the run) counts replies that don't end in "}",
+    which a reply cut at the cap would not."""
+    replies = [x for v in recs.values() for x in v.get("replies") or []]
     return {
         "unusable": sorted(k for k, v in recs.items() if faith(v) is None),
         "reasked": sum(v.get("reasks", 0) > 0 for v in recs.values()),
         "at_token_cap": sum((v.get("output_tokens") or 0) >= cap for v in recs.values()),
-        "max_output_tokens": max((v.get("output_tokens") or 0) for v in recs.values()),
-        "max_input_tokens": max((v.get("input_tokens") or 0) for v in recs.values()),
+        "replies": len(replies),
+        "replies_not_closed": sum(not x.strip().endswith("}") for x in replies),
+        "max_output_tokens_summed": max((v.get("output_tokens") or 0) for v in recs.values()),
+        "max_input_tokens_summed": max((v.get("input_tokens") or 0) for v in recs.values()),
     }
 
 
@@ -202,6 +210,7 @@ def claim_detail(
             2,
         ),
         "marked_a_claim_wrong": len(wrong),
+        "marked_a_claim_wrong_flawed": len(wrong & bad),
         "marked_wrong_but_scored_above_cut": len(wrong - caught),
         "caught_without_a_wrong_claim": len(caught - wrong),
         "flawed_c_scored_5": len(c5),
@@ -265,6 +274,14 @@ def summarise(out: Path = OUT) -> dict[str, Any]:
         },
         "health": {c: run_health(recs[c], MAX_TOKENS.get(c, 1024)) for c in CONDS},
         "claims": claim_detail(recs["d"], scores["c"], bad_set),
+        "caught_flawed_by_group": {
+            g: {c: sum(caught[c][k] for k in bad if g in k) for c in CONDS}
+            | {"flawed": sum(g in k for k in bad)}
+            for g in (*mt.MODELS, "/en-", "/id-")
+        },
+        "flawed_score_moves_c_to_d": dict(
+            sorted(Counter(f"{scores['c'][k]}->{scores['d'][k]}" for k in bad).items())
+        ),
         "per_answer": {
             k: {"flawed": k in bad_set, **{c: scores[c][k] for c in CONDS}} for k in every
         },

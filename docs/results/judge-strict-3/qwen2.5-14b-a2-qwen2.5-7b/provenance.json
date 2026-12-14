@@ -1,0 +1,1 @@
+{"server_log_loads": 1, "problems": [], "faithfulness_wording": {"condition": "A' (reworded default)", "source": "scripts/measure_judge_strict_3.py REWORDED, via scripts/evalkit_reworded.py", "sha256_16": "891481b985aa4a3f"}}

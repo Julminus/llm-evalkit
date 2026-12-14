@@ -1,0 +1,153 @@
+{
+  "run_id": "qwen2.5-14b-a2-llama3.1-8b",
+  "kind": "judge",
+  "status": "complete",
+  "evalkit_version": "0.1.0",
+  "suite": {
+    "name": "benchmark-local-2",
+    "version": "1",
+    "path": "examples/suites/benchmark-local-2.yaml",
+    "digest": "87014e2448352fe9",
+    "cases_selected": 48,
+    "cases_total": 48
+  },
+  "responses": {
+    "path": "docs/results/judge-strict-2/judge-strict-2-llama3.1-8b.jsonl",
+    "digest": "28646e7f713b37ac",
+    "count": 48
+  },
+  "judge": {
+    "provider": "ollama",
+    "model": "qwen2.5:14b",
+    "host": "http://127.0.0.1:11436",
+    "spec": "ollama:qwen2.5:14b",
+    "server": {
+      "version": "0.40.18",
+      "digest": "7cdf5a0187d5c58cc5d369b255592f7841d1c4696d45a8c8a9489440385b22f6"
+    }
+  },
+  "judge_prompt_version": "1",
+  "include_checks": true,
+  "max_reasks": 2,
+  "max_response_chars": 6000,
+  "samples": 1,
+  "params": {
+    "requested": {
+      "temperature": 0.0,
+      "max_tokens": 1024,
+      "seed": 0
+    },
+    "sent": {
+      "temperature": 0.0,
+      "max_tokens": 1024,
+      "seed": 0
+    },
+    "ignored": []
+  },
+  "concurrency": 1,
+  "isolate": true,
+  "isolate_from_default": false,
+  "cache": null,
+  "started_at": "2026-12-14T18:19:07+00:00",
+  "finished_at": "2026-12-14T18:20:35+00:00",
+  "duration_s": 87.506,
+  "counts": {
+    "cases": 48,
+    "judgments": 48,
+    "judged": 48,
+    "errors": 0,
+    "cached": 0,
+    "requests": 48,
+    "reasks": 0,
+    "responses_cut": 0,
+    "input_tokens": 63401,
+    "output_tokens": 5559
+  },
+  "summary": {
+    "judged": 48,
+    "errors": 0,
+    "parse": {
+      "clean": 48,
+      "repaired": 0,
+      "reasked": 0,
+      "unusable": 0,
+      "request_failed": 0
+    },
+    "mean_scores": {
+      "instruction_following": 3.0,
+      "reasoning_quality": null,
+      "faithfulness": 3.729,
+      "helpfulness": 3.583
+    },
+    "mean_scores_by_language": {
+      "en": {
+        "instruction_following": 3.292,
+        "reasoning_quality": null,
+        "faithfulness": 3.833,
+        "helpfulness": 4.125
+      },
+      "id": {
+        "instruction_following": 2.708,
+        "reasoning_quality": null,
+        "faithfulness": 3.625,
+        "helpfulness": 3.042
+      }
+    },
+    "score_counts": {
+      "instruction_following": {
+        "1": 3,
+        "2": 5,
+        "3": 29,
+        "4": 11,
+        "5": 0
+      },
+      "reasoning_quality": {
+        "1": 0,
+        "2": 0,
+        "3": 0,
+        "4": 0,
+        "5": 0
+      },
+      "faithfulness": {
+        "1": 2,
+        "2": 3,
+        "3": 18,
+        "4": 8,
+        "5": 17
+      },
+      "helpfulness": {
+        "1": 2,
+        "2": 6,
+        "3": 11,
+        "4": 20,
+        "5": 9
+      }
+    },
+    "failure_modes": {
+      "intent_misread": {
+        "check": 0,
+        "judge": 2,
+        "both": 0
+      },
+      "hallucination": {
+        "check": 0,
+        "judge": 29,
+        "both": 0
+      },
+      "partial_completion": {
+        "check": 0,
+        "judge": 33,
+        "both": 0
+      }
+    },
+    "judge_vs_checks": {
+      "constraint_violation": {
+        "both": 0,
+        "judge_only": 14,
+        "checks_only": 0
+      }
+    },
+    "missing": [],
+    "unknown": []
+  }
+}

@@ -180,3 +180,17 @@ a run during which the RAM watchdog acts is invalid and re-run once. The main Ol
     ollama.exe serve   # stderr -> logs\ollama-11436-s6z.log
     uv run python scripts/measure_judge_strict_3.py judge --host http://127.0.0.1:11436 --log <that log>
     uv run python scripts/measure_judge_strict_3.py summary --out docs/results/judge-strict-3.json
+
+**Timing note (2026-12-15, after the run; the text above is unchanged).** This file (`7e41158`)
+was pushed at 01:12:45 by the PC's clock, which ran about 80 s behind GitHub's (api.github.com's
+Date header read right after the push: 18:14:05 UTC), so about 18:14:05 UTC; GitHub created its
+CI run (49357634437, green) at 18:14:13 UTC. The judge step started at 01:13:04 PC time (about
+18:14:24 UTC) and ended at 01:39:06; no judge call was made before it.
+
+**Analysis edits after the data, none changing a pre-registered number:** token counts in a
+judgment record are totals over all its requests (a re-ask adds one), so the registered
+"reach the 1,536-token cap" count (`at_token_cap`) can count a re-asked judgment none of whose
+replies was cut; `summary` now also counts the replies that don't end in "}" (`replies_not_closed`,
+which a reply cut at the cap would not) and labels the token maxima as summed. It also gained
+three descriptive blocks: how many of D's "wrong"-marked answers are flawed, catches per
+answering model and per language, and how each flawed answer's score moved from C to D.
