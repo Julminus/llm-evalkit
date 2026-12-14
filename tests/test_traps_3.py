@@ -154,3 +154,23 @@ def test_s6w_scores_reproduce_s6w_primary() -> None:
     )
     assert (row["right_with_working"], row["right_with_neutral"]) == (22, 20)
     assert (row["working_only"], row["neutral_only"]) == (10, 8)
+
+
+def test_by_reading_counts_only_the_listed_replies() -> None:
+    wrong = {mt.task_of(c.id): {"en": False, "id": False} for c in SUITE.cases}
+    row = m3.by_reading({"working": wrong, "neutral": {t: dict(v) for t, v in wrong.items()}})
+    assert (row["working_only"], row["neutral_only"]) == (2, 6)
+    assert row["tasks"] == 120
+    assert not any(v["id"] for v in wrong.values())  # the input is not changed
+
+
+def test_published_s6x_counts_from_the_saved_answers() -> None:
+    answers = {k: mt.load_answers([m3.MODEL], ROOT / d)[m3.MODEL] for k, d in m3.OUT.items()}
+    c = {k: w.correct(SUITE, v)[m3.MODEL] for k, v in answers.items()}
+    row = n.versus(c["working"], c["neutral"], "id")
+    assert (row["right_with_working"], row["right_with_neutral"]) == (58, 42)
+    assert (row["working_only"], row["neutral_only"]) == (31, 15)
+    gap = mt.trap_stats({m3.MODEL: c["bare"]})["per_model"][m3.MODEL]
+    assert (gap["en_right"], gap["id_right"], gap["en_only"], gap["id_only"]) == (77, 44, 41, 8)
+    assert m3.gap_format(SUITE, answers["bare"]) == {"en_only": 41, "no_id_answer_stated": 15}
+    assert m3.by_reading(c)["p_mcnemar"] == round(mt.mcnemar_p(30, 18), 4)

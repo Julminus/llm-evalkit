@@ -184,7 +184,45 @@ def post_hoc(suite: Suite, answers: dict[str, dict[str, str]]) -> dict[str, Any]
             k: {lg: sum("\\boxed" in t for i, t in v.items() if i[:2] == lg) for lg in ("en", "id")}
             for k, v in answers.items()
         },
+        "by_reading": by_reading(c),
+        "gap_bare_en_only_with_no_id_answer_stated": gap_format(suite, answers["bare"]),
     }
+
+
+def gap_format(suite: Suite, bare: dict[str, str]) -> dict[str, int]:
+    """Bare prompts: of the tasks right only in English, how many Indonesian replies the
+    lenient rule found no answer in (a gap that is partly the answer line, not the value)."""
+    c = w.correct(suite, bare)[MODEL]
+    stated = n.found(bare, "id")
+    en_only = [t for t, v in c.items() if len(v) == 2 and v["en"] and not v["id"]]
+    return {"en_only": len(en_only), "no_id_answer_stated": sum(not stated[t] for t in en_only)}
+
+
+# Post hoc (a fresh Claude reviewer's reading of every Indonesian working/neutral reply the
+# lenient rule found no answer in, 2026-12-14, after the run): replies that give the right
+# value in a closing sentence with no "Jawaban:" label ("Jadi, 35% karyawan memakai
+# kacamata."). Descriptive only; the registered tests do not use them.
+BY_READING: dict[str, list[str]] = {
+    "working": ["combo-outfit-optional-hat", "units-step-count"],
+    "neutral": [
+        "geo-block-paint",
+        "money-tiered-commission",
+        "money-two-phones",  # "Rp -100.000": the sign is not read, as on an answer line
+        "pct-glasses-staff",
+        "pigeon-birth-month",
+        "units-glasses",
+    ],
+}
+
+
+def by_reading(c: dict[str, dict[str, dict[str, bool]]]) -> dict[str, Any]:
+    """The primary's comparison with BY_READING's Indonesian replies counted right."""
+    read = {k: {t: dict(v) for t, v in rows.items()} for k, rows in c.items()}
+    for arm, slugs in BY_READING.items():
+        for s in slugs:
+            if "id" in read[arm].get(f"trap-{s}", {}):  # only replies that exist
+                read[arm][f"trap-{s}"]["id"] = True
+    return {"counted_right": BY_READING} | n.versus(read["working"], read["neutral"], "id")
 
 
 def pooled_id(working: dict[str, dict[str, bool]], neutral_: dict[str, dict[str, bool]]):
@@ -271,6 +309,10 @@ def main() -> None:
         )
         res["ollama_version"] = {k: m["ollama_version"] for k, m in metas.items()}
         res["failed_cases"] = {k: r["failed"] for k, r in runs.items()}  # prereg: rerun once
+        res["truncated_per_arm"] = {
+            k: {lg: sum(i.startswith(f"{lg}-") for i in r["truncated_ids"]) for lg in ("en", "id")}
+            for k, r in runs.items()
+        }
         write_text_atomic(args.out, json.dumps(res, indent=1, ensure_ascii=False) + "\n")
         print(json.dumps({"reading (primary)": res["reading"]}, indent=1, ensure_ascii=False))
         print(json.dumps({"gap (secondary)": res["gap_reading"]}, indent=1, ensure_ascii=False))

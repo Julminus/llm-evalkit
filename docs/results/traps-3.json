@@ -549,6 +549,37 @@
     "en": 35,
     "id": 1
    }
+  },
+  "by_reading": {
+   "counted_right": {
+    "working": [
+     "combo-outfit-optional-hat",
+     "units-step-count"
+    ],
+    "neutral": [
+     "geo-block-paint",
+     "money-tiered-commission",
+     "money-two-phones",
+     "pct-glasses-staff",
+     "pigeon-birth-month",
+     "units-glasses"
+    ]
+   },
+   "tasks": 120,
+   "right_with_working": 60,
+   "right_with_neutral": 48,
+   "working_only": 30,
+   "neutral_only": 18,
+   "working_minus_neutral": 0.1,
+   "ci95": [
+    -0.008,
+    0.208
+   ],
+   "p_mcnemar": 0.1114
+  },
+  "gap_bare_en_only_with_no_id_answer_stated": {
+   "en_only": 41,
+   "no_id_answer_stated": 15
   }
  },
  "shape": {
@@ -4987,5 +5018,19 @@
   "bare": {},
   "working": {},
   "neutral": {}
+ },
+ "truncated_per_arm": {
+  "bare": {
+   "en": 2,
+   "id": 7
+  },
+  "working": {
+   "en": 4,
+   "id": 13
+  },
+  "neutral": {
+   "en": 3,
+   "id": 8
+  }
  }
 }
