@@ -92,6 +92,11 @@ def test_summarise_registered_tests_and_qualifiers() -> None:
     assert res["input_tokens"] == {"bare": 1}
     assert res["replies_answering_the_thanks"]["neutral"] == {"en": 0, "id": 0}
     assert set(res["trap_answers"]) == {"bare", "working", "neutral"}
+    ph = res["post_hoc"]
+    assert (ph["working_only"], ph["working_only_with_no_answer_stated_with_neutral"]) == (11, 11)
+    assert (ph["neutral_only"], ph["neutral_only_with_no_answer_stated_with_working"]) == (0, 0)
+    assert ph["both_stated"]["tasks"] == 108
+    assert ph["boxed_replies"]["bare"] == {"en": 0, "id": 0}
     assert "pooled_with_s6w" not in m3.summarise(
         SUITE, {"bare": bare, "working": bare, "neutral": stepped}
     )

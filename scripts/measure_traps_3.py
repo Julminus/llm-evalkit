@@ -147,6 +147,7 @@ def summarise(
         res["pooled_with_s6w"]["note"] = (
             "descriptive only: includes S6w's 40 tasks, the data that suggested the question"
         )
+    res["post_hoc"] = post_hoc(suite, answers)
     res["shape"] = shapes
     res["input_tokens"] = tokens or {}
     res["no_answer"] = {k: m2.summarise(suite, {MODEL: v})["no_answer"] for k, v in answers.items()}
@@ -154,6 +155,36 @@ def summarise(
         k: m2.summarise(suite, {MODEL: v})["trap_answers"][MODEL] for k, v in answers.items()
     }
     return res
+
+
+def post_hoc(suite: Suite, answers: dict[str, dict[str, str]]) -> dict[str, Any]:
+    """Added after the run (not pre-registered), lenient rule, Indonesian: how much of the
+    working sentence's lead is tasks where the neutral reply stated no answer, and the
+    comparison on the tasks where both replies stated one; and `\\boxed` replies per arm."""
+    c = {k: w.correct(suite, answers[k])[MODEL] for k in ("working", "neutral")}
+    stated = {k: n.found(answers[k], "id") for k in c}
+    tasks = w.both(c["working"], c["neutral"])
+    w_only = [t for t in tasks if c["working"][t]["id"] and not c["neutral"][t]["id"]]
+    n_only = [t for t in tasks if c["neutral"][t]["id"] and not c["working"][t]["id"]]
+    both_stated = [t for t in tasks if stated["working"][t] and stated["neutral"][t]]
+    return {
+        "note": "post hoc: chosen after seeing the answers; not a test of the prereg",
+        "working_only": len(w_only),
+        "working_only_with_no_answer_stated_with_neutral": sum(
+            not stated["neutral"][t] for t in w_only
+        ),
+        "neutral_only": len(n_only),
+        "neutral_only_with_no_answer_stated_with_working": sum(
+            not stated["working"][t] for t in n_only
+        ),
+        "both_stated": pooled_id(
+            {t: c["working"][t] for t in both_stated}, {t: c["neutral"][t] for t in both_stated}
+        ),
+        "boxed_replies": {
+            k: {lg: sum("\\boxed" in t for i, t in v.items() if i[:2] == lg) for lg in ("en", "id")}
+            for k, v in answers.items()
+        },
+    }
 
 
 def pooled_id(working: dict[str, dict[str, bool]], neutral_: dict[str, dict[str, bool]]):
