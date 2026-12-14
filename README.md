@@ -28,7 +28,7 @@ A lightweight, bilingual (English / Bahasa Indonesia) harness for evaluating ins
 > it for the working ([2026-12-14](#traps-working)) gave no clear answer: Indonesian 16 to 22
 > of 40 (+0.15, −0.05 to +0.325, p = 0.21), and much of that gain may be the answer now being
 > stated; the gap with working +0.175 (p = 0.065), a change of −0.20 (−0.45 to +0.05, p = 0.17);
-> and with a neutral sentence of the same length instead ([the control arm](#traps-neutral)),
+> and with a neutral sentence of about the same length instead ([the control arm](#traps-neutral)),
 > Indonesian was 20 of 40, so the working sentence's lead, 22 against 20 (+0.05, −0.15 to
 > +0.25, p = 0.81), is unclear.
 
@@ -638,7 +638,7 @@ Indonesian, exact McNemar. Numbers:
   odds of finding a gain of half the gap (power 49-63% at 24 of 40). The Indonesian sentence
   has not been checked by a native speaker. There is no control arm with a neutral sentence,
   so a longer prompt alone could have the same effect (tested next, [S6w](#traps-neutral):
-  unclear, working 22 against neutral 20, p = 0.81). No answer was re-scored by reading.
+  unclear, working 22 against neutral 20, +0.05 (−0.15 to +0.25), p = 0.81). No answer was re-scored by reading.
   Run on a private cache-off Ollama 0.40.18 server (11436, "prompt cache is disabled" on both
   loads), stopped after; the RAM watchdog took no action (peak 15.06 GB RAM, 29.15 GB
   commit, polled every 2 s).
@@ -654,7 +654,9 @@ it). It is about as long: it added 12.5 tokens a prompt, against 13.5 for the wo
 scorers. Pre-registered and pushed before any answer
 ([`docs/prereg-traps-2-neutral.md`](docs/prereg-traps-2-neutral.md), `2e6dbcf`; GitHub created
 the commit's CI run at 04:08:38 UTC, and the first model load began 24 s later by GitHub's
-clock: the PC's clock read 11:07:45, and it runs about 76 s behind GitHub's). A fresh Claude
+clock: the PC's clock read 11:07:45, and it runs about 76 s behind GitHub's, measured against
+api.github.com's Date header; the neutral-sentence answers began at 04:10:10 UTC by the PC's
+clock, after the push even with no offset correction). A fresh Claude
 instance reviewed the draft before the commit; its fixes are listed in the prereg (it added
 the second test below and toned down the "does as much" reading). Primary test: Indonesian
 with the working sentence (S6v's saved answers) against Indonesian with the neutral one,
@@ -673,21 +675,21 @@ paired, exact McNemar. Numbers:
   neutral one, but not significantly".** In Indonesian, 22 right with the working sentence and
   20 with the neutral one: 10 tasks right only with working, 8 only with neutral. The
   difference is +0.05 (−0.15 to +0.25), McNemar p = 0.81. So this run can't say whether the
-  working sentence helps more than any polite sentence. The power was low, as the prereg said:
+  working sentence helps more than this neutral sentence. The power was low, as the prereg said:
   about 0.2 to 0.4 if the neutral sentence had left Indonesian at S6p's 16.
 - **The second registered test is also "unclear".** Indonesian replies with an answer the
   lenient rule finds: 37 with working, 33 with neutral (6 vs 2, +0.10, −0.025 to +0.225,
   p = 0.29). So it is not shown that asking for the working gets the answer stated more often
   than a neutral sentence does.
-- **The neutral sentence did not change the layout.** 28 of 40 Indonesian replies still had at
+- **The neutral sentence left most Indonesian replies short.** 28 of 40 Indonesian replies still had at
   most 2 non-blank lines (35 in S6p, 4 with working), median 275 characters (244 in S6p, 511
   with working). So the layout qualifier did not fire. No reply thanked back or said "you're
-  welcome" (0 of the 80 neutral-arm replies).
+  welcome" in its first 100 characters (0 of the 80 neutral-arm replies).
 - **Secondary: the neutral sentence against S6p.** Indonesian 16 to 20 (6 vs 2, +0.10, −0.025
   to +0.25, p = 0.29). English 31 to 31 (3 vs 3, p = 1.0). Indonesian answers stated 27 to 33
   (7 vs 1, +0.15, +0.025 to +0.275, p = 0.070). The gap with the neutral sentence is still
   clear: +0.275 (+0.125 to +0.425, 12 vs 1, p = 0.003). Its change from S6p, −0.10 (−0.275 to
-  +0.075, sign-flip p = 0.39), is not significant. None of these is significant on its own.
+  +0.075, sign-flip p = 0.39), is not significant. Apart from the gap itself, none of these is significant.
   But on every Indonesian count (right, stated, bare) and on the gap, the neutral arm sits
   between S6p and the working arm (post hoc observation). That fits "part of S6v's change came
   from adding any sentence", without showing it.
@@ -697,11 +699,12 @@ paired, exact McNemar. Numbers:
   1,024-token limit (1 English, 4 Indonesian). Dropping the 8 tasks with a cut reply in either
   arm gives the same reading (20 vs 18 of 32, 8 vs 6, p = 0.79). Under the strict rule the
   reading is also "unclear" (22 vs 18, 12 vs 8, +0.10, −0.125 to +0.30, p = 0.50).
-- **Post hoc (found after looking, not pre-registered):** the neutral sentence also cut
-  llama3.1:8b's boxed English answers (`$\boxed{}$`), from 25 in S6p to 6 (4 with working).
-  So under the strict rule English rose from 9 to 26 with the neutral sentence too (18 vs 1,
-  +0.425, +0.25 to +0.60, p = 0.0001). So S6v's strict English jump does not need the working
-  sentence to explain it.
+- **Strict English (registered secondary) and boxed answers (post hoc count):** with the
+  neutral sentence there were fewer boxed English answers (`$\boxed{}$`) from llama3.1:8b: 6,
+  against 25 in S6p and 4 with working (a count made after looking, one temperature-0 draw).
+  Under the strict rule English rose from 9 to 26 with the neutral sentence (18 vs 1, +0.425,
+  +0.25 to +0.60, p = 0.0001). So S6v's strict English jump is not specific to the working
+  sentence: the neutral one gave nearly the same jump (9 to 26, against 9 to 27).
 - **The expectation held except in one place.** It said at least 25 bare Indonesian replies
   (held, 28), Indonesian 15-20 with the neutral sentence (held, 20), 27-33 answers stated
   (held, 33), the primary test not rejecting with working ahead, so "unclear" (held), the
@@ -2327,10 +2330,10 @@ AI agents. The results that most need a person:
    the answer now being stated). Post hoc, where S6p's reply stated an answer, 16 were right
    before and after (5 vs 5, p = 1.0); under the strict rule the gap went the other way.
    **The control arm ([2026-12-14](#traps-neutral)): unclear.** With a neutral sentence of
-   the same length in its place, Indonesian was 20 of 40, against 22 with the working sentence
+   about the same length in its place, Indonesian was 20 of 40, against 22 with the working sentence
    (10 vs 8, +0.05, −0.15 to +0.25, p = 0.81), and answers stated 33 against 37 (6 vs 2,
-   p = 0.29); the neutral sentence left most replies short (28 of 40 bare) and its gap stayed
-   +0.275 (p = 0.003). 40 tasks are too few to tell these apart. Next: a larger set of traps
+   +0.10, −0.025 to +0.225, p = 0.29); the neutral sentence left most replies short (28 of 40
+   bare) and its gap stayed +0.275 (+0.125 to +0.425, p = 0.003). 40 tasks are too few to tell these apart. Next: a larger set of traps
    (at 40 tasks the power to see the working sentence's lead was about 0.2 to 0.4), and a
    native speaker's check of both Indonesian sentences. Still
    open: the 8 new ambiguous requests were noticed in 18 of 24
