@@ -46,10 +46,11 @@ A lightweight, bilingual (English / Bahasa Indonesia) harness for evaluating ins
 > this rewording gives (49 vs 13, p < 0.0001), and a prompt that has the judge list and check
 > each claim first caught 41, not more (p = 0.057): it listed most missed errors and called
 > them "supported"; and (2026-12-15) [ambiguous requests](#ambiguous), pre-registered: on 40
-> new EN/ID requests written by Claude, with the answers labelled by two blind Claude
+> new EN/ID requests written by Claude (not checked by a native speaker), with the answers labelled by two blind Claude
 > labellers (no person labelled them), 69 of 120 English answers against 43 of 120 Indonesian
-> ones noticed the ambiguity (p = 0.0003, the task as the unit), but only llama3.1:8b shows a
-> gap on its own (25 against 3 of 40; its Indonesian replies are mostly one line).
+> ones noticed the ambiguity (p = 0.0003, the task as the unit), but llama3.1:8b is the only
+> model whose gap is significant on its own (25 against 3 of 40; its Indonesian replies are
+> mostly one line; per-model power was low).
 
 ![evalkit report: qwen2.5:7b vs llama3.1:8b on the 40-case benchmark, judged by qwen2.5:14b](docs/img/benchmark-report.png)
 
@@ -864,7 +865,7 @@ answers, packets, translations and labels in [`ambiguous/`](docs/results/ambiguo
 | qwen2.5:7b | 20 | 19 | 6 / 5 | +0.025 (−0.125 to +0.20) | p = 1.0 |
 | llama3.1:8b | 25 | 3 | 22 / 0 | +0.55 (+0.40 to +0.70) | p < 0.0001, rejected |
 | gemma3:12b | 24 | 21 | 6 / 3 | +0.075 (−0.075 to +0.225) | p = 0.51 |
-| **Pooled (primary, the task as the unit)** | 69/120 | 43/120 | 23 tasks / 5 tasks | **+0.217 (+0.117 to +0.317)** | sign-flip p = 0.0003 |
+| **Pooled (primary, the task as the unit)** | 69/120 | 43/120 | 23 tasks / 5 tasks (34 / 8 pairs) | **+0.217 (+0.117 to +0.317)** | sign-flip p = 0.0003 |
 
 - **As pre-registered, "evidence that ambiguity was noticed more often in English".** The
   primary test treats each task as one unit (its three answers share the ambiguity): 23 tasks
@@ -879,8 +880,8 @@ answers, packets, translations and labels in [`ambiguous/`](docs/results/ambiguo
   their own, but per-model power was low (about 28% at half of S6o's gap), so that is weak
   evidence of no gap. Without llama3.1:8b, the primary's test on the other two (post hoc):
   9 tasks leaning English, 6 Indonesian, +0.05 per answer (−0.062 to +0.175), p = 0.55 (12
-  pairs English-only against 8 Indonesian-only). So the data support "llama3.1:8b notices
-  ambiguity far less in Indonesian"; for the other two they leave anything from a small
+  pairs English-only against 8 Indonesian-only). So these AI labels support "llama3.1:8b
+  notices ambiguity far less in Indonesian" (within the limits below); for the other two they leave anything from a small
   Indonesian lead to a gap of about 0.18 open. No test of whether the models differ was
   registered.
 - **Why, by a post hoc look:** llama3.1:8b's Indonesian replies are mostly one line (34 of 40,
@@ -896,8 +897,8 @@ answers, packets, translations and labels in [`ambiguous/`](docs/results/ambiguo
   fuel (e.g., gasoline, diesel)") was settled "no". Agreement this high between two instances
   of one model shows the definition is easy to apply the same way, not that a person would
   apply it the same way. A reviewer's spot check found two pairs of same-shaped answers with
-  opposite labels (llama3.1:8b's English petrol answer "yes" against the adjudicated one
-  above; gemma3:12b's tsunami answers, English "no" and Indonesian "yes"); making either
+  opposite labels (llama3.1:8b's English petrol answer "yes" against qwen2.5:7b's, the
+  adjudicated "no" above; gemma3:12b's tsunami answers, English "no" and Indonesian "yes"); making either
   consistent changes no verdict (llama3.1:8b would be 24 against 3), and the labels were left
   as the procedure gave them.
 - **The expectation held in every part:** 57.5% of English answers noticed (expected 30-75%),
