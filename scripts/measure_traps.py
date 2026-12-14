@@ -271,6 +271,7 @@ def cmd_answer(host: str, models: list[str], suite: Suite, out: Path = OUT) -> N
             "wall_s": round(result.duration_s, 1),
             "counts": result.counts(),
             "failed": {r.id: r.error for r in result.records if not r.ok},
+            "truncated_ids": result.truncated,  # added for S6v; earlier metas have counts only
         }
         print(f"  {model}: {meta['answers'][model]}", file=sys.stderr, flush=True)
     asyncio.run(fresh(host))
