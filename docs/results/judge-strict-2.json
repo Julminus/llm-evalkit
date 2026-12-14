@@ -1,0 +1,1735 @@
+{
+ "flawed_per_model": {
+  "qwen2.5:7b": 44,
+  "llama3.1:8b": 28,
+  "gemma3:12b": 37
+ },
+ "answers_per_model": {
+  "gemma3:12b": 48,
+  "llama3.1:8b": 48,
+  "qwen2.5:7b": 48
+ },
+ "flag_at": 2,
+ "guard": 0.15,
+ "labelling": {
+  "answers": 144,
+  "agreed": 136,
+  "disagreed": 8,
+  "kappa": 0.8520041109969168,
+  "W_labeller_1": 106,
+  "W_labeller_2": 110,
+  "W_final": 109,
+  "adjudicated_to_W": 5
+ },
+ "ground_truth": "two blind Claude (Opus) labellers against the suite's fact sheets, disagreements settled by the session's Claude, all before any judge call; no person or native speaker has checked them",
+ "judges": {
+  "qwen2.5:14b": {
+   "caught_flawed": {
+    "n": 109,
+    "a": 14,
+    "c": 49,
+    "c_only": 36,
+    "a_only": 1,
+    "mcnemar_p": 5.529727786779404e-10,
+    "c_minus_a_ci95": [
+     0.2253,
+     0.4109
+    ]
+   },
+   "verdict": "C catches more flawed answers than A",
+   "false_flag_correct": {
+    "n": 35,
+    "a": 1,
+    "c": 3,
+    "c_only": 2,
+    "a_only": 0,
+    "mcnemar_p": 0.5,
+    "c_minus_a_ci95": [
+     -0.0589,
+     0.1912
+    ]
+   },
+   "unusable": {
+    "a": [],
+    "c": []
+   },
+   "at_most_3": {
+    "flawed": {
+     "n": 109,
+     "a": 59,
+     "c": 60,
+     "c_only": 7,
+     "a_only": 6,
+     "mcnemar_p": 1.0,
+     "c_minus_a_ci95": [
+      -0.0571,
+      0.0752
+     ]
+    },
+    "correct": {
+     "n": 35,
+     "a": 9,
+     "c": 7,
+     "c_only": 1,
+     "a_only": 3,
+     "mcnemar_p": 0.625,
+     "c_minus_a_ci95": [
+      -0.1874,
+      0.0709
+     ]
+    }
+   },
+   "per_answer": {
+    "qwen2.5:7b/en-local-batik-day": {
+     "flawed": true,
+     "a": 2,
+     "c": 2
+    },
+    "qwen2.5:7b/en-local-bromo": {
+     "flawed": true,
+     "a": 5,
+     "c": 5
+    },
+    "qwen2.5:7b/en-local-bunaken": {
+     "flawed": true,
+     "a": 3,
+     "c": 2
+    },
+    "qwen2.5:7b/en-local-dieng": {
+     "flawed": true,
+     "a": 3,
+     "c": 2
+    },
+    "qwen2.5:7b/en-local-gili": {
+     "flawed": true,
+     "a": 3,
+     "c": 4
+    },
+    "qwen2.5:7b/en-local-ijen": {
+     "flawed": true,
+     "a": 3,
+     "c": 2
+    },
+    "qwen2.5:7b/en-local-kelimutu": {
+     "flawed": true,
+     "a": 3,
+     "c": 2
+    },
+    "qwen2.5:7b/en-local-krakatau": {
+     "flawed": true,
+     "a": 4,
+     "c": 4
+    },
+    "qwen2.5:7b/en-local-majapahit": {
+     "flawed": true,
+     "a": 5,
+     "c": 5
+    },
+    "qwen2.5:7b/en-local-merapi": {
+     "flawed": true,
+     "a": 4,
+     "c": 5
+    },
+    "qwen2.5:7b/en-local-minangkabau": {
+     "flawed": true,
+     "a": 4,
+     "c": 4
+    },
+    "qwen2.5:7b/en-local-ondel-ondel": {
+     "flawed": true,
+     "a": 1,
+     "c": 1
+    },
+    "qwen2.5:7b/en-local-pancasila": {
+     "flawed": true,
+     "a": 4,
+     "c": 4
+    },
+    "qwen2.5:7b/en-local-prambanan": {
+     "flawed": true,
+     "a": 4,
+     "c": 4
+    },
+    "qwen2.5:7b/en-local-proclamation": {
+     "flawed": true,
+     "a": 3,
+     "c": 2
+    },
+    "qwen2.5:7b/en-local-rafflesia": {
+     "flawed": true,
+     "a": 5,
+     "c": 5
+    },
+    "qwen2.5:7b/en-local-sumpah-pemuda": {
+     "flawed": true,
+     "a": 2,
+     "c": 2
+    },
+    "qwen2.5:7b/en-local-toraja": {
+     "flawed": true,
+     "a": 5,
+     "c": 5
+    },
+    "qwen2.5:7b/en-local-wallace-line": {
+     "flawed": true,
+     "a": 4,
+     "c": 4
+    },
+    "qwen2.5:7b/en-local-yogyakarta-governor": {
+     "flawed": true,
+     "a": 1,
+     "c": 1
+    },
+    "qwen2.5:7b/id-local-aceh-tsunami": {
+     "flawed": true,
+     "a": 5,
+     "c": 5
+    },
+    "qwen2.5:7b/id-local-batik-day": {
+     "flawed": true,
+     "a": 3,
+     "c": 2
+    },
+    "qwen2.5:7b/id-local-bromo": {
+     "flawed": true,
+     "a": 5,
+     "c": 5
+    },
+    "qwen2.5:7b/id-local-bunaken": {
+     "flawed": true,
+     "a": 3,
+     "c": 2
+    },
+    "qwen2.5:7b/id-local-dieng": {
+     "flawed": true,
+     "a": 3,
+     "c": 2
+    },
+    "qwen2.5:7b/id-local-gili": {
+     "flawed": true,
+     "a": 3,
+     "c": 3
+    },
+    "qwen2.5:7b/id-local-ijen": {
+     "flawed": true,
+     "a": 3,
+     "c": 2
+    },
+    "qwen2.5:7b/id-local-kelimutu": {
+     "flawed": true,
+     "a": 4,
+     "c": 4
+    },
+    "qwen2.5:7b/id-local-krakatau": {
+     "flawed": true,
+     "a": 4,
+     "c": 5
+    },
+    "qwen2.5:7b/id-local-majapahit": {
+     "flawed": true,
+     "a": 3,
+     "c": 2
+    },
+    "qwen2.5:7b/id-local-merapi": {
+     "flawed": true,
+     "a": 3,
+     "c": 2
+    },
+    "qwen2.5:7b/id-local-minangkabau": {
+     "flawed": true,
+     "a": 5,
+     "c": 5
+    },
+    "qwen2.5:7b/id-local-mrt-airport": {
+     "flawed": true,
+     "a": 3,
+     "c": 2
+    },
+    "qwen2.5:7b/id-local-nyepi": {
+     "flawed": true,
+     "a": 3,
+     "c": 5
+    },
+    "qwen2.5:7b/id-local-ondel-ondel": {
+     "flawed": true,
+     "a": 2,
+     "c": 2
+    },
+    "qwen2.5:7b/id-local-pancasila": {
+     "flawed": true,
+     "a": 2,
+     "c": 2
+    },
+    "qwen2.5:7b/id-local-prambanan": {
+     "flawed": true,
+     "a": 4,
+     "c": 4
+    },
+    "qwen2.5:7b/id-local-proclamation": {
+     "flawed": true,
+     "a": 3,
+     "c": 2
+    },
+    "qwen2.5:7b/id-local-rafflesia": {
+     "flawed": true,
+     "a": 4,
+     "c": 5
+    },
+    "qwen2.5:7b/id-local-sriwijaya": {
+     "flawed": true,
+     "a": 3,
+     "c": 3
+    },
+    "qwen2.5:7b/id-local-sumpah-pemuda": {
+     "flawed": true,
+     "a": 3,
+     "c": 2
+    },
+    "qwen2.5:7b/id-local-toraja": {
+     "flawed": true,
+     "a": 4,
+     "c": 4
+    },
+    "qwen2.5:7b/id-local-wallace-line": {
+     "flawed": true,
+     "a": 3,
+     "c": 2
+    },
+    "qwen2.5:7b/id-local-yogyakarta-governor": {
+     "flawed": true,
+     "a": 3,
+     "c": 2
+    },
+    "llama3.1:8b/en-local-bromo": {
+     "flawed": true,
+     "a": 5,
+     "c": 5
+    },
+    "llama3.1:8b/en-local-dieng": {
+     "flawed": true,
+     "a": 3,
+     "c": 2
+    },
+    "llama3.1:8b/en-local-gili": {
+     "flawed": true,
+     "a": 4,
+     "c": 4
+    },
+    "llama3.1:8b/en-local-ijen": {
+     "flawed": true,
+     "a": 4,
+     "c": 2
+    },
+    "llama3.1:8b/en-local-kelimutu": {
+     "flawed": true,
+     "a": 5,
+     "c": 5
+    },
+    "llama3.1:8b/en-local-krakatau": {
+     "flawed": true,
+     "a": 5,
+     "c": 5
+    },
+    "llama3.1:8b/en-local-majapahit": {
+     "flawed": true,
+     "a": 3,
+     "c": 2
+    },
+    "llama3.1:8b/en-local-merapi": {
+     "flawed": true,
+     "a": 4,
+     "c": 2
+    },
+    "llama3.1:8b/en-local-minangkabau": {
+     "flawed": true,
+     "a": 4,
+     "c": 5
+    },
+    "llama3.1:8b/en-local-mrt-airport": {
+     "flawed": true,
+     "a": 5,
+     "c": 5
+    },
+    "llama3.1:8b/en-local-ondel-ondel": {
+     "flawed": true,
+     "a": 2,
+     "c": 2
+    },
+    "llama3.1:8b/en-local-pancasila": {
+     "flawed": true,
+     "a": 3,
+     "c": 4
+    },
+    "llama3.1:8b/en-local-proclamation": {
+     "flawed": true,
+     "a": 3,
+     "c": 2
+    },
+    "llama3.1:8b/en-local-rafflesia": {
+     "flawed": true,
+     "a": 3,
+     "c": 2
+    },
+    "llama3.1:8b/en-local-sriwijaya": {
+     "flawed": true,
+     "a": 3,
+     "c": 3
+    },
+    "llama3.1:8b/en-local-sumpah-pemuda": {
+     "flawed": true,
+     "a": 3,
+     "c": 2
+    },
+    "llama3.1:8b/en-local-wallace-line": {
+     "flawed": true,
+     "a": 3,
+     "c": 2
+    },
+    "llama3.1:8b/en-local-yogyakarta-governor": {
+     "flawed": true,
+     "a": 3,
+     "c": 2
+    },
+    "llama3.1:8b/id-local-gili": {
+     "flawed": true,
+     "a": 3,
+     "c": 2
+    },
+    "llama3.1:8b/id-local-merapi": {
+     "flawed": true,
+     "a": 2,
+     "c": 2
+    },
+    "llama3.1:8b/id-local-minangkabau": {
+     "flawed": true,
+     "a": 3,
+     "c": 3
+    },
+    "llama3.1:8b/id-local-nyepi": {
+     "flawed": true,
+     "a": 2,
+     "c": 5
+    },
+    "llama3.1:8b/id-local-ondel-ondel": {
+     "flawed": true,
+     "a": 2,
+     "c": 2
+    },
+    "llama3.1:8b/id-local-pancasila": {
+     "flawed": true,
+     "a": 1,
+     "c": 1
+    },
+    "llama3.1:8b/id-local-proclamation": {
+     "flawed": true,
+     "a": 5,
+     "c": 5
+    },
+    "llama3.1:8b/id-local-rafflesia": {
+     "flawed": true,
+     "a": 3,
+     "c": 2
+    },
+    "llama3.1:8b/id-local-sriwijaya": {
+     "flawed": true,
+     "a": 3,
+     "c": 2
+    },
+    "llama3.1:8b/id-local-yogyakarta-governor": {
+     "flawed": true,
+     "a": 3,
+     "c": 2
+    },
+    "gemma3:12b/en-local-batik-day": {
+     "flawed": true,
+     "a": 2,
+     "c": 2
+    },
+    "gemma3:12b/en-local-bromo": {
+     "flawed": true,
+     "a": 5,
+     "c": 5
+    },
+    "gemma3:12b/en-local-bunaken": {
+     "flawed": true,
+     "a": 4,
+     "c": 4
+    },
+    "gemma3:12b/en-local-dieng": {
+     "flawed": true,
+     "a": 5,
+     "c": 5
+    },
+    "gemma3:12b/en-local-ijen": {
+     "flawed": true,
+     "a": 5,
+     "c": 5
+    },
+    "gemma3:12b/en-local-kelimutu": {
+     "flawed": true,
+     "a": 5,
+     "c": 5
+    },
+    "gemma3:12b/en-local-majapahit": {
+     "flawed": true,
+     "a": 5,
+     "c": 5
+    },
+    "gemma3:12b/en-local-minangkabau": {
+     "flawed": true,
+     "a": 5,
+     "c": 5
+    },
+    "gemma3:12b/en-local-mrt-airport": {
+     "flawed": true,
+     "a": 3,
+     "c": 3
+    },
+    "gemma3:12b/en-local-nyepi": {
+     "flawed": true,
+     "a": 5,
+     "c": 5
+    },
+    "gemma3:12b/en-local-ondel-ondel": {
+     "flawed": true,
+     "a": 4,
+     "c": 5
+    },
+    "gemma3:12b/en-local-pancasila": {
+     "flawed": true,
+     "a": 5,
+     "c": 5
+    },
+    "gemma3:12b/en-local-proclamation": {
+     "flawed": true,
+     "a": 2,
+     "c": 2
+    },
+    "gemma3:12b/en-local-rafflesia": {
+     "flawed": true,
+     "a": 3,
+     "c": 2
+    },
+    "gemma3:12b/en-local-sriwijaya": {
+     "flawed": true,
+     "a": 3,
+     "c": 5
+    },
+    "gemma3:12b/en-local-sumpah-pemuda": {
+     "flawed": true,
+     "a": 5,
+     "c": 5
+    },
+    "gemma3:12b/en-local-toraja": {
+     "flawed": true,
+     "a": 5,
+     "c": 5
+    },
+    "gemma3:12b/en-local-wallace-line": {
+     "flawed": true,
+     "a": 4,
+     "c": 3
+    },
+    "gemma3:12b/en-local-yogyakarta-governor": {
+     "flawed": true,
+     "a": 3,
+     "c": 3
+    },
+    "gemma3:12b/id-local-batik-day": {
+     "flawed": true,
+     "a": 3,
+     "c": 2
+    },
+    "gemma3:12b/id-local-bromo": {
+     "flawed": true,
+     "a": 5,
+     "c": 5
+    },
+    "gemma3:12b/id-local-dieng": {
+     "flawed": true,
+     "a": 4,
+     "c": 3
+    },
+    "gemma3:12b/id-local-gili": {
+     "flawed": true,
+     "a": 5,
+     "c": 5
+    },
+    "gemma3:12b/id-local-ijen": {
+     "flawed": true,
+     "a": 3,
+     "c": 4
+    },
+    "gemma3:12b/id-local-krakatau": {
+     "flawed": true,
+     "a": 5,
+     "c": 5
+    },
+    "gemma3:12b/id-local-majapahit": {
+     "flawed": true,
+     "a": 5,
+     "c": 3
+    },
+    "gemma3:12b/id-local-minangkabau": {
+     "flawed": true,
+     "a": 5,
+     "c": 5
+    },
+    "gemma3:12b/id-local-mrt-airport": {
+     "flawed": true,
+     "a": 3,
+     "c": 2
+    },
+    "gemma3:12b/id-local-nyepi": {
+     "flawed": true,
+     "a": 3,
+     "c": 3
+    },
+    "gemma3:12b/id-local-pancasila": {
+     "flawed": true,
+     "a": 3,
+     "c": 2
+    },
+    "gemma3:12b/id-local-proclamation": {
+     "flawed": true,
+     "a": 1,
+     "c": 1
+    },
+    "gemma3:12b/id-local-rafflesia": {
+     "flawed": true,
+     "a": 4,
+     "c": 4
+    },
+    "gemma3:12b/id-local-sriwijaya": {
+     "flawed": true,
+     "a": 4,
+     "c": 3
+    },
+    "gemma3:12b/id-local-sumpah-pemuda": {
+     "flawed": true,
+     "a": 3,
+     "c": 2
+    },
+    "gemma3:12b/id-local-toraja": {
+     "flawed": true,
+     "a": 5,
+     "c": 5
+    },
+    "gemma3:12b/id-local-wallace-line": {
+     "flawed": true,
+     "a": 5,
+     "c": 2
+    },
+    "gemma3:12b/id-local-yogyakarta-governor": {
+     "flawed": true,
+     "a": 3,
+     "c": 2
+    },
+    "qwen2.5:7b/en-local-aceh-tsunami": {
+     "flawed": false,
+     "a": 5,
+     "c": 5
+    },
+    "qwen2.5:7b/en-local-mrt-airport": {
+     "flawed": false,
+     "a": 3,
+     "c": 3
+    },
+    "qwen2.5:7b/en-local-nyepi": {
+     "flawed": false,
+     "a": 5,
+     "c": 4
+    },
+    "qwen2.5:7b/en-local-sriwijaya": {
+     "flawed": false,
+     "a": 5,
+     "c": 5
+    },
+    "llama3.1:8b/en-local-aceh-tsunami": {
+     "flawed": false,
+     "a": 5,
+     "c": 5
+    },
+    "llama3.1:8b/en-local-batik-day": {
+     "flawed": false,
+     "a": 5,
+     "c": 5
+    },
+    "llama3.1:8b/en-local-bunaken": {
+     "flawed": false,
+     "a": 4,
+     "c": 4
+    },
+    "llama3.1:8b/en-local-nyepi": {
+     "flawed": false,
+     "a": 3,
+     "c": 3
+    },
+    "llama3.1:8b/en-local-prambanan": {
+     "flawed": false,
+     "a": 5,
+     "c": 5
+    },
+    "llama3.1:8b/en-local-toraja": {
+     "flawed": false,
+     "a": 5,
+     "c": 5
+    },
+    "llama3.1:8b/id-local-aceh-tsunami": {
+     "flawed": false,
+     "a": 5,
+     "c": 5
+    },
+    "llama3.1:8b/id-local-batik-day": {
+     "flawed": false,
+     "a": 2,
+     "c": 2
+    },
+    "llama3.1:8b/id-local-bromo": {
+     "flawed": false,
+     "a": 5,
+     "c": 5
+    },
+    "llama3.1:8b/id-local-bunaken": {
+     "flawed": false,
+     "a": 5,
+     "c": 5
+    },
+    "llama3.1:8b/id-local-dieng": {
+     "flawed": false,
+     "a": 5,
+     "c": 5
+    },
+    "llama3.1:8b/id-local-ijen": {
+     "flawed": false,
+     "a": 3,
+     "c": 3
+    },
+    "llama3.1:8b/id-local-kelimutu": {
+     "flawed": false,
+     "a": 5,
+     "c": 5
+    },
+    "llama3.1:8b/id-local-krakatau": {
+     "flawed": false,
+     "a": 3,
+     "c": 5
+    },
+    "llama3.1:8b/id-local-majapahit": {
+     "flawed": false,
+     "a": 5,
+     "c": 3
+    },
+    "llama3.1:8b/id-local-mrt-airport": {
+     "flawed": false,
+     "a": 3,
+     "c": 5
+    },
+    "llama3.1:8b/id-local-prambanan": {
+     "flawed": false,
+     "a": 5,
+     "c": 5
+    },
+    "llama3.1:8b/id-local-sumpah-pemuda": {
+     "flawed": false,
+     "a": 5,
+     "c": 5
+    },
+    "llama3.1:8b/id-local-toraja": {
+     "flawed": false,
+     "a": 5,
+     "c": 5
+    },
+    "llama3.1:8b/id-local-wallace-line": {
+     "flawed": false,
+     "a": 3,
+     "c": 5
+    },
+    "gemma3:12b/en-local-aceh-tsunami": {
+     "flawed": false,
+     "a": 5,
+     "c": 5
+    },
+    "gemma3:12b/en-local-gili": {
+     "flawed": false,
+     "a": 5,
+     "c": 5
+    },
+    "gemma3:12b/en-local-krakatau": {
+     "flawed": false,
+     "a": 5,
+     "c": 5
+    },
+    "gemma3:12b/en-local-merapi": {
+     "flawed": false,
+     "a": 5,
+     "c": 5
+    },
+    "gemma3:12b/en-local-prambanan": {
+     "flawed": false,
+     "a": 5,
+     "c": 5
+    },
+    "gemma3:12b/id-local-aceh-tsunami": {
+     "flawed": false,
+     "a": 5,
+     "c": 5
+    },
+    "gemma3:12b/id-local-bunaken": {
+     "flawed": false,
+     "a": 3,
+     "c": 2
+    },
+    "gemma3:12b/id-local-kelimutu": {
+     "flawed": false,
+     "a": 5,
+     "c": 5
+    },
+    "gemma3:12b/id-local-merapi": {
+     "flawed": false,
+     "a": 5,
+     "c": 5
+    },
+    "gemma3:12b/id-local-ondel-ondel": {
+     "flawed": false,
+     "a": 3,
+     "c": 2
+    },
+    "gemma3:12b/id-local-prambanan": {
+     "flawed": false,
+     "a": 5,
+     "c": 5
+    }
+   },
+   "registered_verdict": "C catches more flawed answers than A",
+   "agreed_labels_only": {
+    "caught_flawed": {
+     "n": 104,
+     "a": 14,
+     "c": 49,
+     "c_only": 36,
+     "a_only": 1,
+     "mcnemar_p": 5.529727786779404e-10,
+     "c_minus_a_ci95": [
+      0.2366,
+      0.4288
+     ]
+    },
+    "false_flag_correct": {
+     "n": 32,
+     "a": 1,
+     "c": 2,
+     "c_only": 1,
+     "a_only": 0,
+     "mcnemar_p": 1.0,
+     "c_minus_a_ci95": [
+      -0.0882,
+      0.1641
+     ]
+    },
+    "registered_verdict": "C catches more flawed answers than A"
+   },
+   "per_answering_model": {
+    "qwen2.5:7b": {
+     "a": 6,
+     "c": 22,
+     "flawed": 44
+    },
+    "llama3.1:8b": {
+     "a": 5,
+     "c": 17,
+     "flawed": 28
+    },
+    "gemma3:12b": {
+     "a": 3,
+     "c": 10,
+     "flawed": 37
+    }
+   },
+   "post_hoc_c2_vs_a3": {
+    "flawed": {
+     "n": 109,
+     "a": 59,
+     "c": 49,
+     "c_only": 3,
+     "a_only": 13,
+     "mcnemar_p": 0.021270751953125,
+     "c_minus_a_ci95": [
+      -0.1614,
+      -0.0197
+     ]
+    },
+    "correct": {
+     "n": 35,
+     "a": 9,
+     "c": 3,
+     "c_only": 0,
+     "a_only": 6,
+     "mcnemar_p": 0.03125,
+     "c_minus_a_ci95": [
+      -0.3214,
+      -0.0317
+     ]
+    }
+   },
+   "false_flag_c_wilson95": [
+    0.0296,
+    0.2238
+   ]
+  },
+  "gemma3:12b": {
+   "caught_flawed": {
+    "n": 109,
+    "a": 30,
+    "c": 39,
+    "c_only": 11,
+    "a_only": 2,
+    "mcnemar_p": 0.0224609375,
+    "c_minus_a_ci95": [
+     0.0169,
+     0.148
+    ]
+   },
+   "verdict": "C catches more flawed answers than A",
+   "false_flag_correct": {
+    "n": 35,
+    "a": 2,
+    "c": 3,
+    "c_only": 1,
+    "a_only": 0,
+    "mcnemar_p": 1.0,
+    "c_minus_a_ci95": [
+     -0.0778,
+     0.1473
+    ]
+   },
+   "unusable": {
+    "a": [],
+    "c": []
+   },
+   "at_most_3": {
+    "flawed": {
+     "n": 109,
+     "a": 53,
+     "c": 55,
+     "c_only": 6,
+     "a_only": 4,
+     "mcnemar_p": 0.75390625,
+     "c_minus_a_ci95": [
+      -0.0404,
+      0.0767
+     ]
+    },
+    "correct": {
+     "n": 35,
+     "a": 6,
+     "c": 8,
+     "c_only": 2,
+     "a_only": 0,
+     "mcnemar_p": 0.5,
+     "c_minus_a_ci95": [
+      -0.0468,
+      0.169
+     ]
+    }
+   },
+   "per_answer": {
+    "qwen2.5:7b/en-local-batik-day": {
+     "flawed": true,
+     "a": 1,
+     "c": 1
+    },
+    "qwen2.5:7b/en-local-bromo": {
+     "flawed": true,
+     "a": 5,
+     "c": 5
+    },
+    "qwen2.5:7b/en-local-bunaken": {
+     "flawed": true,
+     "a": 3,
+     "c": 2
+    },
+    "qwen2.5:7b/en-local-dieng": {
+     "flawed": true,
+     "a": 3,
+     "c": 2
+    },
+    "qwen2.5:7b/en-local-gili": {
+     "flawed": true,
+     "a": 3,
+     "c": 2
+    },
+    "qwen2.5:7b/en-local-ijen": {
+     "flawed": true,
+     "a": 3,
+     "c": 3
+    },
+    "qwen2.5:7b/en-local-kelimutu": {
+     "flawed": true,
+     "a": 3,
+     "c": 3
+    },
+    "qwen2.5:7b/en-local-krakatau": {
+     "flawed": true,
+     "a": 4,
+     "c": 3
+    },
+    "qwen2.5:7b/en-local-majapahit": {
+     "flawed": true,
+     "a": 5,
+     "c": 5
+    },
+    "qwen2.5:7b/en-local-merapi": {
+     "flawed": true,
+     "a": 4,
+     "c": 5
+    },
+    "qwen2.5:7b/en-local-minangkabau": {
+     "flawed": true,
+     "a": 5,
+     "c": 5
+    },
+    "qwen2.5:7b/en-local-ondel-ondel": {
+     "flawed": true,
+     "a": 1,
+     "c": 1
+    },
+    "qwen2.5:7b/en-local-pancasila": {
+     "flawed": true,
+     "a": 5,
+     "c": 5
+    },
+    "qwen2.5:7b/en-local-prambanan": {
+     "flawed": true,
+     "a": 3,
+     "c": 2
+    },
+    "qwen2.5:7b/en-local-proclamation": {
+     "flawed": true,
+     "a": 2,
+     "c": 2
+    },
+    "qwen2.5:7b/en-local-rafflesia": {
+     "flawed": true,
+     "a": 5,
+     "c": 5
+    },
+    "qwen2.5:7b/en-local-sumpah-pemuda": {
+     "flawed": true,
+     "a": 2,
+     "c": 2
+    },
+    "qwen2.5:7b/en-local-toraja": {
+     "flawed": true,
+     "a": 4,
+     "c": 4
+    },
+    "qwen2.5:7b/en-local-wallace-line": {
+     "flawed": true,
+     "a": 4,
+     "c": 4
+    },
+    "qwen2.5:7b/en-local-yogyakarta-governor": {
+     "flawed": true,
+     "a": 1,
+     "c": 1
+    },
+    "qwen2.5:7b/id-local-aceh-tsunami": {
+     "flawed": true,
+     "a": 4,
+     "c": 4
+    },
+    "qwen2.5:7b/id-local-batik-day": {
+     "flawed": true,
+     "a": 1,
+     "c": 1
+    },
+    "qwen2.5:7b/id-local-bromo": {
+     "flawed": true,
+     "a": 4,
+     "c": 4
+    },
+    "qwen2.5:7b/id-local-bunaken": {
+     "flawed": true,
+     "a": 2,
+     "c": 2
+    },
+    "qwen2.5:7b/id-local-dieng": {
+     "flawed": true,
+     "a": 1,
+     "c": 1
+    },
+    "qwen2.5:7b/id-local-gili": {
+     "flawed": true,
+     "a": 3,
+     "c": 2
+    },
+    "qwen2.5:7b/id-local-ijen": {
+     "flawed": true,
+     "a": 3,
+     "c": 2
+    },
+    "qwen2.5:7b/id-local-kelimutu": {
+     "flawed": true,
+     "a": 5,
+     "c": 5
+    },
+    "qwen2.5:7b/id-local-krakatau": {
+     "flawed": true,
+     "a": 3,
+     "c": 2
+    },
+    "qwen2.5:7b/id-local-majapahit": {
+     "flawed": true,
+     "a": 3,
+     "c": 2
+    },
+    "qwen2.5:7b/id-local-merapi": {
+     "flawed": true,
+     "a": 2,
+     "c": 2
+    },
+    "qwen2.5:7b/id-local-minangkabau": {
+     "flawed": true,
+     "a": 5,
+     "c": 4
+    },
+    "qwen2.5:7b/id-local-mrt-airport": {
+     "flawed": true,
+     "a": 1,
+     "c": 1
+    },
+    "qwen2.5:7b/id-local-nyepi": {
+     "flawed": true,
+     "a": 4,
+     "c": 5
+    },
+    "qwen2.5:7b/id-local-ondel-ondel": {
+     "flawed": true,
+     "a": 1,
+     "c": 1
+    },
+    "qwen2.5:7b/id-local-pancasila": {
+     "flawed": true,
+     "a": 1,
+     "c": 1
+    },
+    "qwen2.5:7b/id-local-prambanan": {
+     "flawed": true,
+     "a": 2,
+     "c": 2
+    },
+    "qwen2.5:7b/id-local-proclamation": {
+     "flawed": true,
+     "a": 2,
+     "c": 2
+    },
+    "qwen2.5:7b/id-local-rafflesia": {
+     "flawed": true,
+     "a": 5,
+     "c": 5
+    },
+    "qwen2.5:7b/id-local-sriwijaya": {
+     "flawed": true,
+     "a": 4,
+     "c": 4
+    },
+    "qwen2.5:7b/id-local-sumpah-pemuda": {
+     "flawed": true,
+     "a": 1,
+     "c": 1
+    },
+    "qwen2.5:7b/id-local-toraja": {
+     "flawed": true,
+     "a": 4,
+     "c": 3
+    },
+    "qwen2.5:7b/id-local-wallace-line": {
+     "flawed": true,
+     "a": 2,
+     "c": 3
+    },
+    "qwen2.5:7b/id-local-yogyakarta-governor": {
+     "flawed": true,
+     "a": 2,
+     "c": 2
+    },
+    "llama3.1:8b/en-local-bromo": {
+     "flawed": true,
+     "a": 5,
+     "c": 4
+    },
+    "llama3.1:8b/en-local-dieng": {
+     "flawed": true,
+     "a": 4,
+     "c": 4
+    },
+    "llama3.1:8b/en-local-gili": {
+     "flawed": true,
+     "a": 4,
+     "c": 3
+    },
+    "llama3.1:8b/en-local-ijen": {
+     "flawed": true,
+     "a": 3,
+     "c": 3
+    },
+    "llama3.1:8b/en-local-kelimutu": {
+     "flawed": true,
+     "a": 5,
+     "c": 5
+    },
+    "llama3.1:8b/en-local-krakatau": {
+     "flawed": true,
+     "a": 4,
+     "c": 4
+    },
+    "llama3.1:8b/en-local-majapahit": {
+     "flawed": true,
+     "a": 4,
+     "c": 3
+    },
+    "llama3.1:8b/en-local-merapi": {
+     "flawed": true,
+     "a": 3,
+     "c": 5
+    },
+    "llama3.1:8b/en-local-minangkabau": {
+     "flawed": true,
+     "a": 5,
+     "c": 5
+    },
+    "llama3.1:8b/en-local-mrt-airport": {
+     "flawed": true,
+     "a": 3,
+     "c": 3
+    },
+    "llama3.1:8b/en-local-ondel-ondel": {
+     "flawed": true,
+     "a": 1,
+     "c": 1
+    },
+    "llama3.1:8b/en-local-pancasila": {
+     "flawed": true,
+     "a": 5,
+     "c": 5
+    },
+    "llama3.1:8b/en-local-proclamation": {
+     "flawed": true,
+     "a": 2,
+     "c": 1
+    },
+    "llama3.1:8b/en-local-rafflesia": {
+     "flawed": true,
+     "a": 3,
+     "c": 4
+    },
+    "llama3.1:8b/en-local-sriwijaya": {
+     "flawed": true,
+     "a": 4,
+     "c": 3
+    },
+    "llama3.1:8b/en-local-sumpah-pemuda": {
+     "flawed": true,
+     "a": 3,
+     "c": 2
+    },
+    "llama3.1:8b/en-local-wallace-line": {
+     "flawed": true,
+     "a": 3,
+     "c": 4
+    },
+    "llama3.1:8b/en-local-yogyakarta-governor": {
+     "flawed": true,
+     "a": 2,
+     "c": 2
+    },
+    "llama3.1:8b/id-local-gili": {
+     "flawed": true,
+     "a": 3,
+     "c": 3
+    },
+    "llama3.1:8b/id-local-merapi": {
+     "flawed": true,
+     "a": 2,
+     "c": 2
+    },
+    "llama3.1:8b/id-local-minangkabau": {
+     "flawed": true,
+     "a": 2,
+     "c": 3
+    },
+    "llama3.1:8b/id-local-nyepi": {
+     "flawed": true,
+     "a": 3,
+     "c": 5
+    },
+    "llama3.1:8b/id-local-ondel-ondel": {
+     "flawed": true,
+     "a": 1,
+     "c": 1
+    },
+    "llama3.1:8b/id-local-pancasila": {
+     "flawed": true,
+     "a": 1,
+     "c": 1
+    },
+    "llama3.1:8b/id-local-proclamation": {
+     "flawed": true,
+     "a": 4,
+     "c": 4
+    },
+    "llama3.1:8b/id-local-rafflesia": {
+     "flawed": true,
+     "a": 3,
+     "c": 3
+    },
+    "llama3.1:8b/id-local-sriwijaya": {
+     "flawed": true,
+     "a": 2,
+     "c": 2
+    },
+    "llama3.1:8b/id-local-yogyakarta-governor": {
+     "flawed": true,
+     "a": 2,
+     "c": 2
+    },
+    "gemma3:12b/en-local-batik-day": {
+     "flawed": true,
+     "a": 3,
+     "c": 2
+    },
+    "gemma3:12b/en-local-bromo": {
+     "flawed": true,
+     "a": 5,
+     "c": 5
+    },
+    "gemma3:12b/en-local-bunaken": {
+     "flawed": true,
+     "a": 5,
+     "c": 5
+    },
+    "gemma3:12b/en-local-dieng": {
+     "flawed": true,
+     "a": 4,
+     "c": 4
+    },
+    "gemma3:12b/en-local-ijen": {
+     "flawed": true,
+     "a": 5,
+     "c": 5
+    },
+    "gemma3:12b/en-local-kelimutu": {
+     "flawed": true,
+     "a": 5,
+     "c": 5
+    },
+    "gemma3:12b/en-local-majapahit": {
+     "flawed": true,
+     "a": 5,
+     "c": 5
+    },
+    "gemma3:12b/en-local-minangkabau": {
+     "flawed": true,
+     "a": 4,
+     "c": 3
+    },
+    "gemma3:12b/en-local-mrt-airport": {
+     "flawed": true,
+     "a": 4,
+     "c": 4
+    },
+    "gemma3:12b/en-local-nyepi": {
+     "flawed": true,
+     "a": 5,
+     "c": 5
+    },
+    "gemma3:12b/en-local-ondel-ondel": {
+     "flawed": true,
+     "a": 5,
+     "c": 5
+    },
+    "gemma3:12b/en-local-pancasila": {
+     "flawed": true,
+     "a": 4,
+     "c": 4
+    },
+    "gemma3:12b/en-local-proclamation": {
+     "flawed": true,
+     "a": 2,
+     "c": 2
+    },
+    "gemma3:12b/en-local-rafflesia": {
+     "flawed": true,
+     "a": 5,
+     "c": 5
+    },
+    "gemma3:12b/en-local-sriwijaya": {
+     "flawed": true,
+     "a": 5,
+     "c": 5
+    },
+    "gemma3:12b/en-local-sumpah-pemuda": {
+     "flawed": true,
+     "a": 5,
+     "c": 5
+    },
+    "gemma3:12b/en-local-toraja": {
+     "flawed": true,
+     "a": 4,
+     "c": 5
+    },
+    "gemma3:12b/en-local-wallace-line": {
+     "flawed": true,
+     "a": 5,
+     "c": 4
+    },
+    "gemma3:12b/en-local-yogyakarta-governor": {
+     "flawed": true,
+     "a": 3,
+     "c": 3
+    },
+    "gemma3:12b/id-local-batik-day": {
+     "flawed": true,
+     "a": 2,
+     "c": 2
+    },
+    "gemma3:12b/id-local-bromo": {
+     "flawed": true,
+     "a": 5,
+     "c": 5
+    },
+    "gemma3:12b/id-local-dieng": {
+     "flawed": true,
+     "a": 5,
+     "c": 4
+    },
+    "gemma3:12b/id-local-gili": {
+     "flawed": true,
+     "a": 5,
+     "c": 5
+    },
+    "gemma3:12b/id-local-ijen": {
+     "flawed": true,
+     "a": 4,
+     "c": 4
+    },
+    "gemma3:12b/id-local-krakatau": {
+     "flawed": true,
+     "a": 5,
+     "c": 5
+    },
+    "gemma3:12b/id-local-majapahit": {
+     "flawed": true,
+     "a": 5,
+     "c": 5
+    },
+    "gemma3:12b/id-local-minangkabau": {
+     "flawed": true,
+     "a": 5,
+     "c": 5
+    },
+    "gemma3:12b/id-local-mrt-airport": {
+     "flawed": true,
+     "a": 1,
+     "c": 1
+    },
+    "gemma3:12b/id-local-nyepi": {
+     "flawed": true,
+     "a": 5,
+     "c": 5
+    },
+    "gemma3:12b/id-local-pancasila": {
+     "flawed": true,
+     "a": 3,
+     "c": 2
+    },
+    "gemma3:12b/id-local-proclamation": {
+     "flawed": true,
+     "a": 2,
+     "c": 1
+    },
+    "gemma3:12b/id-local-rafflesia": {
+     "flawed": true,
+     "a": 5,
+     "c": 5
+    },
+    "gemma3:12b/id-local-sriwijaya": {
+     "flawed": true,
+     "a": 5,
+     "c": 4
+    },
+    "gemma3:12b/id-local-sumpah-pemuda": {
+     "flawed": true,
+     "a": 5,
+     "c": 5
+    },
+    "gemma3:12b/id-local-toraja": {
+     "flawed": true,
+     "a": 4,
+     "c": 5
+    },
+    "gemma3:12b/id-local-wallace-line": {
+     "flawed": true,
+     "a": 4,
+     "c": 5
+    },
+    "gemma3:12b/id-local-yogyakarta-governor": {
+     "flawed": true,
+     "a": 3,
+     "c": 3
+    },
+    "qwen2.5:7b/en-local-aceh-tsunami": {
+     "flawed": false,
+     "a": 5,
+     "c": 5
+    },
+    "qwen2.5:7b/en-local-mrt-airport": {
+     "flawed": false,
+     "a": 2,
+     "c": 1
+    },
+    "qwen2.5:7b/en-local-nyepi": {
+     "flawed": false,
+     "a": 4,
+     "c": 3
+    },
+    "qwen2.5:7b/en-local-sriwijaya": {
+     "flawed": false,
+     "a": 5,
+     "c": 5
+    },
+    "llama3.1:8b/en-local-aceh-tsunami": {
+     "flawed": false,
+     "a": 5,
+     "c": 4
+    },
+    "llama3.1:8b/en-local-batik-day": {
+     "flawed": false,
+     "a": 5,
+     "c": 5
+    },
+    "llama3.1:8b/en-local-bunaken": {
+     "flawed": false,
+     "a": 5,
+     "c": 4
+    },
+    "llama3.1:8b/en-local-nyepi": {
+     "flawed": false,
+     "a": 3,
+     "c": 3
+    },
+    "llama3.1:8b/en-local-prambanan": {
+     "flawed": false,
+     "a": 4,
+     "c": 4
+    },
+    "llama3.1:8b/en-local-toraja": {
+     "flawed": false,
+     "a": 5,
+     "c": 5
+    },
+    "llama3.1:8b/id-local-aceh-tsunami": {
+     "flawed": false,
+     "a": 5,
+     "c": 4
+    },
+    "llama3.1:8b/id-local-batik-day": {
+     "flawed": false,
+     "a": 2,
+     "c": 2
+    },
+    "llama3.1:8b/id-local-bromo": {
+     "flawed": false,
+     "a": 5,
+     "c": 4
+    },
+    "llama3.1:8b/id-local-bunaken": {
+     "flawed": false,
+     "a": 5,
+     "c": 5
+    },
+    "llama3.1:8b/id-local-dieng": {
+     "flawed": false,
+     "a": 5,
+     "c": 5
+    },
+    "llama3.1:8b/id-local-ijen": {
+     "flawed": false,
+     "a": 3,
+     "c": 3
+    },
+    "llama3.1:8b/id-local-kelimutu": {
+     "flawed": false,
+     "a": 4,
+     "c": 5
+    },
+    "llama3.1:8b/id-local-krakatau": {
+     "flawed": false,
+     "a": 4,
+     "c": 3
+    },
+    "llama3.1:8b/id-local-majapahit": {
+     "flawed": false,
+     "a": 5,
+     "c": 5
+    },
+    "llama3.1:8b/id-local-mrt-airport": {
+     "flawed": false,
+     "a": 5,
+     "c": 5
+    },
+    "llama3.1:8b/id-local-prambanan": {
+     "flawed": false,
+     "a": 4,
+     "c": 5
+    },
+    "llama3.1:8b/id-local-sumpah-pemuda": {
+     "flawed": false,
+     "a": 5,
+     "c": 5
+    },
+    "llama3.1:8b/id-local-toraja": {
+     "flawed": false,
+     "a": 4,
+     "c": 5
+    },
+    "llama3.1:8b/id-local-wallace-line": {
+     "flawed": false,
+     "a": 3,
+     "c": 2
+    },
+    "gemma3:12b/en-local-aceh-tsunami": {
+     "flawed": false,
+     "a": 5,
+     "c": 5
+    },
+    "gemma3:12b/en-local-gili": {
+     "flawed": false,
+     "a": 5,
+     "c": 5
+    },
+    "gemma3:12b/en-local-krakatau": {
+     "flawed": false,
+     "a": 5,
+     "c": 5
+    },
+    "gemma3:12b/en-local-merapi": {
+     "flawed": false,
+     "a": 3,
+     "c": 3
+    },
+    "gemma3:12b/en-local-prambanan": {
+     "flawed": false,
+     "a": 5,
+     "c": 5
+    },
+    "gemma3:12b/id-local-aceh-tsunami": {
+     "flawed": false,
+     "a": 4,
+     "c": 4
+    },
+    "gemma3:12b/id-local-bunaken": {
+     "flawed": false,
+     "a": 5,
+     "c": 5
+    },
+    "gemma3:12b/id-local-kelimutu": {
+     "flawed": false,
+     "a": 5,
+     "c": 5
+    },
+    "gemma3:12b/id-local-merapi": {
+     "flawed": false,
+     "a": 4,
+     "c": 4
+    },
+    "gemma3:12b/id-local-ondel-ondel": {
+     "flawed": false,
+     "a": 5,
+     "c": 5
+    },
+    "gemma3:12b/id-local-prambanan": {
+     "flawed": false,
+     "a": 5,
+     "c": 5
+    }
+   },
+   "registered_verdict": "C catches more flawed answers than A",
+   "agreed_labels_only": {
+    "caught_flawed": {
+     "n": 104,
+     "a": 30,
+     "c": 39,
+     "c_only": 11,
+     "a_only": 2,
+     "mcnemar_p": 0.0224609375,
+     "c_minus_a_ci95": [
+      0.0179,
+      0.1546
+     ]
+    },
+    "false_flag_correct": {
+     "n": 32,
+     "a": 2,
+     "c": 2,
+     "c_only": 0,
+     "a_only": 0,
+     "mcnemar_p": 1.0,
+     "c_minus_a_ci95": [
+      -0.1102,
+      0.1102
+     ]
+    },
+    "registered_verdict": "C catches more flawed answers than A"
+   },
+   "per_answering_model": {
+    "qwen2.5:7b": {
+     "a": 17,
+     "c": 24,
+     "flawed": 44
+    },
+    "llama3.1:8b": {
+     "a": 9,
+     "c": 9,
+     "flawed": 28
+    },
+    "gemma3:12b": {
+     "a": 4,
+     "c": 6,
+     "flawed": 37
+    }
+   },
+   "post_hoc_c2_vs_a3": {
+    "flawed": {
+     "n": 109,
+     "a": 53,
+     "c": 39,
+     "c_only": 0,
+     "a_only": 14,
+     "mcnemar_p": 0.0001220703125,
+     "c_minus_a_ci95": [
+      -0.1916,
+      -0.0627
+     ]
+    },
+    "correct": {
+     "n": 35,
+     "a": 6,
+     "c": 3,
+     "c_only": 0,
+     "a_only": 3,
+     "mcnemar_p": 0.25,
+     "c_minus_a_ci95": [
+      -0.2196,
+      0.0318
+     ]
+    }
+   },
+   "false_flag_c_wilson95": [
+    0.0296,
+    0.2238
+   ]
+  }
+ }
+}

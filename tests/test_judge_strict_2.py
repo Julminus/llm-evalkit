@@ -142,3 +142,29 @@ def test_restrict_keeps_only_the_named_answers():
 def test_flawed_reads_w_labels():
     labels = {mt.MODELS[0]: {"x": "W", "y": "ok"}}
     assert s.flawed(labels) == {mt.MODELS[0]: {"x"}, mt.MODELS[1]: set(), mt.MODELS[2]: set()}
+
+
+def test_cut_off_vs_scale_compares_c_at_2_with_a_at_3():
+    per = {
+        "m/x1": {"flawed": True, "a": 3, "c": 2},
+        "m/x2": {"flawed": True, "a": 3, "c": 4},
+        "m/x3": {"flawed": True, "a": 5, "c": 2},
+        "m/ok": {"flawed": False, "a": 3, "c": 5},
+        "m/ok2": {"flawed": False, "a": None, "c": 2},
+    }
+    got = s.cut_off_vs_scale(per)
+    f = got["flawed"]
+    assert (f["n"], f["a"], f["c"], f["c_only"], f["a_only"]) == (3, 2, 2, 1, 1)
+    c = got["correct"]
+    assert (c["n"], c["a"], c["c"], c["c_only"], c["a_only"]) == (2, 1, 1, 1, 1)
+
+
+def test_judge_runs_needs_all_six_runs(tmp_path):
+    for c in s.CONDS:
+        for m in mt.MODELS:
+            d = r.run_dir("qwen2.5:14b", c, m, tmp_path)
+            d.mkdir(parents=True)
+            (d / "judgments.jsonl").write_text("", encoding="utf-8")
+    r.run_dir("gemma3:12b", "a", mt.MODELS[0], tmp_path).mkdir(parents=True)
+    (r.run_dir("gemma3:12b", "a", mt.MODELS[0], tmp_path) / "judgments.jsonl").write_text("")
+    assert s.judge_runs(tmp_path) == ["qwen2.5:14b"]

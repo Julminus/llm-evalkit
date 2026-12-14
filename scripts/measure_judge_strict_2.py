@@ -273,9 +273,30 @@ def restrict(
     }
 
 
+def cut_off_vs_scale(per_answer: dict[str, dict[str, Any]]) -> dict[str, Any]:
+    """Post hoc, not pre-registered: C at the registered cut-off (<= 2) against A at <= 3,
+    since C mostly turned A's 3s into 2s: is the strict scale more than a lower cut-off?
+    Paired, exact McNemar; "c" = C caught at <= 2, "a" = A caught at <= 3."""
+
+    def at(cond: str, cut: int) -> dict[str, bool]:
+        return {k: v[cond] is not None and v[cond] <= cut for k, v in per_answer.items()}
+
+    a3, c2 = at("a", 3), at("c", r.FLAG_AT)
+    return {
+        group: r.paired(a3, c2, [k for k, v in per_answer.items() if v["flawed"] == bad], "c")
+        for group, bad in (("flawed", True), ("correct", False))
+    }
+
+
 def judge_runs(out: Path = OUT) -> list[str]:
+    """Judges with all six runs (A and C on each answer set) finished; a partial one is left
+    out rather than summarised on part of the answers."""
     return [
-        j for j in JUDGES if (r.run_dir(j, "a", mt.MODELS[0], out) / "judgments.jsonl").exists()
+        j
+        for j in JUDGES
+        if all(
+            (r.run_dir(j, c, m, out) / "judgments.jsonl").exists() for c in CONDS for m in mt.MODELS
+        )
     ]
 
 
@@ -323,6 +344,9 @@ def summarise(out: Path = OUT) -> dict[str, Any]:
             | {"flawed": len(bad[m])}
             for m in mt.MODELS
         }
+        js["post_hoc_c2_vs_a3"] = cut_off_vs_scale(js["per_answer"])
+        ff = js["false_flag_correct"]
+        js["false_flag_c_wilson95"] = [round(x, 4) for x in r.wilson(ff["c"], ff["n"])]
         res["judges"][judge] = js
     return res
 
