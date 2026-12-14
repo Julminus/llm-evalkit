@@ -55,16 +55,17 @@ ID_WORDS = {"yang", "dan", "adalah", "dengan", "jadi", "maka", "untuk", "kita", 
 WORD = re.compile(r"[a-z]+")
 
 
-def with_working(suite: Suite) -> Suite:
-    """S6p's suite with WORKING inserted before each prompt's answer-format sentence."""
+def with_working(suite: Suite, sentence: dict[str, str] = WORKING, tag: str = "working") -> Suite:
+    """S6p's suite with `sentence` (WORKING; S6w passes its neutral one) inserted before each
+    prompt's answer-format sentence."""
     cases = []
     for c in suite.cases:
         head, lead, tail = c.prompt.partition(LEAD[c.language])
         if not lead or LEAD[c.language] in tail or not head.endswith(" "):
             raise ValueError(f"{c.id}: no single answer-format sentence after a space")
-        prompt = f"{head}{WORKING[c.language]} {lead}{tail}"
+        prompt = f"{head}{sentence[c.language]} {lead}{tail}"
         cases.append(c.model_copy(update={"prompt": prompt}))
-    return suite.model_copy(update={"name": f"{suite.name}-working", "cases": cases})
+    return suite.model_copy(update={"name": f"{suite.name}-{tag}", "cases": cases})
 
 
 def both(*runs: dict[str, dict[str, bool]]) -> list[str]:
