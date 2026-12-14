@@ -154,6 +154,12 @@ def test_primaries_holm_and_the_registered_wording():
     assert (got["c_vs_a2"]["c_only"], got["c_vs_a2"]["a2_only"]) == (15, 0)
     assert got["d_vs_c"]["mcnemar_p"] == pytest.approx(2 / 64)
     assert not got["d_vs_c"]["holm_rejected"]  # 0.031 > 0.05 / 2 at Holm's second step
+    assert got["d_vs_c"]["holm_p"] == pytest.approx(2 * 2 / 64)
+    assert got["d_vs_c"]["holm_level"] == 0.025
+    assert got["a2_vs_a"]["holm_p"] == 1.0
+    lo, hi = got["d_vs_c"]["ci_at_holm_level"]
+    assert lo < got["d_vs_c"]["d_minus_c_ci95"][0]  # wider than the 95% interval
+    assert hi > got["d_vs_c"]["d_minus_c_ci95"][1]
     assert got["d_vs_c"]["verdict"] == "no evidence of a difference at this size"
     d_more = c | {f"m/f{n}" for n in range(20, 30)}  # 10 vs 0: p = 0.002
     got = z.run_primaries(caught_sets(a=base, a2=base, c=c, d=d_more), BAD, OK)
@@ -165,15 +171,25 @@ def test_primaries_holm_and_the_registered_wording():
     )
     fewer = c - {f"m/f{n}" for n in range(5, 20)}  # A' catches 15 fewer... as C here
     got = z.run_primaries(caught_sets(a=c, a2=fewer, c=c, d=c), BAD, OK)
-    assert got["a2_vs_a"]["verdict"] == "A' catches fewer flawed answers than A"
+    assert got["a2_vs_a"]["verdict"] == (
+        "the rewording alone changes the catch rate (A' catches fewer than A)"
+    )
     # the guard is never applied to A' against A
     got = z.run_primaries(caught_sets(a=base, a2=c | set(OK), c=c, d=c), BAD, OK)
-    assert got["a2_vs_a"]["verdict"] == "A' catches more flawed answers than A"
+    assert got["a2_vs_a"]["verdict"] == (
+        "the rewording alone changes the catch rate (A' catches more than A)"
+    )
 
 
 def test_score_changes_and_run_health():
     x, y = {"k1": 3, "k2": 2, "k3": None}, {"k1": 2, "k2": 2, "k3": 5}
-    assert z.score_changes(x, y) == {"answers": 3, "score_changed": 2, "flag_changed": 1}
+    assert z.score_changes(x, y) == {
+        "answers": 3,
+        "score_changed": 2,
+        "flag_changed": 1,
+        "second_higher": 0,
+        "second_lower": 1,
+    }
     recs = {
         "k1": {
             "scores": {"faithfulness": 2},
@@ -193,6 +209,8 @@ def test_score_changes_and_run_health():
         "replies_not_closed": 1,
         "max_output_tokens_summed": 1536,
         "max_input_tokens_summed": 9,
+        "max_input_tokens_one_request": 0,
+        "max_output_tokens_one_request": 0,
     }
 
 
@@ -244,6 +262,7 @@ def test_summary_needs_every_labelled_answer(tmp_path, monkeypatch):
     assert res["caught_flawed_by_group"]["/en-"] == {"a": 0, "a2": 0, "c": 1, "d": 1, "flawed": 1}
     assert res["caught_flawed_by_group"]["/id-"]["flawed"] == 0
     assert res["flawed_score_moves_c_to_d"] == {"2->2": 1}
+    assert res["agreed_false_flags_clean"] == {"a": 0, "a2": 0, "c": 1, "d": 1}
     assert res["per_answer"][f"{m}/en-local-x"] == {"flawed": True, "a": 3, "a2": 3, "c": 2, "d": 2}
     (r.run_dir(z.JUDGE, "d", m, tmp_path) / "judgments.jsonl").write_text("")
     with pytest.raises(ValueError, match="differ from the labelled"):
@@ -281,3 +300,9 @@ def test_cmd_judge_entry_and_token_cap_reach_the_command(tmp_path, monkeypatch):
     assert a2[:3] == ["py", "wrap.py", "judge"]
     assert a2[3] == a[4] == "a.yaml"
     assert d[d.index("--max-tokens") + 1] == "1536"
+
+
+def test_holm_adjusted_is_monotone_and_capped():
+    got = z.holm_adjusted({"x": 0.01, "y": 0.04, "z": 0.03})
+    assert got == pytest.approx({"x": 0.03, "z": 0.06, "y": 0.06})
+    assert z.holm_adjusted({"x": 0.6, "y": 0.9}) == {"x": 1.0, "y": 1.0}

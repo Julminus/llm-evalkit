@@ -85,7 +85,7 @@ class Rubric(_Strict):
         return [d for d in Dimension if d in dims]
 
     @model_validator(mode="after")
-    def _strict_needs_faithfulness(self) -> Self:
+    def _flags_need_faithfulness(self) -> Self:
         if Dimension.FAITHFULNESS not in self.dimensions:
             for name in ("strict_faithfulness", "claim_check"):
                 if getattr(self, name):
@@ -93,7 +93,7 @@ class Rubric(_Strict):
         return self
 
     @model_serializer(mode="wrap")
-    def _omit_default_strict(self, handler: SerializerFunctionWrapHandler) -> dict[str, Any]:
+    def _omit_default_flags(self, handler: SerializerFunctionWrapHandler) -> dict[str, Any]:
         # Both left out when off, so every existing suite's digest and cache key stay as they were.
         # shortcut: the dict return type hides Rubric's fields from a serialization-mode JSON
         # schema; nothing exports one today, so type it per field if one is ever needed.

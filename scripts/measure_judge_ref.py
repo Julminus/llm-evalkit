@@ -218,11 +218,14 @@ def wilson(x: int, n: int, z: float = 1.959964) -> tuple[float, float]:
     return (centre - half) / (n + z * z), (centre + half) / (n + z * z)
 
 
-def newcombe_paired(both: int, b_only: int, a_only: int, n: int) -> list[float]:
-    """95% interval for (B rate - A rate) on n paired items: Newcombe (1998), method 10."""
+def newcombe_paired(
+    both: int, b_only: int, a_only: int, n: int, z: float = 1.959964
+) -> list[float]:
+    """95% interval (or another level, via z) for (B rate - A rate) on n paired items:
+    Newcombe (1998), method 10."""
     neither = n - both - b_only - a_only
     p_b, p_a = (both + b_only) / n, (both + a_only) / n
-    (lb, ub), (la, ua) = wilson(both + b_only, n), wilson(both + a_only, n)
+    (lb, ub), (la, ua) = wilson(both + b_only, n, z), wilson(both + a_only, n, z)
     cross = both * neither - b_only * a_only
     denom = (both + b_only) * (a_only + neither) * (both + a_only) * (b_only + neither)
     num = max(cross - n / 2, 0) if cross > 0 else cross

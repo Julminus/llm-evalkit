@@ -26,6 +26,7 @@ import json
 import sys
 from collections import Counter
 from pathlib import Path
+from statistics import NormalDist
 from typing import Any
 
 import measure_judge_ref as r
@@ -128,9 +129,12 @@ def verdict(test: dict[str, Any], base: str, other: str, rejected: bool, guard: 
     x, y = NAMES[other], NAMES[base]
     if not rejected:
         return "no evidence of a difference at this size"
+    if other == "a2":  # the prereg's wording for 1a, with the direction
+        more = "more" if test["a2_only"] > test["a_only"] else "fewer"
+        return f"the rewording alone changes the catch rate (A' catches {more} than A)"
     if test[f"{other}_only"] < test[f"{base}_only"]:
         return f"{x} catches fewer flawed answers than {y}"
-    if other != "a2" and guard:
+    if guard:
         return f"{x} catches more flawed answers than {y} but also flags correct answers"
     return f"{x} catches more flawed answers than {y}"
 
@@ -139,14 +143,37 @@ def run_primaries(
     caught: dict[str, dict[str, bool]], bad: list[str], ok: list[str]
 ) -> dict[str, Any]:
     tests = {name: compare(caught, b, o, bad) for name, (b, o) in PRIMARIES.items()}
-    rejected = mt.holm({name: t["mcnemar_p"] for name, t in tests.items()})
+    ps = {name: t["mcnemar_p"] for name, t in tests.items()}
+    rejected, adjusted = mt.holm(ps), holm_adjusted(ps)
+    rank = {name: i for i, name in enumerate(sorted(ps, key=ps.__getitem__))}
     out: dict[str, Any] = {}
     for name, (b, o) in PRIMARIES.items():
         guard = sum(caught[o][k] for k in ok) > s.GUARD * len(ok)
+        # added after the run (review): the interval at the level Holm tested this one at
+        level = mt.ALPHA / (len(ps) - rank[name])
+        z = NormalDist().inv_cdf(1 - level / 2)
+        a, x = caught[b], caught[o]
+        cells = (
+            sum(a[k] and x[k] for k in bad),
+            sum(x[k] and not a[k] for k in bad),
+            sum(a[k] and not x[k] for k in bad),
+        )
         out[name] = tests[name] | {
+            "holm_p": adjusted[name],
             "holm_rejected": rejected[name],
+            "holm_level": round(level, 4),
+            "ci_at_holm_level": r.newcombe_paired(*cells, len(bad), z),
             "verdict": verdict(tests[name], b, o, rejected[name], guard),
         }
+    return out
+
+
+def holm_adjusted(ps: dict[str, float]) -> dict[str, float]:
+    """Holm-adjusted p values (step-down, monotone, capped at 1)."""
+    out, running = {}, 0.0
+    for i, (name, p) in enumerate(sorted(ps.items(), key=lambda kv: kv[1])):
+        running = max(running, min(1.0, (len(ps) - i) * p))
+        out[name] = running
     return out
 
 
@@ -192,6 +219,15 @@ def run_health(recs: dict[str, dict[str, Any]], cap: int) -> dict[str, Any]:
         "replies_not_closed": sum(not x.strip().endswith("}") for x in replies),
         "max_output_tokens_summed": max((v.get("output_tokens") or 0) for v in recs.values()),
         "max_input_tokens_summed": max((v.get("input_tokens") or 0) for v in recs.values()),
+        # one request only (no re-ask), so these are single prompts and replies
+        "max_input_tokens_one_request": max(
+            ((v.get("input_tokens") or 0) for v in recs.values() if not v.get("reasks")),
+            default=0,
+        ),
+        "max_output_tokens_one_request": max(
+            ((v.get("output_tokens") or 0) for v in recs.values() if not v.get("reasks")),
+            default=0,
+        ),
     }
 
 
@@ -222,10 +258,13 @@ def claim_detail(
 def score_changes(x: dict[str, int | None], y: dict[str, int | None]) -> dict[str, int]:
     """How many of the answers got a different faithfulness score, and a different flag."""
     keys = sorted(x.keys() & y.keys())
+    both = [(x[k], y[k]) for k in keys if x[k] is not None and y[k] is not None]
     return {
         "answers": len(keys),
         "score_changed": sum(x[k] != y[k] for k in keys),
         "flag_changed": sum(r.flagged(x[k]) != r.flagged(y[k]) for k in keys),
+        "second_higher": sum(b > a for a, b in both),
+        "second_lower": sum(b < a for a, b in both),
     }
 
 
@@ -265,6 +304,9 @@ def summarise(out: Path = OUT) -> dict[str, Any]:
         "agreed_labels_only": run_primaries(
             caught, [k for k in bad if k in agreed], [k for k in ok if k in agreed]
         ),
+        "agreed_false_flags_clean": {
+            c: sum(caught[c][k] for k in ok if k in agreed) for c in CONDS
+        },
         "score_changes": {
             "a_vs_a2": score_changes(scores["a"], scores["a2"]),
             "a_vs_c": score_changes(scores["a"], scores["c"]),

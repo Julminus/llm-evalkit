@@ -194,3 +194,19 @@ replies was cut; `summary` now also counts the replies that don't end in "}" (`r
 which a reply cut at the cap would not) and labels the token maxima as summed. It also gained
 three descriptive blocks: how many of D's "wrong"-marked answers are flawed, catches per
 answering model and per language, and how each flawed answer's score moved from C to D.
+
+**Errata and review notes (2026-12-15, after the run, from the two reviews; the registered
+text, suites and verdict code are unchanged).**
+
+- Section 4's last sentence says a gain of "about 10 more catches" for d = 0.15 at 3:1; that
+  scenario is a net gain of about 8 (0.075 × 109).
+- The code's wording for a rejected 1a read "A' catches more/fewer flawed answers than A"; it
+  now gives section 3's wording, "the rewording alone changes the catch rate", with the
+  direction. 1a was not rejected, so no published verdict changes.
+- Added to `summary` after the run: the Holm-adjusted p values (promised in section 3 but
+  missing), each primary's interval at the level Holm tested it at, how many changed scores
+  went up and down, the longest single-request prompt and reply, and the clean answers flagged
+  on the agreed-labels subset. The guard on that subset uses 15% of its 32 clean answers (5 or
+  more trips it); section 3 did not say.
+- A reviewer's post hoc, item-level reading of D's claims lists is in
+  `docs/results/judge-strict-3/review-notes.md`.

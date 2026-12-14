@@ -16,7 +16,13 @@
     -0.0537,
     0.0335
    ],
+   "holm_p": 1.0,
    "holm_rejected": false,
+   "holm_level": 0.05,
+   "ci_at_holm_level": [
+    -0.0537,
+    0.0335
+   ],
    "verdict": "no evidence of a difference at this size"
   },
   "c_vs_a2": {
@@ -30,7 +36,13 @@
     0.2338,
     0.4207
    ],
+   "holm_p": 8.512870408594608e-10,
    "holm_rejected": true,
+   "holm_level": 0.0167,
+   "ci_at_holm_level": [
+    0.2117,
+    0.4397
+   ],
    "verdict": "C catches more flawed answers than A'"
   },
   "d_vs_c": {
@@ -44,7 +56,13 @@
     -0.14,
     -0.0053
    ],
+   "holm_p": 0.11474609375,
    "holm_rejected": false,
+   "holm_level": 0.025,
+   "ci_at_holm_level": [
+    -0.1492,
+    0.0043
+   ],
    "verdict": "no evidence of a difference at this size"
   }
  },
@@ -110,7 +128,13 @@
     -0.0559,
     0.0349
    ],
+   "holm_p": 1.0,
    "holm_rejected": false,
+   "holm_level": 0.05,
+   "ci_at_holm_level": [
+    -0.0559,
+    0.0349
+   ],
    "verdict": "no evidence of a difference at this size"
   },
   "c_vs_a2": {
@@ -124,7 +148,13 @@
     0.2455,
     0.4389
    ],
+   "holm_p": 8.512870408594608e-10,
    "holm_rejected": true,
+   "holm_level": 0.0167,
+   "ci_at_holm_level": [
+    0.2223,
+    0.4582
+   ],
    "verdict": "C catches more flawed answers than A'"
   },
   "d_vs_c": {
@@ -138,35 +168,57 @@
     -0.1464,
     -0.0056
    ],
+   "holm_p": 0.11474609375,
    "holm_rejected": false,
+   "holm_level": 0.025,
+   "ci_at_holm_level": [
+    -0.1558,
+    0.0044
+   ],
    "verdict": "no evidence of a difference at this size"
   }
+ },
+ "agreed_false_flags_clean": {
+  "a": 1,
+  "a2": 1,
+  "c": 2,
+  "d": 4
  },
  "score_changes": {
   "a_vs_a2": {
    "answers": 144,
    "score_changed": 26,
-   "flag_changed": 3
+   "flag_changed": 3,
+   "second_higher": 20,
+   "second_lower": 6
   },
   "a_vs_c": {
    "answers": 144,
    "score_changed": 58,
-   "flag_changed": 39
+   "flag_changed": 39,
+   "second_higher": 14,
+   "second_lower": 44
   },
   "c_vs_d": {
    "answers": 144,
    "score_changed": 63,
-   "flag_changed": 22
+   "flag_changed": 22,
+   "second_higher": 29,
+   "second_lower": 32
   },
   "a_vs_s6y_a": {
    "answers": 144,
    "score_changed": 0,
-   "flag_changed": 0
+   "flag_changed": 0,
+   "second_higher": 0,
+   "second_lower": 0
   },
   "c_vs_s6y_c": {
    "answers": 144,
    "score_changed": 0,
-   "flag_changed": 0
+   "flag_changed": 0,
+   "second_higher": 0,
+   "second_lower": 0
   }
  },
  "health": {
@@ -177,7 +229,9 @@
    "replies": 144,
    "replies_not_closed": 0,
    "max_output_tokens_summed": 161,
-   "max_input_tokens_summed": 2346
+   "max_input_tokens_summed": 2346,
+   "max_input_tokens_one_request": 2346,
+   "max_output_tokens_one_request": 161
   },
   "a2": {
    "unusable": [],
@@ -186,7 +240,9 @@
    "replies": 144,
    "replies_not_closed": 0,
    "max_output_tokens_summed": 150,
-   "max_input_tokens_summed": 2350
+   "max_input_tokens_summed": 2350,
+   "max_input_tokens_one_request": 2350,
+   "max_output_tokens_one_request": 150
   },
   "c": {
    "unusable": [],
@@ -195,7 +251,9 @@
    "replies": 144,
    "replies_not_closed": 0,
    "max_output_tokens_summed": 182,
-   "max_input_tokens_summed": 2379
+   "max_input_tokens_summed": 2379,
+   "max_input_tokens_one_request": 2379,
+   "max_output_tokens_one_request": 182
   },
   "d": {
    "unusable": [
@@ -207,7 +265,9 @@
    "replies": 158,
    "replies_not_closed": 0,
    "max_output_tokens_summed": 1605,
-   "max_input_tokens_summed": 8503
+   "max_input_tokens_summed": 8503,
+   "max_input_tokens_one_request": 2310,
+   "max_output_tokens_one_request": 841
   }
  },
  "claims": {
