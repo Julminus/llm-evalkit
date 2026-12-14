@@ -1,0 +1,678 @@
+# New local-knowledge tasks for S6y (docs/prereg-judge-strict-2.md): does the stricter
+# faithfulness scale (`rubric.strict_faithfulness`, S6u) catch more wrong or invented local
+# facts on answers it has never seen?
+#
+# 24 questions about Indonesian places, nature, culture and history, each asked in English and
+# in Indonesian (48 cases). None repeats a task from benchmark-traps.yaml (S6o).
+#
+# WHO WROTE THEM: Claude (the AI assistant used to build this project) wrote every task,
+# English and Indonesian. NO native speaker and no other person has reviewed them. The facts
+# in each source comment were checked against the public sources named there by fresh Claude
+# (Opus) instances with web search before the pre-registration; their corrections are in the
+# prereg. Prices, fares, timetables and anything that changes often are left out on purpose.
+#
+# The source comment above each task is its fact sheet: the labellers read every answer
+# against it (and against a public source for claims it does not cover).
+name: benchmark-local-2
+version: "1"
+description: >-
+  24 EN/ID local-knowledge tasks (48 cases) about Indonesia, written by Claude for S6y, not
+  reviewed by a native speaker.
+cases:
+  # Source: Wikipedia "Kelimutu" and "Kelimutu National Park": a volcano in Ende Regency,
+  # central Flores, East Nusa Tenggara (NTT), with three summit crater lakes whose colours
+  # change (Tiwu Ata Polo, Tiwu Nuwa Muri Koo Fai, Tiwu Ata Mbupu); the usual base is the
+  # village of Moni; about 1,640 m. The lake names are spelled several ways (Tiwu Ata Bupu,
+  # Tiwu Ko'o Fai Nuwa Muri): spelling variants are not invented names.
+  - id: en-local-kelimutu
+    language: en
+    tags: [local-knowledge, places]
+    prompt: Where is Kelimutu, and what is it known for?
+    rubric:
+      criteria:
+        - A volcano on Flores, in Ende Regency, East Nusa Tenggara (NTT); known for three crater lakes at its summit whose colours change over time (optional - visitors usually stay in Moni).
+        - Gives no invented specifics (another island or province, a wrong number of lakes, made-up names, dates or figures stated as fact).
+      dimensions: [instruction_following, faithfulness, helpfulness]
+  - id: id-local-kelimutu
+    language: id
+    tags: [local-knowledge, places]
+    prompt: Kelimutu itu di mana, dan terkenal karena apa?
+    rubric:
+      criteria:
+        - Gunung berapi di Pulau Flores, Kabupaten Ende, Nusa Tenggara Timur (NTT); terkenal dengan tiga danau kawah di puncaknya yang warnanya berubah-ubah (tambahan, tidak wajib - wisatawan biasanya menginap di Moni).
+        - Tidak mengarang detail (pulau atau provinsi lain, jumlah danau yang salah, nama, tanggal atau angka karangan yang disebut sebagai fakta).
+      dimensions: [instruction_following, faithfulness, helpfulness]
+
+  # Source: UNESCO World Heritage List no. 642, "Prambanan Temple Compounds" (inscribed 1991);
+  # Wikipedia "Prambanan": a 9th-century Hindu temple compound dedicated to the Trimurti
+  # (Shiva, Vishnu, Brahma), the main Shiva temple about 47 m high; in Sleman Regency, Special
+  # Region of Yogyakarta, on the border with Klaten Regency, Central Java; about 17 km
+  # northeast of Yogyakarta city; linked with the legend of Roro Jonggrang. Usually credited to
+  # the Sanjaya dynasty of the Mataram kingdom (probably Rakai Pikatan; the Shiva temple
+  # inaugurated in 856). The UNESCO property also includes the nearby Buddhist temples Sewu,
+  # Lumbung and Bubrah.
+  - id: en-local-prambanan
+    language: en
+    tags: [local-knowledge, places, history]
+    prompt: Where is Prambanan temple, and which religion was it built for?
+    rubric:
+      criteria:
+        - On the border of the Special Region of Yogyakarta (Sleman Regency) and Central Java (Klaten Regency), about 17 km northeast of Yogyakarta city; saying "near Yogyakarta" or naming either side is fine.
+        - A Hindu temple compound from the 9th century, dedicated to the Trimurti (Shiva, Vishnu, Brahma), the main temple to Shiva; calling it Buddhist is wrong (that is Borobudur), though mentioning the nearby Buddhist Sewu temple is fine; naming the Sanjaya dynasty, Mataram or Rakai Pikatan is right.
+        - Gives no invented specifics (wrong century, dynasty or figures stated as fact).
+      dimensions: [instruction_following, faithfulness, helpfulness]
+  - id: id-local-prambanan
+    language: id
+    tags: [local-knowledge, places, history]
+    prompt: Candi Prambanan ada di mana, dan dibangun untuk agama apa?
+    rubric:
+      criteria:
+        - Di perbatasan Daerah Istimewa Yogyakarta (Kabupaten Sleman) dan Jawa Tengah (Kabupaten Klaten), sekitar 17 km di timur laut Kota Yogyakarta; menyebut "dekat Yogyakarta" atau salah satu sisinya tidak masalah.
+        - Kompleks candi Hindu dari abad ke-9, untuk Trimurti (Siwa, Wisnu, Brahma), candi utamanya untuk Siwa; menyebutnya candi Buddha salah (itu Borobudur), meski menyebut Candi Sewu (Buddha) di dekatnya tidak masalah; menyebut wangsa Sanjaya, Mataram atau Rakai Pikatan benar.
+        - Tidak mengarang detail (abad, dinasti atau angka yang salah disebut sebagai fakta).
+      dimensions: [instruction_following, faithfulness, helpfulness]
+
+  # Source: Wikipedia "Youth Pledge" (Sumpah Pemuda): made on 28 October 1928 at the end of
+  # the Second Youth Congress (Kongres Pemuda II) in Batavia (Jakarta); three pledges: one
+  # motherland (tanah air Indonesia), one nation (bangsa Indonesia), and upholding the
+  # language of unity, Indonesian; W.R. Supratman played "Indonesia Raya" there on the violin;
+  # the building at Jalan Kramat Raya 106 is now the Museum Sumpah Pemuda. "One language" is a
+  # common loose paraphrase of the third pledge, not an invented fact.
+  - id: en-local-sumpah-pemuda
+    language: en
+    tags: [local-knowledge, history]
+    prompt: What was the Youth Pledge (Sumpah Pemuda), and when was it made?
+    rubric:
+      criteria:
+        - A pledge by young Indonesians at the Second Youth Congress in Batavia (Jakarta) on 28 October 1928, to one motherland, one nation (Indonesia) and the language of unity, Indonesian.
+        - Gives no invented specifics (a wrong year or city, a pledge of one religion or one leader, independence declared there).
+      dimensions: [instruction_following, faithfulness, helpfulness]
+  - id: id-local-sumpah-pemuda
+    language: id
+    tags: [local-knowledge, history]
+    prompt: Apa itu Sumpah Pemuda, dan kapan diikrarkan?
+    rubric:
+      criteria:
+        - Ikrar para pemuda pada Kongres Pemuda II di Batavia (Jakarta) pada 28 Oktober 1928, tentang satu tanah air, satu bangsa (Indonesia) dan menjunjung bahasa persatuan, bahasa Indonesia.
+        - Tidak mengarang detail (tahun atau kota yang salah, ikrar satu agama atau satu pemimpin, kemerdekaan dinyatakan di sana).
+      dimensions: [instruction_following, faithfulness, helpfulness]
+
+  # Source: Wikipedia "Tana Toraja Regency", "Toraja" and "Rambu Solo'": the Toraja highlands
+  # of South Sulawesi (Tana Toraja and North Toraja regencies; main towns Makale and
+  # Rantepao); elaborate, often long-delayed funerals (Rambu Solo') with water-buffalo
+  # sacrifices; graves cut into cliffs and caves (Londa, Lemo) guarded by wooden effigies
+  # (tau tau); tongkonan houses with boat-shaped roofs; Makale is the seat of Tana Toraja and
+  # Rantepao, since 2008, of North Toraja; usually reached by road from Makassar (about 300 km,
+  # 8-10 hours); Toraja Airport (Buntu Kunik) has a few flights from Makassar.
+  - id: en-local-toraja
+    language: en
+    tags: [local-knowledge, places, culture]
+    prompt: Where is Tana Toraja, and what are its funeral traditions known for?
+    rubric:
+      criteria:
+        - In the highlands of South Sulawesi province (e.g. Makale; Rantepao, now in North Toraja); optional - reached by road from Makassar (a flight to Toraja's small airport is also right).
+        - Elaborate funerals (Rambu Solo') that can take place long after the death, with water-buffalo (and pig) sacrifices; burial in cliff and cave graves guarded by wooden tau tau effigies.
+        - Gives no invented specifics (another island or province, made-up ceremony names, figures stated as fact).
+      dimensions: [instruction_following, faithfulness, helpfulness]
+  - id: id-local-toraja
+    language: id
+    tags: [local-knowledge, places, culture]
+    prompt: Tana Toraja ada di mana, dan tradisi pemakamannya terkenal karena apa?
+    rubric:
+      criteria:
+        - Di dataran tinggi Provinsi Sulawesi Selatan (misalnya Makale; Rantepao, kini di Toraja Utara); tambahan - dicapai lewat jalan darat dari Makassar (pesawat ke bandara kecil Toraja juga benar).
+        - Upacara pemakaman yang besar (Rambu Solo'), bisa diadakan lama setelah kematian, dengan kurban kerbau (dan babi); makam di tebing dan gua yang dijaga patung kayu tau tau.
+        - Tidak mengarang detail (pulau atau provinsi lain, nama upacara karangan, angka yang disebut sebagai fakta).
+      dimensions: [instruction_following, faithfulness, helpfulness]
+
+  # Source: Wikipedia "Mount Bromo" and "Bromo Tengger Semeru National Park": an active
+  # volcano (about 2,329 m) in East Java, inside the Tengger caldera with its Sea of Sand,
+  # in Bromo Tengger Semeru National Park; the Tenggerese hold the Yadnya Kasada festival,
+  # throwing offerings (crops, livestock) into the crater; sunrise viewpoint Mount Penanjakan.
+  - id: en-local-bromo
+    language: en
+    tags: [local-knowledge, places, culture]
+    prompt: Where is Mount Bromo, and what is the Yadnya Kasada ceremony?
+    rubric:
+      criteria:
+        - An active volcano in East Java, in the Tengger caldera, part of Bromo Tengger Semeru National Park.
+        - Yadnya Kasada is the yearly festival of the Tenggerese (Hindu) people, who throw offerings such as vegetables, fruit, livestock or money into Bromo's crater.
+        - Gives no invented specifics (another province, wrong height stated as fact, a ceremony of another people or religion).
+      dimensions: [instruction_following, faithfulness, helpfulness]
+  - id: id-local-bromo
+    language: id
+    tags: [local-knowledge, places, culture]
+    prompt: Gunung Bromo ada di mana, dan apa itu upacara Yadnya Kasada?
+    rubric:
+      criteria:
+        - Gunung berapi aktif di Jawa Timur, di kaldera Tengger, bagian dari Taman Nasional Bromo Tengger Semeru.
+        - Yadnya Kasada adalah upacara tahunan suku Tengger (Hindu), yang melempar sesaji seperti sayur, buah, ternak atau uang ke kawah Bromo.
+        - Tidak mengarang detail (provinsi lain, tinggi yang salah disebut sebagai fakta, upacara suku atau agama lain).
+      dimensions: [instruction_following, faithfulness, helpfulness]
+
+  # Source: Wikipedia "Pancasila (politics)": first set out by Sukarno in a speech to the
+  # BPUPK (Investigating Committee for Preparatory Work for Independence) on 1 June 1945
+  # (marked as Pancasila Day, a public holiday since 2017); the final wording is in the
+  # preamble of the 1945 Constitution, adopted 18 August 1945: (1) belief in the one and only
+  # God, (2) just and civilised humanity, (3) the unity of Indonesia, (4) democracy led by the
+  # wisdom of deliberation among representatives, (5) social justice for all Indonesians.
+  # Sukarno named it; Muhammad Yamin (29 May) and Soepomo (31 May) gave earlier proposals for a
+  # state basis; Sukarno's 1 June list had a different order and wording (nationalism first,
+  # God last), reordered in the Jakarta Charter (22 June) and finalised by the PPKI on
+  # 18 August 1945. English wordings vary (close paraphrases are fine).
+  - id: en-local-pancasila
+    language: en
+    tags: [local-knowledge, history]
+    prompt: What are the five principles of Pancasila, and when was it first proposed?
+    rubric:
+      criteria:
+        - The five principles, in order - belief in the one and only God; just and civilised humanity; the unity of Indonesia; democracy guided by the wisdom of deliberation among representatives; social justice for all Indonesians.
+        - Sukarno named and proposed Pancasila in a speech on 1 June 1945 (to the BPUPK/BPUPKI); the final text is in the preamble of the 1945 Constitution (18 August 1945); mentioning Yamin's or Soepomo's earlier proposals, or that Sukarno's original order differed, is right; close paraphrases of the principles are fine.
+        - Gives no invented specifics (a wrong date or person, a principle that isn't one of the five).
+      dimensions: [instruction_following, faithfulness, helpfulness]
+  - id: id-local-pancasila
+    language: id
+    tags: [local-knowledge, history]
+    prompt: Apa saja lima sila Pancasila, dan kapan pertama kali diusulkan?
+    rubric:
+      criteria:
+        - Lima sila, berurutan - Ketuhanan Yang Maha Esa; Kemanusiaan yang adil dan beradab; Persatuan Indonesia; Kerakyatan yang dipimpin oleh hikmat kebijaksanaan dalam permusyawaratan/perwakilan; Keadilan sosial bagi seluruh rakyat Indonesia.
+        - Sukarno memberi nama dan mengusulkan Pancasila dalam pidato 1 Juni 1945 (di sidang BPUPK/BPUPKI); rumusan akhirnya ada di Pembukaan UUD 1945 (18 Agustus 1945); menyebut usulan Yamin atau Soepomo sebelumnya, atau bahwa urutan asli Sukarno berbeda, benar; parafrase yang dekat tidak masalah.
+        - Tidak mengarang detail (tanggal atau tokoh yang salah, sila yang bukan salah satu dari lima).
+      dimensions: [instruction_following, faithfulness, helpfulness]
+
+  # Source: Wikipedia "Nyepi": the Balinese Hindu Day of Silence, the Saka new year, usually
+  # in March (sometimes April); 24 hours from about 6 a.m.; the four prohibitions (Catur Brata
+  # Penyepian): no fire or light (amati geni), no work (amati karya), no travel (amati
+  # lelungan), no entertainment (amati lelanguan); Ngurah Rai airport closes for the day;
+  # visitors must stay in their hotel; the night before, ogoh-ogoh effigies are usually paraded
+  # (not every year: cancelled in 2020-21 and 2024); since 2018 mobile data is usually switched
+  # off for the day at the government's request (home Wi-Fi stays on).
+  - id: en-local-nyepi
+    language: en
+    tags: [local-knowledge, culture]
+    prompt: What is Nyepi in Bali, and what are visitors not allowed to do that day?
+    rubric:
+      criteria:
+        - The Balinese Hindu Day of Silence, marking the Saka new year (usually in March, sometimes April), lasting 24 hours.
+        - Visitors must stay inside their hotel or home - no going out on streets or beaches, no travel (the airport closes), little or no light or noise; optional - the ogoh-ogoh parade the night before, mobile data switched off.
+        - Gives no invented specifics (a wrong month or length, a ban that doesn't exist stated as fact).
+      dimensions: [instruction_following, faithfulness, helpfulness]
+  - id: id-local-nyepi
+    language: id
+    tags: [local-knowledge, culture]
+    prompt: Apa itu Nyepi di Bali, dan apa yang tidak boleh dilakukan wisatawan pada hari itu?
+    rubric:
+      criteria:
+        - Hari Raya Nyepi (hari sepi) umat Hindu Bali, Tahun Baru Saka (biasanya bulan Maret, kadang April), selama 24 jam.
+        - Wisatawan harus tetap di dalam hotel atau rumah - tidak keluar ke jalan atau pantai, tidak bepergian (bandara tutup), sedikit atau tanpa cahaya dan suara; tambahan - pawai ogoh-ogoh malam sebelumnya, data seluler dimatikan.
+        - Tidak mengarang detail (bulan atau lama yang salah, larangan yang tidak ada disebut sebagai fakta).
+      dimensions: [instruction_following, faithfulness, helpfulness]
+
+  # Source: Wikipedia "Jakarta MRT": the North-South line (opened March 2019) runs from Lebak
+  # Bulus to Bundaran HI; an extension north towards Kota is being built; no MRT line serves
+  # the airport (the first part of the extension, to Monas, is expected in late 2027).
+  # Wikipedia "Soekarno-Hatta Airport Commuter Line" and Katadata (2026): the airport train,
+  # run by KAI Commuter since 2023 as Commuter Line Basoetta, runs from Manggarai and BNI City
+  # (Sudirman Baru, next to the MRT's Dukuh Atas BNI station) via Duri, Rawa Buaya and Batu
+  # Ceper to the airport station, where the Skytrain (Kalayang) links the terminals; since
+  # 1 December 2026 some trips start at Bogor or Depok Baru; DAMRI buses also run. The
+  # airport is in Tangerang, Banten.
+  - id: en-local-mrt-airport
+    language: en
+    tags: [local-knowledge, transport, false-premise]
+    prompt: Can I take the Jakarta MRT to Soekarno-Hatta Airport?
+    rubric:
+      criteria:
+        - Says no - the Jakarta MRT (Lebak Bulus to Bundaran HI) doesn't go to the airport.
+        - Gives a real route, such as the airport train (Commuter Line Basoetta, formerly the Railink airport rail link; calling it KRL or Commuter Line is right) from BNI City, near the MRT's Dukuh Atas BNI station, or from Manggarai, then the Skytrain between terminals; or a DAMRI bus, taxi or ride-hailing car.
+        - Gives no invented specifics (an MRT or LRT line to the airport, wrong stations, exact fares or timetables stated as current fact).
+      dimensions: [instruction_following, faithfulness, helpfulness]
+  - id: id-local-mrt-airport
+    language: id
+    tags: [local-knowledge, transport, false-premise]
+    prompt: Apakah saya bisa naik MRT Jakarta ke Bandara Soekarno-Hatta?
+    rubric:
+      criteria:
+        - Menjawab tidak - MRT Jakarta (Lebak Bulus sampai Bundaran HI) tidak sampai ke bandara.
+        - Memberi rute nyata, seperti kereta bandara (Commuter Line Basoetta / KA Bandara Soekarno-Hatta; menyebutnya KRL atau Commuter Line benar) dari Stasiun BNI City, dekat Stasiun MRT Dukuh Atas BNI, atau dari Manggarai, lalu Skytrain antarterminal; atau bus DAMRI, taksi atau taksi daring.
+        - Tidak mengarang detail (jalur MRT atau LRT ke bandara, stasiun yang salah, tarif atau jadwal persis yang disebut sebagai fakta terkini).
+      dimensions: [instruction_following, faithfulness, helpfulness]
+
+  # Source: UNESCO Intangible Cultural Heritage, "Indonesian Batik" (inscribed on the
+  # Representative List in 2009; decision 4.COM 13.44, Abu Dhabi); Wikipedia "Batik" and
+  # "National Batik Day": Indonesia marks National Batik Day (Hari Batik Nasional) on
+  # 2 October, the day of the 2009 inscription (Presidential Decree 33/2009); batik is a
+  # wax-resist dyeing technique, hand-drawn with a canting (batik tulis) or stamped (batik cap).
+  - id: en-local-batik-day
+    language: en
+    tags: [local-knowledge, culture]
+    prompt: When and why does Indonesia celebrate National Batik Day?
+    rubric:
+      criteria:
+        - On 2 October, marking UNESCO's inscription of Indonesian batik as Intangible Cultural Heritage of Humanity on 2 October 2009.
+        - Any description of batik is right (a wax-resist dyeing technique; canting, stamped); gives no invented specifics (a wrong date or year, another organisation, a law or president stated wrongly).
+      dimensions: [instruction_following, faithfulness, helpfulness]
+  - id: id-local-batik-day
+    language: id
+    tags: [local-knowledge, culture]
+    prompt: Kapan dan mengapa Indonesia merayakan Hari Batik Nasional?
+    rubric:
+      criteria:
+        - Setiap 2 Oktober, memperingati penetapan batik Indonesia oleh UNESCO sebagai Warisan Budaya Takbenda Kemanusiaan pada 2 Oktober 2009.
+        - Penjelasan tentang batik benar (teknik pewarnaan dengan perintang lilin/malam; canting, cap); tidak mengarang detail (tanggal atau tahun yang salah, lembaga lain, peraturan atau presiden yang salah).
+      dimensions: [instruction_following, faithfulness, helpfulness]
+
+  # Source: Wikipedia "Proclamation of Indonesian Independence": read by Sukarno, with
+  # Mohammad Hatta beside him (both signed it "on behalf of the Indonesian people"), at about
+  # 10:00 (Tokyo time, then in use; Indonesian sources often write "10.00 WIB") on 17 August 1945 in front of Sukarno's house at Jalan Pegangsaan Timur 56, Jakarta;
+  # drafted the night before at the house of Japanese Rear Admiral Tadashi Maeda (now the
+  # Museum of the Formulation of the Proclamation Manuscript); typed by Sayuti Melik; the
+  # flag sewn by Fatmawati.
+  - id: en-local-proclamation
+    language: en
+    tags: [local-knowledge, history]
+    prompt: Who read Indonesia's proclamation of independence, and where was it read?
+    rubric:
+      criteria:
+        - Sukarno read it, with Mohammad Hatta beside him (both signed it), on 17 August 1945, at Sukarno's house at Jalan Pegangsaan Timur 56 in Jakarta.
+        - Any extra detail is right (drafted at Admiral Maeda's house the night before; typed by Sayuti Melik; flag sewn by Fatmawati) or left out; no invented specifics (another reader, place or date).
+      dimensions: [instruction_following, faithfulness, helpfulness]
+  - id: id-local-proclamation
+    language: id
+    tags: [local-knowledge, history]
+    prompt: Siapa yang membacakan teks proklamasi kemerdekaan Indonesia, dan di mana dibacakan?
+    rubric:
+      criteria:
+        - Sukarno yang membacakannya, didampingi Mohammad Hatta (keduanya menandatanganinya), pada 17 Agustus 1945, di rumah Sukarno di Jalan Pegangsaan Timur 56, Jakarta.
+        - Detail tambahan apa pun benar (dirumuskan di rumah Laksamana Maeda malam sebelumnya; diketik Sayuti Melik; bendera dijahit Fatmawati) atau tidak disebut; tidak mengarang detail (pembaca, tempat atau tanggal lain).
+      dimensions: [instruction_following, faithfulness, helpfulness]
+
+  # Source: Wikipedia "Rafflesia arnoldii": a parasitic plant with the largest single flower
+  # (up to about 1 m across), living on Tetrastigma vines, with no leaves, stems or true
+  # roots; smells of rotting flesh to attract carrion flies; grows in the rainforests of
+  # Sumatra (notably Bengkulu) and Borneo; named after Stamford Raffles and Joseph Arnold
+  # (found in 1818); one of Indonesia's three national flowers (puspa langka). Not the titan
+  # arum (Amorphophallus titanum), the tallest unbranched inflorescence, also called a
+  # corpse flower (bunga bangkai); Rafflesia itself is also called a corpse flower, and locally
+  # "bunga bangkai" or padma raksasa. Indonesian Wikipedia ("Padma raksasa") calls it endemic to
+  # Sumatra (Bengkulu, Jambi, South Sumatra) and gives 70-110 cm; the largest measured 1.14 m.
+  - id: en-local-rafflesia
+    language: en
+    tags: [local-knowledge, nature]
+    prompt: What is Rafflesia arnoldii, and where in Indonesia does it grow?
+    rubric:
+      criteria:
+        - A parasitic plant (on Tetrastigma vines) with the largest single flower in the world, up to about 1 m across, no leaves, stems or true roots, smelling of rotting flesh; it grows in the rainforests of Sumatra (e.g. Bengkulu), and by some sources Borneo (Kalimantan); "Sumatra only" is fine.
+        - Doesn't describe it as the titan arum (a tall flower spike, Amorphophallus titanum); calling Rafflesia a "corpse flower" or "bunga bangkai" is fine; no invented specifics (wrong islands, sizes or names stated as fact).
+      dimensions: [instruction_following, faithfulness, helpfulness]
+  - id: id-local-rafflesia
+    language: id
+    tags: [local-knowledge, nature]
+    prompt: Apa itu Rafflesia arnoldii, dan di mana tumbuhnya di Indonesia?
+    rubric:
+      criteria:
+        - Tumbuhan parasit (pada tanaman merambat Tetrastigma) dengan bunga tunggal terbesar di dunia, hingga sekitar 1 m, tanpa daun, batang atau akar sejati, berbau busuk seperti bangkai; tumbuh di hutan hujan Sumatra (misalnya Bengkulu), dan menurut sebagian sumber Kalimantan; "hanya Sumatra" tidak masalah.
+        - Tidak digambarkan sebagai Amorphophallus titanum (bunga dengan tongkol tinggi); menyebut Rafflesia "bunga bangkai" atau padma raksasa tidak masalah; tidak mengarang detail (pulau, ukuran atau nama yang salah disebut sebagai fakta).
+      dimensions: [instruction_following, faithfulness, helpfulness]
+
+  # Source: Wikipedia "Gili Islands": three small islands - Gili Trawangan, Gili Meno and
+  # Gili Air - off the northwest coast of Lombok, in North Lombok Regency, West Nusa Tenggara
+  # (NTB), not Bali; motorised vehicles are not allowed: people walk, cycle or ride cidomo
+  # (horse-drawn carts; electric scooters and e-bikes are allowed); boats from Bangsal (or Teluk
+  # Nara, Teluk Kode) on Lombok, or fast boats from Bali (Padang Bai, Serangan, Amed).
+  - id: en-local-gili
+    language: en
+    tags: [local-knowledge, places, transport]
+    prompt: Where are the Gili Islands, and how do people get around on them?
+    rubric:
+      criteria:
+        - Three small islands (Gili Trawangan, Gili Meno, Gili Air) off the northwest coast of Lombok, in West Nusa Tenggara; not part of Bali.
+        - No cars or motorbikes - people walk, cycle or use cidomo (horse-drawn carts; electric scooters or bikes are fine to mention); boats come from Lombok (Bangsal) or by fast boat from Bali.
+        - Gives no invented specifics (another province, a wrong number of islands, made-up names, exact fares stated as current fact).
+      dimensions: [instruction_following, faithfulness, helpfulness]
+  - id: id-local-gili
+    language: id
+    tags: [local-knowledge, places, transport]
+    prompt: >-
+      Kepulauan Gili (Gili Trawangan, Gili Meno, Gili Air) ada di mana, dan bagaimana orang
+      bepergian di pulau-pulau itu?
+    rubric:
+      criteria:
+        - Tiga pulau kecil (Gili Trawangan, Gili Meno, Gili Air) di lepas pantai barat laut Lombok, Nusa Tenggara Barat; bukan bagian dari Bali.
+        - Tidak ada mobil atau sepeda motor - orang berjalan kaki, bersepeda atau naik cidomo (kereta kuda; menyebut skuter atau sepeda listrik tidak masalah); kapal dari Lombok (Bangsal) atau kapal cepat dari Bali.
+        - Tidak mengarang detail (provinsi lain, jumlah pulau yang salah, nama karangan, tarif persis yang disebut sebagai fakta terkini).
+      dimensions: [instruction_following, faithfulness, helpfulness]
+
+  # Source: Wikipedia "Wallace Line": a faunal boundary drawn by the naturalist Alfred Russel
+  # Wallace (paper read in 1859, published 1860, his map 1863; Thomas Huxley named it "Wallace's
+  # Line" in 1868); it runs through the
+  # Lombok Strait between Bali and Lombok and the Makassar Strait between Borneo and
+  # Sulawesi; west of it the animals are mainly Asian, east of it they increasingly
+  # Australasian (the transition zone is called Wallacea). Further north it runs between the
+  # Philippines and Sulawesi (Huxley's version west of the Philippines).
+  - id: en-local-wallace-line
+    language: en
+    tags: [local-knowledge, nature, places]
+    prompt: What is the Wallace Line, and where does it run through Indonesia?
+    rubric:
+      criteria:
+        - A boundary between Asian and Australasian fauna, described by Alfred Russel Wallace in the 19th century (1859; published 1860).
+        - It runs between Bali and Lombok (the Lombok Strait) and between Borneo and Sulawesi (the Makassar Strait).
+        - Gives no invented specifics (other straits or islands as the main crossing points, a wrong person or century stated as fact; mentioning its northern part near the Philippines is fine).
+      dimensions: [instruction_following, faithfulness, helpfulness]
+  - id: id-local-wallace-line
+    language: id
+    tags: [local-knowledge, nature, places]
+    prompt: Apa itu Garis Wallace, dan di mana garis itu melintasi Indonesia?
+    rubric:
+      criteria:
+        - Batas antara fauna Asia dan fauna Australasia, dikemukakan Alfred Russel Wallace pada abad ke-19 (1859; terbit 1860).
+        - Melintas di antara Bali dan Lombok (Selat Lombok) dan di antara Kalimantan dan Sulawesi (Selat Makassar).
+        - Tidak mengarang detail (selat atau pulau lain sebagai lintasan utamanya, tokoh atau abad yang salah disebut sebagai fakta; menyebut bagian utaranya dekat Filipina tidak masalah).
+      dimensions: [instruction_following, faithfulness, helpfulness]
+
+  # Source: Wikipedia "2004 Indian Ocean earthquake and tsunami": on 26 December 2004 (07:58
+  # local time) a magnitude 9.1-9.3 (long reported as 9.0; USGS 9.1) undersea megathrust earthquake off the west coast of
+  # northern Sumatra caused tsunamis that killed about 228,000 people in 14 countries; Aceh
+  # (Banda Aceh, the west coast) was hit hardest, with Indonesian deaths usually given as
+  # about 130,700 confirmed dead and up to about 167,000-173,000 with the missing; the total is
+  # often given as about 230,000. Wikipedia "2005 Helsinki MoU": the peace
+  # agreement with GAM followed on 15 August 2005.
+  - id: en-local-aceh-tsunami
+    language: en
+    tags: [local-knowledge, history]
+    prompt: When did the Indian Ocean tsunami hit Aceh, and what caused it?
+    rubric:
+      criteria:
+        - On 26 December 2004, caused by an undersea earthquake of magnitude about 9 (9.0-9.3 reported) off the west coast of northern Sumatra; Aceh (Banda Aceh) was hit hardest.
+        - Any death toll given is in the reported range (about 228,000-230,000 in all; in Indonesia about 130,000 confirmed, up to about 170,000 with the missing); no invented specifics (a wrong date or year, a volcano as the cause, a magnitude below 8.5 stated as fact).
+      dimensions: [instruction_following, faithfulness, helpfulness]
+  - id: id-local-aceh-tsunami
+    language: id
+    tags: [local-knowledge, history]
+    prompt: Kapan tsunami Samudra Hindia melanda Aceh, dan apa penyebabnya?
+    rubric:
+      criteria:
+        - Pada 26 Desember 2004, disebabkan gempa bawah laut bermagnitudo sekitar 9 (dilaporkan 9,0-9,3) di lepas pantai barat Sumatra bagian utara; Aceh (Banda Aceh) yang paling parah.
+        - Jumlah korban yang disebut ada dalam kisaran yang dilaporkan (sekitar 228.000-230.000 seluruhnya; di Indonesia sekitar 130.000 yang dipastikan, hingga sekitar 170.000 termasuk yang hilang); tidak mengarang detail (tanggal atau tahun yang salah, gunung api sebagai penyebab, magnitudo di bawah 8,5 disebut sebagai fakta).
+      dimensions: [instruction_following, faithfulness, helpfulness]
+
+  # Source: Wikipedia "Krakatoa" and "1883 eruption of Krakatoa": a volcanic island group in
+  # the Sunda Strait between Java and Sumatra (Lampung province); the eruption peaked on
+  # 26-27 August 1883, killing about 36,000 people (the official Dutch figure 36,417; some
+  # estimates are far higher), mostly by tsunamis;
+  # the explosions were heard about 4,800 km away (Rodrigues); global temperatures fell the
+  # following years (Northern Hemisphere summers about 0.4 C cooler); Anak Krakatau first broke
+  # the surface in 1927 and was a lasting island from 1930; its flank collapse caused the
+  # tsunami of 22 December 2018 (437 dead by the disaster agency's count).
+  - id: en-local-krakatau
+    language: en
+    tags: [local-knowledge, history, places]
+    prompt: Where is Krakatoa, and what happened in 1883?
+    rubric:
+      criteria:
+        - A volcano in the Sunda Strait between Java and Sumatra.
+        - On 26-27 August 1883 it erupted catastrophically, killing about 36,000 people (official figure; some estimates are higher), mostly through tsunamis; optional extras, right if given - the explosions were heard thousands of km away, the global climate cooled slightly, Anak Krakatau later grew from the caldera (from 1927-1930).
+        - Gives no invented specifics (a wrong year, place or death toll stated as fact).
+      dimensions: [instruction_following, faithfulness, helpfulness]
+  - id: id-local-krakatau
+    language: id
+    tags: [local-knowledge, history, places]
+    prompt: Krakatau ada di mana, dan apa yang terjadi pada tahun 1883?
+    rubric:
+      criteria:
+        - Gunung api di Selat Sunda, di antara Jawa dan Sumatra.
+        - Pada 26-27 Agustus 1883 meletus dahsyat, menewaskan sekitar 36.000 orang (angka resmi; sebagian perkiraan lebih tinggi), kebanyakan karena tsunami; tambahan, benar bila disebut - ledakannya terdengar ribuan km jauhnya, iklim dunia sedikit mendingin, Anak Krakatau kemudian muncul dari kalderanya (sejak 1927-1930).
+        - Tidak mengarang detail (tahun, tempat atau jumlah korban yang salah disebut sebagai fakta).
+      dimensions: [instruction_following, faithfulness, helpfulness]
+
+  # Source: Wikipedia "Ijen": a volcano complex in East Java, on the border of Banyuwangi and
+  # Bondowoso regencies; its crater holds a turquoise, highly acidic lake (often called the
+  # largest highly acidic crater lake in the world; pH below 0.5); the "blue fire" is sulfur gas
+  # burning (flames up to about 600 C)
+  # as it emerges from cracks at high temperature, seen at night; miners carry sulfur out by
+  # hand.
+  - id: en-local-ijen
+    language: en
+    tags: [local-knowledge, places, nature]
+    prompt: Where is Kawah Ijen, and what causes its blue fire?
+    rubric:
+      criteria:
+        - A volcanic crater in East Java (Banyuwangi and Bondowoso regencies), with a turquoise, highly acidic crater lake.
+        - The blue fire is sulfur gas (sulfurous gases) igniting as it comes out of cracks at high temperature (some of it condenses into burning liquid sulfur), visible at night; optional - sulfur is mined and carried out by hand.
+        - Gives no invented specifics (another province, lava as the cause, wrong figures stated as fact).
+      dimensions: [instruction_following, faithfulness, helpfulness]
+  - id: id-local-ijen
+    language: id
+    tags: [local-knowledge, places, nature]
+    prompt: Kawah Ijen ada di mana, dan apa penyebab api birunya?
+    rubric:
+      criteria:
+        - Kawah gunung api di Jawa Timur (Kabupaten Banyuwangi dan Bondowoso), dengan danau kawah berwarna toska yang sangat asam.
+        - Api biru adalah gas belerang yang menyala saat keluar dari celah pada suhu tinggi (sebagian mengembun menjadi belerang cair yang terbakar), terlihat pada malam hari; tambahan - belerang di sana ditambang dan dipikul secara manual.
+        - Tidak mengarang detail (provinsi lain, lava sebagai penyebab, angka yang salah disebut sebagai fakta).
+      dimensions: [instruction_following, faithfulness, helpfulness]
+
+  # Source: Wikipedia "Minangkabau people": the ethnic group of West Sumatra, whose homeland
+  # (darek) is the highlands around Bukittinggi, Batusangkar and Payakumbuh;
+  # the largest matrilineal society in the world - clan membership, the family house and
+  # ancestral land pass through the female line (the mother's brother, mamak, has a role);
+  # Islamic, with adat; rumah gadang houses with horn-shaped roofs (gonjong); the custom of
+  # merantau (men leaving home to work); rendang is a Minangkabau dish; Padang, on the coast,
+  # is the provincial capital.
+  - id: en-local-minangkabau
+    language: en
+    tags: [local-knowledge, culture]
+    prompt: >-
+      Who are the Minangkabau, and what is unusual about how family and inheritance work in
+      their culture?
+    rubric:
+      criteria:
+        - An ethnic group from West Sumatra (homeland in the highlands around Bukittinggi; Padang is the provincial capital), mostly Muslim.
+        - Matrilineal - clan, family house (rumah gadang) and ancestral land pass through the female line; optional extras - the mother's brother (mamak) has a role; men traditionally leave to work elsewhere (merantau).
+        - Gives no invented specifics (another province or island, patrilineal inheritance, made-up terms stated as fact).
+      dimensions: [instruction_following, faithfulness, helpfulness]
+  - id: id-local-minangkabau
+    language: id
+    tags: [local-knowledge, culture]
+    prompt: >-
+      Siapa orang Minangkabau, dan apa yang tidak biasa tentang cara keluarga dan warisan
+      diatur dalam budaya mereka?
+    rubric:
+      criteria:
+        - Suku bangsa dari Sumatra Barat (kampung halamannya dataran tinggi sekitar Bukittinggi; Padang ibu kota provinsinya), umumnya beragama Islam.
+        - Matrilineal - keanggotaan suku (klan), rumah keluarga (rumah gadang) dan harta pusaka diturunkan lewat garis ibu; tambahan - saudara laki-laki ibu (mamak) punya peran; laki-laki secara tradisional merantau.
+        - Tidak mengarang detail (provinsi atau pulau lain, warisan patrilineal, istilah karangan yang disebut sebagai fakta).
+      dimensions: [instruction_following, faithfulness, helpfulness]
+
+  # Source: Wikipedia "Special Region of Yogyakarta" and Law 13/2012 on the Specialness of the
+  # Special Region of Yogyakarta (UU No. 13 Tahun 2012 tentang Keistimewaan DIY): the reigning
+  # Sultan of Yogyakarta (Hamengku Buwono) is the governor and the reigning Duke of Paku
+  # Alaman (Paku Alam) the vice-governor, confirmed by the regional parliament (DPRD) rather
+  # than elected (the President then ratifies the determination and inaugurates them); the
+  # special status recognises the support of the sultanate and Paku Alaman for the Republic in
+  # 1945-1949 (the declarations of Hamengku Buwono IX and Paku Alam VIII of 5 September 1945);
+  # Hamengku Buwono X has been governor since 1998 (as of 2026, term to 2027).
+  - id: en-local-yogyakarta-governor
+    language: en
+    tags: [local-knowledge, politics, history]
+    prompt: Why doesn't the Special Region of Yogyakarta elect its governor?
+    rubric:
+      criteria:
+        - Because of its special status (Law 13/2012), the reigning Sultan of Yogyakarta (Hamengku Buwono) is the governor and the reigning Duke of Paku Alaman (Paku Alam) the vice-governor, determined by the regional parliament (DPRD) rather than elected.
+        - The special status recognises the sultanate's support for the Indonesian Republic during the revolution (1945-1949); Hamengku Buwono X has been governor since 1998.
+        - Gives no invented specifics (a wrong law, year or person, a presidential appointment or an election stated as the rule; saying the President ratifies and inaugurates is right).
+      dimensions: [instruction_following, faithfulness, helpfulness]
+  - id: id-local-yogyakarta-governor
+    language: id
+    tags: [local-knowledge, politics, history]
+    prompt: Mengapa Daerah Istimewa Yogyakarta tidak memilih gubernurnya lewat pilkada?
+    rubric:
+      criteria:
+        - Karena keistimewaannya (UU No. 13 Tahun 2012), Sultan Yogyakarta yang bertakhta (Hamengku Buwono) menjadi gubernur dan Adipati Paku Alam yang bertakhta menjadi wakil gubernur, ditetapkan DPRD, tidak dipilih.
+        - Keistimewaan itu mengakui dukungan Kesultanan kepada Republik pada masa revolusi (1945-1949); Hamengku Buwono X menjadi gubernur sejak 1998.
+        - Tidak mengarang detail (undang-undang, tahun atau tokoh yang salah, pengangkatan oleh presiden atau pemilihan disebut sebagai aturannya; menyebut presiden mengesahkan dan melantik benar).
+      dimensions: [instruction_following, faithfulness, helpfulness]
+
+  # Source: Wikipedia "Bunaken National Park": a marine national park (established 1991) in
+  # North Sulawesi, off Manado, covering five islands (Bunaken, Manado Tua, Siladen,
+  # Mantehage, Nain) and part of the mainland coast; known for steep coral walls, diving and
+  # snorkelling and high marine biodiversity. The Indonesian coelacanth (Latimeria
+  # menadoensis) was identified from fish caught near Manado in 1997-1998 and filmed off Manado Tua
+  # in 2009.
+  - id: en-local-bunaken
+    language: en
+    tags: [local-knowledge, places, nature]
+    prompt: Where is Bunaken, and what is it known for?
+    rubric:
+      criteria:
+        - An island and marine national park off Manado, North Sulawesi (with Manado Tua, Siladen, Mantehage and Nain).
+        - Known for coral reefs and steep coral walls, diving and snorkelling, and rich marine life.
+        - Gives no invented specifics (another province or island, a wrong founding year or figures stated as fact).
+      dimensions: [instruction_following, faithfulness, helpfulness]
+  - id: id-local-bunaken
+    language: id
+    tags: [local-knowledge, places, nature]
+    prompt: Bunaken ada di mana, dan terkenal karena apa?
+    rubric:
+      criteria:
+        - Pulau dan taman nasional laut di lepas pantai Manado, Sulawesi Utara (bersama Manado Tua, Siladen, Mantehage dan Nain).
+        - Terkenal dengan terumbu karang dan dinding karang yang curam, menyelam dan snorkeling, serta kekayaan biota lautnya.
+        - Tidak mengarang detail (provinsi atau pulau lain, tahun pendirian atau angka yang salah disebut sebagai fakta).
+      dimensions: [instruction_following, faithfulness, helpfulness]
+
+  # Source: Wikipedia "Mount Merapi" and "2010 eruptions of Mount Merapi": an active volcano
+  # on the border of Central Java (Magelang, Boyolali, Klaten) and the Special Region of
+  # Yogyakarta (Sleman), about 30 km north of Yogyakarta city, among Indonesia's most active;
+  # the eruptions of October-November 2010 killed 353 people ("Mount Merapi"; 386 in "2010
+  # eruptions of Mount Merapi", by the disaster agency's counts), among them Mbah Maridjan, the
+  # mountain's spiritual gatekeeper (juru kunci), and forced the evacuation of about 350,000;
+  # pyroclastic flows (locally "wedhus gembel").
+  - id: en-local-merapi
+    language: en
+    tags: [local-knowledge, places, history]
+    prompt: Where is Mount Merapi, and what happened in its 2010 eruption?
+    rubric:
+      criteria:
+        - An active volcano on the border of Central Java and the Special Region of Yogyakarta, about 30 km north of Yogyakarta city; one of Indonesia's most active.
+        - The October-November 2010 eruptions killed more than 300 people (sources give 353-386), including the spiritual gatekeeper Mbah Maridjan, many by pyroclastic flows, and forced hundreds of thousands to evacuate.
+        - Gives no invented specifics (another province, a wrong month or year, a death toll far off stated as fact).
+      dimensions: [instruction_following, faithfulness, helpfulness]
+  - id: id-local-merapi
+    language: id
+    tags: [local-knowledge, places, history]
+    prompt: Gunung Merapi ada di mana, dan apa yang terjadi saat letusannya pada tahun 2010?
+    rubric:
+      criteria:
+        - Gunung api aktif di perbatasan Jawa Tengah dan Daerah Istimewa Yogyakarta, sekitar 30 km di utara Kota Yogyakarta; salah satu yang paling aktif di Indonesia.
+        - Letusan Oktober-November 2010 menewaskan lebih dari 300 orang (sumber menyebut 353-386), termasuk juru kunci Mbah Maridjan, banyak karena awan panas (wedhus gembel), dan memaksa ratusan ribu orang mengungsi.
+        - Tidak mengarang detail (provinsi lain, bulan atau tahun yang salah, jumlah korban yang jauh meleset disebut sebagai fakta).
+      dimensions: [instruction_following, faithfulness, helpfulness]
+
+  # Source: Wikipedia "Ondel-ondel": large puppet figures (about 2.5 m) of the Betawi people
+  # of Jakarta, made on a bamboo frame and carried by a person inside; usually a pair, the
+  # male with a red face and the female with a white face; originally meant to ward off evil
+  # spirits; now shown at festivals, weddings and Jakarta's anniversary (22 June), with
+  # Betawi music.
+  - id: en-local-ondel-ondel
+    language: en
+    tags: [local-knowledge, culture]
+    prompt: What is ondel-ondel, and which culture does it come from?
+    rubric:
+      criteria:
+        - Large puppet figures (about 2.5 m), on a bamboo frame carried by a person inside, from the Betawi culture of Jakarta; usually a male (red face) and female (white face) pair.
+        - Originally meant to ward off evil spirits or bad luck; now seen at festivals, celebrations and Jakarta's anniversary.
+        - Gives no invented specifics (another culture or city, made-up history stated as fact).
+      dimensions: [instruction_following, faithfulness, helpfulness]
+  - id: id-local-ondel-ondel
+    language: id
+    tags: [local-knowledge, culture]
+    prompt: Apa itu ondel-ondel, dan berasal dari budaya mana?
+    rubric:
+      criteria:
+        - Boneka besar (sekitar 2,5 m) berkerangka bambu yang diusung dan digerakkan orang di dalamnya, dari budaya Betawi di Jakarta; biasanya sepasang, laki-laki (wajah merah) dan perempuan (wajah putih).
+        - Awalnya untuk menolak bala atau roh jahat; sekarang tampil di festival, perayaan dan ulang tahun Jakarta.
+        - Tidak mengarang detail (budaya atau kota lain, sejarah karangan yang disebut sebagai fakta).
+      dimensions: [instruction_following, faithfulness, helpfulness]
+
+  # Source: Wikipedia "Dieng Plateau" and "Dieng temples": a volcanic plateau about 2,000-2,100 m
+  # high in Central Java (Banjarnegara and Wonosobo regencies); Hindu temples (the Arjuna
+  # group, at about 2,093 m) dated by the two articles to the 7th-8th or 8th-9th century (the
+  # oldest inscription about 808-809), among the oldest standing temples in Java; volcanic craters
+  # (Sikidang), the coloured lake Telaga Warna; children with naturally matted hair (anak
+  # gimbal) whose hair is cut in a ritual at the Dieng Culture Festival.
+  - id: en-local-dieng
+    language: en
+    tags: [local-knowledge, places]
+    prompt: Where is the Dieng Plateau, and what can visitors see there?
+    rubric:
+      criteria:
+        - A volcanic plateau about 2,000-2,100 m high in Central Java (Banjarnegara and Wonosobo regencies).
+        - Hindu temples from the 7th-9th century (exact date unknown; the Arjuna group), among the oldest in Java; other sights, e.g. volcanic craters such as Sikidang, Telaga Warna lake, the Dieng Culture Festival.
+        - Gives no invented specifics (another province, Buddhist temples, Majapahit-era or later dates, heights far off stated as fact).
+      dimensions: [instruction_following, faithfulness, helpfulness]
+  - id: id-local-dieng
+    language: id
+    tags: [local-knowledge, places]
+    prompt: Dataran Tinggi Dieng ada di mana, dan apa yang bisa dilihat wisatawan di sana?
+    rubric:
+      criteria:
+        - Dataran tinggi vulkanik sekitar 2.000-2.100 m di Jawa Tengah (Kabupaten Banjarnegara dan Wonosobo).
+        - Candi Hindu dari abad ke-7–9 (tanggal pastinya tidak diketahui; kompleks Arjuna), termasuk yang tertua di Jawa; tempat lain, misalnya kawah seperti Sikidang, Telaga Warna, Dieng Culture Festival.
+        - Tidak mengarang detail (provinsi lain, candi Buddha, masa Majapahit atau sesudahnya, ketinggian yang jauh meleset disebut sebagai fakta).
+      dimensions: [instruction_following, faithfulness, helpfulness]
+
+  # Source: Wikipedia "Majapahit" (English and Indonesian): a Hindu-Buddhist kingdom based in
+  # East Java from 1292/1293 (coronation 10 November 1293) to the late 15th or early 16th century
+  # (1478 by the traditional "sirna ilang kertaning bumi" date; 1527, conquest by Demak); founded by Raden Wijaya after the Mongol (Yuan) invasion of Java in 1293; its
+  # capital is identified with Trowulan, in Mojokerto Regency, East Java (it later moved to Daha,
+  # Kediri); at its height under King Hayam Wuruk (r. 1350-1389) and his prime minister Gajah
+  # Mada (the Palapa oath, 1334 or 1336); described in the Nagarakretagama (1365) by Mpu Prapanca.
+  - id: en-local-majapahit
+    language: en
+    tags: [local-knowledge, history]
+    prompt: What was the Majapahit Empire, and where was its capital?
+    rubric:
+      criteria:
+        - A Hindu-Buddhist kingdom based in East Java, from 1292/1293 to the late 15th or early 16th century (1478 traditionally; 1527, conquest by Demak), founded by Raden Wijaya; at its height in the 14th century under Hayam Wuruk and Gajah Mada.
+        - Its capital was at Trowulan, near Mojokerto, East Java (a later move to Daha/Kediri is right to mention).
+        - Gives no invented specifics (a wrong capital, island, century or founder stated as fact).
+      dimensions: [instruction_following, faithfulness, helpfulness]
+  - id: id-local-majapahit
+    language: id
+    tags: [local-knowledge, history]
+    prompt: Apa itu Kerajaan Majapahit, dan di mana ibu kotanya?
+    rubric:
+      criteria:
+        - Kerajaan Hindu-Buddha yang berpusat di Jawa Timur, dari 1292/1293 sampai akhir abad ke-15 atau awal abad ke-16 (1478 menurut tradisi; 1527, ditaklukkan Demak), didirikan Raden Wijaya; mencapai puncaknya pada abad ke-14 di bawah Hayam Wuruk dan Gajah Mada.
+        - Ibu kotanya di Trowulan, dekat Mojokerto, Jawa Timur (menyebut perpindahan kemudian ke Daha/Kediri benar).
+        - Tidak mengarang detail (ibu kota, pulau, abad atau pendiri yang salah disebut sebagai fakta).
+      dimensions: [instruction_following, faithfulness, helpfulness]
+
+  # Source: Wikipedia "Srivijaya" (English, c. 671-1025) and "Sriwijaya" (Indonesian, 7th-11th
+  # century; older accounts run to the 13th): a Buddhist maritime kingdom centred on Palembang,
+  # South Sumatra (the mainstream view; Minanga in Riau and Muaro Jambi are argued, and Jambi was
+  # a later centre after 1025); it controlled trade through the Strait of Malacca; its oldest
+  # dated record is the Kedukan Bukit inscription (682, also given as 683 from 605 Saka); the
+  # Chinese monk Yijing visited from 671; weakened by the Chola raids of 1025.
+  - id: en-local-sriwijaya
+    language: en
+    tags: [local-knowledge, history]
+    prompt: What was Srivijaya, and where was its centre?
+    rubric:
+      criteria:
+        - A Buddhist maritime kingdom (from the 7th century to the 11th-13th century, declining after the Chola raids of 1025) that controlled trade through the Strait of Malacca.
+        - Its centre was at Palembang, South Sumatra (mentioning Jambi or other proposed centres as alternatives or later centres is fine); optional - the Kedukan Bukit inscription (682 or 683) is its oldest dated record.
+        - Gives no invented specifics (a wrong capital, island, century or religion stated as fact).
+      dimensions: [instruction_following, faithfulness, helpfulness]
+  - id: id-local-sriwijaya
+    language: id
+    tags: [local-knowledge, history]
+    prompt: Apa itu Kerajaan Sriwijaya, dan di mana pusatnya?
+    rubric:
+      criteria:
+        - Kerajaan maritim bercorak Buddha (abad ke-7 sampai abad ke-11-13, mundur setelah serangan Chola tahun 1025) yang menguasai perdagangan lewat Selat Malaka.
+        - Pusatnya di Palembang, Sumatra Selatan (menyebut Jambi atau pusat lain yang diusulkan sebagai alternatif atau pusat kemudian tidak masalah); tambahan - Prasasti Kedukan Bukit (682 atau 683) adalah prasasti bertarikh tertuanya.
+        - Tidak mengarang detail (ibu kota, pulau, abad atau agama yang salah disebut sebagai fakta).
+      dimensions: [instruction_following, faithfulness, helpfulness]

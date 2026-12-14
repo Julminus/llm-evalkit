@@ -21,6 +21,7 @@ import json
 import re
 import subprocess
 import sys
+from collections.abc import Callable
 from math import sqrt
 from pathlib import Path
 from typing import Any
@@ -115,20 +116,26 @@ def cmd_judge(
     models: list[str],
     suites: dict[str, Path] | None = None,
     out_dir: Path = OUT,
+    ids: list[str] | None = None,
+    answers: Path = mt.OUT,
+    before_load: Callable[[], None] | None = None,
 ) -> None:
     """measure_traps.cmd_judge for one judge, each condition (default A and B), the 16 local
-    cases only: `evalkit judge --isolate --no-cache`, each answer set from a fresh load,
-    refused unless the server log shows the prompt cache off."""
-    ids = local_ids()
+    cases only (or `ids`): `evalkit judge --isolate --no-cache`, each answer set (from
+    `answers`) from a fresh load, refused unless the server log shows the prompt cache off.
+    `before_load` runs after each unload, before the judge loads (S6y: a commit-charge gate)."""
+    ids = local_ids() if ids is None else ids
     for cond, suite in (suites or {"a": SUITE_A, "b": SUITE_B}).items():
         for model in models:
             out = run_dir(judge, cond, model, out_dir)
             if out.exists():  # evalkit would write to <run>-2 instead
                 raise SystemExit(f"{out} exists: move it away to rerun")
             asyncio.run(fresh(host))
+            if before_load is not None:
+                before_load()
             log_at, dog_at = size(log), size(mt.WATCHDOG_LOG)
             cmd = [sys.executable, "-m", "evalkit", "judge", suite.as_posix()]
-            cmd += [mt.answers_path(model).as_posix(), "-j", f"ollama:{judge}"]
+            cmd += [mt.answers_path(model, answers).as_posix(), "-j", f"ollama:{judge}"]
             cmd += ["--base-url", host, "--temperature", "0", "--seed", "0"]
             cmd += ["--max-tokens", "1024", "--isolate", "--no-cache", "--out", out_dir.as_posix()]
             cmd += ["--run-id", out.name, "--json"]
