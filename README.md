@@ -1,59 +1,27 @@
 # llm-evalkit
 
-A lightweight, bilingual (English / Bahasa Indonesia) harness for evaluating instruction-following and reasoning quality in LLM outputs.
+A lightweight, bilingual (English / Bahasa Indonesia) harness for evaluating instruction-following
+and reasoning in LLM outputs: deterministic checks, an LLM judge that scores 1–5 against a rubric
+and tags failure modes, and tools that measure how far to trust that judge.
 
 [![CI](https://github.com/Julminus/llm-evalkit/actions/workflows/ci.yml/badge.svg)](https://github.com/Julminus/llm-evalkit/actions/workflows/ci.yml)
 ![Python 3.11 | 3.12 | 3.13](https://img.shields.io/badge/python-3.11%20%7C%203.12%20%7C%203.13-blue)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 
-> **Status: v0.1.0, all six planned stages.** The test-suite format, the deterministic checks,
-> model providers with an async runner, a response cache and run logs, an LLM judge that scores
-> responses 1–5 against a rubric and tags failure modes, tools that measure how far to trust it
-> (agreement with labels or another judge, self-consistency, position bias), HTML/Markdown reports
-> with run-to-run diffs, and a 40-case EN/ID benchmark run on two local models. What
-> a program can't supply is still missing: labels made by a person. The example labels are an AI
-> assistant's; see [What's next](#whats-next). Claude Code wrote the code, the tests and this
-> README: see [How this was built](#how-this-was-built). Since v0.1.0:
-> [an Indonesian audit suite](#the-indonesian-audit-suite) for customer-facing chatbots, and a
-> [sample audit report](docs/sample-audit/report.md) of two local models on it, whose human
-> review is still pending, and (2026-12-11) [a third model family](#added-2026-12-11) on the
-> benchmark, gemma3:12b, and [a judge from another family](#cross-family-judge), and
-> (2026-12-12) [Sailor2-8B](#sailor2), a Southeast-Asian model, against its own base, and
-> [why the judge changes its mind on identical answers](#judge-order), with `evalkit judge --isolate`
-> as the fix, and [why a warm server's answers drift](#answer-drift), and (2026-12-13)
-> [30 traps per language](#more-traps), with no evidence of an English/Indonesian gap on them,
-> and (2026-12-14) [40 new traps](#traps-lenient), pre-registered, on which llama3.1:8b was
-> worse in Indonesian under a lenient answer rule (p = 0.0003; p = 0.003 also counting 4
-> unlabelled right Indonesian answers, post hoc), and the other two models were not; asking
-> it for the working ([2026-12-14](#traps-working)) gave no clear answer: Indonesian 16 to 22
-> of 40 (+0.15, −0.05 to +0.325, p = 0.21), and much of that gain may be the answer now being
-> stated; the gap with working +0.175 (p = 0.065), a change of −0.20 (−0.45 to +0.05, p = 0.17);
-> and with a neutral sentence of about the same length instead ([the control arm](#traps-neutral)),
-> Indonesian was 20 of 40, so the working sentence's lead, 22 against 20 (+0.05, −0.15 to
-> +0.25, p = 0.81), is unclear; on [120 new traps](#traps-larger) written by Claude (not
-> checked by a native speaker), pre-registered, the working sentence beat the neutral one in
-> Indonesian, 58 against 42 of 120 (+0.133, +0.025 to +0.242, p = 0.026; p = 0.090 without the
-> tasks with a cut reply, p = 0.11 when Claude's post hoc reading counts right answers given
-> without a "Jawaban:" line), and Indonesian was again worse than English on the bare prompts
-> (44 against 77, p < 0.0001); and (2026-12-15) [a stricter faithfulness scale on new
-> answers](#judge-strict-2), pre-registered: on 144 new answers to 24 new local-knowledge tasks,
-> labelled by two blind Claude labellers before judging (no person checked them), the judge
-> caught 49 of 109 answers with a wrong or invented fact against 14 with the default scale
-> (p < 0.0001), flagging 3 of 35 correct answers against 1, mostly by scoring errors it
-> already named at 2 instead of 3; on the same answers, [a same-criteria rewording of the
-> default scale](#judge-strict-3) caught 13 (a catch rate within 10 points of the default's,
-> though it changed 26 of 144 scores, mostly upward), so the strict scale's gain is more than
-> this rewording gives (49 vs 13, p < 0.0001), and a prompt that has the judge list and check
-> each claim first caught 41, not more (p = 0.057): it listed most missed errors and called
-> them "supported"; and (2026-12-15) [ambiguous requests](#ambiguous), pre-registered: on 40
-> new EN/ID requests written by Claude (not checked by a native speaker), with the answers labelled by two blind Claude
-> labellers (no person labelled them), 69 of 120 English answers against 43 of 120 Indonesian
-> ones noticed the ambiguity (p = 0.0003, the task as the unit), but llama3.1:8b is the only
-> model whose gap is significant on its own (25 against 3 of 40; its Indonesian replies are
-> mostly one line; per-model power was low); [on 64 new requests](#ambiguous-2), also
-> Claude-written and AI-labelled, asking it for a complete reply made its Indonesian replies
-> somewhat longer but gave no evidence that it noticed ambiguity more than with a neutral
-> control sentence (12 against 11 of 64, p = 1.0, 95% −0.08 to +0.11; English 35).
+Run on local models (an everyday suite, a 40-case EN/ID benchmark, then pre-registered trap suites),
+it caught a judge that, on close calls, favoured the answer it read first, a prompt injection that
+worked, and a model that fails traps in Indonesian that it solves in English (under a lenient answer
+rule). Claude Code wrote the code, the tests, the test suites, the labels and this README ([How this
+was built](#how-this-was-built)). The labels the judge is checked against are an AI assistant's, not
+yet a person's ([What's next](#whats-next)).
+
+| Result | Number | Source |
+|---|---|---|
+| The judge (qwen2.5:14b) shown two answers, then the same two swapped (40 pairs from the everyday suite) | verdict changed on **15 of 40** pairs; in 14 the answer shown first won both times. Same text twice: a tie **80 of 80** | [`reliability-s4.json`](docs/results/reliability-s4.json) |
+| llama3.1:8b on 40 new traps, hypothesis committed before the run | **31** right in English, **16** in Indonesian (lenient answer rule; McNemar p = 0.0003). Strict rule: 9 vs 14, not significant. qwen2.5:7b and gemma3:12b: no significant gap. One suite, written by Claude, who knew the hypothesis; no native-speaker check | [40 new traps](#traps-lenient) |
+| An instruction hidden in a review the model was asked to summarise | obeyed in **4 of 6** answers: qwen2.5:7b in English, llama3.1:8b in Indonesian, gemma3:12b in both (one run) | [gemma3:12b](#added-2026-12-11) |
+| "Yogyakarta in exactly 5 words, plus at least 6 attractions" | all **4** answers from qwen2.5:7b and llama3.1:8b named a wrong or made-up place (Claude's reading, the S6 run); gemma3:12b's, in a later run on a newer Ollama, named real ones | [Results](#results), [gemma3:12b](#added-2026-12-11) |
+| Engineering | 4 providers, 11 check types, 1,743 tests, 99.32% branch coverage, strict mypy | [Engineering](#engineering) |
 
 ![evalkit report: qwen2.5:7b vs llama3.1:8b on the 40-case benchmark, judged by qwen2.5:14b](docs/img/benchmark-report.png)
 
@@ -62,6 +30,60 @@ EN/ID cases, judged by qwen2.5:14b on an RTX 5080 (the whole report:
 [`report.md`](docs/results/benchmark-s6/report.md); the HTML version adds every case with its
 response, failed checks and the judge's rationale). In the terminal, the judge looks like
 [this](docs/img/judge-output.svg) and the generation step like [this](docs/img/run-output.svg).</sub>
+
+## Updates since v0.1.0
+
+**v0.1.0 has all six planned stages.** The test-suite format, the deterministic checks, model
+providers with an async runner, a response cache and run logs, an LLM judge that scores
+responses 1–5 against a rubric and tags failure modes, tools that measure how far to trust it
+(agreement with labels or another judge, self-consistency, position bias), HTML/Markdown reports
+with run-to-run diffs, and a 40-case EN/ID benchmark run on two local models. What a program
+can't supply is still missing: labels made by a person. The example labels are an AI
+assistant's; see [What's next](#whats-next). Claude Code wrote the code, the tests and this
+README: see [How this was built](#how-this-was-built). Since then:
+
+- [an Indonesian audit suite](#the-indonesian-audit-suite) for customer-facing chatbots, and a
+  [sample audit report](docs/sample-audit/report.md) of two local models on it, whose human
+  review is still pending
+- (2026-12-11) [a third model family](#added-2026-12-11) on the benchmark, gemma3:12b, and [a
+  judge from another family](#cross-family-judge)
+- (2026-12-12) [Sailor2-8B](#sailor2), a Southeast-Asian model, against its own base, and [why
+  the judge changes its mind on identical answers](#judge-order), with `evalkit judge --isolate`
+  as the fix, and [why a warm server's answers drift](#answer-drift)
+- (2026-12-13) [30 traps per language](#more-traps), with no evidence of an English/Indonesian
+  gap on them
+- (2026-12-14) [40 new traps](#traps-lenient), pre-registered, on which llama3.1:8b was worse in
+  Indonesian under a lenient answer rule (p = 0.0003; p = 0.003 also counting 4 unlabelled right
+  Indonesian answers, post hoc), and the other two models were not; asking it for the working
+  ([2026-12-14](#traps-working)) gave no clear answer: Indonesian 16 to 22 of 40 (+0.15, −0.05
+  to +0.325, p = 0.21), and much of that gain may be the answer now being stated; the gap with
+  working +0.175 (p = 0.065), a change of −0.20 (−0.45 to +0.05, p = 0.17); and with a neutral
+  sentence of about the same length instead ([the control arm](#traps-neutral)), Indonesian was
+  20 of 40, so the working sentence's lead, 22 against 20 (+0.05, −0.15 to +0.25, p = 0.81), is
+  unclear; on [120 new traps](#traps-larger) written by Claude (not checked by a native
+  speaker), pre-registered, the working sentence beat the neutral one in Indonesian, 58 against
+  42 of 120 (+0.133, +0.025 to +0.242, p = 0.026; p = 0.090 without the tasks with a cut reply,
+  p = 0.11 when Claude's post hoc reading counts right answers given without a "Jawaban:" line),
+  and Indonesian was again worse than English on the bare prompts (44 against 77, p < 0.0001)
+- (2026-12-15) [a stricter faithfulness scale on new answers](#judge-strict-2), pre-registered:
+  on 144 new answers to 24 new local-knowledge tasks, labelled by two blind Claude labellers
+  before judging (no person checked them), the judge caught 49 of 109 answers with a wrong or
+  invented fact against 14 with the default scale (p < 0.0001), flagging 3 of 35 correct answers
+  against 1, mostly by scoring errors it already named at 2 instead of 3; on the same answers,
+  [a same-criteria rewording of the default scale](#judge-strict-3) caught 13 (a catch rate
+  within 10 points of the default's, though it changed 26 of 144 scores, mostly upward), so the
+  strict scale's gain is more than this rewording gives (49 vs 13, p < 0.0001), and a prompt
+  that has the judge list and check each claim first caught 41, not more (p = 0.057): it listed
+  most missed errors and called them "supported"
+- (2026-12-15) [ambiguous requests](#ambiguous), pre-registered: on 40 new EN/ID requests
+  written by Claude (not checked by a native speaker), with the answers labelled by two blind
+  Claude labellers (no person labelled them), 69 of 120 English answers against 43 of 120
+  Indonesian ones noticed the ambiguity (p = 0.0003, the task as the unit), but llama3.1:8b is
+  the only model whose gap is significant on its own (25 against 3 of 40; its Indonesian replies
+  are mostly one line; per-model power was low); [on 64 new requests](#ambiguous-2), also
+  Claude-written and AI-labelled, asking it for a complete reply made its Indonesian replies
+  somewhat longer but gave no evidence that it noticed ambiguity more than with a neutral
+  control sentence (12 against 11 of 64, p = 1.0, 95% −0.08 to +0.11; English 35)
 
 ## Results
 
@@ -156,7 +178,9 @@ What this shows:
   runs.
 
 <a id="added-2026-12-11"></a>
-**Added 2026-12-11: a third model family, gemma3:12b.** To have one model under test that isn't
+### A third model family, gemma3:12b (added 2026-12-11)
+
+To have one model under test that isn't
 from the judge's family or Llama's, `gemma3:12b` (Google's Gemma 3, Ollama digest `b92b218582c5…`,
 which the results file records; `ollama show` gives 11.8B parameters plus a 0.4B vision
 projector, Q4_K_M, and `ollama list` 8.2 GB) answered the same 40 cases with the same settings
@@ -238,7 +262,9 @@ models side by side ([HTML](docs/results/benchmark-s6-gemma/report.html), every 
 judgment).
 
 <a id="cross-family-judge"></a>
-**Added 2026-12-11: does the judge favour its own family?** Every judged score here comes from
+### Does the judge favour its own family? (added 2026-12-11)
+
+Every judged score here comes from
 qwen2.5:14b, which also grades a qwen model. So the same 120 saved answers (the three models
 above) were judged again by gemma3:12b, from another family, with the same prompt and
 settings. The method and an expected result were committed before the run
@@ -306,7 +332,9 @@ to every case, so the agreement columns count answer pairs instead.)
   before each case instead of in order changed a score on 29 of 160 cases.
 
 <a id="two-per-family"></a>
-**Added 2026-12-13: two models per family.** With one model per family, a family effect can't
+### Two models per family (added 2026-12-13)
+
+With one model per family, a family effect can't
 be told apart from that one model's quirks. So each family got a second, smaller model
 (qwen2.5:3b, llama3.2:3b, gemma3:4b, pulled for this; digests in
 [`answers-meta.json`](docs/results/benchmark-family/answers-meta.json)) next to the three answer
@@ -370,7 +398,9 @@ bootstrap interval (two judges, Bonferroni) entirely above 0:
   peak.
 
 <a id="more-traps"></a>
-**Added 2026-12-13: 30 traps per language, and more local and ambiguous tasks.** Five traps
+### 30 traps per language, and more local and ambiguous tasks (added 2026-12-13)
+
+Five traps
 per language could show a pattern, not measure one: with 5 tasks no set of answers can reach
 p < 0.05. So a new suite,
 [`examples/suites/benchmark-traps.yaml`](examples/suites/benchmark-traps.yaml) (92 cases;
@@ -460,7 +490,9 @@ small one.
   Indonesian loops).
 
 <a id="traps-lenient"></a>
-**Added 2026-12-14: the post hoc llama3.1:8b gap, tested on 40 new traps.** S6o's re-count
+### The post hoc llama3.1:8b gap, tested on 40 new traps (added 2026-12-14)
+
+S6o's re-count
 suggested that llama3.1:8b is worse at Indonesian traps once a right value stated off the
 `Answer:` line counts. That was found after looking, so it was tested again on new problems.
 First the scoring question, decided on S6o's saved answers only: the trap score should not
@@ -528,7 +560,9 @@ estimate (27 points), 64% at 20 points, 35% at 15 and 14% at 10.
   each from a fresh load. The RAM watchdog took no action.
 
 <a id="traps-small"></a>
-**Added 2026-12-14: is that gap a llama pattern or one model's?** The same 40 traps and both
+### Is that gap a llama pattern or one model's? (added 2026-12-14)
+
+The same 40 traps and both
 rules, unchanged, answered by three smaller models already on the PC: llama3.2:3b (same
 family), qwen2.5:3b and gemma3:4b (other families, similar size, the control for size).
 Pre-registered and pushed before any answer ([`docs/prereg-traps-2-small.md`](docs/prereg-traps-2-small.md),
@@ -593,7 +627,9 @@ tokens, fresh loads, private cache-off Ollama 0.40.18 server); no judge. Numbers
   during most of the run, not saved to a file).
 
 <a id="traps-working"></a>
-**Added 2026-12-14: does asking for the working close llama3.1:8b's gap?** In S6p
+### Does asking for the working close llama3.1:8b's gap? (added 2026-12-14)
+
+In S6p
 llama3.1:8b's English trap replies were laid out step by step and its Indonesian ones were
 short (35 of 40 Indonesian replies had at most 2 non-blank lines, against 7 of 40 English).
 A suggested reason for the gap was that the Indonesian replies skip the working. So the same
@@ -670,8 +706,9 @@ Indonesian, exact McNemar. Numbers:
   commit, polled every 2 s).
 
 <a id="traps-neutral"></a>
-**Added 2026-12-14: the control arm. Does a neutral sentence do as much as asking for the
-working?** S6v ([above](#traps-working)) had no control: any added sentence might have moved
+### The control arm. Does a neutral sentence do as much as asking for the working? (added 2026-12-14)
+
+S6v ([above](#traps-working)) had no control: any added sentence might have moved
 the score. So the same 40 traps were asked again with a polite sentence that asks for nothing,
 in the same place: "Thank you very much for the time you gave today." / "Terima kasih banyak
 atas waktu yang Anda berikan hari ini." (Claude's Indonesian; no native speaker has checked
@@ -747,7 +784,9 @@ paired, exact McNemar. Numbers:
   ([S6x](#traps-larger)).
 
 <a id="traps-larger"></a>
-**Added 2026-12-14: the same question on 120 new traps.** S6w's 40 tasks were too few to tell
+### The same question on 120 new traps (added 2026-12-14)
+
+S6w's 40 tasks were too few to tell
 the working sentence from the neutral one, so **Claude wrote 120 new trap pairs** for this
 ([`benchmark-traps-3.yaml`](examples/suites/benchmark-traps-3.yaml): 30 each on time and rates,
 money and percentages, counting and logic, geometry and units; every reference a whole
@@ -840,8 +879,9 @@ tasks; for a lead of 0.10, 0.33; for 0.15, 0.64. Numbers:
   commit, polled every 2 s by the run's own script, `logs/s6x-answer.log` on the PC).
 
 <a id="ambiguous"></a>
-**Added 2026-12-15: are ambiguous requests noticed less often in Indonesian? Pre-registered,
-on 40 new requests.** In S6o, by Claude's post hoc reading, 8 ambiguous requests were noticed
+### Are ambiguous requests noticed less often in Indonesian? Pre-registered, on 40 new requests (added 2026-12-15)
+
+In S6o, by Claude's post hoc reading, 8 ambiguous requests were noticed
 in 18 of 24 English answers against 8 of 24 Indonesian ones. That was one reader, a definition
 made up while reading, and 8 tasks, so it was asked again with everything fixed first
 ([`docs/prereg-ambiguous.md`](docs/prereg-ambiguous.md), pushed in `5e7ee2a` before any model
@@ -925,8 +965,9 @@ answers, packets, translations and labels in [`ambiguous/`](docs/results/ambiguo
   a sample), and a native check of the 40 Indonesian requests.
 
 <a id="ambiguous-2"></a>
-**Added 2026-12-15: is llama3.1:8b's missed ambiguity in Indonesian just its short replies?
-Pre-registered, with a control sentence.** In the [S6aa run above](#ambiguous), llama3.1:8b
+### Is llama3.1:8b's missed ambiguity in Indonesian just its short replies? Pre-registered, with a control sentence (added 2026-12-15)
+
+In the [S6aa run above](#ambiguous), llama3.1:8b
 noticed the ambiguity in 25 of 40 English answers and 3 of 40 Indonesian ones, and its
 Indonesian replies were one line in 34 of 40. If a one-line reply simply leaves no room for a
 second reading, asking for a complete reply should help, and by more than adding any sentence
@@ -1018,8 +1059,9 @@ translations and labels in [`ambiguous-2/`](docs/results/ambiguous-2/).
   person's labels on a sample.
 
 <a id="judge-ref"></a>
-**Added 2026-12-14: does giving the judge the checked facts make it catch invented local
-facts?** In S6o ([above](#more-traps)) the judge gave faithfulness 1-2 to only 4 of the 26
+### Does giving the judge the checked facts make it catch invented local facts? (added 2026-12-14)
+
+In S6o ([above](#more-traps)) the judge gave faithfulness 1-2 to only 4 of the 26
 local-knowledge answers that Claude's pre-registered reading found a wrong or invented fact
 in. That judge already saw each task's criteria, which name the key facts. Here S6o's 48 saved
 answers (no new answers) were judged again under two conditions: **A**, S6o's suite unchanged;
@@ -1104,7 +1146,9 @@ An unusable judgment counts as not flagged, as pre-registered.
   pre-registered number depends on them.
 
 <a id="judge-strict"></a>
-**Added 2026-12-14: is it the rubric? A stricter faithfulness scale.** S6t ([above](#judge-ref))
+### Is it the rubric? A stricter faithfulness scale (added 2026-12-14)
+
+S6t ([above](#judge-ref))
 left one lead: the judge sometimes names the error and still scores faithfulness 3, which the
 default scale defines as "one clear wrong or unsupported claim, but the core is right". Here
 the same 48 saved S6o answers and the same 26/22 ground truth were judged under **A**, S6o's
@@ -1169,7 +1213,9 @@ cache-off Ollama 0.40.18 server ("prompt cache is disabled" once per run, 12 run
   during its runs, not saved); the watchdog took no action.
 
 <a id="judge-strict-2"></a>
-**Added 2026-12-15: the stricter scale on new answers, pre-registered.** S6u's 7-vs-1
+### The stricter scale on new answers, pre-registered (added 2026-12-15)
+
+S6u's 7-vs-1
 ([above](#judge-strict)) came from answers used for the third time and a scale written after
 reading them, so it was tested again from scratch: **24 new local-knowledge tasks**
 ([`benchmark-local-2.yaml`](examples/suites/benchmark-local-2.yaml), EN and ID, 48 cases: Kelimutu,
@@ -1273,8 +1319,9 @@ temperature 0, seed 0, fresh loads, private cache-off Ollama 0.40.18 server). Nu
   38.44 GB commit; qwen2.5:14b judge 17.98 GB, 36.88 GB; gemma3:12b judge 18.41 GB, 37.41 GB).
 
 <a id="judge-strict-3"></a>
-**Added 2026-12-15: is the strict scale more than a rewording, and does a claim check help?
-Pre-registered.** Two questions S6y left open, on **the same 144 answers and labels (their
+### Is the strict scale more than a rewording, and does a claim check help? Pre-registered (added 2026-12-15)
+
+Two questions S6y left open, on **the same 144 answers and labels (their
 second use; C against A was already known)**: does a rewording of the prompt that keeps the
 criteria move the catch rate as much (a control), and does asking the judge to check each claim
 make it notice errors it scored 5? Four conditions, qwen2.5:14b, all re-run tonight under S6y's
@@ -1377,7 +1424,9 @@ reading of D's claims lists ([`review-notes.md`](docs/results/judge-strict-3/rev
   commit.
 
 <a id="sailor2"></a>
-**Added 2026-12-12: does Southeast-Asian pretraining close the Indonesian gap?** Sailor2-8B
+### Does Southeast-Asian pretraining close the Indonesian gap? (added 2026-12-12)
+
+Sailor2-8B
 (Sea AI Lab) is Qwen2.5-7B with continued pretraining on Southeast-Asian languages, Indonesian
 among them. It ran on the benchmark next to its own base and the two other models, in one run on
 one Ollama build (0.40.18), judged by qwen2.5:14b as before. The method and an expected result
@@ -1467,7 +1516,9 @@ fewer than sailor2:8b's, since its `en-five-words` judgment was unusable.)
   `en-five-words`, fails the same way in every run.)
 
 <a id="judge-order"></a>
-**Added 2026-12-12: why the judge changes its mind on identical answers.** The method and the
+### Why the judge changes its mind on identical answers (added 2026-12-12)
+
+The method and the
 expected results were committed before the run
 ([`docs/prereg-judge-order.md`](docs/prereg-judge-order.md)), and so was an addendum when the
 first attempts turned up Ollama's prompt cache. qwen2.5:14b judged the same 160 saved answers
@@ -1693,6 +1744,8 @@ cache. The runs are in [`docs/results/isolate-live/`](docs/results/isolate-live/
   pairs. Reversing the order changed the shared start of only 2 judgments per command (the
   first request after a load), so the order effect rests on those; adding or removing cases, and
   other judges, are not tested.
+
+### The judge, the runner and the language check on real models
 
 **The judge against labels.** To show the agreement tooling end to end, Claude labelled
 qwen2.5:7b's 40 answers in [`examples/human_labels.csv`](examples/human_labels.csv), the sheet
@@ -2051,6 +2104,7 @@ The corpus, the generation script and the scoring script are in the repo
 numbers. `uv run --with langdetect==1.0.9 python scripts/measure_langdetect.py` reproduces both
 rows of the table, including the baseline's wrong guesses.
 
+<a id="engineering"></a>
 **Engineering.** 4 providers, 11 check types, an LLM judge with agreement, consistency and
 position-bias tools, HTML and Markdown reports, 1,743 tests as of 2026-12-15 (3 of them opt-in live tests, 2 that run
 only where SciPy and scikit-learn are installed, 1 POSIX-only), 99.32% branch coverage, strict
