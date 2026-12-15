@@ -2698,8 +2698,15 @@ the repository), and three later sessions added this section, the Indonesian aud
 2026-12-11 three more added a third model family to the benchmark, recorded the Ollama
 build in manifests, and measured a judge from another family; on the night of 2026-12-11/12 three more compared
 Sailor2-8B with its base, traced why the judge changes its mind (adding `evalkit judge
---isolate`), and tested the warm-server answer drift. Every
-commit these sessions made carries
+--isolate`), and tested the warm-server answer drift. The next morning that session's
+hourly auto-resume added `--isolate` to `run`, `consistency` and `pairwise`. From the night of
+2026-12-12/13 to the morning of 2026-12-15, agents started by overnight sessions did the 21
+pieces in the table's last rows, among them isolated judging on a live server (the default for Ollama
+judges from 2026-12-13), the sample audit judged again, two models per family to test the
+judges for self-preference, new trap, local-knowledge and ambiguous suites with pre-registered
+tests on them, a stricter faithfulness scale and a claim check, and a whole-repo audit with its
+fixes. Every
+commit these sessions and agents made carries
 a `Co-Authored-By: Claude Opus 5.5` trailer and was made under the repository owner's git
 identity. Dates and times are UTC+7, as in the commit history. The commits and CI runs can be
 checked here; the review rounds, how each session was started and the local checks come from
@@ -2722,10 +2729,14 @@ the build log, which isn't public.
 | - | Sailor2-8B against its base, pre-registered first, `measure_gap.py` | 2026-12-11: 1, 2026-12-12: 3 | the same session, from 23:20 | 2 |
 | - | Why the judge changes its mind (nine conditions, pre-registered), `measure_judge_order.py`, `evalkit judge --isolate` | 2026-12-12: 8 | the same session, resumed by its scheduled prompt, from 00:40 | 3 |
 | - | The warm-server answer drift, pre-registered, `measure_answer_drift.py`; a consistency audit of this README | 2026-12-12: 4 | the same, from 02:15 | 2 |
+| - | `--isolate` for `run`, `consistency` and `pairwise` (S6h), tested offline only | 2026-12-12: 1 | that session's hourly auto-resume, from 08:25 | 1 |
 | - | The internal-code check in all 54 audit cases; the saved answers re-scored without a model, the sample audit's checks rebuilt | 2026-12-12: 2 | an agent started by an overnight session | 1 |
-| - | The sample audit judged again with those checks (and with S32's suite, to separate the server's effect), `measure_audit.py --rejudge` and `--compare` | 2026-12-13: 4 | another agent of that session | 1 |
-| - | Whether answers depend on the request before them with the cache off, and `run --isolate` on a live server (pre-registered), `measure_answer_order.py` | 2026-12-13: 4 | an agent started by an overnight session | 1 |
-| - | 30 traps per language, local-knowledge and ambiguous tasks (pre-registered), `measure_traps.py` | 2026-12-13: 3, 2026-12-14: 2 (the review fixes) | an agent started by an overnight session | 2, after a fact check of the suite |
+| - | The sample audit judged again with those checks (and with S32's suite, to separate the server's effect), `measure_audit.py --rejudge` and `--compare` | 2026-12-13: 5 | another agent of that session | 2 |
+| - | Whether answers depend on the request before them with the cache off, and `run --isolate` on a live server (pre-registered), `measure_answer_order.py` | 2026-12-13: 5 | an agent started by an overnight session | 2 |
+| - | `consistency` and `pairwise` with `--isolate` on a live server (S6l, pre-registered), `measure_isolate_live.py` | 2026-12-13: 5 | an agent started by an overnight session | 2 |
+| - | Ollama judges isolated by default (S6m), then `isolate_from_default` in judge, `consistency` and `pairwise` manifests | 2026-12-13: 7 | an agent started by an overnight session | 2, then at least 1 for `isolate_from_default` (the review's fixes are `8e99fd1`; the build log doesn't give the count) |
+| - | Two models per family, judged by both judges with `--isolate` (S6n, pre-registered), `measure_family.py` | 2026-12-13: 6 | an agent started by an overnight session | 2 |
+| - | 30 traps per language, local-knowledge and ambiguous tasks (pre-registered), `measure_traps.py` | 2026-12-13: 3, 2026-12-14: 3 (the review fixes and the test count) | an agent started by an overnight session | 2, after a fact check of the suite |
 | - | 40 new traps, a lenient answer rule, the post hoc llama3.1:8b gap tested (pre-registered), `measure_traps_2.py` | 2026-12-14: 5 | an agent started by an overnight session | 2, after two fact checks of the suite |
 | - | A whole-repo audit (S6q): deep JSON, URL credentials, the fence pattern, run ids, config errors | 2026-12-14: 9 | an agent started by an overnight session | 1 |
 | - | The audit's leftovers (S6r): fsync before rename, errors inside a 200, device-name run ids | 2026-12-14: 6 | an agent started by an overnight session | 2 |
@@ -2764,11 +2775,14 @@ result.
   live, SciPy or scikit-learn, and POSIX-only ones.
 - CI on GitHub during S1 to S6: 33 runs from 2026-11-16 to 2026-11-20. 30 green, 2
   cancelled by a newer push, 1 red: the first, which asked for a `setup-uv` version that
-  doesn't exist (fixed in `ee59a8e`). Every run since, for S30 to S32 and on 2026-12-11 and 2026-12-12, was green. On 2026-12-14 (S6q) two were red, each fixed in the next push: a test nested JSON 5,000 levels deep, which raised RecursionError on Windows but not on Linux, and a CLI test matched a message that CI's Rich output wraps.  S6r's runs were green. From S6s to S6ab: 45 runs, 32 green and 13 cancelled by a newer push, none red.
+  doesn't exist (fixed in `ee59a8e`). Every run since, for S30 to S32 and on 2026-12-11 and 2026-12-12, was green, and so were the 24 on 2026-12-13 from 00:02 to 04:00 (S6j to S6n, and re-rendered screenshots) and the 10 for S6o and S6p (2026-12-13/14). On 2026-12-14 (S6q) two were red, each fixed in the next push: a test nested JSON 5,000 levels deep, which raised RecursionError on Windows but not on Linux, and a CLI test matched a message that CI's Rich output wraps. S6r's runs were green. From S6s to S6ab: 45 runs, 32 green and 13 cancelled by a newer push, none red.
 - At the end of each session, Claude reviewer agents that hadn't written the code reviewed the
   session's changes: for bugs, and the README's claims against the raw results files. Each
   round of fixes went to a new reviewer, until a round found nothing of medium severity or
-  higher: 25 rounds for S1 to S6, then 2 for S30, 8 for S31, 5 for S32, 4 on 2026-12-11 and 8 on 2026-12-12 (table). From S6s to S6ab: 17 rounds with 22 reviewers
+  higher: 25 rounds for S1 to S6, then 2 for S30, 8 for S31, 5 for S32, 4 on 2026-12-11 and 9 on 2026-12-12 (table). From S6j to S6r: at least 18
+  rounds (table), and in at least 4 of those 9 pieces (S6k, S6n, S6o, S6p) the last round still
+  found something of medium severity or higher, which was fixed without another review (for
+  S6q's one round and the `isolate_from_default` review the build log gives no medium count). From S6s to S6ab: 17 rounds with 22 reviewers
   (table), and in 9 of those 11 pieces the last round still found something of medium severity
   or higher, which was fixed without another review. Their fixes are the
   `fix:`, `test:` and `docs:` commits at the end of each session.
