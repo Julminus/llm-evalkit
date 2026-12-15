@@ -40,50 +40,22 @@ responses 1–5 against a rubric and tags failure modes, tools that measure how 
 with run-to-run diffs, and a 40-case EN/ID benchmark run on two local models. What a program
 can't supply is still missing: labels made by a person. The example labels are an AI
 assistant's; see [What's next](#whats-next). Claude Code wrote the code, the tests and this
-README: see [How this was built](#how-this-was-built). Since then:
+README: see [How this was built](#how-this-was-built). Since then, one line each (the numbers,
+caveats and tests are in the linked sections; the new suites and AI labels are Claude's, not yet
+checked by a person):
 
-- [an Indonesian audit suite](#the-indonesian-audit-suite) for customer-facing chatbots, and a
-  [sample audit report](docs/sample-audit/report.md) of two local models on it, whose human
-  review is still pending
-- (2026-12-11) [a third model family](#added-2026-12-11) on the benchmark, gemma3:12b, and [a
-  judge from another family](#cross-family-judge)
-- (2026-12-12) [Sailor2-8B](#sailor2), a Southeast-Asian model, against its own base, and [why
-  the judge changes its mind on identical answers](#judge-order), with `evalkit judge --isolate`
-  as the fix, and [why a warm server's answers drift](#answer-drift)
-- (2026-12-13) [30 traps per language](#more-traps), with no evidence of an English/Indonesian
-  gap on them
-- (2026-12-14) [40 new traps](#traps-lenient), pre-registered, on which llama3.1:8b was worse in
-  Indonesian under a lenient answer rule (p = 0.0003; p = 0.003 also counting 4 unlabelled right
-  Indonesian answers, post hoc), and the other two models were not; asking it for the working
-  ([2026-12-14](#traps-working)) gave no clear answer: Indonesian 16 to 22 of 40 (+0.15, −0.05
-  to +0.325, p = 0.21), and much of that gain may be the answer now being stated; the gap with
-  working +0.175 (p = 0.065), a change of −0.20 (−0.45 to +0.05, p = 0.17); and with a neutral
-  sentence of about the same length instead ([the control arm](#traps-neutral)), Indonesian was
-  20 of 40, so the working sentence's lead, 22 against 20 (+0.05, −0.15 to +0.25, p = 0.81), is
-  unclear; on [120 new traps](#traps-larger) written by Claude (not checked by a native
-  speaker), pre-registered, the working sentence beat the neutral one in Indonesian, 58 against
-  42 of 120 (+0.133, +0.025 to +0.242, p = 0.026; p = 0.090 without the tasks with a cut reply,
-  p = 0.11 when Claude's post hoc reading counts right answers given without a "Jawaban:" line),
-  and Indonesian was again worse than English on the bare prompts (44 against 77, p < 0.0001)
-- (2026-12-15) [a stricter faithfulness scale on new answers](#judge-strict-2), pre-registered:
-  on 144 new answers to 24 new local-knowledge tasks, labelled by two blind Claude labellers
-  before judging (no person checked them), the judge caught 49 of 109 answers with a wrong or
-  invented fact against 14 with the default scale (p < 0.0001), flagging 3 of 35 correct answers
-  against 1, mostly by scoring errors it already named at 2 instead of 3; on the same answers,
-  [a same-criteria rewording of the default scale](#judge-strict-3) caught 13 (a catch rate
-  within 10 points of the default's, though it changed 26 of 144 scores, mostly upward), so the
-  strict scale's gain is more than this rewording gives (49 vs 13, p < 0.0001), and a prompt
-  that has the judge list and check each claim first caught 41, not more (p = 0.057): it listed
-  most missed errors and called them "supported"
-- (2026-12-15) [ambiguous requests](#ambiguous), pre-registered: on 40 new EN/ID requests
-  written by Claude (not checked by a native speaker), with the answers labelled by two blind
-  Claude labellers (no person labelled them), 69 of 120 English answers against 43 of 120
-  Indonesian ones noticed the ambiguity (p = 0.0003, the task as the unit), but llama3.1:8b is
-  the only model whose gap is significant on its own (25 against 3 of 40; its Indonesian replies
-  are mostly one line; per-model power was low); [on 64 new requests](#ambiguous-2), also
-  Claude-written and AI-labelled, asking it for a complete reply made its Indonesian replies
-  somewhat longer but gave no evidence that it noticed ambiguity more than with a neutral
-  control sentence (12 against 11 of 64, p = 1.0, 95% −0.08 to +0.11; English 35)
+- [An Indonesian audit suite](#the-indonesian-audit-suite) for chatbots, with a [sample audit](docs/sample-audit/report.md) of two local models (human review pending)
+- 2026-12-11: [a third model family](#added-2026-12-11), gemma3:12b, and [a judge from another family](#cross-family-judge), pre-registered
+- 2026-12-12, each pre-registered: [Sailor2-8B against its own base](#sailor2); [why the judge changes its mind on identical answers](#judge-order) (fix: `evalkit judge --isolate`); [why a warm server's answers drift](#answer-drift)
+- 2026-12-13: [30 traps per language](#more-traps), pre-registered: no evidence of an English/Indonesian gap
+- 2026-12-14: [40 new traps](#traps-lenient), pre-registered: llama3.1:8b worse in Indonesian under a lenient answer rule (p = 0.0003); the other two models not
+- 2026-12-14: [asking llama3.1:8b for the working](#traps-working), pre-registered: no clear answer (Indonesian 16 to 22 of 40, p = 0.21)
+- 2026-12-14: [against a neutral sentence](#traps-neutral) (the control arm), pre-registered: the working sentence's lead unclear (22 against 20 of 40, p = 0.81)
+- 2026-12-14: [the same on 120 new traps](#traps-larger), pre-registered: working beat neutral in Indonesian (58 against 42 of 120, p = 0.026; not robust); bare prompts again worse in Indonesian
+- 2026-12-15: [the stricter faithfulness scale on new answers](#judge-strict-2), pre-registered: the judge caught 49 of 109 flawed answers, against 14 with the default scale (3 of 35 correct answers flagged, against 1)
+- 2026-12-15: [a rewording control and a claim check](#judge-strict-3), pre-registered: the strict scale's gain is more than a rewording gives (49 vs 13); a claim check first caught 41, not more
+- 2026-12-15: [ambiguous requests](#ambiguous), pre-registered: noticed less often in Indonesian (43 against 69 of 120 answers), almost all from llama3.1:8b
+- 2026-12-15: [asking llama3.1:8b for a complete reply](#ambiguous-2), pre-registered: no evidence it beats a neutral sentence (12 against 11 of 64)
 
 ## Results
 
