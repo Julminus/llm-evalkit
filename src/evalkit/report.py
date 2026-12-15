@@ -965,7 +965,7 @@ def failure_tables(runs: Sequence[RunView], review: Review | None) -> list[Table
             "was broken, within the check's limits; a judge flag is a model's opinion and "
             "may be wrong. To confirm or reject one, add it to the review file with its run, "
             "case and answer id; evalkit report --review-template FILE writes such a file "
-            "listing them." + later
+            "listing those whose text is at hand." + later
         )
     else:
         about = "None."
@@ -1018,8 +1018,14 @@ def review_template(runs: Sequence[RunView], review: Review | None = None) -> st
     # A note on a blank entry stays with the answer it was written about, by its id.
     blank = [e for e in review.failures if e.verdict is None and e.note] if review else []
     listed = {(run.name, c.id, answer_id(c.response)) for run, c, _ in todo}
-    notes = {(e.run, e.case, e.answer): e.note for e in blank}
-    dropped = stale + [e for e in blank if (e.run, e.case, e.answer) not in listed]
+    notes: dict[tuple[str, str, str], str] = {}
+    dropped = list(stale)
+    for e in blank:  # a second note on one answer, or one not listed again, is shown instead
+        key = (e.run, e.case, e.answer)
+        if key in listed and key not in notes:
+            notes[key] = e.note
+        else:
+            dropped.append(e)
     lines = [
         "# A review file for: evalkit report SUITE RUN... --review THIS_FILE (the same suite,",
         "# runs and --name options as the report it was written with). One entry per answer the",
@@ -1037,9 +1043,10 @@ def review_template(runs: Sequence[RunView], review: Review | None = None) -> st
         lines.append("reviewer: ''  # your name")
     else:
         lines += [
-            f"# Kept from the review file given: its reviewer and {len(kept)} verdict(s).",
-            "# Not kept, as the answer changed, isn't at hand, is gone or no longer flagged: "
-            f"{len(dropped)} verdict(s) or note(s)"
+            f"# Kept from the review file given: its reviewer, {len(kept)} verdict(s) and the "
+            "notes on answers listed again.",
+            "# Not kept, as the answer changed, isn't at hand, is gone, is no longer flagged or "
+            f"already has a verdict or note: {len(dropped)} verdict(s) or note(s)"
             + (
                 ", each in a comment below (run, case, answer id, verdict, note)."
                 if dropped
@@ -1048,7 +1055,9 @@ def review_template(runs: Sequence[RunView], review: Review | None = None) -> st
         ]
         lines += [
             "#   not kept: "
-            + _comment(f"{e.run}, {e.case}, {e.answer}, {e.verdict or 'blank'} {e.note}".rstrip())
+            + _comment(
+                ", ".join(filter(None, [e.run, e.case, e.answer, e.verdict or "blank", e.note]))
+            )
             for e in dropped
         ]
         lines.append(yaml.safe_dump({"reviewer": review.reviewer}, allow_unicode=True).rstrip("\n"))

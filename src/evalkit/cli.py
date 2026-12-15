@@ -1693,7 +1693,8 @@ def report(
             "--review-template",
             help="Also write a file for --review: a blank verdict for every unreviewed failure "
             "whose answer text is at hand; with --review, also that file's reviewer and the "
-            "verdicts that still count. Never overwrites a file.",
+            "verdicts that still count, and notes on answers listed again. Never overwrites "
+            "a file.",
             dir_okay=False,
         ),
     ] = None,

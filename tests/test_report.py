@@ -1051,9 +1051,10 @@ def test_a_filled_template_round_trips_through_load_review(tmp_path: Path) -> No
     assert again.count(BLANK) == 1
     assert "- run: y\n  case: a\n" in again
     assert (
-        "# Kept from the review file given: its reviewer and 2 verdict(s).\n# Not kept, as the "
-        "answer changed, isn't at hand, is gone or no longer flagged: 0 verdict(s) or note(s)."
-        "\nreviewer: Ahmad\n" in again
+        "# Kept from the review file given: its reviewer, 2 verdict(s) and the notes on answers "
+        "listed again.\n# Not kept, as the answer changed, isn't at hand, is gone, is no longer "
+        "flagged or already has a verdict or note: 0 verdict(s) or note(s).\nreviewer: Ahmad\n"
+        in again
     )
     kept = load_review(_write(tmp_path, again))
     assert kept.reviewer == "Ahmad"
@@ -1066,7 +1067,7 @@ def test_a_filled_template_round_trips_through_load_review(tmp_path: Path) -> No
     runs[0] = run("x", replace(runs[0].cases[0], response="changed"), *runs[0].cases[1:])
     redone = review_template(runs, review)
     assert redone.count(BLANK) == 2
-    assert "no longer flagged: 1 verdict(s) or note(s), each in a comment below" in redone
+    assert "verdict or note: 1 verdict(s) or note(s), each in a comment below" in redone
     assert f"\n#   not kept: x, a, {answer_id('bad')}, confirmed\n" in redone
     # Filled in, the new file loads and the report counts it with no "two verdicts" error.
     redone_review = load_review(_write(tmp_path, fill(redone, "confirmed", "confirmed")))
@@ -1086,7 +1087,23 @@ def test_a_template_keeps_notes_on_blank_entries_and_needs_unique_run_names() ->
     changed = [run("x", case("a", "fail", response="new"))]
     moved = review_template(changed, review)
     assert _parse_yaml(fill(moved))["failures"][0]["note"] == ""  # type: ignore[index]
-    assert f"\n#   not kept: x, a, {answer_id('bad')}, blank a: 'b' #c\n" in moved
+    assert f"\n#   not kept: x, a, {answer_id('bad')}, blank, a: 'b' #c\n" in moved
+    assert "verdict or note: 1 verdict(s) or note(s), each in a comment below" in moved
+    # Of two notes on one answer the first is kept and the second shown; so is a note on an
+    # answer that already has a verdict.
+    entries = [
+        {"run": "x", "case": "a", "answer": answer_id("bad"), "verdict": None, "note": "first"},
+        {"run": "x", "case": "a", "answer": answer_id("bad"), "verdict": None, "note": "second"},
+    ]
+    two = review_template(runs, review_of(*entries))
+    assert _parse_yaml(fill(two))["failures"][0]["note"] == "first"  # type: ignore[index]
+    assert f"\n#   not kept: x, a, {answer_id('bad')}, blank, second\n" in two
+    decided = review_of({**entries[0], "verdict": "confirmed", "note": ""}, entries[1])
+    done = review_template(runs, decided)
+    assert f"\n#   not kept: x, a, {answer_id('bad')}, blank, second\n" in done
+    assert _parse_yaml(fill(done))["failures"] == [  # type: ignore[index]
+        {**entries[0], "verdict": "confirmed", "note": ""}
+    ]
     twins = [*runs, run("x", case("a", "fail", response="2"))]
     with pytest.raises(ReviewError, match="two runs are named 'x'"):
         review_template(twins)
