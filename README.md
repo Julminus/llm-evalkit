@@ -768,8 +768,8 @@ paired, exact McNemar. Numbers:
   Under the strict rule English rose from 9 to 26 with the neutral sentence (18 vs 1, +0.425,
   +0.25 to +0.60, p = 0.0001). So S6v's strict English jump is not specific to the working
   sentence: the neutral one gave nearly the same jump (9 to 26, against 9 to 27).
-  So under the strict rule the gap went the other way here too, and its change was
-  significant: from −0.125 (−0.30 to +0.05) in S6p to +0.20 (0.0 to +0.40, p = 0.096), a
+  Under the strict rule the gap also flipped here, and its change was significant (a
+  registered secondary, not used for the reading, uncorrected for multiple tests): from −0.125 (−0.30 to +0.05) in S6p to +0.20 (0.0 to +0.40, p = 0.096), a
   change of +0.325 (+0.10 to +0.525, sign-flip p = 0.01), driven by that English jump
   (strict Indonesian 14 to 18).
 - **The expectation held except in one place.** It said at least 25 bare Indonesian replies
