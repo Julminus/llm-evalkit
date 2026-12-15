@@ -65,12 +65,14 @@ from evalkit.providers import (
 )
 from evalkit.report import DIM_SHORT as _DIM_SHORT
 from evalkit.report import (
+    ReviewError,
     RunError,
     RunView,
     build_report,
     default_name,
     diff_runs,
     diff_tables,
+    load_review,
     load_runs,
     render_html,
     render_markdown,
@@ -1676,15 +1678,28 @@ def report(
         Path, typer.Option("--out", "-o", help="Directory for report.html and report.md.")
     ] = Path("reports"),
     min_change: MinChange = 1,
+    review: Annotated[
+        Path | None,
+        typer.Option(
+            help="A person's verdicts on failures (YAML: reviewer, then failures with run, case, "
+            "answer id and verdict confirmed or rejected). Only these count as confirmed.",
+            dir_okay=False,
+        ),
+    ] = None,
 ) -> None:
     """Write an HTML report and a Markdown summary of one or more runs.
 
-    Per-dimension judge scores, failure modes, a side-by-side view of the
-    runs, and what changed in each run against the first.
+    Per-dimension judge scores, a scorecard by tag, failure modes, the
+    failures a person confirmed and those nobody reviewed, a side-by-side
+    view of the runs, and what changed in each run against the first.
     """
     suite = _load_or_exit(suite_path)
     views = _runs_or_exit(runs, suite, names)
-    built = build_report(suite, views, min_change=min_change)
+    try:
+        verdicts = None if review is None else load_review(review)
+        built = build_report(suite, views, min_change=min_change, review=verdicts)
+    except ReviewError as exc:
+        raise _exit_error(str(exc)) from exc
     html, md = out / "report.html", out / "report.md"
     try:
         out.mkdir(parents=True, exist_ok=True)

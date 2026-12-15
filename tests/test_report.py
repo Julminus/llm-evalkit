@@ -16,13 +16,19 @@ from evalkit.judge import JudgeRecord
 from evalkit.report import (
     CaseView,
     Cell,
+    Review,
+    ReviewError,
     RunError,
     RunView,
     Table,
     _md_quote,
+    answer_id,
     build_report,
     default_name,
     diff_runs,
+    failure_tables,
+    is_flagged,
+    load_review,
     load_run,
     load_runs,
     render_html,
@@ -760,3 +766,188 @@ def test_quotes_show_random_text_exactly() -> None:
         text = "".join(rng.choice(pieces) for _ in range(rng.randint(1, 30)))
         shown = quoted_lines(_md_quote(text))
         assert shown == text_lines(text), ascii(text)
+
+
+# ---------------------------------------------------------------- scorecard and review
+
+
+def test_the_tag_scorecard_counts_each_tag_with_its_denominator() -> None:
+    judged = run(
+        "j",
+        case("en-bullets-001", "fail", scores={IF: 2, HE: 4}, response="a"),
+        case("id-bullets-001", scores={IF: 4, HE: 4}),
+        case("en-math-001", error="no reply"),  # unusable: in "Failed a check", not the judge's
+    )
+    md = render_markdown(build_report(SUITE, [judged], now=NOW))
+    assert "| Tag | Run | Failed a check | Judge scored ≤3 | IF | RQ | FA | HE |" in md
+    assert "| format | j | 1/3 | 1/2 | 3.00 | - | - | 4.00 |" in md
+    assert "| reasoning | j | 0/1 | - | - | - | - | - |" in md
+    assert "| json | j | - | - | - | - | - | - |" in md  # no answers to these cases
+    assert "'Judge scored ≤3'" in md
+    plain = render_markdown(build_report(SUITE, load_runs([SMOKE_RESPONSES], SUITE), now=NOW))
+    assert "| Tag | Run | Failed a check |\n" in plain
+    assert "| format | smoke | 2/3 |\n" in plain
+    assert "Judge scored" not in plain  # no judged run: no judge columns or words
+
+
+def test_no_tags_no_scorecard() -> None:
+    suite = SUITE.model_copy(
+        update={"cases": [c.model_copy(update={"tags": []}) for c in SUITE.cases]}
+    )
+    report = build_report(suite, load_runs([SMOKE_RESPONSES], suite), now=NOW)
+    assert "Scorecard by tag" not in [t.heading for t in report.tables]
+
+
+def test_is_flagged_needs_a_usable_low_score() -> None:
+    assert is_flagged(case("a", scores={IF: 3}).record)
+    assert not is_flagged(case("a", scores={IF: 4}).record)
+    assert is_flagged(case("a", scores={IF: 4}).record, at_most=4)
+    assert not is_flagged(case("a", error="x").record)
+    assert not is_flagged(None)
+
+
+def review_of(*entries: dict[str, str]) -> Review:
+    return Review.model_validate({"reviewer": "Ahmad", "failures": list(entries)})
+
+
+def rows(table: Table) -> list[list[str]]:
+    return [[c.text for c in r] for r in table.rows]
+
+
+def test_without_a_review_nothing_is_confirmed_and_every_flag_is_listed() -> None:
+    runs = [
+        run(
+            "j",
+            case("a", "fail", response="bad"),
+            case("b", scores={IF: 3}),  # no text at hand: answer id "-"
+            case("c", "fail", scores={IF: 1}, response="worse"),
+            case("d", scores={IF: 5}, response="fine"),
+            case("e", error="no reply", response="?"),
+        )
+    ]
+    confirmed, unreviewed = failure_tables(runs, None)
+    assert confirmed.rows == []
+    assert confirmed.intro.startswith("None: no review file was given")
+    assert rows(unreviewed) == [
+        ["j", "a", answer_id("bad"), "checks"],
+        ["j", "b", "-", "judge"],
+        ["j", "c", answer_id("worse"), "checks, judge"],
+    ]
+    assert unreviewed.rows[0][1].anchor == "a"
+    assert "a judge flag is a model's opinion" in unreviewed.intro
+
+
+def test_only_verdicts_on_the_same_answer_count() -> None:
+    runs = [
+        run("x", case("a", "fail", response="bad"), case("b", "fail", response="also bad")),
+        run(
+            "y",
+            case("a", scores={IF: 2}, response="meh"),
+            case("b", scores={IF: 5}, response="fine"),
+            case("c", "fail"),
+        ),
+    ]
+    review = review_of(
+        {"run": "x", "case": "a", "answer": answer_id("bad"), "verdict": "confirmed", "note": "n1"},
+        {"run": "x", "case": "b", "answer": answer_id("old text"), "verdict": "confirmed"},
+        {"run": "y", "case": "a", "answer": answer_id("meh"), "verdict": "rejected", "note": "ok"},
+        {"run": "y", "case": "b", "answer": answer_id("fine"), "verdict": "confirmed"},
+        {"run": "y", "case": "c", "answer": "-", "verdict": "confirmed"},  # text not at hand
+    )
+    confirmed, unreviewed = failure_tables(runs, review)
+    assert rows(confirmed) == [["x", "a", "checks", "n1"], ["y", "b", "neither", ""]]
+    assert confirmed.intro.startswith("2 answer(s) Ahmad read and confirmed as failures.")
+    assert confirmed.notes == [
+        "Reviewed and rejected as not a failure: y's a (ok).",
+        "Not counted, as the answer differs from the one reviewed or its text isn't at hand "
+        "(another answer id): x's b, y's c.",
+    ]
+    # The stale verdicts' answers are still unreviewed; the rejected and confirmed ones aren't.
+    assert [r[:2] for r in rows(unreviewed)] == [["x", "b"], ["y", "c"]]
+
+
+def test_all_reviewed_leaves_no_unreviewed_table_rows() -> None:
+    runs = [run("x", case("a", "fail", response="bad"))]
+    review = review_of(
+        {"run": "x", "case": "a", "answer": answer_id("bad"), "verdict": "confirmed"}
+    )
+    _, unreviewed = failure_tables(runs, review)
+    assert unreviewed.rows == []
+    assert unreviewed.intro == "None."
+
+
+@pytest.mark.parametrize(
+    ("entries", "message"),
+    [
+        ([{"run": "z", "case": "a"}], "no run named 'z' in this report \\(runs: 'x'\\)"),
+        ([{"run": "x", "case": "q"}], "run 'x' has no case 'q'"),
+        ([{"run": "x", "case": "a"}, {"run": "x", "case": "a"}], "'x' 'a' has two verdicts"),
+    ],
+)
+def test_a_verdict_on_nothing_is_an_error(entries: list[dict[str, str]], message: str) -> None:
+    review = review_of(*({**e, "answer": "-", "verdict": "confirmed"} for e in entries))
+    with pytest.raises(ReviewError, match=message):
+        failure_tables([run("x", case("a", "fail"))], review)
+
+
+def test_review_text_is_escaped_in_both_formats() -> None:
+    evil = "<script>alert(1)</script> | **x** [l](http://e.com)"
+    runs = load_runs([SMOKE_RESPONSES], SUITE, [evil])
+    view = runs[0].get("en-math-001")
+    assert view is not None
+    review = review_of(
+        {"run": evil, "case": "en-math-001", "answer": answer_id(view.response),
+         "verdict": "confirmed", "note": evil},
+    )  # fmt: skip
+    report = build_report(SUITE, runs, now=NOW, review=review)
+    html = render_html(report)
+    assert "<script>" not in html
+    assert "&lt;script&gt;alert(1)&lt;/script&gt;" in html
+    md = render_markdown(report)
+    tokens = MarkdownIt("commonmark").enable("table").parse(md)
+    assert not [t for t in tokens if t.type in {"html_inline", "html_block", "link_open"}]
+    assert not [t for t in tokens if t.type == "strong_open"]
+
+
+def test_load_review(tmp_path: Path) -> None:
+    path = tmp_path / "review.yaml"
+    path.write_text(
+        "reviewer: ' Ahmad '\nfailures:\n"
+        "  - {run: x, case: a, answer: abc, verdict: confirmed, note: wrong total}\n",
+        encoding="utf-8",
+    )
+    review = load_review(path)
+    assert review.reviewer == "Ahmad"
+    assert review.failures[0].note == "wrong total"
+    assert load_review(_write(tmp_path, "reviewer: A\n")).failures == []
+
+
+def _write(tmp_path: Path, text: str) -> Path:
+    path = tmp_path / "r.yaml"
+    path.write_text(text, encoding="utf-8")
+    return path
+
+
+@pytest.mark.parametrize(
+    ("text", "message"),
+    [
+        ("- a\n", "expected a mapping"),
+        ("reviewer: [\n", r"r\.yaml: "),
+        ("reviewer: A\nreviewer: B\n", "duplicate key"),
+        ("reviewer: ' '\n", "reviewer: String should have at least 1 character"),
+        ("reviewer: A\nfailures: [{run: x, case: a, answer: b, verdict: maybe}]\n", "verdict"),
+        ("reviewer: A\nfailures: [{run: x, case: a, verdict: confirmed}]\n", "answer: Field req"),
+        ("reviewer: A\nsigned: yes\n", "signed: Extra inputs"),
+    ],
+)
+def test_a_bad_review_file_is_an_error(tmp_path: Path, text: str, message: str) -> None:
+    with pytest.raises(ReviewError, match=message):
+        load_review(_write(tmp_path, text))
+
+
+def test_an_unreadable_review_file_is_an_error(tmp_path: Path) -> None:
+    with pytest.raises(ReviewError, match=r"missing\.yaml"):
+        load_review(tmp_path / "missing.yaml")
+    (tmp_path / "latin.yaml").write_bytes(b"reviewer: \xe9\n")
+    with pytest.raises(ReviewError, match=r"latin\.yaml"):
+        load_review(tmp_path / "latin.yaml")

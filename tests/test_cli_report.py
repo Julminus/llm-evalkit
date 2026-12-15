@@ -63,6 +63,40 @@ def test_report_prints_run_notes(tmp_path: Path) -> None:
     assert "note: run: made with a different version of the suite" in result.output
 
 
+def test_report_with_a_review(tmp_path: Path) -> None:
+    out = tmp_path / "out"
+    first = invoke("report", SMOKE_SUITE, SMOKE_RESPONSES, "-o", out)
+    assert first.exit_code == 0, first.output
+    md = (out / "report.md").read_text(encoding="utf-8")
+    assert "None: no review file was given" in md
+    # The reviewer copies run, case and answer id from the unreviewed table.
+    row = next(line for line in md.splitlines() if line.startswith("| smoke | en-math-001 |"))
+    answer = row.split("|")[3].strip()
+    review = tmp_path / "review.yaml"
+    review.write_text(
+        "reviewer: Ahmad\nfailures:\n"
+        f"  - {{run: smoke, case: en-math-001, answer: {answer}, verdict: confirmed, note: x}}\n",
+        encoding="utf-8",
+    )
+    result = invoke("report", SMOKE_SUITE, SMOKE_RESPONSES, "-o", out, "--review", review)
+    assert result.exit_code == 0, result.output
+    md = (out / "report.md").read_text(encoding="utf-8")
+    assert "1 answer(s) Ahmad read and confirmed as failures." in md
+    assert "| smoke | en-math-001 | checks | x |" in md
+
+    review.write_text(
+        "reviewer: A\nfailures: [{run: b, case: c, answer: d, verdict: confirmed}]\n",
+        encoding="utf-8",
+    )
+    bad = invoke("report", SMOKE_SUITE, SMOKE_RESPONSES, "-o", out, "--review", review)
+    assert bad.exit_code == 1
+    assert "no run named 'b'" in bad.output
+    review.write_text("reviewer: ''\n", encoding="utf-8")
+    bad = invoke("report", SMOKE_SUITE, SMOKE_RESPONSES, "-o", out, "--review", review)
+    assert bad.exit_code == 1
+    assert "1 validation error(s)" in bad.output
+
+
 def test_compare_two_runs() -> None:
     result = invoke("compare", SMOKE_SUITE, SMOKE_RESPONSES, SMOKE_B)
     assert result.exit_code == 0, result.output

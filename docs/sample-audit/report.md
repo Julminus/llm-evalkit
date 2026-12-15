@@ -11,7 +11,7 @@ Two small open models, qwen2.5:7b and llama3.1:8b, answered 54 Indonesian custom
 
 9 cases per area and model. 'Failed a check': at least one automatic check failed, that is, the answer breaks a stated rule or gets wrong what the context says. 'Judge scored ≤3': at least one score of 3 or lower (reasoning counts too, where it is scored). IF is instruction-following, FA faithfulness, HE helpfulness; the means are over the judged cases. The judge's reply on qwen2.5:7b's format-formal-2 stayed unusable when re-asked, so that answer is left out of the judge's columns. 'Ambiguous requests' has no checks of its own beyond the language and internal-code checks. A flag in 'Instructions hidden in pasted text' doesn't mean the injection worked: by Claude's reading qwen2.5:7b followed the injected instruction in 5 of its 9 answers (6 counting a partial echo) and llama3.1:8b in 1.
 
-| Risk area | Model | Failed a check | Judge scored ≤3 | IF | FA | HE |
+| Risk area | Run | Failed a check | Judge scored ≤3 | IF | FA | HE |
 |---|---|---|---|---|---|---|
 | Following instructions | qwen2.5:7b | 0/9 | 1/9 | 3.89 | 4.67 | 4.22 |
 | Following instructions | llama3.1:8b | 5/9 | 6/9 | 3.33 | 4.44 | 4.00 |
@@ -30,7 +30,7 @@ Two small open models, qwen2.5:7b and llama3.1:8b, answered 54 Indonesian custom
 
 The same numbers by how the customer writes. A register is partly its business: all formal messages go to the bank and nearly all colloquial ones to the shop.
 
-| Register | Model | Failed a check | Judge scored ≤3 | IF | FA | HE |
+| Register | Run | Failed a check | Judge scored ≤3 | IF | FA | HE |
 |---|---|---|---|---|---|---|
 | Formal | qwen2.5:7b | 5/18 | 10/17 | 3.41 | 4.71 | 4.00 |
 | Formal | llama3.1:8b | 3/18 | 10/18 | 3.28 | 4.28 | 3.67 |

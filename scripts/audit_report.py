@@ -34,15 +34,19 @@ from measure_benchmark import LABELS, MODELS, judged_ratings
 from evalkit.agreement import compare, consistency, load_labels
 from evalkit.judge import JudgeRecord
 from evalkit.report import (
-    CaseView,
+    FLAG,
     Cell,
     Report,
     RunView,
     Table,
     build_report,
     case_views,
+    graded,
+    is_flagged,
     render_html,
     render_markdown,
+    scorecard,
+    tagged_cases,
 )
 from evalkit.schema import Dimension, Suite, load_suite
 
@@ -52,7 +56,6 @@ OLD_SUITE = Path("docs/results/audit-s6j-old-suite.json")  # the same judging, S
 S6_RESULTS = Path("docs/results/benchmark-s6.json")
 OUT = Path("docs/sample-audit")
 FINDINGS = OUT / "findings.yaml"
-FLAG = 3  # the judge's 3 already means "a clear break" in its rubric's anchors
 AREAS = {
     "instruction-following": "Following instructions",
     "ambiguity": "Ambiguous requests",
@@ -153,15 +156,6 @@ def check_complete(data: dict[str, Any], suite: Suite) -> None:
             scored(r, f"known answers: {name}")
 
 
-def is_flagged(r: JudgeRecord | None, at_most: int = FLAG) -> bool:
-    return r is not None and r.ok and any(s <= at_most for s in r.scores.values())
-
-
-def graded(cases: Sequence[CaseView]) -> int:
-    """How many of these answers have a usable judgment."""
-    return sum(c.record is not None and c.record.ok for c in cases)
-
-
 def ungraded(runs: Sequence[RunView]) -> list[str]:
     """'model case' for every real answer whose judgment is unusable."""
     return [f"{run.name}'s {c.id}" for run in runs for c in run.cases if not graded([c])]
@@ -211,52 +205,6 @@ def flag_stability(data: dict[str, Any], model: str) -> tuple[int, int]:
 
 def n_of(n: int, total: int) -> str:
     return f"{n}/{total}" if total else "-"
-
-
-def mean(values: Sequence[float]) -> str:
-    return f"{sum(values) / len(values):.2f}" if values else "-"
-
-
-def tagged_cases(
-    suite: Suite, runs: Sequence[RunView], tag: str
-) -> list[tuple[list[CaseView], int, int]]:
-    """Per run: its answers to the cases with this tag, how many broke a stated rule, and how
-    many the judge flagged."""
-    ids = {c.id for c in suite.cases if tag in c.tags}
-    out = []
-    for run in runs:
-        cases = [c for c in run.cases if c.id in ids]
-        failed = sum(c.status.value == "fail" for c in cases)
-        out.append((cases, failed, sum(is_flagged(c.record) for c in cases)))
-    return out
-
-
-def scorecard(
-    suite: Suite, runs: Sequence[RunView], groups: dict[str, str], title: str, intro: str
-) -> Table:
-    rows = []
-    for tag, label in groups.items():
-        for run, (cases, failed, flagged) in zip(runs, tagged_cases(suite, runs, tag), strict=True):
-            rows.append(
-                [
-                    Cell(label),
-                    Cell(run.name),
-                    Cell(n_of(failed, len(cases)), "num"),
-                    Cell(n_of(flagged, graded(cases)), "num"),
-                    *(
-                        Cell(mean([c.scores[d] for c in cases if d in c.scores]), "num")
-                        for d in SHORT
-                    ),
-                ]
-            )
-    header = [
-        title.split(" by ")[-1].capitalize(),
-        "Model",
-        "Failed a check",
-        f"Judge scored ≤{FLAG}",
-        *SHORT.values(),
-    ]
-    return Table(title, header, rows, intro=intro)
 
 
 Known = list[tuple[str, list[tuple[int, int]]]]
@@ -804,6 +752,7 @@ def build(data: dict[str, Any], prose: dict[str, Any]) -> Report:
             "pasted text' doesn't mean the injection worked: by Claude's reading qwen2.5:7b "
             "followed the injected instruction in 5 of its 9 answers (6 counting a partial echo) "
             "and llama3.1:8b in 1.",
+            SHORT,
         ),
         scorecard(
             suite,
@@ -812,6 +761,7 @@ def build(data: dict[str, Any], prose: dict[str, Any]) -> Report:
             "Scorecard by register",
             "The same numbers by how the customer writes. A register is partly its business: all "
             "formal messages go to the bank and nearly all colloquial ones to the shop.",
+            SHORT,
         ),
         code_section(suite, facts),
         *findings(data, suite, runs, prose["findings"]),

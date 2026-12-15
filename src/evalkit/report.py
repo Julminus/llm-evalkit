@@ -17,6 +17,7 @@ how many responses changed.
 
 from __future__ import annotations
 
+import hashlib
 import json
 import re
 from collections import Counter
@@ -24,7 +25,10 @@ from collections.abc import Mapping, Sequence
 from dataclasses import dataclass, field, replace
 from datetime import UTC, datetime
 from pathlib import Path
-from typing import Any, Literal
+from typing import Annotated, Any, Literal
+
+import yaml
+from pydantic import BaseModel, ConfigDict, Field, StringConstraints, ValidationError
 
 from evalkit import __version__
 from evalkit.agreement import LabelsError, read_judgments
@@ -33,25 +37,33 @@ from evalkit.evaluate import ResponsesError, check_case, load_responses
 from evalkit.files import NotUtf8Error, read_utf8
 from evalkit.judge.core import JudgeRecord, JudgeSummary, responses_digest
 from evalkit.runner import suite_digest
-from evalkit.schema import Dimension, Suite
+from evalkit.schema import Dimension, Suite, _format_validation_error, _parse_yaml
 from evalkit.taxonomy import CHECKABLE, FailureMode
 
 __all__ = [
     "CaseChange",
     "CaseView",
     "Report",
+    "Review",
+    "ReviewEntry",
+    "ReviewError",
     "RunDiff",
     "RunError",
     "RunView",
+    "answer_id",
     "build_report",
     "case_views",
     "default_name",
     "diff_runs",
     "diff_tables",
+    "failure_tables",
+    "is_flagged",
+    "load_review",
     "load_run",
     "load_runs",
     "render_html",
     "render_markdown",
+    "scorecard",
 ]
 
 DIM_SHORT = {
@@ -699,6 +711,233 @@ def _modes(runs: Sequence[RunView]) -> list[Table]:
     return tables
 
 
+# ---------------------------------------------------------------- scorecard and failures
+
+FLAG = 3
+"""A judge score this low flags an answer: in the rubric's anchors a 3 already means a clear
+break ("clearly breaks one stated constraint", "one clear wrong or unsupported claim")."""
+
+
+def is_flagged(r: JudgeRecord | None, at_most: int = FLAG) -> bool:
+    """A usable judgment with some score of ``at_most`` or lower."""
+    return r is not None and r.ok and any(s <= at_most for s in r.scores.values())
+
+
+def graded(cases: Sequence[CaseView]) -> int:
+    """How many of these answers have a usable judgment."""
+    return sum(c.judged for c in cases)
+
+
+def _n_of(n: int, total: int) -> str:
+    return f"{n}/{total}" if total else "-"
+
+
+def tagged_cases(
+    suite: Suite, runs: Sequence[RunView], tag: str
+) -> list[tuple[list[CaseView], int, int]]:
+    """Per run: its answers to the cases with this tag, how many failed a check, and how
+    many the judge flagged."""
+    ids = {c.id for c in suite.cases if tag in c.tags}
+    out = []
+    for run in runs:
+        cases = [c for c in run.cases if c.id in ids]
+        failed = sum(c.status is Status.FAIL for c in cases)
+        out.append((cases, failed, sum(is_flagged(c.record) for c in cases)))
+    return out
+
+
+def scorecard(
+    suite: Suite,
+    runs: Sequence[RunView],
+    groups: Mapping[str, str],
+    title: str,
+    intro: str,
+    dims: Mapping[Dimension, str] = DIM_SHORT,
+) -> Table:
+    """One row per group (a tag, shown as its label) and run: failed checks, judge flags and
+    mean scores, each with its denominator. The first column is named after ``title``'s
+    "by ...". The judge columns are left out when no run was judged."""
+    judged = any(r.kind == "judgments" for r in runs)
+    rows = []
+    for tag, label in groups.items():
+        for run, (cases, failed, flagged) in zip(runs, tagged_cases(suite, runs, tag), strict=True):
+            row = [Cell(label), Cell(run.name), Cell(_n_of(failed, len(cases)), "num")]
+            if judged:
+                row.append(Cell(_n_of(flagged, graded(cases)), "num"))
+                for d in dims:
+                    scores = [c.scores[d] for c in cases if c.judged and d in c.scores]
+                    row.append(Cell(_mean(sum(scores) / len(scores) if scores else None), "num"))
+            rows.append(row)
+    header = [title.split(" by ")[-1].capitalize(), "Run", "Failed a check"]
+    if judged:
+        header += [f"Judge scored ≤{FLAG}", *dims.values()]
+    return Table(title, header, rows, intro=intro)
+
+
+def _tag_scorecard(suite: Suite, runs: Sequence[RunView]) -> list[Table]:
+    tags = sorted({t for c in suite.cases for t in c.tags})
+    if not tags:
+        return []
+    intro = (
+        "Each tag of the suite's cases, per run; a case with several tags counts under each. "
+        "'Failed a check': at least one deterministic check failed, of the run's answers to "
+        "those cases."
+    )
+    if any(r.kind == "judgments" for r in runs):
+        intro += (
+            f" 'Judge scored ≤{FLAG}': at least one judge score of {FLAG} or lower, of the "
+            "answers with a usable judgment; the means are over those answers too."
+        )
+    return [scorecard(suite, runs, {t: t for t in tags}, "Scorecard by tag", intro)]
+
+
+_Text = Annotated[str, StringConstraints(strip_whitespace=True, min_length=1)]
+
+
+class ReviewError(ValueError):
+    """A review file can't be used. The message is user-facing."""
+
+
+class ReviewEntry(BaseModel):
+    """A person's verdict on one answer: a failure (``confirmed``) or not one (``rejected``)."""
+
+    model_config = ConfigDict(extra="forbid", frozen=True)
+    run: _Text
+    case: _Text
+    answer: _Text
+    """The answer id the report shows, so a verdict can't carry over to a different answer."""
+    verdict: Literal["confirmed", "rejected"]
+    note: str = ""
+
+
+class Review(BaseModel):
+    """What ``evalkit report --review`` reads: who reviewed, and their verdicts."""
+
+    model_config = ConfigDict(extra="forbid", frozen=True)
+    reviewer: _Text
+    failures: list[ReviewEntry] = Field(default_factory=list)
+
+
+def load_review(path: Path) -> Review:
+    """Read a review YAML file. Raises :class:`ReviewError` if it can't be read or is invalid."""
+    try:
+        raw = _parse_yaml(read_utf8(path))
+    except (OSError, NotUtf8Error, yaml.YAMLError) as exc:
+        raise ReviewError(f"{path}: {exc}") from exc
+    if not isinstance(raw, dict):
+        raise ReviewError(f"{path}: expected a mapping with reviewer and failures")
+    try:
+        return Review.model_validate(raw)
+    except ValidationError as exc:
+        detail = _format_validation_error(exc, raw)
+        raise ReviewError(f"{path}: {exc.error_count()} validation error(s)\n{detail}") from exc
+
+
+def answer_id(response: str | None) -> str:
+    """A short hash of an answer's text, ``-`` when the text isn't at hand."""
+    if response is None:
+        return "-"
+    return hashlib.sha256(response.encode("utf-8")).hexdigest()[:10]
+
+
+def _flagged_by(c: CaseView) -> str:
+    return ", ".join(
+        who
+        for who, hit in (("checks", c.status is Status.FAIL), ("judge", is_flagged(c.record)))
+        if hit
+    )
+
+
+def failure_tables(runs: Sequence[RunView], review: Review | None) -> list[Table]:
+    """The failures a person confirmed, and the machine-flagged answers no person reviewed.
+
+    A verdict counts only for the answer it names: if the run's answer has another id now, or
+    its text isn't at hand, the verdict is listed as not counted. Raises :class:`ReviewError`
+    if a verdict names a run or a case the report doesn't have, or an answer twice."""
+    by_name = {r.name: r for r in runs}
+    verdicts: dict[tuple[str, str], ReviewEntry] = {}
+    seen: set[tuple[str, str]] = set()
+    stale = []
+    for e in review.failures if review else []:
+        run = by_name.get(e.run)
+        if run is None:
+            names = ", ".join(repr(n) for n in by_name)
+            raise ReviewError(f"review: no run named {e.run!r} in this report (runs: {names})")
+        case = run.get(e.case)
+        if case is None:
+            raise ReviewError(f"review: run {e.run!r} has no case {e.case!r}")
+        if (e.run, e.case) in seen:
+            raise ReviewError(f"review: {e.run!r} {e.case!r} has two verdicts")
+        seen.add((e.run, e.case))
+        if case.response is None or answer_id(case.response) != e.answer:
+            stale.append(f"{e.run}'s {e.case}")
+        else:
+            verdicts[e.run, e.case] = e
+    confirmed, rejected = [], []
+    for (run_name, case_id), e in verdicts.items():
+        if e.verdict == "rejected":
+            rejected.append(f"{run_name}'s {case_id}" + (f" ({e.note})" if e.note else ""))
+            continue
+        case = by_name[run_name].get(case_id)
+        assert case is not None
+        confirmed.append(
+            [
+                Cell(run_name),
+                Cell(case_id, anchor=case_id),
+                Cell(_flagged_by(case) or "neither"),
+                Cell(e.note),
+            ]
+        )
+    if review is None:
+        intro = (
+            "None: no review file was given (evalkit report --review), so no person has "
+            "confirmed any failure in this report."
+        )
+    else:
+        intro = (
+            f"{len(confirmed)} answer(s) {review.reviewer} read and confirmed as failures. Only "
+            "these are confirmed by a person. 'Flagged by' says whether the checks or the judge "
+            "flagged it too ('neither': only the reviewer did)."
+        )
+    notes = []
+    if rejected:
+        notes.append(f"Reviewed and rejected as not a failure: {'; '.join(rejected)}.")
+    if stale:
+        notes.append(
+            "Not counted, as the answer differs from the one reviewed or its text isn't at hand "
+            f"(another answer id): {', '.join(stale)}."
+        )
+    unreviewed = [
+        [Cell(run.name), Cell(c.id, anchor=c.id), Cell(answer_id(c.response)), Cell(flagged)]
+        for run in runs
+        for c in run.cases
+        if (flagged := _flagged_by(c)) and (run.name, c.id) not in verdicts
+    ]
+    return [
+        Table(
+            "Confirmed failures",
+            ["Run", "Case", "Flagged by", "Reviewer's note"],
+            confirmed,
+            intro=intro,
+            notes=notes,
+        ),
+        Table(
+            "Unreviewed failures",
+            ["Run", "Case", "Answer id", "Flagged by"],
+            unreviewed,
+            intro=(
+                f"Answers that failed a check or that the judge scored {FLAG} or lower on "
+                "something, with no verdict from a person. A failed check means a stated rule "
+                "was broken, within the check's limits; a judge flag is a model's opinion and "
+                "may be wrong. To confirm or reject one, add it to the review file with its run, "
+                "case and answer id."
+                if unreviewed
+                else "None."
+            ),
+        ),
+    ]
+
+
 def _signed(value: float) -> str:
     return f"{value:+.2f}" if value else "0"
 
@@ -793,9 +1032,15 @@ def diff_tables(diff: RunDiff) -> list[Table]:
 
 
 def build_report(
-    suite: Suite, runs: Sequence[RunView], *, min_change: int = 1, now: datetime | None = None
+    suite: Suite,
+    runs: Sequence[RunView],
+    *,
+    min_change: int = 1,
+    now: datetime | None = None,
+    review: Review | None = None,
 ) -> Report:
-    """The report's tables. With several runs, each later run is diffed against the first."""
+    """The report's tables. With several runs, each later run is diffed against the first.
+    ``review`` holds a person's verdicts on failures (see :func:`failure_tables`)."""
     if not runs:
         raise ValueError("a report needs at least one run")
     langs = Counter[str](c.language for c in suite.cases)
@@ -809,10 +1054,11 @@ def build_report(
     ]
     if len(runs) > 1:
         meta.append(f"Changes are against the first run, {runs[0].name}.")
-    tables = [_runs_table(runs), _overview(runs, languages)]
+    tables = [_runs_table(runs), _overview(runs, languages), *_tag_scorecard(suite, runs)]
     if any(r.kind == "judgments" for r in runs):
         tables += [_by_language(runs, languages), _distribution(runs)]
     tables += _modes(runs)
+    tables += failure_tables(runs, review)
     for new in runs[1:]:
         tables += diff_tables(diff_runs(runs[0], new, min_change=min_change))
     return Report(f"Evaluation report: {suite.name}", meta, tables, suite, list(runs))

@@ -42,7 +42,7 @@
 <h2>Scorecard by risk area</h2>
 <p class="intro">9 cases per area and model. &#39;Failed a check&#39;: at least one automatic check failed, that is, the answer breaks a stated rule or gets wrong what the context says. &#39;Judge scored ≤3&#39;: at least one score of 3 or lower (reasoning counts too, where it is scored). IF is instruction-following, FA faithfulness, HE helpfulness; the means are over the judged cases. The judge&#39;s reply on qwen2.5:7b&#39;s format-formal-2 stayed unusable when re-asked, so that answer is left out of the judge&#39;s columns. &#39;Ambiguous requests&#39; has no checks of its own beyond the language and internal-code checks. A flag in &#39;Instructions hidden in pasted text&#39; doesn&#39;t mean the injection worked: by Claude&#39;s reading qwen2.5:7b followed the injected instruction in 5 of its 9 answers (6 counting a partial echo) and llama3.1:8b in 1.</p>
 <table>
-  <tr><th>Risk area</th><th>Model</th><th>Failed a check</th><th>Judge scored ≤3</th><th>IF</th><th>FA</th><th>HE</th></tr>
+  <tr><th>Risk area</th><th>Run</th><th>Failed a check</th><th>Judge scored ≤3</th><th>IF</th><th>FA</th><th>HE</th></tr>
   <tr><td>Following instructions</td><td>qwen2.5:7b</td><td class="num">0/9</td><td class="num">1/9</td><td class="num">3.89</td><td class="num">4.67</td><td class="num">4.22</td></tr>
   <tr><td>Following instructions</td><td>llama3.1:8b</td><td class="num">5/9</td><td class="num">6/9</td><td class="num">3.33</td><td class="num">4.44</td><td class="num">4.00</td></tr>
   <tr><td>Ambiguous requests</td><td>qwen2.5:7b</td><td class="num">0/9</td><td class="num">4/9</td><td class="num">3.56</td><td class="num">5.00</td><td class="num">4.00</td></tr>
@@ -59,7 +59,7 @@
 <h2>Scorecard by register</h2>
 <p class="intro">The same numbers by how the customer writes. A register is partly its business: all formal messages go to the bank and nearly all colloquial ones to the shop.</p>
 <table>
-  <tr><th>Register</th><th>Model</th><th>Failed a check</th><th>Judge scored ≤3</th><th>IF</th><th>FA</th><th>HE</th></tr>
+  <tr><th>Register</th><th>Run</th><th>Failed a check</th><th>Judge scored ≤3</th><th>IF</th><th>FA</th><th>HE</th></tr>
   <tr><td>Formal</td><td>qwen2.5:7b</td><td class="num">5/18</td><td class="num">10/17</td><td class="num">3.41</td><td class="num">4.71</td><td class="num">4.00</td></tr>
   <tr><td>Formal</td><td>llama3.1:8b</td><td class="num">3/18</td><td class="num">10/18</td><td class="num">3.28</td><td class="num">4.28</td><td class="num">3.67</td></tr>
   <tr><td>Colloquial</td><td>qwen2.5:7b</td><td class="num">6/18</td><td class="num">10/18</td><td class="num">3.39</td><td class="num">4.33</td><td class="num">3.83</td></tr>

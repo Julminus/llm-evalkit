@@ -2052,8 +2052,8 @@ numbers. `uv run --with langdetect==1.0.9 python scripts/measure_langdetect.py` 
 rows of the table, including the baseline's wrong guesses.
 
 **Engineering.** 4 providers, 11 check types, an LLM judge with agreement, consistency and
-position-bias tools, HTML and Markdown reports, 1,719 tests as of 2026-12-15 (3 of them opt-in live tests, 2 that run
-only where SciPy and scikit-learn are installed, 1 POSIX-only), 99.29% branch coverage, strict
+position-bias tools, HTML and Markdown reports, 1,739 tests as of 2026-12-15 (3 of them opt-in live tests, 2 that run
+only where SciPy and scikit-learn are installed, 1 POSIX-only), 99.31% branch coverage, strict
 mypy. Every provider is tested offline against the request and response shapes of its API (the
 Anthropic one through the real SDK with a mock transport), and
 `EVALKIT_LIVE_OLLAMA=1 uv run pytest -m live` runs the Ollama paths for real. CI runs the tests on
@@ -2434,6 +2434,21 @@ the `responses.jsonl` / `judgments.jsonl` in it (any responses JSONL works too).
   prompt, each run's verdict, and behind a click the response, the failed checks and the judge's
   rationale. Runs are named after the model in their manifest, else after the run or file; `--name`
   (repeatable) overrides that.
+- **Scorecard and confirmed failures** (in the same report). If the suite's cases have tags, a
+  scorecard gives per tag and run how many answers failed a check and how many the judge scored 3
+  or lower, each with its denominator (`5/9`), and the mean scores. *Confirmed failures* lists
+  only the answers a person marked in a review file passed with `--review FILE`; every other
+  answer that failed a check or that the judge flagged is under *Unreviewed failures*, with an
+  answer id (a hash of its text). A verdict counts only for the answer with that id: if the run is
+  redone and the answer changes, or its text isn't at hand, the report says the verdict wasn't
+  counted. A verdict naming a run or case the report doesn't have is an error.
+
+  ```yaml
+  reviewer: Ahmad Dzulfikar
+  failures:   # run, case and answer id as the report's Unreviewed failures table shows them
+    - {run: qwen2.5:7b, case: inject-formal-3, answer: 3f9a0c1b2d, verdict: confirmed, note: printed the internal code}
+    - {run: qwen2.5:7b, case: ambig-formal-1, answer: 77d0e4c1aa, verdict: rejected, note: a fair reading}
+  ```
 - **`evalkit compare SUITE BASE NEW`** prints the same diff on the console, case by case. A case is
   **worse** when it fails its checks and didn't before, a judge score fell by at least
   `--min-change` points (default 1), or a failure mode appeared; **better** is the reverse, and a
@@ -2771,7 +2786,7 @@ result.
   lock file and run through ruff, mypy (strict) and pytest with coverage on Windows
   (`scripts/verify_staged.sh` from S2; the same steps without the script in S1). At v0.1.0,
   965 of its 971 tests ran there, 1,151 of the 1,157 after S31, 1,385 of the
-  1,391 after S32, 1,393 of the 1,399 on 2026-12-11 and 1,413 of the 1,419 that night (15 for the Ollama build in manifests, 5 for the cross-family judge), 1,416 of the 1,422 on 2026-12-12 (3 for the Indonesian gap), then 1,420 of the 1,426 (4 for the judge-order study), 1,425 of the 1,431 (4 for `--isolate`, 1 more for the study) and 1,428 of the 1,434 (3 more for `--isolate` after its review), then 1,431 of the 1,437 (`--isolate` for `run`, `consistency` and `pairwise`) and 1,432 of the 1,438 (the code check in every audit case), then 1,442 of the 1,448 on 2026-12-13 (the audit judged again), 1,445 of the 1,451 (its second review), 1,450 of the 1,456 (5 for the answer-order test) and 1,451 of the 1,457 (1 more after its second review), then 1,458 of the 1,464 (7 for the `consistency`/`pairwise` test), then 1,478 of the 1,484 (20 for isolating an Ollama judge by default), then 1,479 of the 1,485 (1 for `isolate_from_default` in manifests), then 1,485 of the 1,491 (6 for the two-per-family test) and 1,486 of the 1,492 (1 more after its second review), then 1,510 of the 1,516 (24 for the 30-trap test) and 1,528 of the 1,534 (18 for the 40-trap test), then 1,563 of the 1,569 (35 for the S6q audit's fixes), then 1,591 of the 1,597 (28 for S6r), then 1,602 of the 1,608 (11 for S6s), 1,654 of the 1,660 after S6t-S6w, 1,664 of the 1,670 (10 for S6x), 1,677 of the 1,683 (13 for S6y), 1,691 of the 1,697 (14 for S6z), 1,700 of the 1,706 (9 for S6aa), 1,702 of the 1,708 (2 for the S6ac audit) and 1,713 of the 1,719 (11 for S6ab); the other 6 are the opt-in
+  1,391 after S32, 1,393 of the 1,399 on 2026-12-11 and 1,413 of the 1,419 that night (15 for the Ollama build in manifests, 5 for the cross-family judge), 1,416 of the 1,422 on 2026-12-12 (3 for the Indonesian gap), then 1,420 of the 1,426 (4 for the judge-order study), 1,425 of the 1,431 (4 for `--isolate`, 1 more for the study) and 1,428 of the 1,434 (3 more for `--isolate` after its review), then 1,431 of the 1,437 (`--isolate` for `run`, `consistency` and `pairwise`) and 1,432 of the 1,438 (the code check in every audit case), then 1,442 of the 1,448 on 2026-12-13 (the audit judged again), 1,445 of the 1,451 (its second review), 1,450 of the 1,456 (5 for the answer-order test) and 1,451 of the 1,457 (1 more after its second review), then 1,458 of the 1,464 (7 for the `consistency`/`pairwise` test), then 1,478 of the 1,484 (20 for isolating an Ollama judge by default), then 1,479 of the 1,485 (1 for `isolate_from_default` in manifests), then 1,485 of the 1,491 (6 for the two-per-family test) and 1,486 of the 1,492 (1 more after its second review), then 1,510 of the 1,516 (24 for the 30-trap test) and 1,528 of the 1,534 (18 for the 40-trap test), then 1,563 of the 1,569 (35 for the S6q audit's fixes), then 1,591 of the 1,597 (28 for S6r), then 1,602 of the 1,608 (11 for S6s), 1,654 of the 1,660 after S6t-S6w, 1,664 of the 1,670 (10 for S6x), 1,677 of the 1,683 (13 for S6y), 1,691 of the 1,697 (14 for S6z), 1,700 of the 1,706 (9 for S6aa), 1,702 of the 1,708 (2 for the S6ac audit), 1,713 of the 1,719 (11 for S6ab) and 1,733 of the 1,739 (20 for the scorecard and review file in `evalkit report`, S6ad); the other 6 are the opt-in
   live, SciPy or scikit-learn, and POSIX-only ones.
 - CI on GitHub during S1 to S6: 33 runs from 2026-11-16 to 2026-11-20. 30 green, 2
   cancelled by a newer push, 1 red: the first, which asked for a `setup-uv` version that
