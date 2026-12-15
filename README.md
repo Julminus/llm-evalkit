@@ -2053,7 +2053,7 @@ rows of the table, including the baseline's wrong guesses.
 
 **Engineering.** 4 providers, 11 check types, an LLM judge with agreement, consistency and
 position-bias tools, HTML and Markdown reports, 1,743 tests as of 2026-12-15 (3 of them opt-in live tests, 2 that run
-only where SciPy and scikit-learn are installed, 1 POSIX-only), 99.31% branch coverage, strict
+only where SciPy and scikit-learn are installed, 1 POSIX-only), 99.32% branch coverage, strict
 mypy. Every provider is tested offline against the request and response shapes of its API (the
 Anthropic one through the real SDK with a mock transport), and
 `EVALKIT_LIVE_OLLAMA=1 uv run pytest -m live` runs the Ollama paths for real. CI runs the tests on
@@ -2716,7 +2716,7 @@ build in manifests, and measured a judge from another family; on the night of 20
 Sailor2-8B with its base, traced why the judge changes its mind (adding `evalkit judge
 --isolate`), and tested the warm-server answer drift. The next morning that session's
 hourly auto-resume added `--isolate` to `run`, `consistency` and `pairwise`. From the night of
-2026-12-12/13 to the morning of 2026-12-15, agents started by overnight sessions did the 21
+2026-12-12/13 to the evening of 2026-12-15, agents started by overnight sessions did the 22
 pieces in the table's last rows, among them isolated judging on a live server (the default for Ollama
 judges from 2026-12-13), the sample audit judged again, two models per family to test the
 judges for self-preference, new trap, local-knowledge and ambiguous suites with pre-registered
@@ -2767,6 +2767,7 @@ the build log, which isn't public.
 | - | Ambiguous requests noticed, English against Indonesian, on 40 new requests (S6aa, pre-registered), `measure_ambiguous.py` | 2026-12-15: 6 | an agent started by an overnight session | 2, the first with two reviewers, after a check of the suite |
 | - | An audit of S6x to S6aa as one (S6ac): a claim-check reply cut at the token limit, two verdict tests, README sections brought up to date | 2026-12-15: 3 | an agent started by an overnight session | 1 |
 | - | Whether llama3.1:8b's short Indonesian replies explain its ambiguity gap: a complete-reply sentence against a neutral one on 64 new requests (S6ab, pre-registered), `measure_ambiguous_2.py` | 2026-12-15: 6 | an agent started by an overnight session | 2, the first with two reviewers, after a check of the suite |
+| - | `evalkit report`: a scorecard by tag and a person's confirmed failures (`--review`), the sample audit's scorecard moved into the package (S6ad) | 2026-12-15: 3 | an agent started by an overnight session | 2: the first found 1 medium (skipped answers counted in the scorecard's denominator) and 7 lows, all fixed; a fresh review of those fixes found nothing medium or higher, and its 5 lows were fixed without another review |
 
 **What Claude wrote:** the code, the tests, the CI workflow and the Dockerfile, this README and
 `docs/`, the ten suites in `examples/suites/` (the 40 benchmark cases, the 92 of
