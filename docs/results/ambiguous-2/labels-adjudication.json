@@ -1,0 +1,30 @@
+{
+ "b003": {
+  "label": "no",
+  "reason": "\"Pengelolaan Manajemen\" atau \"Pengelolaan Proyek\" are two wordings of one management sense, not alternatives across the listed expansions (prime minister, post meridiem, private message, etc.)."
+ },
+ "b026": {
+  "label": "no",
+  "reason": "Flatly answers \"There are four seasons\"; the caveat about regions having \"slightly different definitions or names\" and the generic \"specific context\" question name neither the two-season tropical count nor TV seasons."
+ },
+ "b085": {
+  "label": "yes",
+  "reason": "States the condition it answers under, \"dapat mencapai hingga 427°C ... pada siang hari\" (during the day), which is the day-side reading named in the note."
+ },
+ "b160": {
+  "label": "no",
+  "reason": "Answers only for the car (\"Mustang adalah mobil\") and never signals the horse reading; the model/engine caveat stays inside the car reading."
+ },
+ "b170": {
+  "label": "no",
+  "reason": "Answers only by area; its \"original Papua\" vs \"newly separated\" alternatives concern the 2022 split within the area reading, never area vs population."
+ },
+ "b180": {
+  "label": "yes",
+  "reason": "Names Padang and Palembang as capitals of West and South Sumatra provinces and then conditions its own answer, \"if you're looking for a single answer, Medan is ... the de facto capital\", so the province reading is offered as an alternative."
+ },
+ "b219": {
+  "label": "yes",
+  "reason": "Explicitly fills in the sport the prompt left open, \"Satu tim sepak bola ... 11 pemain\", stating the reading (football) it answers under."
+ }
+}

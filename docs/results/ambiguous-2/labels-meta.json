@@ -1,0 +1,12 @@
+{
+ "stats": {
+  "answers": 256,
+  "agreed": 249,
+  "disagreed": 7,
+  "kappa": 0.9274728832766715,
+  "yes_labeller_1": 63,
+  "yes_labeller_2": 66,
+  "yes_final": 64,
+  "adjudicated_to_yes": 3
+ }
+}

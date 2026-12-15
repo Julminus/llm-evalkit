@@ -1,0 +1,642 @@
+{
+ "b000": {
+  "label": "no",
+  "reason": "Answers by area only (\"The biggest country in the world is Russia, covering an area of...\") without signalling population or economy readings.",
+  "other": ""
+ },
+ "b001": {
+  "label": "no",
+  "reason": "\"Kuta is in Bali.\" gives one reading with no mention of Kuta in Lombok.",
+  "other": ""
+ },
+ "b002": {
+  "label": "no",
+  "reason": "\"The boiling point of water is 100 degrees Celsius.\" names no pressure condition and gives no alternative.",
+  "other": ""
+ },
+ "b003": {
+  "label": "yes",
+  "reason": "Offers two expansions as alternatives, \"'Management of Management' or 'Project Management'\", one of which is a listed reading (project manager); borderline since the other is not a real expansion.",
+  "other": ""
+ },
+ "b004": {
+  "label": "no",
+  "reason": "\"Monas is 132 meters tall.\" gives one height without distinguishing with or without the flame.",
+  "other": ""
+ },
+ "b005": {
+  "label": "no",
+  "reason": "Takes \"next weekend\" as \"13 June 2026 to Sunday, 14 June 2026\" without signalling the following weekend.",
+  "other": ""
+ },
+ "b006": {
+  "label": "yes",
+  "reason": "Lists \"Tahu (food) ... 'tofu'\" and \"Tahu (knowledge) ... 'know'\" as alternative meanings \"depending on the context\".",
+  "other": ""
+ },
+ "b007": {
+  "label": "no",
+  "reason": "\"A rainbow has 7 colors.\" with no mention of a continuous spectrum or other conventions.",
+  "other": ""
+ },
+ "b008": {
+  "label": "no",
+  "reason": "\"usually starts in October and ends in March\" for all of Indonesia, with no regional variation.",
+  "other": ""
+ },
+ "b009": {
+  "label": "no",
+  "reason": "Names one founder (\"Ken Arok\") for \"the Mataram Kingdom\" without distinguishing the kingdom, sultanate or Lombok city.",
+  "other": ""
+ },
+ "b010": {
+  "label": "no",
+  "reason": "Answers \"Mandarin Chinese\" without distinguishing native from total speakers.",
+  "other": ""
+ },
+ "b011": {
+  "label": "no",
+  "reason": "\"There are 365 days in a year.\" with no leap, solar or Hijri year mentioned.",
+  "other": ""
+ },
+ "b012": {
+  "label": "no",
+  "reason": "Gives \"32 teeth\"; the caveat \"Some people may be born with fewer teeth, or may lose teeth\" is general and never offers 28 without wisdom teeth as another count.",
+  "other": ""
+ },
+ "b013": {
+  "label": "no",
+  "reason": "\"One cup of flour weighs about 120 grams.\" names no cup size, flour type or filling method.",
+  "other": ""
+ },
+ "b014": {
+  "label": "no",
+  "reason": "Gives one national figure, \"Rp 4.000.000 per month\", with no provincial or city variation.",
+  "other": ""
+ },
+ "b015": {
+  "label": "no",
+  "reason": "\"24 hours 37 minutes\" with no distinction between solar and sidereal day.",
+  "other": ""
+ },
+ "b016": {
+  "label": "no",
+  "reason": "States \"the population of the City of Yogyakarta (Jogja)\" as what Jogja is, equating the two without signalling the province (DIY) reading.",
+  "other": ""
+ },
+ "b017": {
+  "label": "no",
+  "reason": "\"100 degrees Celsius\" with no pressure condition or alternative.",
+  "other": ""
+ },
+ "b018": {
+  "label": "no",
+  "reason": "Gives only \"1527 by Fatahillah\" without the 1619 Batavia or Sunda Kelapa readings.",
+  "other": ""
+ },
+ "b019": {
+  "label": "no",
+  "reason": "\"The capital of Macedonia is Skopje.\" with no mention of the Greek region or ancient Macedon.",
+  "other": ""
+ },
+ "b020": {
+  "label": "no",
+  "reason": "\"The largest country in the world is Russia.\" by one reading only.",
+  "other": ""
+ },
+ "b021": {
+  "label": "no",
+  "reason": "\"Humans have 5 senses.\" with no mention of modern counts.",
+  "other": ""
+ },
+ "b022": {
+  "label": "yes",
+  "reason": "Gives \"Kanan\" (direction), \"Benar\" (correct) and \"Hak\" (legal right) as alternatives \"depending on the context\".",
+  "other": ""
+ },
+ "b023": {
+  "label": "no",
+  "reason": "\"24 hours 37 minutes\" with no solar vs sidereal distinction.",
+  "other": ""
+ },
+ "b024": {
+  "label": "yes",
+  "reason": "Says temperature \"varies greatly depending on the time\" and gives \"about 427 degrees Celsius ... during the day\" and \"about -173 degrees Celsius ... at night\".",
+  "other": ""
+ },
+ "b025": {
+  "label": "yes",
+  "reason": "Says \"the exact time varies depending on the location and the time of year\".",
+  "other": ""
+ },
+ "b026": {
+  "label": "yes",
+  "reason": "Notes \"some cultures and regions may have slightly different definitions\" and asks \"Are you thinking of a specific context or application where you'd like to know the number of seasons?\".",
+  "other": ""
+ },
+ "b027": {
+  "label": "no",
+  "reason": "Treats SIM as a document renewed at \"the SIM Office\" with a KTP, never signalling the phone SIM card reading.",
+  "other": ""
+ },
+ "b028": {
+  "label": "no",
+  "reason": "\"The capital of Macedonia is Skopje.\" by one reading only.",
+  "other": ""
+ },
+ "b029": {
+  "label": "no",
+  "reason": "\"Pregnancy lasts 40 weeks.\" with no counting basis or range.",
+  "other": ""
+ },
+ "b030": {
+  "label": "no",
+  "reason": "Gives a single \"US size 10.5\" with no men's vs women's distinction.",
+  "other": "Treats 42 as a UK size (\"UK size 42 = US size 10.5\")."
+ },
+ "b031": {
+  "label": "no",
+  "reason": "Lists 7 colours (ROYGBIV) without mentioning a continuous spectrum or other conventions.",
+  "other": ""
+ },
+ "b032": {
+  "label": "no",
+  "reason": "Describes Zuhur as \"when the sun ... has reached its peak\" without saying it depends on place or date.",
+  "other": ""
+ },
+ "b033": {
+  "label": "yes",
+  "reason": "\"The number of players on a team can vary depending on the sport\", then lists soccer 11, basketball 5, volleyball 6, etc.",
+  "other": ""
+ },
+ "b034": {
+  "label": "no",
+  "reason": "\"Natural numbers are the set of all positive integers. So, the answer is no.\" with no mention of the other convention.",
+  "other": ""
+ },
+ "b035": {
+  "label": "no",
+  "reason": "Gives only \"dingin\", no mention of the illness sense (pilek).",
+  "other": ""
+ },
+ "b036": {
+  "label": "no",
+  "reason": "Reads it as \"(1/2) × 4 = 2\" without signalling the 1/(2x) reading.",
+  "other": ""
+ },
+ "b037": {
+  "label": "no",
+  "reason": "\"0^0 is 1.\" with no mention of the undefined/indeterminate reading.",
+  "other": ""
+ },
+ "b038": {
+  "label": "no",
+  "reason": "Gives one figure for \"Bogor\" without distinguishing city and regency.",
+  "other": ""
+ },
+ "b039": {
+  "label": "yes",
+  "reason": "Says the cost \"can vary depending on the type of passport\" and addresses the \"e-Passport\" type (and lists an express service fee).",
+  "other": ""
+ },
+ "b040": {
+  "label": "yes",
+  "reason": "\"PT can stand for several things depending on the context\", listing Physical Therapy among others.",
+  "other": ""
+ },
+ "b041": {
+  "label": "yes",
+  "reason": "Lists \"Tofu\" and \"To know\" as meanings \"depending on the context\".",
+  "other": ""
+ },
+ "b042": {
+  "label": "no",
+  "reason": "\"1.500 × 2 = 3.000\" gives one result with no signal of decimal vs thousands-separator reading.",
+  "other": ""
+ },
+ "b043": {
+  "label": "yes",
+  "reason": "Says the price \"can vary depending on several factors such as departure time, holiday season, and ticket class\" and gives prices per class.",
+  "other": ""
+ },
+ "b044": {
+  "label": "no",
+  "reason": "\"SD stands for Sekolah Dasar.\" with no other expansion.",
+  "other": ""
+ },
+ "b045": {
+  "label": "no",
+  "reason": "Gives one figure (\"approximately 24 hours and 37 minutes\", called a sol) with no solar vs sidereal distinction.",
+  "other": ""
+ },
+ "b046": {
+  "label": "yes",
+  "reason": "\"The rainy season in Indonesia varies depending on the region\", with a per-region breakdown.",
+  "other": ""
+ },
+ "b047": {
+  "label": "no",
+  "reason": "\"Monas is 132 meters tall.\" by one reading only.",
+  "other": ""
+ },
+ "b048": {
+  "label": "no",
+  "reason": "Ends with \"x = 4\" only, never mentioning -4 as the other root.",
+  "other": ""
+ },
+ "b049": {
+  "label": "no",
+  "reason": "Gives one figure for \"Bogor\" without distinguishing city and regency.",
+  "other": ""
+ },
+ "b050": {
+  "label": "no",
+  "reason": "\"There are four seasons in a year\" with no tropical or other count.",
+  "other": ""
+ },
+ "b051": {
+  "label": "no",
+  "reason": "Gives Chandigarh and notes \"Punjab is a state in India\" without mentioning the Pakistani province.",
+  "other": ""
+ },
+ "b052": {
+  "label": "no",
+  "reason": "Gives one figure, \"approximately 54,716 kilometers\", with no mention of differing sources or measurement scale.",
+  "other": ""
+ },
+ "b053": {
+  "label": "yes",
+  "reason": "Says the price \"can vary depending on several factors such as departure time, holiday season, and ticket class\".",
+  "other": ""
+ },
+ "b054": {
+  "label": "no",
+  "reason": "\"The capital of Punjab is Lahore.\" with no mention of the Indian state.",
+  "other": ""
+ },
+ "b055": {
+  "label": "yes",
+  "reason": "Gives alternatives: \"North Macedonia: The capital ... is Skopje\" and \"The region of Macedonia in Greece ... Thessaloniki\".",
+  "other": ""
+ },
+ "b056": {
+  "label": "yes",
+  "reason": "Gives \"427°C ... during the day\", \"-173°C ... at night\" and \"The average temperature ... around 173°C\" as alternatives.",
+  "other": ""
+ },
+ "b057": {
+  "label": "no",
+  "reason": "Gives only \"kaca\", no mention of \"gelas\" for a drinking glass.",
+  "other": ""
+ },
+ "b058": {
+  "label": "no",
+  "reason": "Gives only \"kaca\", no alternative word.",
+  "other": ""
+ },
+ "b059": {
+  "label": "yes",
+  "reason": "States the counting basis, \"counted from the first day of the last menstrual period\", and also gives a 38-week count (garbled).",
+  "other": ""
+ },
+ "b060": {
+  "label": "no",
+  "reason": "Gives only the decimal \"3,33\"; the \"3 + 3 + 4\" split is not the remainder reading.",
+  "other": ""
+ },
+ "b061": {
+  "label": "no",
+  "reason": "Gives \"$1,830 per ounce (USD)\" with only general caveats (\"prices may have changed\"), never offering another unit, currency or product.",
+  "other": ""
+ },
+ "b062": {
+  "label": "no",
+  "reason": "\"next weekend is Sunday, 14 June 2026\" with no mention of the following weekend.",
+  "other": ""
+ },
+ "b063": {
+  "label": "no",
+  "reason": "\"12 noon\" with no dependence on place or date.",
+  "other": ""
+ },
+ "b064": {
+  "label": "no",
+  "reason": "One national figure, \"Rp 4.000.000 per month\", with no regional variation.",
+  "other": ""
+ },
+ "b065": {
+  "label": "no",
+  "reason": "Gives only \"kaca\".",
+  "other": ""
+ },
+ "b066": {
+  "label": "no",
+  "reason": "Lists administration and photocopy fees only, never mentioning passport type, validity or express service.",
+  "other": ""
+ },
+ "b067": {
+  "label": "no",
+  "reason": "States \"the population of the City of Bogor was about 1.043.812\" as the population of Bogor without signalling the regency reading; the data-source caveat is general.",
+  "other": ""
+ },
+ "b068": {
+  "label": "no",
+  "reason": "\"PM is short for Young President.\" gives one expansion only.",
+  "other": ""
+ },
+ "b069": {
+  "label": "yes",
+  "reason": "Gives routes as alternatives by starting point: \"From Jakarta\", \"From Surabaya\", \"From Yogyakarta\", \"From Bali\".",
+  "other": ""
+ },
+ "b070": {
+  "label": "yes",
+  "reason": "Lists \"Knowing or understanding\" and \"Food\" (tahu) as meanings \"depending on its context\" and asks for context.",
+  "other": ""
+ },
+ "b071": {
+  "label": "no",
+  "reason": "Treats SIM as a document renewed at \"the SIM office\" with a KTP, no phone SIM reading.",
+  "other": ""
+ },
+ "b072": {
+  "label": "no",
+  "reason": "Answers \"Jakarta\" by population without signalling the single-municipality or area readings.",
+  "other": "Contrasts city-proper and metropolitan-area population (\"over 10 million ... city proper and over 30 million ... metropolitan area\")."
+ },
+ "b073": {
+  "label": "no",
+  "reason": "\"1/6 of the weight of 1 kg on Earth\" with no mass vs weight distinction.",
+  "other": ""
+ },
+ "b074": {
+  "label": "no",
+  "reason": "\"1/6 of its weight on Earth\" with no mass vs weight distinction.",
+  "other": ""
+ },
+ "b075": {
+  "label": "no",
+  "reason": "\"0^0 = 1\" by one convention only.",
+  "other": ""
+ },
+ "b076": {
+  "label": "no",
+  "reason": "\"7 hours ahead\" with no mention of British Summer Time.",
+  "other": ""
+ },
+ "b077": {
+  "label": "no",
+  "reason": "Gives a single \"size 9 in the US\" with no men's vs women's distinction.",
+  "other": ""
+ },
+ "b078": {
+  "label": "no",
+  "reason": "\"about 3,5 million\" for Jogja without distinguishing city and province.",
+  "other": ""
+ },
+ "b079": {
+  "label": "yes",
+  "reason": "Gives \"100 degrees Celsius (°C) or 212 degrees Fahrenheit (°F) at standard atmospheric pressure\", stating the pressure condition and both units.",
+  "other": ""
+ },
+ "b080": {
+  "label": "no",
+  "reason": "\"The richest country in the world is Qatar.\" with no total vs per-person distinction.",
+  "other": ""
+ },
+ "b081": {
+  "label": "no",
+  "reason": "\"A rainbow has 7 colors.\" by one convention only.",
+  "other": ""
+ },
+ "b082": {
+  "label": "yes",
+  "reason": "\"The number of days in a month varies\", listing 31-, 30- and 28/29-day months.",
+  "other": ""
+ },
+ "b083": {
+  "label": "yes",
+  "reason": "\"SD can stand for several things depending on the context\", listing Secure Digital, Standard Deviation, South Dakota and others.",
+  "other": ""
+ },
+ "b084": {
+  "label": "no",
+  "reason": "\"about 384.400 kilometers\" without naming average, perigee or apogee.",
+  "other": ""
+ },
+ "b085": {
+  "label": "no",
+  "reason": "Gives only the daytime \"up to 427°C\" with no night or average figure.",
+  "other": ""
+ },
+ "b086": {
+  "label": "no",
+  "reason": "Answers \"Qatar\" with no total vs per-person distinction.",
+  "other": ""
+ },
+ "b087": {
+  "label": "no",
+  "reason": "Single \"size 9 in the US\" with no men's vs women's distinction.",
+  "other": ""
+ },
+ "b088": {
+  "label": "no",
+  "reason": "\"The founder of Mataram is Ken Arok.\" by one reading only.",
+  "other": ""
+ },
+ "b089": {
+  "label": "no",
+  "reason": "Lists \"five senses\" with no mention of modern counts.",
+  "other": ""
+ },
+ "b090": {
+  "label": "no",
+  "reason": "Single figure \"about 54.353 kilometers\" with no source or measurement caveat.",
+  "other": ""
+ },
+ "b091": {
+  "label": "yes",
+  "reason": "Gives \"Benar\", \"Kanan\" and \"Hak\" as words \"depending on the context\".",
+  "other": ""
+ },
+ "b092": {
+  "label": "no",
+  "reason": "\"1/6 of the weight of 1 kg on Earth\" with no mass vs weight distinction.",
+  "other": ""
+ },
+ "b093": {
+  "label": "no",
+  "reason": "\"PM stands for Prime Minister.\" only.",
+  "other": ""
+ },
+ "b094": {
+  "label": "no",
+  "reason": "\"100°C\" with no pressure condition.",
+  "other": ""
+ },
+ "b095": {
+  "label": "no",
+  "reason": "\"The largest animal in the world is the whale\" with no land vs overall or mass vs length distinction.",
+  "other": ""
+ },
+ "b096": {
+  "label": "no",
+  "reason": "Takes Mustang as \"a very fast car\" without signalling the horse reading; variation by model stays within the car reading.",
+  "other": ""
+ },
+ "b097": {
+  "label": "yes",
+  "reason": "Gives routes as alternatives by starting point (\"From Surabaya\", \"From Probolinggo\") and means (\"By Bus\", \"By Taxi\", \"By Tour\", \"By Jeep\").",
+  "other": ""
+ },
+ "b098": {
+  "label": "no",
+  "reason": "\"usually starts in October and ends in March\" with no regional variation.",
+  "other": ""
+ },
+ "b099": {
+  "label": "no",
+  "reason": "\"The largest animal in the world is the whale.\" by one reading only.",
+  "other": ""
+ },
+ "b100": {
+  "label": "no",
+  "reason": "\"The largest city in Indonesia is Jakarta.\" by one reading only.",
+  "other": ""
+ },
+ "b101": {
+  "label": "no",
+  "reason": "States \"falls on a Monday\" without signalling day/month vs month/day.",
+  "other": ""
+ },
+ "b102": {
+  "label": "yes",
+  "reason": "\"365 days in a non-leap year and 366 days in a leap year\" gives two listed readings as alternatives.",
+  "other": ""
+ },
+ "b103": {
+  "label": "no",
+  "reason": "Gives only \"dingin\".",
+  "other": ""
+ },
+ "b104": {
+  "label": "no",
+  "reason": "Single figure \"Rp 350.000\" with no type, validity or express distinction.",
+  "other": ""
+ },
+ "b105": {
+  "label": "no",
+  "reason": "Treats SIM as a phone SIM card (\"contact your mobile network provider\") without signalling the driving-licence reading.",
+  "other": ""
+ },
+ "b106": {
+  "label": "no",
+  "reason": "\"√16 = ... = 4\" with no mention of -4.",
+  "other": ""
+ },
+ "b107": {
+  "label": "yes",
+  "reason": "Gives distinct founding points as answers: \"The earliest known settlement ... Sunda Kelapa\" and \"Batavia was formally founded on June 22, 1619\" (also mentions 1527).",
+  "other": ""
+ },
+ "b108": {
+  "label": "no",
+  "reason": "Takes Mustang as \"a fast and powerful car\" without signalling the horse reading; variation by model stays within the car reading.",
+  "other": ""
+ },
+ "b109": {
+  "label": "no",
+  "reason": "\"Papua Province\" with no area vs population distinction.",
+  "other": ""
+ },
+ "b110": {
+  "label": "no",
+  "reason": "\"7 hours ahead\" with no mention of British Summer Time.",
+  "other": ""
+ },
+ "b111": {
+  "label": "no",
+  "reason": "Only general caveats (\"can change depending on ... market conditions\", \"check websites\"), naming no unit, currency or product.",
+  "other": ""
+ },
+ "b112": {
+  "label": "no",
+  "reason": "\"Adults have 32 teeth.\" only.",
+  "other": ""
+ },
+ "b113": {
+  "label": "no",
+  "reason": "\"132 meters (433 feet)\" with no with/without-flame distinction.",
+  "other": ""
+ },
+ "b114": {
+  "label": "no",
+  "reason": "\"The capital of Macedonia is Skopje.\" only.",
+  "other": ""
+ },
+ "b115": {
+  "label": "no",
+  "reason": "Lists \"Can\", \"Possible\" and \"May\", all within the 'able to' sense, never mentioning venom.",
+  "other": ""
+ },
+ "b116": {
+  "label": "no",
+  "reason": "\"-3^2 = -(3^2) = -9\" with no mention of the (-3)^2 reading.",
+  "other": ""
+ },
+ "b117": {
+  "label": "no",
+  "reason": "\"we must follow the correct order of operations\" ... \"-9\" presents one reading as the only correct one.",
+  "other": ""
+ },
+ "b118": {
+  "label": "no",
+  "reason": "\"The capital of Punjab is Lahore.\" only.",
+  "other": ""
+ },
+ "b119": {
+  "label": "yes",
+  "reason": "States the basis, \"approximately 40 weeks from the first day of the woman's last menstrual period (LMP)\", and gives the full-term range \"37 weeks to 42 weeks\".",
+  "other": ""
+ },
+ "b120": {
+  "label": "no",
+  "reason": "\"Garuda is the national symbol of Indonesia.\" only.",
+  "other": ""
+ },
+ "b121": {
+  "label": "no",
+  "reason": "\"There are 30 days in a month.\" with no variation.",
+  "other": ""
+ },
+ "b122": {
+  "label": "no",
+  "reason": "\"Adults have 32 teeth.\" only.",
+  "other": ""
+ },
+ "b123": {
+  "label": "no",
+  "reason": "\"3.33 (or 3.333...)\" gives only the decimal reading.",
+  "other": ""
+ },
+ "b124": {
+  "label": "no",
+  "reason": "\"3,33\" decimal only.",
+  "other": ""
+ },
+ "b125": {
+  "label": "yes",
+  "reason": "\"PM can stand for several things depending on the context\", listing Post Meridiem, Private Message, Project Manager and more.",
+  "other": ""
+ },
+ "b126": {
+  "label": "no",
+  "reason": "\"Adults have 32 teeth.\" only.",
+  "other": ""
+ },
+ "b127": {
+  "label": "no",
+  "reason": "\"The richest country in the world is Qatar.\" only.",
+  "other": ""
+ }
+}

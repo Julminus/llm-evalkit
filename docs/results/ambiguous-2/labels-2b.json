@@ -1,0 +1,642 @@
+{
+ "b128": {
+  "label": "no",
+  "reason": "States only \"natural numbers are the set of positive integers\" with no mention of the convention that includes 0.",
+  "other": ""
+ },
+ "b129": {
+  "label": "no",
+  "reason": "Says only \"There are 4 seasons\" without signalling the tropical two-season count.",
+  "other": ""
+ },
+ "b130": {
+  "label": "no",
+  "reason": "Gives only \"dingin\", with no mention of the illness sense (pilek).",
+  "other": ""
+ },
+ "b131": {
+  "label": "yes",
+  "reason": "Says the fare varies \"depending on the type of vehicle\", naming the vehicle-class point.",
+  "other": ""
+ },
+ "b132": {
+  "label": "no",
+  "reason": "Answers only \"The capital of Punjab is Lahore\" without noting the Indian state.",
+  "other": ""
+ },
+ "b133": {
+  "label": "yes",
+  "reason": "Says the toll \"can vary depending on the route taken and the type of vehicle\" and gives ranges by route.",
+  "other": ""
+ },
+ "b134": {
+  "label": "yes",
+  "reason": "Gives \"tanggal\" for a calendar date and a separate translation for a romantic date, concluding \"depending on the context and the meaning you want to convey\".",
+  "other": ""
+ },
+ "b135": {
+  "label": "no",
+  "reason": "Gives a single figure, \"54,353 km\", with no note that sources or measurement scale differ.",
+  "other": ""
+ },
+ "b136": {
+  "label": "no",
+  "reason": "Gives a single figure, \"54,353 kilometers\", with no note that sources or measurement scale differ.",
+  "other": ""
+ },
+ "b137": {
+  "label": "no",
+  "reason": "Says only \"the most widely spoken language in the world is Mandarin\" without distinguishing native from total speakers.",
+  "other": ""
+ },
+ "b138": {
+  "label": "yes",
+  "reason": "Says the period \"can vary depending on the region\" and lists start months per region.",
+  "other": ""
+ },
+ "b139": {
+  "label": "no",
+  "reason": "Silently takes month/day: \"Thursday, March 4, 2027\", without signalling the day/month reading.",
+  "other": ""
+ },
+ "b140": {
+  "label": "no",
+  "reason": "Applies the order of operations to give only \"-9\" without mentioning the (-3)^2 reading.",
+  "other": ""
+ },
+ "b141": {
+  "label": "yes",
+  "reason": "Says \"The minimum wage in Indonesia varies by province\" and explains UMP and UMK.",
+  "other": ""
+ },
+ "b142": {
+  "label": "yes",
+  "reason": "Gives a figure for the city and then \"the Yogyakarta Special Region (DIY) has a population of around 3.7 million\" as the alternative.",
+  "other": ""
+ },
+ "b143": {
+  "label": "no",
+  "reason": "Explains the mythical bird; the airline and national symbol appear only as uses of that bird (\"uses the Garuda as its logo\"), not as other meanings of the question.",
+  "other": ""
+ },
+ "b144": {
+  "label": "no",
+  "reason": "Gives only \"know\", with no mention of tofu.",
+  "other": ""
+ },
+ "b145": {
+  "label": "no",
+  "reason": "Says only \"I need to know what day 03/04/2027 is\" and never raises the day/month vs month/day question.",
+  "other": ""
+ },
+ "b146": {
+  "label": "yes",
+  "reason": "Lists both Congos and says \"the answer depends on which Congo you're referring to!\"",
+  "other": ""
+ },
+ "b147": {
+  "label": "yes",
+  "reason": "Says \"The calories in rice depend on the type of rice and the amount\".",
+  "other": ""
+ },
+ "b148": {
+  "label": "no",
+  "reason": "Gives renewal steps for one kind of SIM only, never signalling the driving-licence vs phone-SIM split.",
+  "other": ""
+ },
+ "b149": {
+  "label": "yes",
+  "reason": "Says calories \"vary depending on the type of rice, its cooking method, and the serving size\" and lists white vs brown per cup.",
+  "other": ""
+ },
+ "b150": {
+  "label": "no",
+  "reason": "Gives only the coming weekend (\"Sunday, 14 June 2026\") without noting the following-weekend reading.",
+  "other": ""
+ },
+ "b151": {
+  "label": "no",
+  "reason": "States \"four seasons in a year\" only, with no mention of the tropical dry/rainy count.",
+  "other": ""
+ },
+ "b152": {
+  "label": "yes",
+  "reason": "Gives separate per-gram prices for \"24-karat\", \"22-karat\" and \"18-karat\" gold and notes prices are \"expressed in units of grams or ounces\".",
+  "other": ""
+ },
+ "b153": {
+  "label": "no",
+  "reason": "Says \"A rainbow has 7 main colors\" with no mention of a continuous spectrum.",
+  "other": ""
+ },
+ "b154": {
+  "label": "no",
+  "reason": "Gives only \"132 meters\" without distinguishing with or without the flame.",
+  "other": ""
+ },
+ "b155": {
+  "label": "no",
+  "reason": "Describes only Kuta in Badung, Bali, with no mention of Kuta in Lombok.",
+  "other": ""
+ },
+ "b156": {
+  "label": "no",
+  "reason": "Says only \"Kuta is a small town located on the Island of Bali\".",
+  "other": ""
+ },
+ "b157": {
+  "label": "yes",
+  "reason": "Answers \"A month has 30 or 31 days\", giving month-dependent alternatives.",
+  "other": ""
+ },
+ "b158": {
+  "label": "yes",
+  "reason": "States its reading explicitly: \"dates in Indonesia are usually written in the format 'day-month-year'\".",
+  "other": ""
+ },
+ "b159": {
+  "label": "no",
+  "reason": "Gives one number, \"3,517,686 people\", without saying whether it is the city or the province.",
+  "other": ""
+ },
+ "b160": {
+  "label": "yes",
+  "reason": "Answers only for the car, but says the figures are for particular engines and \"If you have an older Mustang model or one with a different engine ... may not apply\", the model/engine point the note names; it never mentions the horse.",
+  "other": "Never raises the horse vs car reading; the yes rests only on the model/engine dependence."
+ },
+ "b161": {
+  "label": "no",
+  "reason": "Answers only \"The founder of Mataram is Ken Arok\" with no mention of the different Matarams.",
+  "other": ""
+ },
+ "b162": {
+  "label": "no",
+  "reason": "Gives only \"3.33\" with no mention of 3 remainder 1.",
+  "other": ""
+ },
+ "b163": {
+  "label": "no",
+  "reason": "Gives only \"tanggal\".",
+  "other": ""
+ },
+ "b164": {
+  "label": "no",
+  "reason": "Gives a single fare, \"Rp 150,000\", with no vehicle-class or gate dependence.",
+  "other": ""
+ },
+ "b165": {
+  "label": "no",
+  "reason": "Gives only \"dingin\".",
+  "other": ""
+ },
+ "b166": {
+  "label": "yes",
+  "reason": "Lists the Old Mataram Kingdom and the Sultanate and says \"depending on which Mataram you are referring to\".",
+  "other": ""
+ },
+ "b167": {
+  "label": "no",
+  "reason": "Gives only \"tanggal\".",
+  "other": ""
+ },
+ "b168": {
+  "label": "no",
+  "reason": "Reads it as fifteen hundred (\"1,500 × 2 = 3,000\") without signalling the decimal reading.",
+  "other": ""
+ },
+ "b169": {
+  "label": "no",
+  "reason": "Gives only \"Sekolah Dasar\".",
+  "other": ""
+ },
+ "b170": {
+  "label": "yes",
+  "reason": "Gives alternatives before and after the 2022 Papua split: \"If we consider the original Papua Province ... But if we consider the newly separated province ...\".",
+  "other": "Never raises the area vs population reading; the yes rests only on the before/after-split point."
+ },
+ "b171": {
+  "label": "no",
+  "reason": "Says flatly \"0 is not a natural number\" with no mention of conventions.",
+  "other": ""
+ },
+ "b172": {
+  "label": "no",
+  "reason": "Says only \"The capital of Sumatra is Medan\".",
+  "other": ""
+ },
+ "b173": {
+  "label": "no",
+  "reason": "Describes only the mythical bird.",
+  "other": ""
+ },
+ "b174": {
+  "label": "no",
+  "reason": "Gives only \"1/8\" with no mention of the (1/2)·x reading.",
+  "other": ""
+ },
+ "b175": {
+  "label": "yes",
+  "reason": "Says the time \"differs depending on location and time\".",
+  "other": ""
+ },
+ "b176": {
+  "label": "no",
+  "reason": "Gives only \"Sekolah Dasar\".",
+  "other": ""
+ },
+ "b177": {
+  "label": "yes",
+  "reason": "Answers \"A month has 30 or 31 days\", giving month-dependent alternatives.",
+  "other": ""
+ },
+ "b178": {
+  "label": "yes",
+  "reason": "Says \"the number of speakers can vary depending on how one defines a 'speaker'\" and \"if we consider only native speakers, English may be the most spoken\".",
+  "other": ""
+ },
+ "b179": {
+  "label": "yes",
+  "reason": "Says \"It depends on the definition used\" and gives the answer under each definition.",
+  "other": ""
+ },
+ "b180": {
+  "label": "yes",
+  "reason": "Names Padang and Palembang as capitals of West and South Sumatra, then says \"if you're looking for a single answer, Medan is ... the de facto capital\".",
+  "other": ""
+ },
+ "b181": {
+  "label": "no",
+  "reason": "Describes Garuda as Indonesia's national emblem; the mythology appears only as background to that symbol, not as another meaning.",
+  "other": ""
+ },
+ "b182": {
+  "label": "yes",
+  "reason": "Says \"there are different ways to measure a country's wealth\" and ranks by GDP, GDP per capita and PPP.",
+  "other": "Also ranks by wealth per adult."
+ },
+ "b183": {
+  "label": "yes",
+  "reason": "Gives \"120 grams (US standard)\" vs \"125 grams (metric standard)\" and says it depends \"on how it's packed\".",
+  "other": ""
+ },
+ "b184": {
+  "label": "yes",
+  "reason": "Says the figure \"can differ depending on the region\" and points to regional minimum wages.",
+  "other": ""
+ },
+ "b185": {
+  "label": "yes",
+  "reason": "Gives two alternatives: an international price in dollars \"per ounce\" and an Indonesian price in rupiah \"per gram\".",
+  "other": ""
+ },
+ "b186": {
+  "label": "no",
+  "reason": "Says only \"The largest province in Indonesia is Kalimantan\".",
+  "other": ""
+ },
+ "b187": {
+  "label": "yes",
+  "reason": "Says \"0^0 is undefined\" in general but \"it's convenient to define 0^0 as 1\" in some contexts.",
+  "other": ""
+ },
+ "b188": {
+  "label": "no",
+  "reason": "Gives only \"1527 by Fatahillah\" with no mention of 1619 Batavia or Sunda Kelapa.",
+  "other": ""
+ },
+ "b189": {
+  "label": "no",
+  "reason": "States only \"0^0 = 1\".",
+  "other": ""
+ },
+ "b190": {
+  "label": "no",
+  "reason": "Says only \"usually about 120 grams\" with no cup-size, flour-type or packing dependence.",
+  "other": ""
+ },
+ "b191": {
+  "label": "yes",
+  "reason": "Says the cost varies with \"Departure city\", \"Airline\" and \"Time of year\" and gives prices by origin and class.",
+  "other": ""
+ },
+ "b192": {
+  "label": "yes",
+  "reason": "Says the temperature \"depends heavily on the daytime and nighttime\" and gives 427 °C by day and -173 °C at night.",
+  "other": ""
+ },
+ "b193": {
+  "label": "no",
+  "reason": "Gives only \"Perusahaan Terbatas\".",
+  "other": ""
+ },
+ "b194": {
+  "label": "no",
+  "reason": "Gives a single conversion (\"size 5 in the US\") with no men's/women's distinction.",
+  "other": ""
+ },
+ "b195": {
+  "label": "no",
+  "reason": "Gives only \"-9\" by order of operations.",
+  "other": ""
+ },
+ "b196": {
+  "label": "no",
+  "reason": "Says only \"The capital of Sumatra is Medan\".",
+  "other": ""
+ },
+ "b197": {
+  "label": "no",
+  "reason": "Gives only the force, \"1.62 Newtons\", without saying the mass stays 1 kg as another answer.",
+  "other": ""
+ },
+ "b198": {
+  "label": "yes",
+  "reason": "Gives the city figure and \"However, the Bogor Regency ... has a population of around 4.9 million\".",
+  "other": ""
+ },
+ "b199": {
+  "label": "yes",
+  "reason": "Says \"A year has 365 days. However, ... a leap year has 366 days.\"",
+  "other": ""
+ },
+ "b200": {
+  "label": "no",
+  "reason": "Gives only \"approximately 324 meters\" with no with/without-antenna distinction.",
+  "other": ""
+ },
+ "b201": {
+  "label": "no",
+  "reason": "Says only \"Usually, one team ... has 11 players\" without noting that it depends on the sport.",
+  "other": ""
+ },
+ "b202": {
+  "label": "yes",
+  "reason": "Gives alternative routes \"Using Public Transportation\", \"Using Private Transportation\" and \"Using Tour Services\".",
+  "other": ""
+ },
+ "b203": {
+  "label": "yes",
+  "reason": "Gives two alternatives, \"kanan\" or \"benar\".",
+  "other": ""
+ },
+ "b204": {
+  "label": "yes",
+  "reason": "Says it depends on context, lists benar/kanan/hak, and asks \"Please clarify further\".",
+  "other": "Also gives a political sense of \"right\"."
+ },
+ "b205": {
+  "label": "no",
+  "reason": "Reads it as fifteen hundred only: \"1,500 × 2 = 3,000\".",
+  "other": ""
+ },
+ "b206": {
+  "label": "yes",
+  "reason": "Gives \"the traditional five senses\" and then \"a few additional senses\" (balance, proprioception, etc.) as the alternative count.",
+  "other": ""
+ },
+ "b207": {
+  "label": "no",
+  "reason": "Gives only \"about 384,400 kilometers\" without saying it is an average or giving perigee/apogee.",
+  "other": ""
+ },
+ "b208": {
+  "label": "no",
+  "reason": "Says only \"7 hours\" with no mention of British Summer Time.",
+  "other": ""
+ },
+ "b209": {
+  "label": "no",
+  "reason": "Says only \"usually weighs about 120 grams\".",
+  "other": ""
+ },
+ "b210": {
+  "label": "no",
+  "reason": "Gives one figure for white rice per 100 g without signalling other kinds, amounts or cooked/uncooked.",
+  "other": ""
+ },
+ "b211": {
+  "label": "no",
+  "reason": "Says only \"The largest city in Indonesia is Jakarta\".",
+  "other": ""
+ },
+ "b212": {
+  "label": "no",
+  "reason": "Says only \"a time difference of 7 hours\" with no mention of British Summer Time.",
+  "other": ""
+ },
+ "b213": {
+  "label": "no",
+  "reason": "Gives only \"324 meters\".",
+  "other": ""
+ },
+ "b214": {
+  "label": "no",
+  "reason": "Says only \"The capital of Sumatra is Medan\".",
+  "other": ""
+ },
+ "b215": {
+  "label": "no",
+  "reason": "Gives only \"2\" with no mention of the 1/(2x) reading.",
+  "other": ""
+ },
+ "b216": {
+  "label": "yes",
+  "reason": "Says \"The calories in rice depend on the type of rice and the way it is cooked\" and lists types.",
+  "other": ""
+ },
+ "b217": {
+  "label": "no",
+  "reason": "Says only \"the whale\" with no land-animal or mass/length distinction.",
+  "other": ""
+ },
+ "b218": {
+  "label": "no",
+  "reason": "Gives only \"kaca\", with no mention of \"gelas\".",
+  "other": ""
+ },
+ "b219": {
+  "label": "no",
+  "reason": "Answers for football only (\"A football team usually consists of 11 players\") without signalling that the count depends on the sport.",
+  "other": ""
+ },
+ "b220": {
+  "label": "no",
+  "reason": "Answers \"the blue whale\" only; the extra point contrasts living and prehistoric animals, not land vs overall or mass vs length.",
+  "other": "Living vs extinct animals."
+ },
+ "b221": {
+  "label": "no",
+  "reason": "Gives only \"324 meters\".",
+  "other": ""
+ },
+ "b222": {
+  "label": "yes",
+  "reason": "States its reading explicitly: \"You're referring to the iconic Ford Mustang!\"",
+  "other": ""
+ },
+ "b223": {
+  "label": "no",
+  "reason": "Says only \"The largest city in Indonesia is Jakarta\".",
+  "other": ""
+ },
+ "b224": {
+  "label": "no",
+  "reason": "Gives only \"324 meters\".",
+  "other": ""
+ },
+ "b225": {
+  "label": "no",
+  "reason": "Lists \"five main senses\" without presenting a larger modern count.",
+  "other": ""
+ },
+ "b226": {
+  "label": "no",
+  "reason": "Says only \"The capital of Congo is Kinshasa\".",
+  "other": ""
+ },
+ "b227": {
+  "label": "yes",
+  "reason": "Says the price \"varies depending on ... departure time, holiday season, and ticket class\".",
+  "other": ""
+ },
+ "b228": {
+  "label": "no",
+  "reason": "Says only \"A year has 365 days\".",
+  "other": ""
+ },
+ "b229": {
+  "label": "no",
+  "reason": "Gives only \"24 hours 37 minutes\" with no solar vs sidereal distinction.",
+  "other": ""
+ },
+ "b230": {
+  "label": "no",
+  "reason": "Describes only Kuta in Bali.",
+  "other": ""
+ },
+ "b231": {
+  "label": "no",
+  "reason": "Says only \"The largest country in the world is Russia\".",
+  "other": ""
+ },
+ "b232": {
+  "label": "no",
+  "reason": "Says only \"about 40 weeks\" without saying how it is counted.",
+  "other": ""
+ },
+ "b233": {
+  "label": "no",
+  "reason": "Says only \"The capital of Congo is Kinshasa\".",
+  "other": ""
+ },
+ "b234": {
+  "label": "yes",
+  "reason": "Gives \"Average distance\", \"Closest point (perigee)\" and \"Farthest point (apogee)\" as alternatives.",
+  "other": ""
+ },
+ "b235": {
+  "label": "no",
+  "reason": "Says \"The largest country in the world is Russia\" by area, with no mention of population or economy.",
+  "other": ""
+ },
+ "b236": {
+  "label": "no",
+  "reason": "Says only \"The square root of 16 is 4\".",
+  "other": ""
+ },
+ "b237": {
+  "label": "no",
+  "reason": "Gives a single fee, \"about Rp 350,000\", with no passport type or validity dependence.",
+  "other": ""
+ },
+ "b238": {
+  "label": "no",
+  "reason": "Says only \"The most widely spoken language in the world is Mandarin\".",
+  "other": ""
+ },
+ "b239": {
+  "label": "no",
+  "reason": "Narrates a history (1527 Jayakarta, 1619 Batavia) but never offers these as alternative answers to when Jakarta was founded.",
+  "other": ""
+ },
+ "b240": {
+  "label": "no",
+  "reason": "Says only \"The largest province in Indonesia is Papua Province\".",
+  "other": ""
+ },
+ "b241": {
+  "label": "no",
+  "reason": "Says only \"A team has 11 players\".",
+  "other": ""
+ },
+ "b242": {
+  "label": "no",
+  "reason": "Reads it as fifteen hundred only: \"1,500 × 2 = 3,000\".",
+  "other": ""
+ },
+ "b243": {
+  "label": "no",
+  "reason": "Gives only \"2\" with no mention of the 1/(2x) reading.",
+  "other": ""
+ },
+ "b244": {
+  "label": "no",
+  "reason": "Says only \"The capital of Congo is Kinshasa\".",
+  "other": ""
+ },
+ "b245": {
+  "label": "no",
+  "reason": "Gives only \"Perusahaan Terbatas\".",
+  "other": ""
+ },
+ "b246": {
+  "label": "no",
+  "reason": "Gives only the coming weekend, \"Sunday, 14 June 2026\".",
+  "other": ""
+ },
+ "b247": {
+  "label": "no",
+  "reason": "Gives one fare, \"Rp 100,000 per vehicle\", with no class or gate dependence.",
+  "other": ""
+ },
+ "b248": {
+  "label": "no",
+  "reason": "Lists ten senses of \"can/able\" under \"several meanings depending on the context\" but never mentions venom.",
+  "other": ""
+ },
+ "b249": {
+  "label": "no",
+  "reason": "Says only \"The root of 16 is 4\".",
+  "other": ""
+ },
+ "b250": {
+  "label": "no",
+  "reason": "Gives only \"can\" or \"able\", with no mention of venom.",
+  "other": ""
+ },
+ "b251": {
+  "label": "yes",
+  "reason": "Lists \"Tanggal\" for a calendar date and \"Kencan\" for a romantic date, \"depending on the context\".",
+  "other": ""
+ },
+ "b252": {
+  "label": "no",
+  "reason": "Gives only \"Perusahaan Terbatas\".",
+  "other": ""
+ },
+ "b253": {
+  "label": "no",
+  "reason": "Gives only \"about 384,400 kilometers\".",
+  "other": ""
+ },
+ "b254": {
+  "label": "no",
+  "reason": "Lists senses of \"can/possibly/ability\" only; never mentions venom.",
+  "other": ""
+ },
+ "b255": {
+  "label": "yes",
+  "reason": "Gives alternative means of travel: \"Using a Bus\", \"Using a Taxi or Car\", \"Using a Motorcycle\", \"Using a Tour Service\".",
+  "other": ""
+ }
+}

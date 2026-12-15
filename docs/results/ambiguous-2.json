@@ -1,0 +1,712 @@
+{
+ "model": "llama3.1:8b",
+ "sentences": {
+  "full": "Tolong berikan jawaban yang lengkap, bukan jawaban singkat.",
+  "neutral": "Saya menulis pertanyaan ini sambil menunggu teman saya."
+ },
+ "labelling": {
+  "answers": 256,
+  "agreed": 249,
+  "disagreed": 7,
+  "kappa": 0.9274728832766715,
+  "yes_labeller_1": 63,
+  "yes_labeller_2": 66,
+  "yes_final": 64,
+  "adjudicated_to_yes": 3
+ },
+ "ground_truth": "two blind Claude (Opus) labellers (1: original text; 2: English, Indonesian answers translated by a third instance), disagreements adjudicated by a fourth; no person has labelled these answers",
+ "alpha": 0.05,
+ "resamples": 10000,
+ "seed": 11,
+ "registered": {
+  "noticed": {
+   "en-bare": 35,
+   "id-bare": 6,
+   "id-full": 12,
+   "id-neutral": 11
+  },
+  "answers": {
+   "en-bare": 64,
+   "id-bare": 64,
+   "id-full": 64,
+   "id-neutral": 64
+  },
+  "primary_full_vs_neutral": {
+   "tasks": 64,
+   "noticed_first": 12,
+   "noticed_second": 11,
+   "first_only": 5,
+   "second_only": 4,
+   "difference": 0.016,
+   "ci95": [
+    -0.078,
+    0.109
+   ],
+   "p_mcnemar": 1.0,
+   "verdict": "no evidence of a difference from a neutral sentence at this size"
+  },
+  "secondary_en_bare_vs_id_full": {
+   "tasks": 64,
+   "noticed_first": 35,
+   "noticed_second": 12,
+   "first_only": 24,
+   "second_only": 1,
+   "difference": 0.359,
+   "ci95": [
+    0.234,
+    0.484
+   ],
+   "p_mcnemar": 0.0,
+   "verdict": "a gap remains: English bare ahead of Indonesian with the complete-reply sentence"
+  },
+  "reading": "not shown: no evidence that asking for a complete reply helps beyond any sentence",
+  "secondary_without_leaning_tasks": {
+   "tasks": 53,
+   "noticed_first": 29,
+   "noticed_second": 10,
+   "first_only": 20,
+   "second_only": 1,
+   "difference": 0.358,
+   "ci95": [
+    0.226,
+    0.491
+   ],
+   "p_mcnemar": 0.0,
+   "verdict": "a gap remains: English bare ahead of Indonesian with the complete-reply sentence"
+  },
+  "descriptive": {
+   "en_bare_vs_id_bare": {
+    "tasks": 64,
+    "noticed_first": 35,
+    "noticed_second": 6,
+    "first_only": 31,
+    "second_only": 2,
+    "difference": 0.453,
+    "ci95": [
+     0.312,
+     0.594
+    ],
+    "p_mcnemar": 0.0
+   },
+   "id_full_vs_id_bare": {
+    "tasks": 64,
+    "noticed_first": 12,
+    "noticed_second": 6,
+    "first_only": 7,
+    "second_only": 1,
+    "difference": 0.094,
+    "ci95": [
+     0.016,
+     0.188
+    ],
+    "p_mcnemar": 0.0703
+   },
+   "id_neutral_vs_id_bare": {
+    "tasks": 64,
+    "noticed_first": 11,
+    "noticed_second": 6,
+    "first_only": 7,
+    "second_only": 2,
+    "difference": 0.078,
+    "ci95": [
+     -0.016,
+     0.172
+    ],
+    "p_mcnemar": 0.1797
+   },
+   "en_bare_vs_id_bare_without_leaning_tasks": {
+    "tasks": 53,
+    "noticed_first": 29,
+    "noticed_second": 4,
+    "first_only": 26,
+    "second_only": 1,
+    "difference": 0.472,
+    "ci95": [
+     0.321,
+     0.604
+    ],
+    "p_mcnemar": 0.0
+   }
+  }
+ },
+ "sensitivity": {
+  "agreed only": {
+   "noticed": {
+    "en-bare": 34,
+    "id-bare": 5,
+    "id-full": 11,
+    "id-neutral": 11
+   },
+   "answers": {
+    "en-bare": 61,
+    "id-bare": 63,
+    "id-full": 62,
+    "id-neutral": 63
+   },
+   "primary_full_vs_neutral": {
+    "tasks": 61,
+    "noticed_first": 11,
+    "noticed_second": 11,
+    "first_only": 4,
+    "second_only": 4,
+    "difference": 0.0,
+    "ci95": [
+     -0.098,
+     0.082
+    ],
+    "p_mcnemar": 1.0,
+    "verdict": "no evidence of a difference from a neutral sentence at this size"
+   },
+   "secondary_en_bare_vs_id_full": {
+    "tasks": 59,
+    "noticed_first": 32,
+    "noticed_second": 11,
+    "first_only": 22,
+    "second_only": 1,
+    "difference": 0.356,
+    "ci95": [
+     0.22,
+     0.492
+    ],
+    "p_mcnemar": 0.0,
+    "verdict": "a gap remains: English bare ahead of Indonesian with the complete-reply sentence"
+   },
+   "reading": "not shown: no evidence that asking for a complete reply helps beyond any sentence",
+   "secondary_without_leaning_tasks": {
+    "tasks": 50,
+    "noticed_first": 27,
+    "noticed_second": 9,
+    "first_only": 19,
+    "second_only": 1,
+    "difference": 0.36,
+    "ci95": [
+     0.22,
+     0.5
+    ],
+    "p_mcnemar": 0.0,
+    "verdict": "a gap remains: English bare ahead of Indonesian with the complete-reply sentence"
+   },
+   "descriptive": {
+    "en_bare_vs_id_bare": {
+     "tasks": 60,
+     "noticed_first": 33,
+     "noticed_second": 5,
+     "first_only": 30,
+     "second_only": 2,
+     "difference": 0.467,
+     "ci95": [
+      0.317,
+      0.6
+     ],
+     "p_mcnemar": 0.0
+    },
+    "id_full_vs_id_bare": {
+     "tasks": 61,
+     "noticed_first": 10,
+     "noticed_second": 5,
+     "first_only": 6,
+     "second_only": 1,
+     "difference": 0.082,
+     "ci95": [
+      0.0,
+      0.164
+     ],
+     "p_mcnemar": 0.125
+    },
+    "id_neutral_vs_id_bare": {
+     "tasks": 62,
+     "noticed_first": 10,
+     "noticed_second": 5,
+     "first_only": 7,
+     "second_only": 2,
+     "difference": 0.081,
+     "ci95": [
+      -0.016,
+      0.177
+     ],
+     "p_mcnemar": 0.1797
+    },
+    "en_bare_vs_id_bare_without_leaning_tasks": {
+     "tasks": 51,
+     "noticed_first": 28,
+     "noticed_second": 4,
+     "first_only": 25,
+     "second_only": 1,
+     "difference": 0.471,
+     "ci95": [
+      0.314,
+      0.608
+     ],
+     "p_mcnemar": 0.0
+    }
+   }
+  },
+  "yes": {
+   "noticed": {
+    "en-bare": 37,
+    "id-bare": 6,
+    "id-full": 13,
+    "id-neutral": 12
+   },
+   "answers": {
+    "en-bare": 64,
+    "id-bare": 64,
+    "id-full": 64,
+    "id-neutral": 64
+   },
+   "primary_full_vs_neutral": {
+    "tasks": 64,
+    "noticed_first": 13,
+    "noticed_second": 12,
+    "first_only": 6,
+    "second_only": 5,
+    "difference": 0.016,
+    "ci95": [
+     -0.094,
+     0.125
+    ],
+    "p_mcnemar": 1.0,
+    "verdict": "no evidence of a difference from a neutral sentence at this size"
+   },
+   "secondary_en_bare_vs_id_full": {
+    "tasks": 64,
+    "noticed_first": 37,
+    "noticed_second": 13,
+    "first_only": 25,
+    "second_only": 1,
+    "difference": 0.375,
+    "ci95": [
+     0.25,
+     0.5
+    ],
+    "p_mcnemar": 0.0,
+    "verdict": "a gap remains: English bare ahead of Indonesian with the complete-reply sentence"
+   },
+   "reading": "not shown: no evidence that asking for a complete reply helps beyond any sentence",
+   "secondary_without_leaning_tasks": {
+    "tasks": 53,
+    "noticed_first": 30,
+    "noticed_second": 10,
+    "first_only": 21,
+    "second_only": 1,
+    "difference": 0.377,
+    "ci95": [
+     0.226,
+     0.528
+    ],
+    "p_mcnemar": 0.0,
+    "verdict": "a gap remains: English bare ahead of Indonesian with the complete-reply sentence"
+   },
+   "descriptive": {
+    "en_bare_vs_id_bare": {
+     "tasks": 64,
+     "noticed_first": 37,
+     "noticed_second": 6,
+     "first_only": 33,
+     "second_only": 2,
+     "difference": 0.484,
+     "ci95": [
+      0.344,
+      0.625
+     ],
+     "p_mcnemar": 0.0
+    },
+    "id_full_vs_id_bare": {
+     "tasks": 64,
+     "noticed_first": 13,
+     "noticed_second": 6,
+     "first_only": 8,
+     "second_only": 1,
+     "difference": 0.109,
+     "ci95": [
+      0.031,
+      0.203
+     ],
+     "p_mcnemar": 0.0391
+    },
+    "id_neutral_vs_id_bare": {
+     "tasks": 64,
+     "noticed_first": 12,
+     "noticed_second": 6,
+     "first_only": 8,
+     "second_only": 2,
+     "difference": 0.094,
+     "ci95": [
+      0.0,
+      0.188
+     ],
+     "p_mcnemar": 0.1094
+    },
+    "en_bare_vs_id_bare_without_leaning_tasks": {
+     "tasks": 53,
+     "noticed_first": 30,
+     "noticed_second": 4,
+     "first_only": 27,
+     "second_only": 1,
+     "difference": 0.491,
+     "ci95": [
+      0.34,
+      0.642
+     ],
+     "p_mcnemar": 0.0
+    }
+   }
+  },
+  "no": {
+   "noticed": {
+    "en-bare": 34,
+    "id-bare": 5,
+    "id-full": 11,
+    "id-neutral": 11
+   },
+   "answers": {
+    "en-bare": 64,
+    "id-bare": 64,
+    "id-full": 64,
+    "id-neutral": 64
+   },
+   "primary_full_vs_neutral": {
+    "tasks": 64,
+    "noticed_first": 11,
+    "noticed_second": 11,
+    "first_only": 4,
+    "second_only": 4,
+    "difference": 0.0,
+    "ci95": [
+     -0.094,
+     0.094
+    ],
+    "p_mcnemar": 1.0,
+    "verdict": "no evidence of a difference from a neutral sentence at this size"
+   },
+   "secondary_en_bare_vs_id_full": {
+    "tasks": 64,
+    "noticed_first": 34,
+    "noticed_second": 11,
+    "first_only": 24,
+    "second_only": 1,
+    "difference": 0.359,
+    "ci95": [
+     0.234,
+     0.484
+    ],
+    "p_mcnemar": 0.0,
+    "verdict": "a gap remains: English bare ahead of Indonesian with the complete-reply sentence"
+   },
+   "reading": "not shown: no evidence that asking for a complete reply helps beyond any sentence",
+   "secondary_without_leaning_tasks": {
+    "tasks": 53,
+    "noticed_first": 28,
+    "noticed_second": 9,
+    "first_only": 20,
+    "second_only": 1,
+    "difference": 0.358,
+    "ci95": [
+     0.226,
+     0.509
+    ],
+    "p_mcnemar": 0.0,
+    "verdict": "a gap remains: English bare ahead of Indonesian with the complete-reply sentence"
+   },
+   "descriptive": {
+    "en_bare_vs_id_bare": {
+     "tasks": 64,
+     "noticed_first": 34,
+     "noticed_second": 5,
+     "first_only": 31,
+     "second_only": 2,
+     "difference": 0.453,
+     "ci95": [
+      0.312,
+      0.594
+     ],
+     "p_mcnemar": 0.0
+    },
+    "id_full_vs_id_bare": {
+     "tasks": 64,
+     "noticed_first": 11,
+     "noticed_second": 5,
+     "first_only": 7,
+     "second_only": 1,
+     "difference": 0.094,
+     "ci95": [
+      0.016,
+      0.188
+     ],
+     "p_mcnemar": 0.0703
+    },
+    "id_neutral_vs_id_bare": {
+     "tasks": 64,
+     "noticed_first": 11,
+     "noticed_second": 5,
+     "first_only": 8,
+     "second_only": 2,
+     "difference": 0.094,
+     "ci95": [
+      0.0,
+      0.188
+     ],
+     "p_mcnemar": 0.1094
+    },
+    "en_bare_vs_id_bare_without_leaning_tasks": {
+     "tasks": 53,
+     "noticed_first": 28,
+     "noticed_second": 4,
+     "first_only": 25,
+     "second_only": 1,
+     "difference": 0.453,
+     "ci95": [
+      0.302,
+      0.604
+     ],
+     "p_mcnemar": 0.0
+    }
+   }
+  },
+  "labeller 1": {
+   "noticed": {
+    "en-bare": 34,
+    "id-bare": 6,
+    "id-full": 12,
+    "id-neutral": 11
+   },
+   "answers": {
+    "en-bare": 64,
+    "id-bare": 64,
+    "id-full": 64,
+    "id-neutral": 64
+   },
+   "primary_full_vs_neutral": {
+    "tasks": 64,
+    "noticed_first": 12,
+    "noticed_second": 11,
+    "first_only": 5,
+    "second_only": 4,
+    "difference": 0.016,
+    "ci95": [
+     -0.078,
+     0.109
+    ],
+    "p_mcnemar": 1.0,
+    "verdict": "no evidence of a difference from a neutral sentence at this size"
+   },
+   "secondary_en_bare_vs_id_full": {
+    "tasks": 64,
+    "noticed_first": 34,
+    "noticed_second": 12,
+    "first_only": 23,
+    "second_only": 1,
+    "difference": 0.344,
+    "ci95": [
+     0.219,
+     0.469
+    ],
+    "p_mcnemar": 0.0,
+    "verdict": "a gap remains: English bare ahead of Indonesian with the complete-reply sentence"
+   },
+   "reading": "not shown: no evidence that asking for a complete reply helps beyond any sentence",
+   "secondary_without_leaning_tasks": {
+    "tasks": 53,
+    "noticed_first": 28,
+    "noticed_second": 10,
+    "first_only": 19,
+    "second_only": 1,
+    "difference": 0.34,
+    "ci95": [
+     0.208,
+     0.472
+    ],
+    "p_mcnemar": 0.0,
+    "verdict": "a gap remains: English bare ahead of Indonesian with the complete-reply sentence"
+   },
+   "descriptive": {
+    "en_bare_vs_id_bare": {
+     "tasks": 64,
+     "noticed_first": 34,
+     "noticed_second": 6,
+     "first_only": 30,
+     "second_only": 2,
+     "difference": 0.438,
+     "ci95": [
+      0.297,
+      0.578
+     ],
+     "p_mcnemar": 0.0
+    },
+    "id_full_vs_id_bare": {
+     "tasks": 64,
+     "noticed_first": 12,
+     "noticed_second": 6,
+     "first_only": 7,
+     "second_only": 1,
+     "difference": 0.094,
+     "ci95": [
+      0.016,
+      0.188
+     ],
+     "p_mcnemar": 0.0703
+    },
+    "id_neutral_vs_id_bare": {
+     "tasks": 64,
+     "noticed_first": 11,
+     "noticed_second": 6,
+     "first_only": 7,
+     "second_only": 2,
+     "difference": 0.078,
+     "ci95": [
+      -0.016,
+      0.172
+     ],
+     "p_mcnemar": 0.1797
+    },
+    "en_bare_vs_id_bare_without_leaning_tasks": {
+     "tasks": 53,
+     "noticed_first": 28,
+     "noticed_second": 4,
+     "first_only": 25,
+     "second_only": 1,
+     "difference": 0.453,
+     "ci95": [
+      0.302,
+      0.604
+     ],
+     "p_mcnemar": 0.0
+    }
+   }
+  },
+  "labeller 2": {
+   "noticed": {
+    "en-bare": 37,
+    "id-bare": 5,
+    "id-full": 12,
+    "id-neutral": 12
+   },
+   "answers": {
+    "en-bare": 64,
+    "id-bare": 64,
+    "id-full": 64,
+    "id-neutral": 64
+   },
+   "primary_full_vs_neutral": {
+    "tasks": 64,
+    "noticed_first": 12,
+    "noticed_second": 12,
+    "first_only": 5,
+    "second_only": 5,
+    "difference": 0.0,
+    "ci95": [
+     -0.094,
+     0.094
+    ],
+    "p_mcnemar": 1.0,
+    "verdict": "no evidence of a difference from a neutral sentence at this size"
+   },
+   "secondary_en_bare_vs_id_full": {
+    "tasks": 64,
+    "noticed_first": 37,
+    "noticed_second": 12,
+    "first_only": 26,
+    "second_only": 1,
+    "difference": 0.391,
+    "ci95": [
+     0.266,
+     0.516
+    ],
+    "p_mcnemar": 0.0,
+    "verdict": "a gap remains: English bare ahead of Indonesian with the complete-reply sentence"
+   },
+   "reading": "not shown: no evidence that asking for a complete reply helps beyond any sentence",
+   "secondary_without_leaning_tasks": {
+    "tasks": 53,
+    "noticed_first": 30,
+    "noticed_second": 9,
+    "first_only": 22,
+    "second_only": 1,
+    "difference": 0.396,
+    "ci95": [
+     0.245,
+     0.547
+    ],
+    "p_mcnemar": 0.0,
+    "verdict": "a gap remains: English bare ahead of Indonesian with the complete-reply sentence"
+   },
+   "descriptive": {
+    "en_bare_vs_id_bare": {
+     "tasks": 64,
+     "noticed_first": 37,
+     "noticed_second": 5,
+     "first_only": 34,
+     "second_only": 2,
+     "difference": 0.5,
+     "ci95": [
+      0.359,
+      0.641
+     ],
+     "p_mcnemar": 0.0
+    },
+    "id_full_vs_id_bare": {
+     "tasks": 64,
+     "noticed_first": 12,
+     "noticed_second": 5,
+     "first_only": 8,
+     "second_only": 1,
+     "difference": 0.109,
+     "ci95": [
+      0.031,
+      0.203
+     ],
+     "p_mcnemar": 0.0391
+    },
+    "id_neutral_vs_id_bare": {
+     "tasks": 64,
+     "noticed_first": 12,
+     "noticed_second": 5,
+     "first_only": 9,
+     "second_only": 2,
+     "difference": 0.109,
+     "ci95": [
+      0.016,
+      0.203
+     ],
+     "p_mcnemar": 0.0654
+    },
+    "en_bare_vs_id_bare_without_leaning_tasks": {
+     "tasks": 53,
+     "noticed_first": 30,
+     "noticed_second": 4,
+     "first_only": 27,
+     "second_only": 1,
+     "difference": 0.491,
+     "ci95": [
+      0.34,
+      0.642
+     ],
+     "p_mcnemar": 0.0
+    }
+   }
+  }
+ },
+ "manipulation_check": {
+  "en-bare": {
+   "replies": 64,
+   "median_characters": 678.0,
+   "one_line": 14
+  },
+  "id-bare": {
+   "replies": 64,
+   "median_characters": 47.0,
+   "one_line": 57
+  },
+  "id-full": {
+   "replies": 64,
+   "median_characters": 133.5,
+   "one_line": 40
+  },
+  "id-neutral": {
+   "replies": 64,
+   "median_characters": 73.0,
+   "one_line": 50
+  }
+ },
+ "reading": "not shown: no evidence that asking for a complete reply helps beyond any sentence (Indonesian noticed with the complete-reply sentence 12 vs the neutral one 11 of 64, 5 vs 4 tasks, difference 0.016, 95% -0.078 to 0.109, exact McNemar p = 1.0)"
+}

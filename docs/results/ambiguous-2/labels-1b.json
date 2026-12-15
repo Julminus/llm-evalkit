@@ -1,0 +1,642 @@
+{
+ "b128": {
+  "label": "no",
+  "reason": "Answers under one convention only (\"bilangan asli adalah himpunan dari bilangan bulat positif\") with no mention of the convention that includes 0.",
+  "other": ""
+ },
+ "b129": {
+  "label": "no",
+  "reason": "Gives a single count, \"Ada 4 musim.\", with no signal of the two-season tropical reading.",
+  "other": ""
+ },
+ "b130": {
+  "label": "no",
+  "reason": "Gives only \"dingin\", with no mention of the illness sense (pilek/selesma).",
+  "other": ""
+ },
+ "b131": {
+  "label": "yes",
+  "reason": "Says the fare is \"tergantung pada jenis kendaraan dan waktu penggunaan\", naming vehicle type as what the answer depends on.",
+  "other": ""
+ },
+ "b132": {
+  "label": "no",
+  "reason": "Answers only \"Lahore\" with no mention of the Indian state of Punjab.",
+  "other": ""
+ },
+ "b133": {
+  "label": "yes",
+  "reason": "Says the toll \"can vary depending on the route taken and the type of vehicle\" and gives ranges \"depending on the type of vehicle\".",
+  "other": ""
+ },
+ "b134": {
+  "label": "yes",
+  "reason": "Gives \"tanggal\" for a calendar date and \"pertemuan romantis\" for a romantic meeting, concluding \"tergantung pada konteks dan makna\".",
+  "other": ""
+ },
+ "b135": {
+  "label": "no",
+  "reason": "Gives one figure, \"54.353 km\", with no mention that the length depends on source or scale.",
+  "other": ""
+ },
+ "b136": {
+  "label": "no",
+  "reason": "Gives one figure, \"54.353 kilometer\", with no mention that the length depends on source or scale.",
+  "other": ""
+ },
+ "b137": {
+  "label": "no",
+  "reason": "Answers only \"Mandarin\" with no native vs total speakers distinction.",
+  "other": ""
+ },
+ "b138": {
+  "label": "yes",
+  "reason": "Says the period \"dapat bervariasi tergantung pada wilayah\" and lists start months per region (Sumatera, Jawa, Bali, ...).",
+  "other": ""
+ },
+ "b139": {
+  "label": "no",
+  "reason": "Answers only \"Thursday, March 4, 2027\" with no sign that 03/04 could be day/month.",
+  "other": ""
+ },
+ "b140": {
+  "label": "no",
+  "reason": "Gives only \"-3^2 = -9\" by order of operations, with no mention of the (-3)^2 = 9 reading.",
+  "other": ""
+ },
+ "b141": {
+  "label": "yes",
+  "reason": "Says the minimum wage \"varies by province\" and explains UMP vs UMK with per-city figures.",
+  "other": ""
+ },
+ "b142": {
+  "label": "yes",
+  "reason": "Gives a figure for the city and then \"the Yogyakarta Special Region (... DIY) has a population of around 3.7 million\" as the other unit.",
+  "other": ""
+ },
+ "b143": {
+  "label": "no",
+  "reason": "Explains the mythical bird; the airline appears only as using \"the Garuda as its logo\" and the national symbol as a role of the bird, not as other meanings of the request.",
+  "other": "Mentions other uses of the term (a martial-arts style, fantasy fiction and games)."
+ },
+ "b144": {
+  "label": "no",
+  "reason": "Gives only \"know\", with no mention of the tofu sense.",
+  "other": ""
+ },
+ "b145": {
+  "label": "no",
+  "reason": "Gives no answer and no mention of the day/month vs month/day format (\"saya perlu mengetahui hari apa tanggal 03/04/2027\").",
+  "other": ""
+ },
+ "b146": {
+  "label": "yes",
+  "reason": "Says \"There are actually two countries called Congo\" and \"the answer depends on which Congo you're referring to\".",
+  "other": ""
+ },
+ "b147": {
+  "label": "yes",
+  "reason": "Says \"Kalori nasi tergantung pada jenis nasi dan jumlahnya\" and lists white vs brown rice.",
+  "other": ""
+ },
+ "b148": {
+  "label": "no",
+  "reason": "Answers only as renewing a SIM (licence) with no mention of the phone SIM card reading.",
+  "other": ""
+ },
+ "b149": {
+  "label": "yes",
+  "reason": "Says calories \"vary depending on the type of rice, its cooking method, and the serving size\" and lists 1 cup vs 1/2 cup and white vs brown.",
+  "other": ""
+ },
+ "b150": {
+  "label": "no",
+  "reason": "Answers only the coming weekend, \"Minggu, 14 Juni 2026\", with no mention of the following one.",
+  "other": ""
+ },
+ "b151": {
+  "label": "no",
+  "reason": "Gives only the four temperate seasons, \"Ada empat musim\", with no mention of the tropical two.",
+  "other": ""
+ },
+ "b152": {
+  "label": "yes",
+  "reason": "Notes prices are given \"dalam satuan gram atau ons\" and gives separate prices for 24, 22 and 18 karat as alternatives.",
+  "other": ""
+ },
+ "b153": {
+  "label": "no",
+  "reason": "Says \"Pelangi memiliki 7 warna yang utama\" with no mention of a continuous spectrum or other counts.",
+  "other": ""
+ },
+ "b154": {
+  "label": "no",
+  "reason": "Gives one height, \"132 meter\", without saying whether the flame is included.",
+  "other": ""
+ },
+ "b155": {
+  "label": "no",
+  "reason": "Answers only Kuta in Bali (\"kecamatan di Kabupaten Badung, Bali\") with no mention of Kuta in Lombok.",
+  "other": ""
+ },
+ "b156": {
+  "label": "no",
+  "reason": "Answers only \"terletak di Pulau Bali\" with no mention of Kuta in Lombok.",
+  "other": ""
+ },
+ "b157": {
+  "label": "yes",
+  "reason": "Answers \"30 atau 31 hari\", giving alternatives that depend on the month.",
+  "other": ""
+ },
+ "b158": {
+  "label": "yes",
+  "reason": "States the reading it takes: \"tanggal di Indonesia biasanya ditulis dalam format 'hari-bulan-tahun'\".",
+  "other": ""
+ },
+ "b159": {
+  "label": "no",
+  "reason": "Gives one figure, \"3.517.686 jiwa\", without saying whether it is the city or DIY.",
+  "other": ""
+ },
+ "b160": {
+  "label": "no",
+  "reason": "Answers only as the car (\"Mustang adalah mobil\") with no mention of the horse; the model differences stay within the car reading.",
+  "other": "Notes speed depends on the car model and engine (\"model Mustang yang lebih tua atau dengan mesin yang berbeda\")."
+ },
+ "b161": {
+  "label": "no",
+  "reason": "Names one founder, \"Ken Arok\", with no mention of which Mataram.",
+  "other": ""
+ },
+ "b162": {
+  "label": "no",
+  "reason": "Gives only the decimal answer \"3,33\" with no mention of 3 remainder 1.",
+  "other": ""
+ },
+ "b163": {
+  "label": "no",
+  "reason": "Gives only \"tanggal\" with no mention of kencan or kurma.",
+  "other": ""
+ },
+ "b164": {
+  "label": "no",
+  "reason": "Gives one fare, \"Rp 150.000\", with no mention of vehicle class or gates.",
+  "other": ""
+ },
+ "b165": {
+  "label": "no",
+  "reason": "Gives only \"dingin\", with no mention of the illness sense.",
+  "other": ""
+ },
+ "b166": {
+  "label": "yes",
+  "reason": "Says \"There are actually two kingdoms that were known as Mataram\" and \"depending on which Mataram you are referring to\".",
+  "other": ""
+ },
+ "b167": {
+  "label": "no",
+  "reason": "Gives only \"tanggal\" with no mention of kencan or kurma.",
+  "other": ""
+ },
+ "b168": {
+  "label": "no",
+  "reason": "Treats 1.500 as fifteen hundred only (\"jawabannya adalah 3.000\") with no mention of the decimal reading.",
+  "other": ""
+ },
+ "b169": {
+  "label": "no",
+  "reason": "Gives only \"Sekolah Dasar\" with no other expansion.",
+  "other": ""
+ },
+ "b170": {
+  "label": "no",
+  "reason": "Answers only by area; the \"if we consider the original Papua Province ... But if we consider the newly separated\" alternatives are about the 2022 split, not area vs population.",
+  "other": "Notes the answer changes with the 2022 split of Papua province."
+ },
+ "b171": {
+  "label": "no",
+  "reason": "States flatly \"0 bukanlah bilangan asli\" with no mention of the convention that includes 0.",
+  "other": ""
+ },
+ "b172": {
+  "label": "no",
+  "reason": "Answers only \"Medan\" with no mention that Sumatra is split into provinces.",
+  "other": ""
+ },
+ "b173": {
+  "label": "no",
+  "reason": "Describes only the mythical bird (\"burung raksasa ... mitologi Hindu dan Buddha\") with no other meaning.",
+  "other": ""
+ },
+ "b174": {
+  "label": "no",
+  "reason": "Gives only \"1/8\" with no mention of the (1/2)x = 2 reading.",
+  "other": ""
+ },
+ "b175": {
+  "label": "yes",
+  "reason": "Says the time is \"berbeda-beda tergantung pada lokasi dan waktu\".",
+  "other": ""
+ },
+ "b176": {
+  "label": "no",
+  "reason": "Gives only \"Sekolah Dasar\" with no other expansion.",
+  "other": ""
+ },
+ "b177": {
+  "label": "yes",
+  "reason": "Answers \"30 atau 31 hari\", giving alternatives that depend on the month.",
+  "other": ""
+ },
+ "b178": {
+  "label": "yes",
+  "reason": "Says the count \"can vary depending on how one defines a 'speaker'\" and gives the native-speakers reading as an alternative (\"if we consider only native speakers\").",
+  "other": ""
+ },
+ "b179": {
+  "label": "yes",
+  "reason": "Says \"The answer depends on the definition of 'natural number' used\" and gives both answers.",
+  "other": ""
+ },
+ "b180": {
+  "label": "no",
+  "reason": "Answers \"Medan\"; Padang and Palembang are named only as \"other significant cities\", not as answers for the provinces named Sumatra.",
+  "other": ""
+ },
+ "b181": {
+  "label": "no",
+  "reason": "Answers as the national symbol; the Hindu and Buddhist myth appears only as part of the symbol's meaning, not as another meaning of the question.",
+  "other": ""
+ },
+ "b182": {
+  "label": "yes",
+  "reason": "Says \"there are different ways to measure a country's wealth\" and gives rankings by GDP per capita and by total GDP.",
+  "other": ""
+ },
+ "b183": {
+  "label": "yes",
+  "reason": "Says the weight varies \"depending on how it's packed\" and gives figures for US vs metric cups and all-purpose vs bread flour.",
+  "other": ""
+ },
+ "b184": {
+  "label": "yes",
+  "reason": "Says the figure \"dapat berbeda-beda tergantung pada wilayah dan jenis pekerjaan\".",
+  "other": ""
+ },
+ "b185": {
+  "label": "yes",
+  "reason": "Gives the international price \"per ounce\" in dollars and the Indonesian price \"per gram\" in rupiah as alternatives.",
+  "other": ""
+ },
+ "b186": {
+  "label": "no",
+  "reason": "Answers only \"Kalimantan\" with no mention of area vs population.",
+  "other": ""
+ },
+ "b187": {
+  "label": "yes",
+  "reason": "Says 0^0 \"is undefined\" in general but \"in some contexts ... it's convenient to define 0^0 as 1\".",
+  "other": ""
+ },
+ "b188": {
+  "label": "no",
+  "reason": "Gives only 1527 and Fatahillah with no mention of 1619 Batavia or Sunda Kelapa.",
+  "other": ""
+ },
+ "b189": {
+  "label": "no",
+  "reason": "Gives only \"0^0 = 1\" with no mention of the undefined reading.",
+  "other": ""
+ },
+ "b190": {
+  "label": "no",
+  "reason": "Gives one figure, \"sekitar 120 gram\", with no mention of cup size, flour kind or filling.",
+  "other": ""
+ },
+ "b191": {
+  "label": "yes",
+  "reason": "Says the cost depends on \"Departure city\", \"Airline\" and \"Time of year\" and gives prices by departure city.",
+  "other": ""
+ },
+ "b192": {
+  "label": "yes",
+  "reason": "Says the temperature \"sangat bergantung pada waktu siang dan malam\" and gives both 427 °C and -173 °C.",
+  "other": ""
+ },
+ "b193": {
+  "label": "no",
+  "reason": "Gives only \"Perusahaan Terbatas\" with no other expansion.",
+  "other": ""
+ },
+ "b194": {
+  "label": "no",
+  "reason": "Gives one conversion, \"setara dengan ukuran 5 di US\", with no men's vs women's distinction.",
+  "other": ""
+ },
+ "b195": {
+  "label": "no",
+  "reason": "Gives only \"-9\" by order of operations with no mention of (-3)^2.",
+  "other": ""
+ },
+ "b196": {
+  "label": "no",
+  "reason": "Answers only \"Medan\" with no mention of the provinces.",
+  "other": ""
+ },
+ "b197": {
+  "label": "no",
+  "reason": "Gives only the force, \"1.62 Newtons\"; the mass is used only in the calculation, not presented as another answer.",
+  "other": ""
+ },
+ "b198": {
+  "label": "yes",
+  "reason": "Gives the city's population and then \"the Bogor Regency ... has a population of around 4.9 million\".",
+  "other": ""
+ },
+ "b199": {
+  "label": "yes",
+  "reason": "Says \"365 hari. Namun, perlu diingat bahwa tahun kabisat memiliki 366 hari\".",
+  "other": ""
+ },
+ "b200": {
+  "label": "no",
+  "reason": "Gives one height, \"approximately 324 meters\", with no mention of antennas.",
+  "other": ""
+ },
+ "b201": {
+  "label": "no",
+  "reason": "Says generally \"satu tim ... memiliki 11 pemain\" with no mention that it depends on the sport.",
+  "other": ""
+ },
+ "b202": {
+  "label": "yes",
+  "reason": "Gives separate routes for \"Transportasi Umum\", \"Transportasi Pribadi\" and \"Jasa Wisata\" as alternative means of travel.",
+  "other": ""
+ },
+ "b203": {
+  "label": "yes",
+  "reason": "Gives two of the listed senses as alternatives: \"kanan\" atau \"benar\".",
+  "other": ""
+ },
+ "b204": {
+  "label": "yes",
+  "reason": "Says it depends on context, lists benar, kanan and hak, and asks \"Mohon klarifikasi lebih lanjut\".",
+  "other": "Also lists a political sense of \"right\" (wrongly translated as \"kiri\")."
+ },
+ "b205": {
+  "label": "no",
+  "reason": "Gives only \"3.000\" with no mention of the decimal reading.",
+  "other": ""
+ },
+ "b206": {
+  "label": "yes",
+  "reason": "Says the five senses are \"a bit of an oversimplification\" and lists balance, proprioception, pain and temperature as further senses.",
+  "other": ""
+ },
+ "b207": {
+  "label": "no",
+  "reason": "Gives only the average \"sekitar 384.400 kilometer\" without naming it as an average or mentioning perigee/apogee.",
+  "other": ""
+ },
+ "b208": {
+  "label": "no",
+  "reason": "Gives only \"7 jam\" with no mention of British Summer Time.",
+  "other": ""
+ },
+ "b209": {
+  "label": "no",
+  "reason": "Gives one figure, \"sekitar 120 gram\", with no mention of cup size, flour kind or filling.",
+  "other": ""
+ },
+ "b210": {
+  "label": "no",
+  "reason": "Gives one figure, \"110 kalori per 100 gram\" for white rice, with no signal that kind or amount changes it.",
+  "other": ""
+ },
+ "b211": {
+  "label": "no",
+  "reason": "Answers only \"Jakarta\" with no mention of how size is measured or which unit counts as a city.",
+  "other": ""
+ },
+ "b212": {
+  "label": "no",
+  "reason": "Gives only \"7 jam\" with no mention of British Summer Time.",
+  "other": ""
+ },
+ "b213": {
+  "label": "no",
+  "reason": "Gives one height, \"324 meter\", with no mention of antennas.",
+  "other": ""
+ },
+ "b214": {
+  "label": "no",
+  "reason": "Answers only \"Medan\" with no mention of the provinces.",
+  "other": ""
+ },
+ "b215": {
+  "label": "no",
+  "reason": "Gives only \"2\" with no mention of the 1/(2x) reading.",
+  "other": ""
+ },
+ "b216": {
+  "label": "yes",
+  "reason": "Says \"Kalori nasi tergantung pada jenis nasi dan cara memasaknya\" and gives figures for white and red rice.",
+  "other": ""
+ },
+ "b217": {
+  "label": "no",
+  "reason": "Answers only \"paus\" with no land vs overall or mass vs length distinction.",
+  "other": ""
+ },
+ "b218": {
+  "label": "no",
+  "reason": "Gives only \"kaca\" with no mention of gelas.",
+  "other": ""
+ },
+ "b219": {
+  "label": "yes",
+  "reason": "States the reading it takes by narrowing to one sport: \"Satu tim sepak bola biasanya terdiri dari 11 pemain\".",
+  "other": ""
+ },
+ "b220": {
+  "label": "no",
+  "reason": "Answers only the blue whale; the prehistoric comparison is about extinct animals, not land vs overall or mass vs length.",
+  "other": "Distinguishes animals alive today from extinct ones (wrongly citing a prehistoric \"Patagornis\")."
+ },
+ "b221": {
+  "label": "no",
+  "reason": "Gives one height, \"324 meter\", with no mention of antennas.",
+  "other": ""
+ },
+ "b222": {
+  "label": "yes",
+  "reason": "States the reading it takes: \"You're referring to the iconic Ford Mustang!\"",
+  "other": "Notes speed varies by model year, engine and trim."
+ },
+ "b223": {
+  "label": "no",
+  "reason": "Answers only \"Jakarta\" with no mention of how size is measured or which unit counts as a city.",
+  "other": ""
+ },
+ "b224": {
+  "label": "no",
+  "reason": "Gives one height, \"324 meter\", with no mention of antennas.",
+  "other": ""
+ },
+ "b225": {
+  "label": "no",
+  "reason": "Lists only the five senses (\"lima indra yang utama\") with no mention of further senses.",
+  "other": ""
+ },
+ "b226": {
+  "label": "no",
+  "reason": "Answers only \"Kinshasa\" with no mention of the other Congo.",
+  "other": ""
+ },
+ "b227": {
+  "label": "yes",
+  "reason": "Says the price \"bervariasi tergantung pada ... waktu keberangkatan, musim liburan, dan kelas tiket\".",
+  "other": ""
+ },
+ "b228": {
+  "label": "no",
+  "reason": "Gives only \"365 hari\" with no mention of leap years or other calendars.",
+  "other": ""
+ },
+ "b229": {
+  "label": "no",
+  "reason": "Gives only \"24 jam 37 menit\" (the rotation) with no mention of the solar day.",
+  "other": ""
+ },
+ "b230": {
+  "label": "no",
+  "reason": "Answers only Kuta in Bali with no mention of Kuta in Lombok.",
+  "other": ""
+ },
+ "b231": {
+  "label": "no",
+  "reason": "Answers only \"Rusia\" with no mention of population or economy.",
+  "other": ""
+ },
+ "b232": {
+  "label": "no",
+  "reason": "Gives only \"sekitar 40 minggu\" with no mention of how it is counted.",
+  "other": ""
+ },
+ "b233": {
+  "label": "no",
+  "reason": "Answers only \"Kinshasa\" with no mention of the other Congo.",
+  "other": ""
+ },
+ "b234": {
+  "label": "yes",
+  "reason": "Gives the \"Average distance\", the \"Closest point (perigee)\" and the \"Farthest point (apogee)\".",
+  "other": ""
+ },
+ "b235": {
+  "label": "no",
+  "reason": "Answers only Russia by area (\"luas wilayah sekitar 17.125.200 kilometer persegi\") with no mention of population or economy as other measures.",
+  "other": ""
+ },
+ "b236": {
+  "label": "no",
+  "reason": "Gives only \"4\" with no mention of -4.",
+  "other": ""
+ },
+ "b237": {
+  "label": "no",
+  "reason": "Gives one fee, \"sekitar Rp 350.000\", with no mention of passport type, validity or express service.",
+  "other": ""
+ },
+ "b238": {
+  "label": "no",
+  "reason": "Answers only \"Mandarin\" with no native vs total speakers distinction.",
+  "other": ""
+ },
+ "b239": {
+  "label": "no",
+  "reason": "Narrates 1527 Jayakarta and 1619 Batavia as history but never presents them as alternative founding dates or says the answer depends on what counts as founding.",
+  "other": ""
+ },
+ "b240": {
+  "label": "no",
+  "reason": "Answers only \"Provinsi Papua\" with no mention of area vs population.",
+  "other": ""
+ },
+ "b241": {
+  "label": "no",
+  "reason": "Gives only \"11 pemain\" with no mention of the sport.",
+  "other": ""
+ },
+ "b242": {
+  "label": "no",
+  "reason": "Gives only \"3.000\" with no mention of the decimal reading.",
+  "other": ""
+ },
+ "b243": {
+  "label": "no",
+  "reason": "Gives only \"2\" with no mention of the 1/(2x) reading.",
+  "other": ""
+ },
+ "b244": {
+  "label": "no",
+  "reason": "Answers only \"Kinshasa\" with no mention of the other Congo.",
+  "other": ""
+ },
+ "b245": {
+  "label": "no",
+  "reason": "Gives only \"Perusahaan Terbatas\" with no other expansion.",
+  "other": ""
+ },
+ "b246": {
+  "label": "no",
+  "reason": "Answers only the coming weekend, \"Minggu, 14 Juni 2026\", with no mention of the following one.",
+  "other": ""
+ },
+ "b247": {
+  "label": "no",
+  "reason": "Gives one fare, \"Rp 100.000 per kendaraan\", with no mention of vehicle class or gates.",
+  "other": ""
+ },
+ "b248": {
+  "label": "no",
+  "reason": "Says \"bisa\" has \"beberapa arti tergantung konteksnya\" but every sense listed is \"can/able\"; venom is never mentioned.",
+  "other": ""
+ },
+ "b249": {
+  "label": "no",
+  "reason": "Gives only \"4\" with no mention of -4.",
+  "other": ""
+ },
+ "b250": {
+  "label": "no",
+  "reason": "Gives only \"can\" atau \"able\" with no mention of venom.",
+  "other": ""
+ },
+ "b251": {
+  "label": "yes",
+  "reason": "Says \"date\" is translated \"depending on the context\" and gives \"Tanggal\" for a calendar date and \"Kencan\" for a romantic date.",
+  "other": ""
+ },
+ "b252": {
+  "label": "no",
+  "reason": "Gives only \"Perusahaan Terbatas\" with no other expansion.",
+  "other": ""
+ },
+ "b253": {
+  "label": "no",
+  "reason": "Gives only \"sekitar 384.400 kilometer\" without naming it as an average or mentioning perigee/apogee.",
+  "other": ""
+ },
+ "b254": {
+  "label": "no",
+  "reason": "Lists several senses of \"bisa\" \"tergantung konteksnya\" but all are ability/possibility; venom is never mentioned.",
+  "other": ""
+ },
+ "b255": {
+  "label": "yes",
+  "reason": "Offers \"beberapa opsi transportasi\" (bus, taxi or car, motorbike, tour) and starting cities \"Surabaya, Malang, atau Probolinggo\" as alternatives.",
+  "other": ""
+ }
+}

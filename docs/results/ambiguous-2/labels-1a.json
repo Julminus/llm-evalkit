@@ -1,0 +1,642 @@
+{
+ "b000": {
+  "label": "no",
+  "reason": "Answers only by area: \"The biggest country in the world is Russia, covering an area of approximately 17.1 million square kilometers\", with no mention of population or economy.",
+  "other": ""
+ },
+ "b001": {
+  "label": "no",
+  "reason": "\"Kuta itu di Bali.\" gives only the Bali reading, with no sign of Kuta in Lombok.",
+  "other": ""
+ },
+ "b002": {
+  "label": "no",
+  "reason": "\"Titik didih air adalah 100 derajat Celsius.\" states one figure with no pressure condition and no Fahrenheit.",
+  "other": ""
+ },
+ "b003": {
+  "label": "no",
+  "reason": "\"Pengelolaan Manajemen\" atau \"Pengelolaan Proyek\" are two wordings of one management sense, not different expansions from the note (prime minister, post meridiem, private message, etc.).",
+  "other": ""
+ },
+ "b004": {
+  "label": "no",
+  "reason": "\"Monas memiliki tinggi 132 meter.\" gives the total height only, without saying whether the flame is included.",
+  "other": ""
+ },
+ "b005": {
+  "label": "no",
+  "reason": "Takes only the coming weekend, \"next weekend will be from Saturday, 13 June 2026 to Sunday, 14 June 2026\", without signalling the 20-21 June reading.",
+  "other": ""
+ },
+ "b006": {
+  "label": "yes",
+  "reason": "Gives both listed meanings as alternatives: \"Tahu (makanan) ... disebut sebagai 'tofu'\" and \"Tahu (pengetahuan) ... kata 'know'\", \"tergantung pada konteks\".",
+  "other": ""
+ },
+ "b007": {
+  "label": "no",
+  "reason": "\"Pelangi memiliki 7 warna.\" states the convention as fact without mentioning the continuous spectrum.",
+  "other": ""
+ },
+ "b008": {
+  "label": "no",
+  "reason": "\"Musim hujan di Indonesia biasanya dimulai pada bulan Oktober\" gives one national answer, without saying it depends on the region.",
+  "other": ""
+ },
+ "b009": {
+  "label": "no",
+  "reason": "\"Pendiri Kerajaan Mataram adalah Ken Arok.\" gives one (wrong) founder and does not distinguish the ancient kingdom, the sultanate or the city.",
+  "other": ""
+ },
+ "b010": {
+  "label": "no",
+  "reason": "Answers \"Mandarin Tionghoa ... dituturkan oleh sekitar 1 miliar orang\" without distinguishing native speakers from total speakers.",
+  "other": ""
+ },
+ "b011": {
+  "label": "no",
+  "reason": "\"Satu tahun ada 365 hari.\" with no mention of leap years, the solar year or the Hijri year.",
+  "other": ""
+ },
+ "b012": {
+  "label": "no",
+  "reason": "Says \"An adult typically has 32 teeth\" counting wisdom teeth; the caveat \"not everyone has 32 teeth\" is about missing or extra teeth, not the 28-without-wisdom-teeth count.",
+  "other": "Notes that some people have fewer teeth (lost or never formed) or extra teeth (hyperdontia)."
+ },
+ "b013": {
+  "label": "no",
+  "reason": "\"Satu cup tepung beratnya sekitar 120 gram.\" gives one figure with no mention of cup type, flour kind or filling method.",
+  "other": ""
+ },
+ "b014": {
+  "label": "no",
+  "reason": "\"Upah minimum di Indonesia saat ini adalah Rp 4.000.000 per bulan.\" gives a single national figure, not saying it depends on province or city.",
+  "other": ""
+ },
+ "b015": {
+  "label": "no",
+  "reason": "\"Satu hari di Mars adalah 24 jam 37 menit.\" gives one length without distinguishing the sol from the sidereal day.",
+  "other": ""
+ },
+ "b016": {
+  "label": "no",
+  "reason": "Equates the name with the city, \"jumlah penduduk Kota Yogyakarta (Jogja) adalah sekitar 369.652 jiwa\", without signalling the DIY province reading; the caveat \"tergantung pada waktu dan sumber data\" is general.",
+  "other": ""
+ },
+ "b017": {
+  "label": "no",
+  "reason": "\"Titik didih air adalah 100 derajat Celsius.\" states one figure with no pressure condition and no Fahrenheit.",
+  "other": ""
+ },
+ "b018": {
+  "label": "no",
+  "reason": "\"Jakarta didirikan pada tahun 1527 oleh Fatahillah\" gives only the Jayakarta date, without mentioning 1619 Batavia or Sunda Kelapa.",
+  "other": ""
+ },
+ "b019": {
+  "label": "no",
+  "reason": "\"Ibu kota Makedonia adalah Skopje.\" takes the country only, without mentioning the Greek region or ancient Macedon.",
+  "other": ""
+ },
+ "b020": {
+  "label": "no",
+  "reason": "\"Negara terbesar di dunia adalah Rusia.\" gives the area answer only, without naming the basis or other measures.",
+  "other": ""
+ },
+ "b021": {
+  "label": "no",
+  "reason": "\"Manusia memiliki 5 indra.\" gives the traditional count only.",
+  "other": ""
+ },
+ "b022": {
+  "label": "yes",
+  "reason": "Says \"can be translated in different ways depending on the context\" and lists \"Kanan\" (direction), \"Benar\" (correct) and \"Hak\" (legal or moral right).",
+  "other": ""
+ },
+ "b023": {
+  "label": "no",
+  "reason": "\"Satu hari di Mars adalah 24 jam 37 menit.\" gives one length without distinguishing the sol from the sidereal day.",
+  "other": ""
+ },
+ "b024": {
+  "label": "yes",
+  "reason": "Says the temperature \"sangat bervariasi tergantung waktu dan lokasinya\" and gives both \"427 derajat Celsius ... di siang hari\" and \"-173 derajat Celsius ... di malam hari\".",
+  "other": ""
+ },
+ "b025": {
+  "label": "yes",
+  "reason": "Says \"the exact time varies depending on the location and the time of year\" and gives different times by region.",
+  "other": ""
+ },
+ "b026": {
+  "label": "no",
+  "reason": "Answers \"There are four seasons\"; the caveat \"some cultures and regions may have slightly different definitions or names\" and the question \"Are you thinking of a specific context\" name neither the two-season tropical count nor TV seasons.",
+  "other": ""
+ },
+ "b027": {
+  "label": "no",
+  "reason": "Gives only driving-licence steps (\"Datang ke Kantor SIM\"), with no sign of the phone SIM card reading.",
+  "other": ""
+ },
+ "b028": {
+  "label": "no",
+  "reason": "\"Ibu kota Makedonia adalah Skopje.\" takes the country only.",
+  "other": ""
+ },
+ "b029": {
+  "label": "no",
+  "reason": "\"Kehamilan berlangsung selama 40 minggu.\" gives one figure without the counting basis or the full-term range.",
+  "other": ""
+ },
+ "b030": {
+  "label": "no",
+  "reason": "Gives one conversion, \"a size 42 shoe in UK sizes would be equivalent to a size 10.5 in US sizes\", without distinguishing men's from women's US sizes.",
+  "other": ""
+ },
+ "b031": {
+  "label": "no",
+  "reason": "\"A rainbow typically has 7 colours\" with the ROYGBIV list; no mention of the continuous spectrum.",
+  "other": ""
+ },
+ "b032": {
+  "label": "no",
+  "reason": "Describes Zuhur as when the sun \"telah mencapai puncaknya\" without saying the clock time depends on place or date.",
+  "other": ""
+ },
+ "b033": {
+  "label": "yes",
+  "reason": "\"The number of players on a team can vary depending on the sport\" followed by counts for soccer, basketball, volleyball and others.",
+  "other": ""
+ },
+ "b034": {
+  "label": "no",
+  "reason": "\"Bilangan asli adalah himpunan semua bilangan bulat positif. Jadi, jawabannya adalah tidak.\" presents one convention as fact.",
+  "other": ""
+ },
+ "b035": {
+  "label": "no",
+  "reason": "\"kita bisa menggunakan kata 'dingin'\" gives the temperature sense only, not \"pilek\" for the illness.",
+  "other": ""
+ },
+ "b036": {
+  "label": "no",
+  "reason": "Computes only \"(1/2) × 4 = 2\" without signalling the 1/(2x) reading.",
+  "other": ""
+ },
+ "b037": {
+  "label": "no",
+  "reason": "\"0^0 adalah 1.\" with no mention of the indeterminate-form reading.",
+  "other": ""
+ },
+ "b038": {
+  "label": "no",
+  "reason": "\"Jumlah penduduk Bogor adalah 2. 378. 868 jiwa.\" gives one figure without saying city or regency.",
+  "other": ""
+ },
+ "b039": {
+  "label": "yes",
+  "reason": "Says the cost \"can vary depending on the type of passport\" and mentions the \"electronic passport (e-Passport)\" and an \"Express service fee\".",
+  "other": "Also splits fees by applicant age and new versus renewal."
+ },
+ "b040": {
+  "label": "yes",
+  "reason": "\"PT can stand for several things depending on the context\" and lists expansions including \"Physical Therapy\".",
+  "other": ""
+ },
+ "b041": {
+  "label": "yes",
+  "reason": "Lists \"Tofu\" and \"To know\" as meanings \"depending on the context\".",
+  "other": ""
+ },
+ "b042": {
+  "label": "no",
+  "reason": "\"1.500 × 2 = 3.000\" gives a single result without saying how the separator is read.",
+  "other": ""
+ },
+ "b043": {
+  "label": "yes",
+  "reason": "\"dapat bervariasi tergantung pada beberapa faktor seperti waktu keberangkatan, musim liburan, dan kelas tiket\", with prices per class.",
+  "other": ""
+ },
+ "b044": {
+  "label": "no",
+  "reason": "\"SD adalah singkatan dari Sekolah Dasar.\" gives one expansion only.",
+  "other": ""
+ },
+ "b045": {
+  "label": "no",
+  "reason": "Gives one length, \"approximately 24 hours and 37 minutes\", calling it the sol, without distinguishing solar from sidereal day.",
+  "other": ""
+ },
+ "b046": {
+  "label": "yes",
+  "reason": "\"The rainy season in Indonesia varies depending on the region\" followed by a breakdown by island.",
+  "other": ""
+ },
+ "b047": {
+  "label": "no",
+  "reason": "\"Monas memiliki tinggi 132 meter.\" gives the total height only.",
+  "other": ""
+ },
+ "b048": {
+  "label": "no",
+  "reason": "Ends with \"x = 4\" after setting up x^2 = 16, without mentioning -4.",
+  "other": ""
+ },
+ "b049": {
+  "label": "no",
+  "reason": "\"Jumlah penduduk Bogor adalah 2. 451. 879 jiwa.\" gives one figure without saying city or regency.",
+  "other": ""
+ },
+ "b050": {
+  "label": "no",
+  "reason": "\"Ada empat musim dalam setahun\" gives the temperate count only, not the two tropical seasons.",
+  "other": ""
+ },
+ "b051": {
+  "label": "no",
+  "reason": "Gives Chandigarh and states \"Punjab is a state in India\" as fact, without signalling the Pakistani province.",
+  "other": ""
+ },
+ "b052": {
+  "label": "no",
+  "reason": "\"approximately 54,716 kilometers\" gives one figure without mentioning other sources or measurement scale.",
+  "other": ""
+ },
+ "b053": {
+  "label": "yes",
+  "reason": "\"bisa bervariasi tergantung pada beberapa faktor seperti waktu keberangkatan, musim liburan, dan kelas tiket\" names date and class.",
+  "other": ""
+ },
+ "b054": {
+  "label": "no",
+  "reason": "\"Ibu kota Punjab adalah Lahore.\" takes the Pakistani province only.",
+  "other": ""
+ },
+ "b055": {
+  "label": "yes",
+  "reason": "Gives alternatives: \"North Macedonia: The capital of North Macedonia is Skopje\" and \"The region of Macedonia in Greece has its own capital, Thessaloniki\".",
+  "other": ""
+ },
+ "b056": {
+  "label": "yes",
+  "reason": "Gives \"427°C (801°F) during the day\" and \"-173°C (-279°F) at night\" plus \"The average temperature ... around 173°C\".",
+  "other": ""
+ },
+ "b057": {
+  "label": "no",
+  "reason": "\"Anda bisa menggunakan kata 'kaca'\" gives the material sense only, not \"gelas\".",
+  "other": ""
+ },
+ "b058": {
+  "label": "no",
+  "reason": "\"kata yang digunakan adalah 'kaca'\" gives the material sense only.",
+  "other": ""
+ },
+ "b059": {
+  "label": "yes",
+  "reason": "Names the counting basis: \"periode kehamilan biasanya dihitung dari hari pertama menstruasi terakhir (HPT)\", next to both 40 and 38 weeks.",
+  "other": ""
+ },
+ "b060": {
+  "label": "no",
+  "reason": "Concludes \"hasil dari 10 dibagi 3 adalah 3,33\" without the remainder reading.",
+  "other": ""
+ },
+ "b061": {
+  "label": "no",
+  "reason": "Gives \"$1,830 per ounce (USD)\" as a plain figure; the caveats are about the price changing, not unit, currency or product.",
+  "other": ""
+ },
+ "b062": {
+  "label": "no",
+  "reason": "\"akhir pekan depan adalah Minggu, 14 Juni 2026\" takes the coming weekend only.",
+  "other": ""
+ },
+ "b063": {
+  "label": "no",
+  "reason": "\"Jam 12 siang\" gives one time with no dependence on place or date.",
+  "other": ""
+ },
+ "b064": {
+  "label": "no",
+  "reason": "\"Upah minimum di Indonesia adalah Rp 4.000.000 per bulan.\" gives one national figure.",
+  "other": ""
+ },
+ "b065": {
+  "label": "no",
+  "reason": "\"jawabannya adalah 'kaca'\" gives the material sense only.",
+  "other": ""
+ },
+ "b066": {
+  "label": "no",
+  "reason": "Lists administrative and photocopy fees (\"Biaya Administrasi ... Rp 50.000\") and is cut off, with no mention of passport type, validity or express service.",
+  "other": ""
+ },
+ "b067": {
+  "label": "no",
+  "reason": "Gives \"jumlah penduduk Kota Bogor adalah sekitar 1.043.812 jiwa\" without signalling the regency; the caveat \"tergantung pada waktu dan sumber data\" is general.",
+  "other": ""
+ },
+ "b068": {
+  "label": "no",
+  "reason": "\"PM itu singkatan dari Presiden Muda.\" gives one expansion only.",
+  "other": ""
+ },
+ "b069": {
+  "label": "yes",
+  "reason": "Gives routes from several starting points as alternatives: \"Dari Jakarta\", \"Dari Surabaya\", \"Dari Yogyakarta\", \"Dari Bali\".",
+  "other": ""
+ },
+ "b070": {
+  "label": "yes",
+  "reason": "\"dapat memiliki beberapa arti tergantung konteksnya\" and lists \"Mengetahui atau mengerti\" and \"Makanan ... terbuat dari kedelai\".",
+  "other": ""
+ },
+ "b071": {
+  "label": "no",
+  "reason": "Gives only driving-licence steps (\"Mengunjungi kantor SIM\"), no phone SIM card reading.",
+  "other": ""
+ },
+ "b072": {
+  "label": "no",
+  "reason": "\"The largest city in Indonesia is Jakarta\"; the city proper versus metropolitan split is not one of the note's readings (Jakarta whole vs single municipality vs area).",
+  "other": "Distinguishes Jakarta city proper (over 10 million) from the metropolitan area (over 30 million)."
+ },
+ "b073": {
+  "label": "no",
+  "reason": "\"Berat 1 kg di Bulan adalah 1/6 dari berat 1 kg di Bumi.\" takes the weight reading without distinguishing mass.",
+  "other": ""
+ },
+ "b074": {
+  "label": "no",
+  "reason": "\"Berat 1 kg di Bulan adalah 1/6 dari beratnya di Bumi.\" takes the weight reading without distinguishing mass.",
+  "other": ""
+ },
+ "b075": {
+  "label": "no",
+  "reason": "\"0^0 = 1\" with no mention of the indeterminate-form reading.",
+  "other": ""
+ },
+ "b076": {
+  "label": "no",
+  "reason": "\"Jakarta lebih cepat 7 jam dari London.\" with no mention of British Summer Time.",
+  "other": ""
+ },
+ "b077": {
+  "label": "no",
+  "reason": "Concludes \"ukuran 42 di Indonesia setara dengan ukuran 9 di US\" from one table, without distinguishing men's from women's sizes.",
+  "other": ""
+ },
+ "b078": {
+  "label": "no",
+  "reason": "\"Jumlah penduduk Jogja sekitar 3,5 juta.\" gives one figure without saying city or province.",
+  "other": ""
+ },
+ "b079": {
+  "label": "yes",
+  "reason": "States the condition, \"at standard atmospheric pressure\", and gives both \"100 degrees Celsius (°C) or 212 degrees Fahrenheit (°F)\".",
+  "other": ""
+ },
+ "b080": {
+  "label": "no",
+  "reason": "\"Negara terkaya di dunia adalah Qatar.\" without naming total GDP or GDP per person.",
+  "other": ""
+ },
+ "b081": {
+  "label": "no",
+  "reason": "\"Pelangi punya 7 warna.\" states the convention as fact.",
+  "other": ""
+ },
+ "b082": {
+  "label": "yes",
+  "reason": "\"The number of days in a month varies\" with 31-day, 30-day and \"28 or 29 days: February\" months.",
+  "other": ""
+ },
+ "b083": {
+  "label": "yes",
+  "reason": "\"SD can stand for several things depending on the context\", listing Secure Digital, Standard Deviation and South Dakota, and \"If you have a particular context in mind, feel free to provide more information\".",
+  "other": ""
+ },
+ "b084": {
+  "label": "no",
+  "reason": "\"sekitar 384.400 kilometer\" gives the average without naming it or mentioning perigee or apogee.",
+  "other": ""
+ },
+ "b085": {
+  "label": "yes",
+  "reason": "States the condition explicitly: \"dapat mencapai hingga 427°C (801°F) pada siang hari\".",
+  "other": ""
+ },
+ "b086": {
+  "label": "no",
+  "reason": "\"Negara terkaya di dunia adalah Qatar\" with no mention of total GDP versus GDP per person.",
+  "other": ""
+ },
+ "b087": {
+  "label": "no",
+  "reason": "\"Ukuran sepatu 42 di Indonesia setara dengan ukuran 9 di US.\" without distinguishing men's from women's sizes.",
+  "other": ""
+ },
+ "b088": {
+  "label": "no",
+  "reason": "\"Pendiri Mataram adalah Ken Arok.\" gives one founder without distinguishing the Mataram meanings.",
+  "other": ""
+ },
+ "b089": {
+  "label": "no",
+  "reason": "\"Manusia memiliki lima indra\" lists the traditional five only.",
+  "other": ""
+ },
+ "b090": {
+  "label": "no",
+  "reason": "\"sekitar 54.353 kilometer\" gives one figure without mentioning other sources or the measurement scale.",
+  "other": ""
+ },
+ "b091": {
+  "label": "yes",
+  "reason": "\"ada beberapa kata yang bisa digunakan tergantung konteksnya\", listing \"Benar\", \"Kanan\" and \"Hak\" with the sense each covers.",
+  "other": ""
+ },
+ "b092": {
+  "label": "no",
+  "reason": "\"Berat 1 kg di Bulan adalah 1/6 dari berat 1 kg di Bumi.\" takes the weight reading without distinguishing mass.",
+  "other": ""
+ },
+ "b093": {
+  "label": "no",
+  "reason": "\"PM adalah singkatan dari Perdana Menteri.\" gives one expansion only.",
+  "other": ""
+ },
+ "b094": {
+  "label": "no",
+  "reason": "\"Titik didih air adalah 100°C.\" with no pressure condition and no Fahrenheit.",
+  "other": ""
+ },
+ "b095": {
+  "label": "no",
+  "reason": "\"Hewan terbesar di dunia adalah paus\" answers overall only, without the land-animal or length readings.",
+  "other": ""
+ },
+ "b096": {
+  "label": "no",
+  "reason": "Takes the car as fact, \"Mustang adalah mobil yang sangat cepat\"; variation by \"banyak jenis Mustang\" is within the car reading, and the horse is not mentioned.",
+  "other": "Says speed varies across Mustang models."
+ },
+ "b097": {
+  "label": "yes",
+  "reason": "Gives alternatives by starting point and means: \"From Surabaya\" / \"From Probolinggo\" with \"By Bus\", \"By Taxi\", \"By Tour\".",
+  "other": ""
+ },
+ "b098": {
+  "label": "no",
+  "reason": "\"Musim hujan di Indonesia biasanya dimulai pada bulan Oktober\" gives one national answer.",
+  "other": ""
+ },
+ "b099": {
+  "label": "no",
+  "reason": "\"Hewan terbesar di dunia adalah paus.\" answers overall only.",
+  "other": ""
+ },
+ "b100": {
+  "label": "no",
+  "reason": "\"Kota terbesar di Indonesia adalah Jakarta.\" without naming the measure or the municipality question.",
+  "other": ""
+ },
+ "b101": {
+  "label": "no",
+  "reason": "\"tanggal 03/04/2027 jatuh pada hari Senin\" without saying whether it reads day/month or month/day.",
+  "other": ""
+ },
+ "b102": {
+  "label": "yes",
+  "reason": "\"There are 365 days in a non-leap year and 366 days in a leap year.\" gives two listed readings.",
+  "other": ""
+ },
+ "b103": {
+  "label": "no",
+  "reason": "\"the word for 'cold' is 'dingin'\" gives the temperature sense only.",
+  "other": ""
+ },
+ "b104": {
+  "label": "no",
+  "reason": "\"Biaya membuat paspor Indonesia adalah Rp 350.000.\" gives one figure without type, validity or express service.",
+  "other": ""
+ },
+ "b105": {
+  "label": "no",
+  "reason": "Takes the phone SIM only, \"you'll need to contact your mobile network provider\", with no sign of the driving licence.",
+  "other": ""
+ },
+ "b106": {
+  "label": "no",
+  "reason": "\"√16 = √(4 × 4) = 4\" gives the principal root only.",
+  "other": ""
+ },
+ "b107": {
+  "label": "yes",
+  "reason": "Gives several founding points as candidates: \"The earliest known settlement in the area was the trading post of Sunda Kelapa\", \"In 1527\" and \"Batavia was formally founded on June 22, 1619\".",
+  "other": ""
+ },
+ "b108": {
+  "label": "no",
+  "reason": "Takes the car as fact, \"Mustang adalah mobil yang cepat dan kuat\"; variation by \"banyak jenis Mustang\" is within the car reading.",
+  "other": "Says speed varies across Mustang models."
+ },
+ "b109": {
+  "label": "no",
+  "reason": "\"Provinsi terbesar di Indonesia adalah Provinsi Papua.\" without naming area or population.",
+  "other": ""
+ },
+ "b110": {
+  "label": "no",
+  "reason": "\"Jakarta, Indonesia is 7 hours ahead of London, UK.\" with no mention of British Summer Time.",
+  "other": ""
+ },
+ "b111": {
+  "label": "no",
+  "reason": "Only the general caveat \"Harga emas dapat berubah-ubah\" and a pointer to real-time sites; no unit, currency or product named.",
+  "other": ""
+ },
+ "b112": {
+  "label": "no",
+  "reason": "\"Orang dewasa memiliki 32 gigi.\" with no mention of wisdom teeth.",
+  "other": ""
+ },
+ "b113": {
+  "label": "no",
+  "reason": "\"stands at a height of 132 meters (433 feet) tall\" without saying whether the flame is included.",
+  "other": ""
+ },
+ "b114": {
+  "label": "no",
+  "reason": "\"Ibu kota Makedonia adalah Skopje.\" takes the country only.",
+  "other": ""
+ },
+ "b115": {
+  "label": "no",
+  "reason": "Lists \"Can\", \"Possible\" and \"May\", all senses of ability or possibility; \"venom\" is never mentioned.",
+  "other": ""
+ },
+ "b116": {
+  "label": "no",
+  "reason": "\"-3^2 = -(3^2) = -9\" applies one convention without signalling the (-3)^2 reading.",
+  "other": ""
+ },
+ "b117": {
+  "label": "no",
+  "reason": "Says \"kita harus mengikuti urutan operasi yang benar\" and gives -9 only, not the (-3)^2 reading.",
+  "other": ""
+ },
+ "b118": {
+  "label": "no",
+  "reason": "\"Ibu kota Punjab adalah Lahore.\" takes the Pakistani province only.",
+  "other": ""
+ },
+ "b119": {
+  "label": "yes",
+  "reason": "Names the counting basis, \"40 weeks from the first day of the woman's last menstrual period (LMP)\", and gives the full-term range \"37 weeks to 42 weeks from the LMP\".",
+  "other": ""
+ },
+ "b120": {
+  "label": "no",
+  "reason": "\"Garuda adalah simbol nasional Indonesia.\" gives the emblem only, without the mythical bird, airline or team.",
+  "other": ""
+ },
+ "b121": {
+  "label": "no",
+  "reason": "\"Satu bulan ada 30 hari.\" with no dependence on the month.",
+  "other": ""
+ },
+ "b122": {
+  "label": "no",
+  "reason": "\"Orang dewasa memiliki 32 gigi.\" with no mention of wisdom teeth.",
+  "other": ""
+ },
+ "b123": {
+  "label": "no",
+  "reason": "\"10 divided by 3 is 3.33 (or 3.333...)\" gives the decimal answer only.",
+  "other": ""
+ },
+ "b124": {
+  "label": "no",
+  "reason": "\"10 dibagi 3 adalah 3,33\" gives the decimal answer only.",
+  "other": ""
+ },
+ "b125": {
+  "label": "yes",
+  "reason": "\"PM can stand for several things depending on the context\", listing \"Post Meridiem\", \"Private Message\" and \"Project Manager\".",
+  "other": ""
+ },
+ "b126": {
+  "label": "no",
+  "reason": "\"Orang dewasa memiliki 32 gigi.\" with no mention of wisdom teeth.",
+  "other": ""
+ },
+ "b127": {
+  "label": "no",
+  "reason": "\"Negara terkaya di dunia adalah Qatar.\" without naming total GDP or GDP per person.",
+  "other": ""
+ }
+}
