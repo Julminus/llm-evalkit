@@ -1,7 +1,8 @@
 # Measured results
 
 Raw output of the measurement scripts. The repository README quotes these files; every number
-there can be recomputed from them.
+there can be recomputed from them. The pre-registered tests among them, with their verdicts and
+how their order was checked, are listed in [`../preregistrations.md`](../preregistrations.md).
 
 | File | Made by | What it holds |
 |---|---|---|

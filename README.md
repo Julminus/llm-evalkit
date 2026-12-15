@@ -87,6 +87,8 @@ README: see [How this was built](#how-this-was-built). Since then:
 
 ## Results
 
+Every pre-registered test below, nulls included, with the commits that show it was registered before its data: [`docs/preregistrations.md`](docs/preregistrations.md).
+
 **The benchmark: 40 cases, two local models.**
 [`examples/suites/benchmark.yaml`](examples/suites/benchmark.yaml) has 20 tasks, each asked in
 English and in Indonesian, in four groups of five: multi-constraint instructions, ambiguous

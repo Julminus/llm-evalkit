@@ -1,0 +1,187 @@
+# Pre-registered tests
+
+Every pre-registered measurement in this repository, on one page, with the nulls and the
+wrong expectations left in. The details are in the [README](../README.md) sections linked from
+each row; this page adds nothing new and recomputes nothing.
+
+**How to read this.** "Pre-registered" here means that the question, the primary outcome, the
+test and the rule that turns the result into a verdict (or, for the six earliest, S6d to S6l,
+an expected result) were written in a `docs/prereg-*.md` file, committed and pushed to GitHub
+before the data it judges existed or was scored. Some tests judge saved answers again (S6d, S6t,
+S6u, S6z): for those, what has to come after the registration is the new judging, not the
+answers. The order was checked from git, not taken from the text: for each test, the commit
+that added the prereg against the first commit holding the results it registers (git committer
+times, from this PC's clock), and the first GitHub Actions run whose head contains the prereg
+commit (created time, GitHub's clock), an upper bound on when it was pushed. The PC's clock ran
+about 76 to 87 s behind GitHub's on 2026-12-14/15 (measured against api.github.com, as the
+README notes per test), so gaps under 5 minutes are called **too close to call from
+timestamps**, whatever their sign. A commit time is only an upper bound on when the results
+were seen: the answers were made a few minutes before they were committed. Where the README
+records when the model run started, that is quoted, by the PC's clock. The test suites, fact
+sheets, labels, translations and several readings were written by Claude (an AI), not by a
+person, wherever the README says so; no native speaker has checked any Indonesian text. The
+numbers are copied from the README and the results files in [`results/`](results/).
+
+Session ids (S6d ...) are the build log's; each matches a README section.
+
+## The tests
+
+Dates are the registration commit's (UTC+7). "Order" is explained in the last section.
+
+| # | Date | Question | Registered | Results first committed | Primary outcome as registered | Result | Registered verdict | Order |
+|---|---|---|---|---|---|---|---|---|
+| S6d | 2026-12-11 | [Does the qwen2.5:14b judge favour its own family?](../README.md#does-the-judge-favour-its-own-family-added-2026-12-11) gemma3:12b re-judges 120 saved answers. | [prereg](prereg-crossjudge.md), [`0733bb0`](https://github.com/Julminus/llm-evalkit/commit/0733bb0) | [`b1e6704`](https://github.com/Julminus/llm-evalkit/commit/b1e6704) | Each judge's self-preference per dimension, bootstrap 95% interval over cases; expected both positive, under 0.3, every interval including 0; exact agreement under 60% | qwen judge for qwen2.5:7b: +0.07, +0.15, −0.11, +0.13, every interval includes 0. gemma judge for gemma3:12b, faithfulness: −0.61 (−1.11 to −0.20). Exact agreement 54.5% pooled | No verdict rule registered. "No sign that qwen2.5:14b favours qwen2.5:7b"; expectation wrong on both counts for faithfulness, agreement under 60% held | shown |
+| S6e | 2026-12-11 | [Does Southeast-Asian pretraining (Sailor2-8B) narrow its base qwen2.5:7b's Indonesian gap?](../README.md#sailor2) | [prereg](prereg-sailor2.md), [`2b885aa`](https://github.com/Julminus/llm-evalkit/commit/2b885aa) | [`6a0f6c3`](https://github.com/Julminus/llm-evalkit/commit/6a0f6c3) | sailor2:8b's gap minus qwen2.5:7b's per dimension, bootstrap 95%; expected smaller by > 0.1 on ≥ 2 dimensions, no interval excluding 0, English within 0.2 | +0.32 (−0.26 to +0.95), +0.08 (−1.00 to +1.17), +0.23 (−0.62 to +1.08), +0.08 (−0.85 to +1.00) | No verdict rule registered. "Sailor2's gap is a little smaller (no interval excludes 0), but mostly because its English is worse"; parts 1 and 2 held, part 3 wrong | shown |
+| S6f | 2026-12-12 | [Why does the judge change its mind on identical answers?](../README.md#judge-order) Same 160 answers judged in several orders and resets. | [prereg](prereg-judge-order.md), [`7a20131`](https://github.com/Julminus/llm-evalkit/commit/7a20131); addendum [`984b975`](https://github.com/Julminus/llm-evalkit/commit/984b975) | [`1f4b925`](https://github.com/Julminus/llm-evalkit/commit/1f4b925) | Replies byte-identical per pair of conditions; expected A2 = A1 (≥ 155/160), reversed order differs on ≥ 16, C1 = C2 and D = C1 (≥ 155); addendum: cache off makes order not matter | A1 vs A2 160/160; A1 vs B 127/160 (8 cases with a score changed); C1 vs C2 160/160; D vs C1 160/160; A1 vs C1 73/160 (29); E1 vs EB 127/160 | No verdict rule registered. Expectations 1 (A2 = A1; its Sailor2-run half dropped by the addendum), 2 and 3 held; the addendum's "order stops mattering with the cache off" and "D behaves like A" were wrong | shown |
+| S6g | 2026-12-12 | [Does the prompt cache explain the warm-server answer drift?](../README.md#answer-drift) | [prereg](prereg-answer-drift.md), [`5fdd082`](https://github.com/Julminus/llm-evalkit/commit/5fdd082) | [`b90ce2a`](https://github.com/Julminus/llm-evalkit/commit/b90ce2a) | Answers byte-identical per pair; expected warm vs fresh (cache on) differ on ≥ 4, cache off ≥ 39/40 both ways | Fresh vs warm, default server 29/40; fresh vs warm, cache off 40/40; fresh cache on vs off 40/40 | No verdict rule registered. "All three expectations held" | too close to call |
+| S6k | 2026-12-13 | [With the cache off, do answers depend on the request before them, and does `run --isolate` change any?](../README.md#answer-order) | [prereg](prereg-answer-order.md), [`ecf3d5b`](https://github.com/Julminus/llm-evalkit/commit/ecf3d5b) | [`211ebe4`](https://github.com/Julminus/llm-evalkit/commit/211ebe4) | Answers byte-identical for O1-O2, O1-R, O1-I1, I1-IR, H1-H2; four expectations | O1-O2, O1-R, O1-I1, I1-IR: 40/40 each; H1-H2 (cache on): 29/40 | No verdict rule registered. "All four parts held" | shown |
+| S6l | 2026-12-13 | [Do `consistency` and `pairwise` replies depend on order on a cache-off server, and does `--isolate` remove it?](../README.md#isolate-live) | [prereg](prereg-isolate-live.md), [`ef2d8fa`](https://github.com/Julminus/llm-evalkit/commit/ef2d8fa) | [`d212a25`](https://github.com/Julminus/llm-evalkit/commit/d212a25) | Raw replies byte-identical per pair of conditions, per command; five expectations each | `consistency`: O1-R 92/100, O1-I1 6/100, I1-IR 100/100. `pairwise`: O1-R 78/80, O1-I1 35/80, I1-IR 80/80; no preferred position or verdict changed | No verdict rule registered. "All five parts held for both commands": the order still changes replies and `--isolate` removes the dependence | shown |
+| S6n | 2026-12-13 | [Two models per family: does either judge favour its own family?](../README.md#two-per-family) | [prereg](prereg-family.md), [`ef75b48`](https://github.com/Julminus/llm-evalkit/commit/ef75b48); addendum [`cda27a6`](https://github.com/Julminus/llm-evalkit/commit/cda27a6) | [`1db0ca0`](https://github.com/Julminus/llm-evalkit/commit/1db0ca0) | Self-preference statistic per judge; evidence only if the 97.5% bootstrap interval is entirely above 0 | qwen2.5:14b +0.05 (−0.15 to +0.25), gemma3:12b −0.05 (−0.28 to +0.16), 35 cases each | "No evidence that either judge favours its own family"; "no self-preference of 0.3 points or more". Every part of the expectation held | shown |
+| S6o | 2026-12-13 | [Is there an English/Indonesian gap on 30 new reasoning traps?](../README.md#more-traps) (plus 8 local-knowledge and 8 ambiguous tasks) | [prereg](prereg-traps.md), [`90480cc`](https://github.com/Julminus/llm-evalkit/commit/90480cc) | [`3f57e2e`](https://github.com/Julminus/llm-evalkit/commit/3f57e2e) | Pooled EN − ID gap on traps right (`Answer:` line), three models, sign-flip test; per model McNemar with Holm | 62/90 vs 62/90, gap 0.00 (−0.10 to +0.10), p = 1.0 (8 tasks vs 8); no per-model rejection | "No evidence of a gap at this size", and "a pooled gap of 0.2 or more is unlikely". Expectation partly wrong (gap 0.00, not 0.05-0.20) | shown |
+| S6p | 2026-12-14 | [On 40 new traps, is llama3.1:8b worse in Indonesian, with a lenient answer rule fixed first?](../README.md#traps-lenient) (tests S6o's post hoc lead) | [prereg](prereg-traps-2.md), [`25ec450`](https://github.com/Julminus/llm-evalkit/commit/25ec450) | [`d38f2a4`](https://github.com/Julminus/llm-evalkit/commit/d38f2a4) | llama3.1:8b, traps right EN vs ID, lenient rule, exact McNemar, alpha 0.05 | 31 vs 16 of 40, +0.375 (+0.20 to +0.55), p = 0.0003 (16 vs 1). Strict rule (reported beside it): 9 vs 14, p = 0.27 | **"Supported"**. Expectation partly wrong (gap larger than expected) | shown |
+| S6s | 2026-12-14 | [Does S6p's gap show up in three smaller models?](../README.md#traps-small) | [prereg](prereg-traps-2-small.md), [`5a439eb`](https://github.com/Julminus/llm-evalkit/commit/5a439eb) | [`557c46f`](https://github.com/Julminus/llm-evalkit/commit/557c46f) | Per-model exact McNemar, Holm across three, lenient rule | llama3.2:3b 25 vs 17, p = 0.057; qwen2.5:3b 30 vs 22, p = 0.039; gemma3:4b 34 vs 32, p = 0.69; none survives Holm | "Not shown beyond llama3.1:8b" (not evidence that the gap is llama3.1:8b's alone). Expectation partly wrong | too close to call |
+| S6t | 2026-12-14 | [Does giving the judge the checked facts make it catch invented local facts?](../README.md#judge-ref) S6o's 48 saved answers re-judged. | [prereg](prereg-judge-ref.md), [`0820783`](https://github.com/Julminus/llm-evalkit/commit/0820783) | [`ec5544b`](https://github.com/Julminus/llm-evalkit/commit/ec5544b) | qwen2.5:14b, faithfulness ≤ 2 on the 26 flawed answers, B (facts) vs A, exact McNemar | 4/26 vs 4/26, p = 1.0 (1 vs 1); no correct answer flagged in either | "No evidence of a difference at this size". Expectation partly wrong (B catching 8-12: 4) | shown |
+| S6u | 2026-12-14 | [Does a stricter faithfulness scale make the judge catch them?](../README.md#judge-strict) Same 48 answers, third use. | [prereg](prereg-judge-strict.md), [`fa72bab`](https://github.com/Julminus/llm-evalkit/commit/fa72bab) | [`545b555`](https://github.com/Julminus/llm-evalkit/commit/545b555) | qwen2.5:14b, faithfulness ≤ 2 on the 26 flawed answers, C (strict) vs A, exact McNemar | 4/26 vs 10/26, p = 0.070 (7 vs 1); 0/22 correct answers flagged in both | "No evidence of a difference at this size". Expectation partly wrong (McNemar rejecting: wrong) | shown |
+| S6v | 2026-12-14 | [Does asking for the working close llama3.1:8b's gap?](../README.md#traps-working) | [prereg](prereg-traps-2-working.md), [`7a8b5e6`](https://github.com/Julminus/llm-evalkit/commit/7a8b5e6) | [`4b9ddda`](https://github.com/Julminus/llm-evalkit/commit/4b9ddda) | Indonesian right with the working sentence vs S6p's Indonesian, lenient rule, exact McNemar | 16 to 22 of 40 (11 gained, 5 lost), +0.15 (−0.05 to +0.325), p = 0.21 | "Unclear: no evidence the working helps Indonesian, nor of a gap with it"; the registered qualifier fired (6 of the 11 gains had no answer found in S6p) | too close to call |
+| S6w | 2026-12-14 | [Does a neutral sentence of the same length do as much?](../README.md#traps-neutral) (S6v's control arm) | [prereg](prereg-traps-2-neutral.md), [`2e6dbcf`](https://github.com/Julminus/llm-evalkit/commit/2e6dbcf) | [`404dddb`](https://github.com/Julminus/llm-evalkit/commit/404dddb) | Indonesian right, working sentence (S6v) vs neutral sentence, lenient rule, exact McNemar | 22 vs 20 of 40 (10 vs 8), +0.05 (−0.15 to +0.25), p = 0.81. Second registered test, answers stated: 37 vs 33, p = 0.29 | "Unclear: the working sentence scored more than the neutral one, but not significantly"; second test also "unclear" | too close to call |
+| S6x | 2026-12-14 | [Working vs neutral sentence on 120 new traps](../README.md#traps-larger) | [prereg](prereg-traps-3.md), [`906b6a5`](https://github.com/Julminus/llm-evalkit/commit/906b6a5) | [`fc17beb`](https://github.com/Julminus/llm-evalkit/commit/fc17beb) | Indonesian right, working vs neutral, lenient rule, exact McNemar; secondary: EN/ID gap on the bare prompts | 58 vs 42 of 120 (31 vs 15), +0.133 (+0.025 to +0.242), p = 0.026. Secondary: 77 vs 44, +0.275 (+0.175 to +0.375), p < 0.0001 | **"The working sentence beats a neutral one"**; secondary **"supported"**. Not robust (see notes). Expectation wrong in four places | shown |
+| S6y | 2026-12-14/15 | [The strict scale on 24 new tasks and 144 new answers, labels fixed before judging](../README.md#judge-strict-2) | [prereg](prereg-judge-strict-2.md), step 1 [`4b16a5d`](https://github.com/Julminus/llm-evalkit/commit/4b16a5d) (before answers), step 2 [`63d30fd`](https://github.com/Julminus/llm-evalkit/commit/63d30fd) (answers and labels, before judging) | [`c338e0e`](https://github.com/Julminus/llm-evalkit/commit/c338e0e) (judgments) | qwen2.5:14b, faithfulness ≤ 2 on the flawed answers, C vs A, exact McNemar; guard: C flagging > 15% of clean answers | 14/109 vs 49/109 (36 vs 1), p < 0.0001 (5.5 × 10⁻¹⁰); C flagged 3/35 clean, A 1/35 | **"C catches more flawed answers than A"**; guard held. Expectation partly wrong | shown (both steps) |
+| S6z | 2026-12-15 | [Is the strict scale more than a rewording, and does a claim check help?](../README.md#judge-strict-3) S6y's answers and labels, second use. | [prereg](prereg-judge-strict-3.md), [`7e41158`](https://github.com/Julminus/llm-evalkit/commit/7e41158) | [`2cc1b21`](https://github.com/Julminus/llm-evalkit/commit/2cc1b21) | Three primaries, faithfulness ≤ 2 on 109 flawed answers, exact McNemar with Holm: A′ vs A, C vs A′, D vs C; guard > 5 of 35 clean | A′ vs A: 13 vs 14 (1 vs 2), p = 1.0. C vs A′: 49 vs 13 (37 vs 1), p = 2.8 × 10⁻¹⁰ (Holm 8.5 × 10⁻¹⁰). D vs C: 41 vs 49 (3 vs 11), p = 0.057 (Holm 0.11); D flagged 5/35 clean | A′ vs A: "no evidence of a difference at this size". C vs A′: **"C catches more flawed answers than A′"**. D vs C: "no evidence of a difference at this size". Expectation partly wrong | shown |
+| S6aa | 2026-12-15 | [Are ambiguous requests noticed less often in Indonesian?](../README.md#ambiguous) 40 new EN/ID requests, three models, AI labels | [prereg](prereg-ambiguous.md), [`5e7ee2a`](https://github.com/Julminus/llm-evalkit/commit/5e7ee2a) | [`d53f7b7`](https://github.com/Julminus/llm-evalkit/commit/d53f7b7) (answers) | Pooled EN − ID "noticed" per answer, task as the unit, sign-flip test; per model McNemar with Holm | 69/120 vs 43/120, +0.217 (+0.117 to +0.317), p = 0.0003 (23 tasks vs 5); per model only llama3.1:8b rejected (25 vs 3 of 40) | **"Evidence that ambiguity was noticed more often in English"**, driven by llama3.1:8b. Expectation held in every part | shown |
+| S6ab | 2026-12-15 | [Is llama3.1:8b's missed ambiguity in Indonesian just its short replies?](../README.md#ambiguous-2) A complete-reply sentence against a neutral one, 64 new requests | [prereg](prereg-ambiguous-2.md), [`6872ef0`](https://github.com/Julminus/llm-evalkit/commit/6872ef0) | [`9033bf3`](https://github.com/Julminus/llm-evalkit/commit/9033bf3) (answers) | Indonesian noticed, complete-reply sentence vs neutral sentence, exact McNemar | 12 vs 11 of 64 (5 vs 4), +0.016 (−0.078 to +0.109), p = 1.0. Secondary: English bare 35 vs Indonesian with the sentence 12, p < 0.0001 | "No evidence of a difference from a neutral sentence at this size"; combined reading **"not shown: no evidence that asking for a complete reply helps beyond any sentence"**; secondary "a gap remains" | shown |
+
+19 registered tests, one prereg file each. No other registered test was found in the README:
+everything else it reports is either descriptive or labelled post hoc.
+
+## Notes
+
+Post hoc notes are given only where the README gives them, and labelled as the README labels
+them. "Edited after the results" lists every later commit to a prereg file; none of them
+changed a registered method, outcome or verdict rule, and each says so in the file.
+
+- **S6d.** The pre-registered "fresh load" held only at the start of each sitting: the
+  judgments came from three sittings after a memory watchdog stopped the first (README). The
+  faithfulness lead weakened later in S6n (−0.41, −0.93 to +0.04, on isolated judgments).
+- **S6e.** Judged again cleanly after S6f found six mid-run judge reloads: sailor2 minus qwen
+  +0.37 / +0.17 / +0.08 / −0.08, every interval including 0; the expectation's first part
+  still holds on two dimensions and the third still fails (README).
+- **S6f.** Addendum `984b975`, before any condition finished: the prompt cache found, the
+  conditions moved to private servers (cache capped at 2 GB, or off: E1, E2, EB). Post hoc
+  (README): the shared start a prompt has with the one before it explains the order effect.
+- **S6g.** Edited after the results: an erratum (`b90ce2a`, reworded in `236da36`) says the
+  drift came from the runner measurement on the everyday suite, not S6b; method and
+  expectation unchanged.
+- **S6k.** Edited after the results (`9b9ed5e`): an erratum, the premise about shared starts
+  was wrong in detail. Post hoc (README): the shared start did change on 7 cases (4 isolated);
+  no answer moved.
+- **S6l.** Edited after the results: an erratum on `pairwise`'s request order (`59bf047`) and a
+  note that the CLI now isolates by default (`b6069f3`).
+- **S6n.** Addendum `cda27a6`, before any answer: the primary's baseline holds the other
+  judge's family, so a llama-only contrast was added (secondary). Departure: gemma3:4b's
+  `id-price-change` failed in all three runs, and the answer step was replaced in `1db0ca0`
+  so the other 39 answers were kept (README).
+- **S6o.** Post hoc (README): counting 13 answers that state the right value off the
+  `Answer:` line gives llama3.1:8b 20/30 vs 13/30 and a pooled +0.10 (+0.02 to +0.18,
+  p = 0.03); that became S6p's hypothesis. The ambiguous-request reading was post hoc
+  (became S6aa). The pre-registered local-knowledge reading: 26 of 48 answers with a wrong or
+  invented fact (Claude's reading). Edited after the results: a local path replaced by a
+  placeholder (`6ce555e`) and post-run analysis changes disclosed (`9987cd8`).
+- **S6p.** Post hoc (README): counting 4 Indonesian answers right by reading gives 31 vs 20,
+  p = 0.003. Edited after the results (`bd4432b`): one count corrected (8 to 7 boxed right
+  answers in S6o) and a timing note.
+- **S6s.** Post hoc (README): many Indonesian misses are a bare `Jawaban: <number>`
+  (qwen2.5:3b 17 vs 0 in English). Under the strict rule qwen2.5:3b's gap survives Holm (a
+  side result, not the decision). Edited after the results: a timing note (`ffcfc26`) and
+  analysis edits that change no number (`ed79c27`).
+- **S6t.** Post hoc (README): gemma3:12b caught 13 of 26 where qwen2.5:14b caught 4
+  (p = 0.004), confounded with family. Edited after the results: a timing note (`2ee3606`)
+  and an erratum (`d87b0e4`): condition B mostly repeated facts the criteria already gave.
+- **S6u.** Post hoc (README): a Newcombe interval of +1.5 to +42 points just excludes zero
+  where the registered exact test does not: "a reason to re-test, not evidence of a gain".
+  That re-test is S6y.
+- **S6v.** Post hoc (README): on the 27 tasks where S6p gave an Indonesian answer, 16 right
+  before and after (p = 1.0); answers stated rose from 27 to 37 (p = 0.013).
+- **S6w.** Registered secondary, uncorrected for multiple tests (README): under the strict
+  rule the gap's change was +0.325 (+0.10 to +0.525, sign-flip p = 0.01). Post hoc: on every
+  Indonesian count the neutral arm sits between S6p and the working arm.
+- **S6x.** The verdict rests on one test at p = 0.026. It weakens to p = 0.090 without the
+  26 tasks with a cut reply (a registered check) and to p = 0.11 when Claude's post hoc
+  reading counts unlabelled right answers. Pooled with S6w's 40 tasks (descriptive): 80 vs 62
+  of 160, p = 0.033.
+- **S6y.** Registered in two steps (see the order table). Post hoc (README): in 31 of the 36
+  answers caught only under C, the default-scale rationale already named the error and scored
+  it 3; a default scale flagged at ≤ 3 catches 59 but flags 9 of 35 clean answers. Edited
+  after the results: a timing note (`84c499b`) and errata (`c808555`): three fact-sheet
+  details wrong or incomplete, none changing a label as far as the review found.
+- **S6z.** Post hoc (README): in at least 29 of the 36 flawed answers D scored 5, the error is
+  in D's own claims list marked "supported". Edited after the results: a timing note
+  (`2cc1b21`) and errata (`017878b`, `9149c74`); "every verdict outcome" unchanged.
+- **S6aa.** Post hoc (README): without llama3.1:8b, +0.05 (−0.062 to +0.175), p = 0.55;
+  llama3.1:8b's Indonesian replies are mostly one line (34 of 40). Labels are two Claude
+  instances' (kappa 0.99), not a person's.
+- **S6ab.** Post hoc (README): power at a gap of 0.10 was only about 0.35-0.48. Edited after
+  the results (`c3b89a4`, `069795f`): errata. The bootstrap seed was 11, not the 0 the prereg
+  says (no verdict depends on the interval); the power note's direction was wrong; the
+  labelling briefs had which-half lines added.
+
+## How the order was checked
+
+For each registration commit: its committer time; the first GitHub Actions run whose head
+commit contains it (run id, created time in UTC, by GitHub's clock); the first commit holding
+the results it registers, and that commit's first run. **Gap A** = results commit minus
+registration commit, both committer times on the PC's clock. **Gap B** = results commit
+(committer time, PC clock) minus the registration's first CI run (GitHub clock); the PC's clock
+was behind, so the true gap B is about 80 s larger than shown. In every row the registration
+commit is an ancestor of the results commit on `main`, and every registration commit is the
+head commit of its own CI run, so it was pushed on its own, not in the same push as its
+results (whose first run is always a later one). For the four close cases, GitHub's events API
+logs the push 1 to 2 s before the CI run where it still lists it (S6g, S6s, S6v). Reading: **shown** if both gaps are at
+least 300 s; **too close to call** if either is under 300 s (but positive); **results first**
+if either is negative. Times are UTC+7 for commits and UTC for CI runs.
+
+| Test | Registration commit (committer) | Its first CI run (created, UTC) | Results commit (committer) | Its first CI run | Gap A | Gap B | Reading |
+|---|---|---|---|---|---|---|---|
+| S6d | `0733bb0` 2026-12-11 22:18:00 | 48812213487, 15:19:31 | `b1e6704` 22:28:31 | 48814215934, 15:30:02 | 631 s | 540 s | shown |
+| S6e | `2b885aa` 2026-12-11 23:20:15 | 48824071506, 16:21:46 | `6a0f6c3` 2026-12-12 00:28:16 | 48836879349, 17:29:47 | 4,081 s | 3,990 s | shown |
+| S6f | `7a20131` 2026-12-12 00:38:42 | 48838826967, 17:40:12 | `1f4b925` 01:47:13 | 48851393436, 18:48:45 | 4,111 s | 4,021 s | shown |
+| S6f addendum | `984b975` 2026-12-12 00:46:13 | 48840193933, 17:47:43 | `1f4b925` 01:47:13 | 48851393436, 18:48:45 | 3,660 s | 3,570 s | shown |
+| S6g | `5fdd082` 2026-12-12 02:17:36 | 48856880494, 19:19:06 | `b90ce2a` 02:22:23 | 48857740320, 19:23:52 | 287 s | 197 s | too close to call |
+| S6k | `ecf3d5b` 2026-12-13 00:18:44 | 49003129633, 17:20:31 | `211ebe4` 00:26:46 | 49004109817, 17:30:03 | 482 s | 375 s | shown |
+| S6l | `ef2d8fa` 2026-12-13 01:29:42 | 49010435042, 18:31:12 | `d212a25` 02:01:34 | 49013712666, 19:03:08 | 1,912 s | 1,822 s | shown |
+| S6n | `ef75b48` 2026-12-13 03:26:31 | 49022393170, 20:28:01 | `1db0ca0` 03:48:51 | 49024659644, 20:50:23 | 1,340 s | 1,250 s | shown |
+| S6n addendum | `cda27a6` 2026-12-13 03:28:31 | 49022589945, 20:30:01 | `1db0ca0` 03:48:51 | 49024659644, 20:50:23 | 1,220 s | 1,130 s | shown |
+| S6o | `90480cc` 2026-12-13 23:34:52 | 49135114313, 16:36:27 | `3f57e2e` 23:58:14 | 49137658872, 17:00:41 | 1,402 s | 1,307 s | shown |
+| S6p | `25ec450` 2026-12-14 00:29:52 | 49140952783, 17:31:23 | `d38f2a4` 00:41:13 | 49142157035, 17:42:44 | 681 s | 590 s | shown |
+| S6s | `5a439eb` 2026-12-14 02:04:50 | 49151037706, 19:06:20 | `557c46f` 02:10:33 | 49151657017, 19:12:04 | 343 s | 253 s | too close to call |
+| S6t | `0820783` 2026-12-14 03:04:37 | 49157406104, 20:06:08 | `ec5544b` 03:13:31 | 49158343764, 20:15:02 | 534 s | 443 s | shown |
+| S6u | `fa72bab` 2026-12-14 03:31:59 | 49160350192, 20:33:30 | `545b555` 03:43:11 | 49161682062, 20:46:02 | 672 s | 581 s | shown |
+| S6v | `7a8b5e6` 2026-12-14 10:37:51 | 49206822449, 03:39:22 | `4b9ddda` 10:43:46 | 49207500718, 03:45:16 | 355 s | 264 s | too close to call |
+| S6w | `2e6dbcf` 2026-12-14 11:07:07 | 49210169185, 04:08:38 | `404dddb` 11:12:30 | 49210811397, 04:14:00 | 323 s | 232 s | too close to call |
+| S6x | `906b6a5` 2026-12-14 22:06:54 | 49317718044, 15:08:25 | `fc17beb` 22:37:05 | 49325589241, 15:44:26 | 1,811 s | 1,720 s | shown |
+| S6y step 1 (before answers) | `4b16a5d` 2026-12-14 23:26:34 | 49335105604, 16:28:07 | `63d30fd` 23:48:35 (answers + labels) | 49339903532, 16:50:05 | 1,321 s | 1,228 s | shown |
+| S6y step 2 (before judging) | `63d30fd` 2026-12-14 23:48:35 | 49339903532, 16:50:05 | `c338e0e` 2026-12-15 00:14:37 | 49345506599, 17:16:11 | 1,562 s | 1,472 s | shown |
+| S6z | `7e41158` 2026-12-15 01:12:41 | 49357634437, 18:14:13 | `2cc1b21` 01:46:41 | 49365850318, 18:54:08 | 2,040 s | 1,948 s | shown |
+| S6aa | `5e7ee2a` 2026-12-15 02:42:05 | 49376054496, 19:43:37 | `d53f7b7` 02:55:33 | 49378761179, 19:57:04 | 808 s | 716 s | shown |
+| S6ab | `6872ef0` 2026-12-15 08:52:39 | 49442210046, 01:54:10 | `9033bf3` 09:03:17 | 49443743941, 02:05:03 | 638 s | 547 s | shown |
+
+For S6t, S6u, S6y, S6z, S6aa and S6ab the results folder was first touched by the
+registration commit itself, which added only inputs fixed in advance (a suite variant, the
+power table, the labelling brief); the table uses the first commit with answers or judgments.
+For S6aa and S6ab that is the answers commit; the scored results followed 14 and 9 minutes
+later (`143eee0`, `4ad7259`).
+
+**Where the order can't be shown from timestamps.** Four tests: S6g, S6s, S6v and S6w. In
+each, the results were committed 4 min 47 s to 5 min 55 s after the registration commit by
+the PC's clock, and under 5 minutes after GitHub created the registration's CI run (by mixed clocks).
+Nothing shows the results came first (every gap is positive, and every registration commit is
+an ancestor of its results), but the margin is inside what this page treats as clock error.
+For three of them the README records the run's own start, by the PC's clock: the push of
+`5a439eb` was accepted 17 s before S6s's answer step started; `7a8b5e6`'s push finished 42 s
+before S6v's; and for S6w the first model load began 24 s after GitHub created `2e6dbcf`'s CI
+run, by GitHub's clock after the PC's offset is added. Those are the author's records, not
+something git shows. S6g has no recorded start time. Separately, two things no timestamp can
+check: that the post hoc analyses were in fact chosen after the data (the README says so per
+item), and, for S6o, that Claude's local-knowledge reading was done before looking at the
+judge's scores (it is committed in the same results commit).
+
+No test was found with its results committed before its registration.
