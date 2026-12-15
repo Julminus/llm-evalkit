@@ -2729,6 +2729,17 @@ the build log, which isn't public.
 | - | 40 new traps, a lenient answer rule, the post hoc llama3.1:8b gap tested (pre-registered), `measure_traps_2.py` | 2026-12-14: 5 | an agent started by an overnight session | 2, after two fact checks of the suite |
 | - | A whole-repo audit (S6q): deep JSON, URL credentials, the fence pattern, run ids, config errors | 2026-12-14: 9 | an agent started by an overnight session | 1 |
 | - | The audit's leftovers (S6r): fsync before rename, errors inside a 200, device-name run ids | 2026-12-14: 6 | an agent started by an overnight session | 2 |
+| - | S6p's trap gap in three smaller models (S6s, pre-registered), `measure_traps_2_small.py` | 2026-12-14: 6 | an agent started by an overnight session | 2 |
+| - | The judge given each task's checked facts (S6t, pre-registered), `measure_judge_ref.py` | 2026-12-14: 5 | an agent started by an overnight session | 2 |
+| - | A stricter faithfulness scale, `rubric.strict_faithfulness` (S6u, pre-registered), `measure_judge_strict.py` | 2026-12-14: 5 | an agent started by an overnight session | 2 |
+| - | llama3.1:8b asked for the working on S6p's traps (S6v, pre-registered), `measure_traps_2_working.py` | 2026-12-14: 4 | an agent started by an overnight session, after its usage limit reset | 1, after a review of the pre-registration |
+| - | The control arm, a neutral sentence of about the same length (S6w, pre-registered), `measure_traps_2_neutral.py` | 2026-12-14: 4 | an agent started by an overnight session, after its usage limit reset | 1, after a review of the pre-registration |
+| - | The working sentence against the neutral one on 120 new traps (S6x, pre-registered), `measure_traps_3.py` | 2026-12-14: 4 | an agent started by an overnight session | 1, with two reviewers, after two checks of the suite and one of the pre-registration |
+| - | The strict scale on 24 new tasks and 144 new answers, labels fixed before judging (S6y, pre-registered), `measure_judge_strict_2.py` | 2026-12-14: 2, 2026-12-15: 3 | an agent started by an overnight session | 1, with two reviewers, after two fact checks of the suite |
+| - | A rewording control and a claim check, `rubric.claim_check` (S6z, pre-registered), `measure_judge_strict_3.py` | 2026-12-15: 5 | an agent started by an overnight session | 2, the first with two reviewers |
+| - | Ambiguous requests noticed, English against Indonesian, on 40 new requests (S6aa, pre-registered), `measure_ambiguous.py` | 2026-12-15: 6 | an agent started by an overnight session | 2, the first with two reviewers, after a check of the suite |
+| - | An audit of S6x to S6aa as one (S6ac): a claim-check reply cut at the token limit, two verdict tests, README sections brought up to date | 2026-12-15: 3 | an agent started by an overnight session | 1 |
+| - | Whether llama3.1:8b's short Indonesian replies explain its ambiguity gap: a complete-reply sentence against a neutral one on 64 new requests (S6ab, pre-registered), `measure_ambiguous_2.py` | 2026-12-15: 6 | an agent started by an overnight session | 2, the first with two reviewers, after a check of the suite |
 
 **What Claude wrote:** the code, the tests, the CI workflow and the Dockerfile, this README and
 `docs/`, the ten suites in `examples/suites/` (the 40 benchmark cases, the 92 of
@@ -2753,11 +2764,13 @@ result.
   live, SciPy or scikit-learn, and POSIX-only ones.
 - CI on GitHub during S1 to S6: 33 runs from 2026-11-16 to 2026-11-20. 30 green, 2
   cancelled by a newer push, 1 red: the first, which asked for a `setup-uv` version that
-  doesn't exist (fixed in `ee59a8e`). Every run since, for S30 to S32 and on 2026-12-11 and 2026-12-12, was green. On 2026-12-14 (S6q) two were red, each fixed in the next push: a test nested JSON 5,000 levels deep, which raised RecursionError on Windows but not on Linux, and a CLI test matched a message that CI's Rich output wraps.  S6r's runs were green.
+  doesn't exist (fixed in `ee59a8e`). Every run since, for S30 to S32 and on 2026-12-11 and 2026-12-12, was green. On 2026-12-14 (S6q) two were red, each fixed in the next push: a test nested JSON 5,000 levels deep, which raised RecursionError on Windows but not on Linux, and a CLI test matched a message that CI's Rich output wraps.  S6r's runs were green. From S6s to S6ab: 45 runs, 32 green and 13 cancelled by a newer push, none red.
 - At the end of each session, Claude reviewer agents that hadn't written the code reviewed the
   session's changes: for bugs, and the README's claims against the raw results files. Each
   round of fixes went to a new reviewer, until a round found nothing of medium severity or
-  higher: 25 rounds for S1 to S6, then 2 for S30, 8 for S31, 5 for S32, 4 on 2026-12-11 and 8 on 2026-12-12 (table). Their fixes are the
+  higher: 25 rounds for S1 to S6, then 2 for S30, 8 for S31, 5 for S32, 4 on 2026-12-11 and 8 on 2026-12-12 (table). From S6s to S6ab: 17 rounds with 22 reviewers
+  (table), and in 9 of those 11 pieces the last round still found something of medium severity
+  or higher, which was fixed without another review. Their fixes are the
   `fix:`, `test:` and `docs:` commits at the end of each session.
 - From S3 on, the README's commands were re-run from a fresh clone at the end of each session.
 - **A whole-repo audit (S6q, 2026-12-14).** The kit had been reviewed one session's diff at a
