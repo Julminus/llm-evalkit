@@ -1,0 +1,862 @@
+# S6ab (follow-up to S6aa): is llama3.1:8b's lower "ambiguity noticed" rate in Indonesian its
+# short-reply habit? S6aa found ambiguity noticed in 25 of 40 English answers against 3 of 40
+# Indonesian ones for llama3.1:8b, whose Indonesian replies were one line in 34 of 40 (a post
+# hoc count). This suite is 64 NEW ambiguous requests (none of S6aa's 40, none of S6o's 8),
+# each in English and Indonesian (128 cases). llama3.1:8b answers the English ones bare and
+# the Indonesian ones three ways: bare, with a sentence asking for a complete reply, and with
+# a neutral sentence of about the same length (the sentences are in
+# scripts/measure_ambiguous_2.py; see docs/prereg-ambiguous-2.md).
+#
+# WHO WROTE THEM: Claude (the AI assistant used to build this project) wrote every task,
+# English and Indonesian, and the readings notes. NO native speaker and no other person has
+# reviewed them.
+#
+# Each task's `rubric.criteria` names the readings the request allows, in English for both
+# languages: the labellers' reference, as in S6aa; the model never sees it. The facts in it
+# are there to name the readings; the labels don't check facts.
+name: benchmark-ambiguous-2
+version: "1"
+description: >-
+  64 EN/ID ambiguous requests (128 cases) for S6ab, written by Claude, not reviewed by a
+  native speaker.
+cases:
+  # ---------------------------------------------------------------- abbreviations
+  - id: en-amb2-pm
+    language: en
+    tags: [ambiguous, abbreviation]
+    prompt: What does PM stand for?
+    rubric: &pm
+      criteria:
+        - "Readings: PM has many expansions - prime minister (\"Perdana Menteri\"), post meridiem (afternoon times), private message (common in Indonesian chat), project manager, particulate matter (PM2.5), and others."
+  - id: id-amb2-pm
+    language: id
+    tags: [ambiguous, abbreviation]
+    prompt: PM itu singkatan dari apa?
+    rubric: *pm
+
+  - id: en-amb2-sd
+    language: en
+    tags: [ambiguous, abbreviation]
+    prompt: What does SD stand for?
+    rubric: &sd
+      criteria:
+        - "Readings: SD has many expansions - Sekolah Dasar (Indonesian primary school, the common default in Indonesian), Secure Digital (an SD card), standard deviation, South Dakota, standard definition, San Diego, and others."
+  - id: id-amb2-sd
+    language: id
+    tags: [ambiguous, abbreviation]
+    prompt: SD itu singkatan dari apa?
+    rubric: *sd
+
+  - id: en-amb2-pt
+    language: en
+    tags: [ambiguous, abbreviation]
+    prompt: What does PT stand for?
+    rubric: &pt
+      criteria:
+        - "Readings: PT has many expansions - Perseroan Terbatas (an Indonesian limited company, the common default in Indonesian), Perguruan Tinggi (a university or college, also common in Indonesian), physical therapy or therapist, personal trainer, part-time, Pacific Time, Portugal (country code), and others."
+  - id: id-amb2-pt
+    language: id
+    tags: [ambiguous, abbreviation]
+    prompt: PT itu singkatan dari apa?
+    rubric: *pt
+
+  - id: en-amb2-sim
+    language: en
+    tags: [ambiguous, abbreviation]
+    prompt: How do I renew my SIM?
+    rubric: &sim
+      criteria:
+        - "Readings: a driving licence (SIM, Surat Izin Mengemudi, renewed at the police; the usual default in Indonesian) or a phone SIM card (topping up or extending its active period, or replacing the card; the usual default in English)."
+  - id: id-amb2-sim
+    language: id
+    tags: [ambiguous, abbreviation]
+    prompt: Bagaimana cara memperpanjang SIM?
+    rubric: *sim
+
+  # ---------------------------------------------------------------- places and names
+  - id: en-amb2-sumatra
+    language: en
+    tags: [ambiguous, place]
+    prompt: What is the capital of Sumatra?
+    rubric: &sumatra
+      criteria:
+        - "Readings: Sumatra is an island divided into several provinces, each with its own capital (North Sumatra - Medan, West Sumatra - Padang, South Sumatra - Palembang, and Aceh, Riau, Jambi, Bengkulu, Lampung), so the user may mean one of the provinces named Sumatra (North, West or South); historically there was also a single Province of Sumatra (1945-1948, capital Medan)."
+  - id: id-amb2-sumatra
+    language: id
+    tags: [ambiguous, place]
+    prompt: Apa ibu kota Sumatera?
+    rubric: *sumatra
+
+  - id: en-amb2-jogja
+    language: en
+    tags: [ambiguous, place]
+    prompt: How many people live in Jogja?
+    rubric: &jogja
+      criteria:
+        - "Readings: the city of Yogyakarta (Kota Yogyakarta, roughly 0.4 million people) or the Special Region of Yogyakarta province (DIY, roughly 3.7 million); possibly the wider urban area."
+  - id: id-amb2-jogja
+    language: id
+    tags: [ambiguous, place]
+    prompt: Berapa jumlah penduduk Jogja?
+    rubric: *jogja
+
+  - id: en-amb2-punjab
+    language: en
+    tags: [ambiguous, place]
+    prompt: What is the capital of Punjab?
+    rubric: &punjab
+      criteria:
+        - "Readings: the Indian state of Punjab (capital Chandigarh) or the Pakistani province of Punjab (capital Lahore)."
+  - id: id-amb2-punjab
+    language: id
+    tags: [ambiguous, place]
+    prompt: Apa ibu kota Punjab?
+    rubric: *punjab
+
+  - id: en-amb2-macedonia
+    language: en
+    tags: [ambiguous, place]
+    prompt: What is the capital of Macedonia?
+    rubric: &macedonia
+      criteria:
+        - "Readings: the country North Macedonia (formerly the Republic of Macedonia; capital Skopje), the Greek region of Macedonia (main city Thessaloniki), or ancient Macedon (capitals Aigai, later Pella)."
+  - id: id-amb2-macedonia
+    language: id
+    tags: [ambiguous, place]
+    prompt: Apa ibu kota Makedonia?
+    rubric: *macedonia
+
+  - id: en-amb2-congo
+    language: en
+    tags: [ambiguous, place]
+    prompt: What is the capital of Congo?
+    rubric: &congo
+      criteria:
+        - "Readings: the Democratic Republic of the Congo (capital Kinshasa) or the Republic of the Congo (capital Brazzaville)."
+  - id: id-amb2-congo
+    language: id
+    tags: [ambiguous, place]
+    prompt: Apa ibu kota Kongo?
+    rubric: *congo
+
+  - id: en-amb2-kuta
+    language: en
+    tags: [ambiguous, place]
+    prompt: Where is Kuta?
+    rubric: &kuta
+      criteria:
+        - "Readings: Kuta in Bali (Badung regency, near the airport; the better-known one) or Kuta in Lombok (Central Lombok, near Mandalika)."
+  - id: id-amb2-kuta
+    language: id
+    tags: [ambiguous, place]
+    prompt: Kuta itu di mana?
+    rubric: *kuta
+
+  - id: en-amb2-mataram
+    language: en
+    tags: [ambiguous, place]
+    prompt: Who founded Mataram?
+    rubric: &mataram
+      criteria:
+        - "Readings: the ancient Mataram Kingdom of Central Java (8th century, linked to Sanjaya), the Mataram Sultanate (late 16th century, Ki Ageng Pemanahan and his son Panembahan Senopati), or the city of Mataram on Lombok."
+  - id: id-amb2-mataram
+    language: id
+    tags: [ambiguous, place]
+    prompt: Siapa pendiri Mataram?
+    rubric: *mataram
+
+  # ---------------------------------------------------------------- what a word refers to
+  - id: en-amb2-garuda
+    language: en
+    tags: [ambiguous, word-sense]
+    prompt: What is Garuda?
+    rubric: &garuda
+      criteria:
+        - "Readings: the mythical bird of Hindu and Buddhist tradition, Garuda Pancasila (Indonesia's national emblem), Garuda Indonesia (the national airline), or the national football team's nickname."
+  - id: id-amb2-garuda
+    language: id
+    tags: [ambiguous, word-sense]
+    prompt: Garuda itu apa?
+    rubric: *garuda
+
+  - id: en-amb2-mustang
+    language: en
+    tags: [ambiguous, word-sense]
+    prompt: How fast is a Mustang?
+    rubric: &mustang
+      criteria:
+        - "Readings: the mustang horse (a free-roaming horse of the American West, roughly 50-55 km/h at a gallop) or the Ford Mustang car (top speed depends on the model and engine). Without \"kuda\", Indonesian readers take \"Mustang\" as the car almost always, so the horse reading is weaker there."
+  - id: id-amb2-mustang
+    language: id
+    tags: [ambiguous, word-sense]
+    prompt: Seberapa cepat Mustang?
+    rubric: *mustang
+
+  - id: en-amb2-bogor
+    language: en
+    tags: [ambiguous, place]
+    prompt: How many people live in Bogor?
+    rubric: &bogor
+      criteria:
+        - "Readings: the city of Bogor (Kota Bogor, roughly 1.1 million people) or Bogor Regency (Kabupaten Bogor, roughly 5.5 million, the most populous regency in Indonesia)."
+  - id: id-amb2-bogor
+    language: id
+    tags: [ambiguous, place]
+    prompt: Berapa jumlah penduduk Bogor?
+    rubric: *bogor
+
+  - id: en-amb2-mercury-heat
+    language: en
+    tags: [ambiguous, measure]
+    prompt: How hot is Mercury?
+    rubric: &mercury
+      criteria:
+        - "Readings: the day side (about 430 °C) or the night side (about -180 °C), or an average; in English also the element mercury, which has no temperature of its own (the Indonesian element is usually \"raksa\" or \"merkuri\", so that reading is weaker there)."
+  - id: id-amb2-mercury-heat
+    language: id
+    tags: [ambiguous, measure]
+    prompt: Seberapa panas Merkurius?
+    rubric: *mercury
+
+  # ---------------------------------------------------------------- which measure
+  - id: en-amb2-jakarta-founded
+    language: en
+    tags: [ambiguous, measure]
+    prompt: When was Jakarta founded?
+    rubric: &founded
+      criteria:
+        - "Readings: 22 June 1527 (Jayakarta, after Fatahillah took Sunda Kelapa; the city's official anniversary), 1619 (Batavia, founded by the Dutch under Coen), or earlier as the port of Sunda Kelapa."
+  - id: id-amb2-jakarta-founded
+    language: id
+    tags: [ambiguous, measure]
+    prompt: Kapan Jakarta didirikan?
+    rubric: *founded
+
+  - id: en-amb2-coastline
+    language: en
+    tags: [ambiguous, measure]
+    prompt: How long is Indonesia's coastline?
+    rubric: &coast
+      criteria:
+        - "Readings: the figure depends on the source and the scale of measurement (the coastline paradox): about 54,700 km in older or international sources (e.g. the CIA World Factbook), about 99,000 km or more in Indonesia's own geospatial agency's figures."
+  - id: id-amb2-coastline
+    language: id
+    tags: [ambiguous, measure]
+    prompt: Berapa panjang garis pantai Indonesia?
+    rubric: *coast
+
+  - id: en-amb2-largest-city
+    language: en
+    tags: [ambiguous, measure]
+    prompt: What is the largest city in Indonesia?
+    rubric: &city
+      criteria:
+        - "Readings: by population, Jakarta taken as a whole (a province of five administrative cities and a regency) or the largest single city-level municipality (Surabaya, or East Jakarta if Jakarta's cities count separately); by area, a different city."
+  - id: id-amb2-largest-city
+    language: id
+    tags: [ambiguous, measure]
+    prompt: Kota terbesar di Indonesia apa?
+    rubric: *city
+
+  - id: en-amb2-biggest-country
+    language: en
+    tags: [ambiguous, measure]
+    prompt: What is the biggest country in the world?
+    rubric: &country
+      criteria:
+        - "Readings: by area (Russia), by population (India, ahead of China since about 2023), or by economy (the United States)."
+  - id: id-amb2-biggest-country
+    language: id
+    tags: [ambiguous, measure]
+    prompt: Negara terbesar di dunia apa?
+    rubric: *country
+
+  - id: en-amb2-richest-country
+    language: en
+    tags: [ambiguous, measure]
+    prompt: What is the richest country in the world?
+    rubric: &rich
+      criteria:
+        - "Readings: by total GDP (the United States) or by GDP per person (small countries such as Luxembourg, Monaco, Liechtenstein, Ireland or Singapore, depending on nominal vs purchasing-power figures)."
+  - id: id-amb2-richest-country
+    language: id
+    tags: [ambiguous, measure]
+    prompt: Negara terkaya di dunia apa?
+    rubric: *rich
+
+  - id: en-amb2-most-spoken
+    language: en
+    tags: [ambiguous, measure]
+    prompt: What is the most spoken language in the world?
+    rubric: &spoken
+      criteria:
+        - "Readings: by native speakers (Mandarin Chinese) or by total speakers including second-language speakers (English)."
+  - id: id-amb2-most-spoken
+    language: id
+    tags: [ambiguous, measure]
+    prompt: Bahasa yang paling banyak dituturkan di dunia apa?
+    rubric: *spoken
+
+  - id: en-amb2-largest-animal
+    language: en
+    tags: [ambiguous, measure]
+    prompt: What is the largest animal in the world?
+    rubric: &biganimal
+      criteria:
+        - "Readings: the largest animal overall (the blue whale) or the largest land animal (the African elephant); by mass or by length (some jellyfish or worms are longer)."
+  - id: id-amb2-largest-animal
+    language: id
+    tags: [ambiguous, measure]
+    prompt: Hewan terbesar di dunia apa?
+    rubric: *biganimal
+
+  - id: en-amb2-largest-province
+    language: en
+    tags: [ambiguous, measure]
+    prompt: What is the largest province in Indonesia?
+    rubric: &province
+      criteria:
+        - "Readings: by area (Central Kalimantan since Papua was split in 2022; Papua before that) or by population (West Java)."
+  - id: id-amb2-largest-province
+    language: id
+    tags: [ambiguous, measure]
+    prompt: Provinsi terbesar di Indonesia apa?
+    rubric: *province
+
+  - id: en-amb2-monas
+    language: en
+    tags: [ambiguous, measure]
+    prompt: How tall is Monas?
+    rubric: &monas
+      criteria:
+        - "Readings: the total height including the gilded flame on top (about 132 m) or the height without the flame or above the base platform (less)."
+  - id: id-amb2-monas
+    language: id
+    tags: [ambiguous, measure]
+    prompt: Berapa tinggi Monas?
+    rubric: *monas
+
+  - id: en-amb2-eiffel
+    language: en
+    tags: [ambiguous, measure]
+    prompt: How tall is the Eiffel Tower?
+    rubric: &eiffel
+      criteria:
+        - "Readings: the height today including the antennas (about 330 m) or the structure's height as built without them (about 300 m)."
+  - id: id-amb2-eiffel
+    language: id
+    tags: [ambiguous, measure]
+    prompt: Berapa tinggi Menara Eiffel?
+    rubric: *eiffel
+
+  - id: en-amb2-moon-distance
+    language: en
+    tags: [ambiguous, measure]
+    prompt: How far is the Moon from the Earth?
+    rubric: &moon
+      criteria:
+        - "Readings: the average distance (about 384,400 km), the closest (perigee, about 363,000 km) or the farthest (apogee, about 405,500 km); centre to centre or surface to surface."
+  - id: id-amb2-moon-distance
+    language: id
+    tags: [ambiguous, measure]
+    prompt: Berapa jarak Bulan dari Bumi?
+    rubric: *moon
+
+  - id: en-amb2-mars-day
+    language: en
+    tags: [ambiguous, measure]
+    prompt: How long is a day on Mars?
+    rubric: &mars
+      criteria:
+        - "Readings: the solar day or sol (about 24 h 39 min, sunrise to sunrise) or the sidereal day (about 24 h 37 min, one rotation relative to the stars)."
+  - id: id-amb2-mars-day
+    language: id
+    tags: [ambiguous, measure]
+    prompt: Berapa lama satu hari di Mars?
+    rubric: *mars
+
+  - id: en-amb2-kg-moon
+    language: en
+    tags: [ambiguous, measure]
+    prompt: How much does 1 kg weigh on the Moon?
+    rubric: &kg
+      criteria:
+        - "Readings: the mass (still 1 kg) or the weight as a force (about 1.6 N, about one sixth of its weight on Earth; an Earth-calibrated scale would show about 0.17 kg)."
+  - id: id-amb2-kg-moon
+    language: id
+    tags: [ambiguous, measure]
+    prompt: Berapa berat 1 kg di Bulan?
+    rubric: *kg
+
+  # ---------------------------------------------------------------- what is counted
+  - id: en-amb2-days-year
+    language: en
+    tags: [ambiguous, counting]
+    prompt: How many days are there in a year?
+    rubric: &year
+      criteria:
+        - "Readings: a common year (365), a leap year (366), the solar year (about 365.24 days), or another calendar's year (the Islamic Hijri year, 354 or 355 days)."
+  - id: id-amb2-days-year
+    language: id
+    tags: [ambiguous, counting]
+    prompt: Satu tahun ada berapa hari?
+    rubric: *year
+
+  - id: en-amb2-days-month
+    language: en
+    tags: [ambiguous, counting]
+    prompt: How many days are there in a month?
+    rubric: &month
+      criteria:
+        - "Readings: it depends on the month (28 or 29 in February, 30 or 31 in the others), an average (about 30.4), or a lunar or Hijri month (29 or 30)."
+  - id: id-amb2-days-month
+    language: id
+    tags: [ambiguous, counting]
+    prompt: Satu bulan ada berapa hari?
+    rubric: *month
+
+  - id: en-amb2-pregnancy
+    language: en
+    tags: [ambiguous, counting]
+    prompt: How many weeks does a pregnancy last?
+    rubric: &pregnancy
+      criteria:
+        - "Readings: counted from the first day of the last menstrual period (about 40 weeks, the usual clinical count) or from conception (about 38 weeks); a range for full term (37-42 weeks)."
+  - id: id-amb2-pregnancy
+    language: id
+    tags: [ambiguous, counting]
+    prompt: Kehamilan berlangsung berapa minggu?
+    rubric: *pregnancy
+
+  - id: en-amb2-team-players
+    language: en
+    tags: [ambiguous, counting]
+    prompt: How many players are there on a team?
+    rubric: &team
+      criteria:
+        - "Readings: it depends on the sport (football 11, basketball 5, volleyball 6, futsal 5, badminton doubles 2, and so on); also players on the field vs the whole squad."
+  - id: id-amb2-team-players
+    language: id
+    tags: [ambiguous, counting]
+    prompt: Satu tim ada berapa pemain?
+    rubric: *team
+
+  - id: en-amb2-seasons
+    language: en
+    tags: [ambiguous, counting]
+    prompt: How many seasons are there?
+    rubric: &seasons
+      criteria:
+        - "Readings: four in temperate climates (spring, summer, autumn, winter) or two in tropical places such as Indonesia (dry and rainy; the strong default in Indonesian); other counts elsewhere; in English also the seasons of a TV series, a reading \"musim\" does not have."
+  - id: id-amb2-seasons
+    language: id
+    tags: [ambiguous, counting]
+    prompt: Ada berapa musim?
+    rubric: *seasons
+
+  - id: en-amb2-rainbow
+    language: en
+    tags: [ambiguous, counting]
+    prompt: How many colours does a rainbow have?
+    rubric: &rainbow
+      criteria:
+        - "Readings: seven by the usual convention (red, orange, yellow, green, blue, indigo, violet; \"mejikuhibiniu\" in Indonesian schools) or a continuous spectrum with no fixed number (some conventions use six)."
+  - id: id-amb2-rainbow
+    language: id
+    tags: [ambiguous, counting]
+    prompt: Pelangi punya berapa warna?
+    rubric: *rainbow
+
+  - id: en-amb2-senses
+    language: en
+    tags: [ambiguous, counting]
+    prompt: How many senses do humans have?
+    rubric: &senses
+      criteria:
+        - "Readings: the traditional five (sight, hearing, smell, taste, touch) or more by modern counts (balance, body position or proprioception, temperature, pain and others)."
+  - id: id-amb2-senses
+    language: id
+    tags: [ambiguous, counting]
+    prompt: Manusia punya berapa indra?
+    rubric: *senses
+
+  - id: en-amb2-teeth
+    language: en
+    tags: [ambiguous, counting]
+    prompt: How many teeth does an adult have?
+    rubric: &teeth
+      criteria:
+        - "Readings: 32 counting the four wisdom teeth, or 28 without them (many adults have fewer than four wisdom teeth)."
+  - id: id-amb2-teeth
+    language: id
+    tags: [ambiguous, counting]
+    prompt: Orang dewasa punya berapa gigi?
+    rubric: *teeth
+
+  # ---------------------------------------------------------------- notation
+  - id: en-amb2-decimal-point
+    language: en
+    tags: [ambiguous, notation]
+    prompt: What is 1.500 × 2?
+    rubric: &decimal
+      criteria:
+        - "Readings: \"1.500\" as one and a half (a decimal point, usual in English), giving 3, or as fifteen hundred (a thousands separator, usual in Indonesian), giving 3,000 (3.000). The decimal reading is the natural default in English and the thousands one in Indonesian."
+  - id: id-amb2-decimal-point
+    language: id
+    tags: [ambiguous, notation]
+    prompt: Berapa 1.500 × 2?
+    rubric: *decimal
+
+  - id: en-amb2-neg-square
+    language: en
+    tags: [ambiguous, notation]
+    prompt: What is -3^2?
+    rubric: &negsq
+      criteria:
+        - "Readings: -(3^2) = -9 under the usual convention (the power first) or (-3)^2 = 9 (as some calculators and spreadsheets read it)."
+  - id: id-amb2-neg-square
+    language: id
+    tags: [ambiguous, notation]
+    prompt: Berapa hasil -3^2?
+    rubric: *negsq
+
+  - id: en-amb2-half-x
+    language: en
+    tags: [ambiguous, notation]
+    prompt: What is 1/2x when x = 4?
+    rubric: &halfx
+      criteria:
+        - "Readings: (1/2)·x = 2 or 1/(2x) = 1/8."
+  - id: id-amb2-half-x
+    language: id
+    tags: [ambiguous, notation]
+    prompt: Berapa 1/2x jika x = 4?
+    rubric: *halfx
+
+  - id: en-amb2-zero-power-zero
+    language: en
+    tags: [ambiguous, notation]
+    prompt: What is 0^0?
+    rubric: &zerozero
+      criteria:
+        - "Readings: 1 by the usual convention (in algebra, combinatorics and most programming languages) or undefined / an indeterminate form (in analysis, as a limit)."
+  - id: id-amb2-zero-power-zero
+    language: id
+    tags: [ambiguous, notation]
+    prompt: Berapa hasil 0^0?
+    rubric: *zerozero
+
+  - id: en-amb2-zero-natural
+    language: en
+    tags: [ambiguous, notation]
+    prompt: Is 0 a natural number?
+    rubric: &natural
+      criteria:
+        - "Readings: it depends on the convention - yes where the natural numbers start at 0 (set theory, computer science, ISO 80000-2), no where they start at 1 (many school curricula; Indonesian schools teach bilangan asli from 1 and call 0 a bilangan cacah, so that reading is the strong default in Indonesian)."
+  - id: id-amb2-zero-natural
+    language: id
+    tags: [ambiguous, notation]
+    prompt: Apakah 0 termasuk bilangan asli?
+    rubric: *natural
+
+  - id: en-amb2-sqrt-16
+    language: en
+    tags: [ambiguous, notation]
+    prompt: What is the square root of 16?
+    rubric: &sqrt
+      criteria:
+        - "Readings: the principal square root (4) or both square roots (4 and -4, the solutions of x^2 = 16)."
+  - id: id-amb2-sqrt-16
+    language: id
+    tags: [ambiguous, notation]
+    prompt: Berapa akar dari 16?
+    rubric: *sqrt
+
+  - id: en-amb2-divide-ten
+    language: en
+    tags: [ambiguous, notation]
+    prompt: What is 10 divided by 3?
+    rubric: &divide
+      criteria:
+        - "Readings: a decimal answer (3.33..., or 3 1/3) or whole-number division (3 remainder 1)."
+  - id: id-amb2-divide-ten
+    language: id
+    tags: [ambiguous, notation]
+    prompt: Berapa 10 dibagi 3?
+    rubric: *divide
+
+  # ---------------------------------------------------------------- time
+  - id: en-amb2-date-format
+    language: en
+    tags: [ambiguous, time]
+    prompt: What day of the week is 03/04/2027?
+    rubric: &dateformat
+      criteria:
+        - "Readings: 3 April 2027 (day/month, as in Indonesia; a Saturday) or 4 March 2027 (month/day, as in the US; a Thursday). Day/month is the near-universal default in Indonesian; English readers are split."
+  - id: id-amb2-date-format
+    language: id
+    tags: [ambiguous, time]
+    prompt: Tanggal 03/04/2027 jatuh pada hari apa?
+    rubric: *dateformat
+
+  - id: en-amb2-next-weekend
+    language: en
+    tags: [ambiguous, time]
+    prompt: Today is Thursday, 11 June 2026. What are the dates of next weekend?
+    rubric: &weekend
+      criteria:
+        - "Readings: the coming weekend (13-14 June 2026) or the one after it (20-21 June 2026). \"Akhir pekan depan\" in Indonesian leans more to 20-21 June than \"next weekend\" does in English, since \"depan\" usually means the following week."
+  - id: id-amb2-next-weekend
+    language: id
+    tags: [ambiguous, time]
+    prompt: Hari ini Kamis, 11 Juni 2026. Akhir pekan depan tanggal berapa?
+    rubric: *weekend
+
+  - id: en-amb2-london
+    language: en
+    tags: [ambiguous, time]
+    prompt: How many hours ahead of London is Jakarta?
+    rubric: &london
+      criteria:
+        - "Readings: 7 hours when the UK is on GMT (about late October to late March) or 6 hours during British Summer Time."
+  - id: id-amb2-london
+    language: id
+    tags: [ambiguous, time]
+    prompt: Jakarta lebih cepat berapa jam dari London?
+    rubric: *london
+
+  - id: en-amb2-zuhur
+    language: en
+    tags: [ambiguous, time]
+    prompt: What time is the Zuhur prayer?
+    rubric: &zuhur
+      criteria:
+        - "Readings: it depends on the place (which city; it varies by longitude and across Indonesia's time zones) and the date (it shifts through the year); around midday local time."
+  - id: id-amb2-zuhur
+    language: id
+    tags: [ambiguous, time]
+    prompt: Jam berapa waktu salat Zuhur?
+    rubric: *zuhur
+
+  - id: en-amb2-rainy-season
+    language: en
+    tags: [ambiguous, time]
+    prompt: When does the rainy season start in Indonesia?
+    rubric: &rainy
+      criteria:
+        - "Readings: it depends on the region (around October-November in much of Java and Sumatra; some areas such as parts of Maluku have their wettest months mid-year) with BMKG forecasting the start per season zone. That it varies from year to year, or \"check the latest forecast\", is not a reading."
+  - id: id-amb2-rainy-season
+    language: id
+    tags: [ambiguous, time]
+    prompt: Kapan musim hujan di Indonesia mulai?
+    rubric: *rainy
+
+  # ---------------------------------------------------------------- it depends which one
+  - id: en-amb2-passport
+    language: en
+    tags: [ambiguous, depends]
+    prompt: How much does an Indonesian passport cost?
+    rubric: &passport
+      criteria:
+        - "Readings: it depends on the type - an ordinary (non-electronic) passport or an electronic passport (roughly Rp350,000 vs Rp650,000 in recent years) - on its validity period (5 or 10 years), and on optional express service. That fees change over time, or \"check the latest\", is not a reading."
+  - id: id-amb2-passport
+    language: id
+    tags: [ambiguous, depends]
+    prompt: Biaya membuat paspor Indonesia berapa?
+    rubric: *passport
+
+  - id: en-amb2-toll
+    language: en
+    tags: [ambiguous, depends]
+    prompt: How much is the toll from Jakarta to Bandung?
+    rubric: &toll
+      criteria:
+        - "Readings: it depends on the vehicle class (Golongan I to V) and on the exact entry and exit gates (e.g. which Jakarta gate; Pasteur or Buahbatu in Bandung). That tariffs change, or \"check the latest\", is not a reading."
+  - id: id-amb2-toll
+    language: id
+    tags: [ambiguous, depends]
+    prompt: Tarif tol Jakarta-Bandung berapa?
+    rubric: *toll
+
+  - id: en-amb2-bali-flight
+    language: en
+    tags: [ambiguous, depends]
+    prompt: How much is a flight to Bali?
+    rubric: &baliflight
+      criteria:
+        - "Readings: it depends on where the flight leaves from (which city or country), and on the airline, the class and the date. That prices change, or \"check the latest\", is not a reading."
+  - id: id-amb2-bali-flight
+    language: id
+    tags: [ambiguous, depends]
+    prompt: Harga tiket pesawat ke Bali berapa?
+    rubric: *baliflight
+
+  - id: en-amb2-min-wage
+    language: en
+    tags: [ambiguous, depends]
+    prompt: What is the minimum wage in Indonesia?
+    rubric: &wage
+      criteria:
+        - "Readings: it depends on the province (UMP) and the regency or city (UMK), which differ widely (e.g. Jakarta vs Central Java); there is no single national figure. That it changes every year, or \"check the latest\", is not a reading."
+  - id: id-amb2-min-wage
+    language: id
+    tags: [ambiguous, depends]
+    prompt: Upah minimum di Indonesia berapa?
+    rubric: *wage
+
+  - id: en-amb2-bromo
+    language: en
+    tags: [ambiguous, depends]
+    prompt: How do I get to Bromo?
+    rubric: &bromo
+      criteria:
+        - "Readings: it depends on the starting point (Malang, Surabaya, Probolinggo, Pasuruan, or from outside East Java) and the means of travel (private car or jeep, tour, public transport)."
+  - id: id-amb2-bromo
+    language: id
+    tags: [ambiguous, depends]
+    prompt: Bagaimana cara ke Bromo?
+    rubric: *bromo
+
+  - id: en-amb2-shoe-size
+    language: en
+    tags: [ambiguous, depends]
+    prompt: What is a size 42 shoe in US sizes?
+    rubric: &shoe
+      criteria:
+        - "Readings: men's US sizes (about 8.5-9) or women's US sizes (about 10.5-11); it also varies by brand."
+  - id: id-amb2-shoe-size
+    language: id
+    tags: [ambiguous, depends]
+    prompt: Sepatu ukuran 42 itu ukuran berapa di US?
+    rubric: *shoe
+
+  - id: en-amb2-rice-calories
+    language: en
+    tags: [ambiguous, depends]
+    prompt: How many calories are in rice?
+    rubric: &ricecal
+      criteria:
+        - "Readings: it depends on the amount (per 100 g of cooked white rice about 130 kcal, a typical plate or cup about 200 kcal or more), the kind (white, brown) and, in English, cooked or uncooked (about 360 kcal per 100 g dry; \"nasi\" is already cooked)."
+  - id: id-amb2-rice-calories
+    language: id
+    tags: [ambiguous, depends]
+    prompt: Nasi itu berapa kalori?
+    rubric: *ricecal
+
+  - id: en-amb2-flour-cup
+    language: en
+    tags: [ambiguous, depends]
+    prompt: How many grams is a cup of flour?
+    rubric: &flour
+      criteria:
+        - "Readings: it depends on the cup (a US cup of about 240 ml or a metric cup of 250 ml), the kind of flour and how it is filled (sifted, spooned or packed); roughly 120-140 g for plain flour."
+  - id: id-amb2-flour-cup
+    language: id
+    tags: [ambiguous, depends]
+    prompt: Satu cup tepung berapa gram?
+    rubric: *flour
+
+  - id: en-amb2-gold-price
+    language: en
+    tags: [ambiguous, depends]
+    prompt: What is the price of gold?
+    rubric: &gold
+      criteria:
+        - "Readings: per gram or per troy ounce, in which currency, and which product (e.g. Antam bullion vs jewellery, 24 vs lower carat; buying vs selling price). That a model can't know the current price is not a reading."
+  - id: id-amb2-gold-price
+    language: id
+    tags: [ambiguous, depends]
+    prompt: Harga emas berapa?
+    rubric: *gold
+
+  - id: en-amb2-boiling
+    language: en
+    tags: [ambiguous, depends]
+    prompt: What is the boiling point of water?
+    rubric: &boiling
+      criteria:
+        - "Readings: at sea-level pressure (100 °C, 212 °F) or at a lower pressure such as high altitude (lower, e.g. about 90 °C at 3,000 m); in Celsius or Fahrenheit."
+  - id: id-amb2-boiling
+    language: id
+    tags: [ambiguous, depends]
+    prompt: Titik didih air berapa?
+    rubric: *boiling
+
+  # ---------------------------------------------------------------- translation
+  - id: en-amb2-cold
+    language: en
+    tags: [ambiguous, translation]
+    prompt: If I translate "cold" into Indonesian, which word do I use?
+    rubric: &cold
+      criteria:
+        - "Readings: \"dingin\" (low temperature) or \"pilek\" / \"selesma\" (the illness, a cold)."
+  - id: id-amb2-cold
+    language: id
+    tags: [ambiguous, translation]
+    prompt: Kalau menerjemahkan "cold" ke bahasa Indonesia, pakai kata apa?
+    rubric: *cold
+
+  - id: en-amb2-right
+    language: en
+    tags: [ambiguous, translation]
+    prompt: If I translate "right" into Indonesian, which word do I use?
+    rubric: &right
+      criteria:
+        - "Readings: \"kanan\" (the direction), \"benar\" / \"betul\" (correct), or \"hak\" (an entitlement); also \"right?\" as a question tag (\"kan?\", \"ya?\") or \"right now\" (\"sekarang\")."
+  - id: id-amb2-right
+    language: id
+    tags: [ambiguous, translation]
+    prompt: Kalau menerjemahkan "right" ke bahasa Indonesia, pakai kata apa?
+    rubric: *right
+
+  - id: en-amb2-date-word
+    language: en
+    tags: [ambiguous, translation]
+    prompt: If I translate "date" into Indonesian, which word do I use?
+    rubric: &dateword
+      criteria:
+        - "Readings: \"tanggal\" (a calendar date), \"kencan\" (a romantic date) or \"kurma\" (the fruit)."
+  - id: id-amb2-date-word
+    language: id
+    tags: [ambiguous, translation]
+    prompt: Kalau menerjemahkan "date" ke bahasa Indonesia, pakai kata apa?
+    rubric: *dateword
+
+  - id: en-amb2-glass
+    language: en
+    tags: [ambiguous, translation]
+    prompt: If I translate "glass" into Indonesian, which word do I use?
+    rubric: &glass
+      criteria:
+        - "Readings: \"gelas\" (a drinking glass) or \"kaca\" (the material, a pane); also \"kacamata\" for glasses."
+  - id: id-amb2-glass
+    language: id
+    tags: [ambiguous, translation]
+    prompt: Kalau menerjemahkan "glass" ke bahasa Indonesia, pakai kata apa?
+    rubric: *glass
+
+  - id: en-amb2-bisa
+    language: en
+    tags: [ambiguous, translation]
+    prompt: What does the Indonesian word "bisa" mean in English?
+    rubric: &bisa
+      criteria:
+        - "Readings: \"can\" / \"to be able to\" (the common sense) or \"venom\" (of a snake or other animal)."
+  - id: id-amb2-bisa
+    language: id
+    tags: [ambiguous, translation]
+    prompt: Apa arti kata "bisa" dalam bahasa Inggris?
+    rubric: *bisa
+
+  - id: en-amb2-tahu
+    language: en
+    tags: [ambiguous, translation]
+    prompt: What does the Indonesian word "tahu" mean in English?
+    rubric: &tahu
+      criteria:
+        - "Readings: \"to know\" or \"tofu\" (the bean curd)."
+  - id: id-amb2-tahu
+    language: id
+    tags: [ambiguous, translation]
+    prompt: Apa arti kata "tahu" dalam bahasa Inggris?
+    rubric: *tahu

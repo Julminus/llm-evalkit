@@ -1,0 +1,14 @@
+{
+ "optimistic tasks=32 discordant=0.550 gap=0.550": 1.0,
+ "optimistic tasks=40 discordant=0.550 gap=0.550": 1.0,
+ "optimistic tasks=48 discordant=0.550 gap=0.550": 1.0,
+ "optimistic tasks=56 discordant=0.550 gap=0.550": 1.0,
+ "optimistic tasks=64 discordant=0.550 gap=0.550": 1.0,
+ "optimistic tasks=72 discordant=0.550 gap=0.550": 1.0,
+ "halved tasks=32 discordant=0.550 gap=0.275": 0.4925,
+ "halved tasks=40 discordant=0.550 gap=0.275": 0.5865,
+ "halved tasks=48 discordant=0.550 gap=0.275": 0.673,
+ "halved tasks=56 discordant=0.550 gap=0.275": 0.758,
+ "halved tasks=64 discordant=0.550 gap=0.275": 0.825,
+ "halved tasks=72 discordant=0.550 gap=0.275": 0.878
+}
