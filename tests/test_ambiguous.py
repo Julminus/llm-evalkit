@@ -104,9 +104,14 @@ def test_registered_tests_and_verdicts():
     assert a.verdict(None, 0.0) == "no tasks"
 
 
-def test_the_verdict_uses_the_unrounded_p():
+def test_the_verdict_uses_the_unrounded_p(monkeypatch):
     assert a.verdict(0.1, 0.04996) == "evidence that ambiguity was noticed more often in English"
     assert a.verdict(0.1, 0.05) == "no evidence of a difference at this size"
+    # tests() must decide on the p before trap_stats rounds it to 4 places (0.05 here)
+    monkeypatch.setattr(a.mt, "sign_flip_p", lambda sums: 0.04996)
+    p = a.tests(labels(20, 10))["primary"]
+    assert p["p_sign_flip"] == 0.05
+    assert p["verdict"] == "evidence that ambiguity was noticed more often in English"
 
 
 def test_merge_and_sensitivity_rules():

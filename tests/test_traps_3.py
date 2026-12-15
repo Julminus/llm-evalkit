@@ -174,3 +174,11 @@ def test_published_s6x_counts_from_the_saved_answers() -> None:
     assert (gap["en_right"], gap["id_right"], gap["en_only"], gap["id_only"]) == (77, 44, 41, 8)
     assert m3.gap_format(SUITE, answers["bare"]) == {"en_only": 41, "no_id_answer_stated": 15}
     assert m3.by_reading(c)["p_mcnemar"] == round(mt.mcnemar_p(30, 18), 4)
+
+
+def test_gap_decides_on_the_unrounded_p(monkeypatch) -> None:
+    # trap_stats rounds p to 4 places (0.05 here); the verdict must use the exact value
+    monkeypatch.setattr(m3.mt, "mcnemar_p", lambda a, b: 0.04996)
+    row = m3.gap({"t1": {"en": True, "id": False}, "t2": {"en": True, "id": True}})
+    assert row["p_mcnemar"] == 0.05
+    assert row["verdict"].startswith("supported")
