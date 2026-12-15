@@ -944,12 +944,13 @@ Everything was fixed in [`docs/prereg-ambiguous-2.md`](docs/prereg-ambiguous-2.m
 `6872ef0` before any model call (the push finished at 08:52:43 and the answer step started at
 08:52:57, both by the PC's clock, which ran 85 s behind GitHub's, measured against the
 `Date` header of api.github.com at 08:52:52; GitHub created that commit's CI run at 01:54:10
-UTC, i.e. 08:52:45 by the PC's clock). The size came from a power calculation on S6aa's llama split: 64 tasks
-give 0.83 power if the sentence closes half the gap. **AI labelled the answers, not a person:**
-S6aa's definition, briefs and procedure, unchanged apart from a practical note (see Limits)
-(two blind Claude labellers, one reading everything in English through a third instance's
-translation; the packets showed neither the model nor the added sentence, though 2 answers
-repeat the neutral sentence back; a fourth settled disagreements). Numbers:
+UTC, i.e. 08:52:45 by the PC's clock). The size came from a power calculation on S6aa's
+llama split: 64 tasks give 0.83 power if the sentence closes half the gap. **AI labelled the answers, not a person:**
+S6aa's definition, briefs and procedure, unchanged apart from which-half lines and a practical
+note (see Limits): two blind labellers, each run as two Claude instances on half the packet,
+one reading everything in English through two translator instances' translation; the packets
+showed neither the model nor the added sentence, though 2 answers repeat the neutral sentence
+back; one more instance settled disagreements. Numbers:
 [`docs/results/ambiguous-2.json`](docs/results/ambiguous-2.json); answers, packets,
 translations and labels in [`ambiguous-2/`](docs/results/ambiguous-2/).
 
@@ -967,7 +968,7 @@ translations and labels in [`ambiguous-2/`](docs/results/ambiguous-2/).
   reading: **"not shown: no evidence that asking for a complete reply helps beyond any
   sentence"**. The interval's upper end (+0.109) is well below the +0.275 the run was sized to
   find (not a registered comparison). It does not rule out a smaller effect: post hoc, at a
-  gap of 0.10 and the discordance seen here, power was only about 0.35-0.45 (an erratum to the
+  gap of 0.10 and the discordance seen here, power was only about 0.35-0.48 (an erratum to the
   prereg's power note is appended to it).
 - **The sentence changed the replies, but only modestly.** It passed the registered check
   (median 134 against 73 characters with the neutral sentence, 1.8 times; 40 one-line replies
@@ -980,9 +981,9 @@ translations and labels in [`ambiguous-2/`](docs/results/ambiguous-2/).
   without the 11 tasks whose note says a reading is a stronger default in Indonesian (29 against
   10 of 53, 20 against 1).
 - **S6aa's gap shows again on new requests** (descriptive): English bare 35 against Indonesian
-  bare 6 (31 tasks against 2; 29 against 4 of 53 without the leaning tasks). Either sentence
-  lifted Indonesian a little from 6 (complete-reply 12: 7 against 1, p = 0.07; neutral 11: 7
-  against 2, p = 0.18), no verdict registered.
+  bare 6 (31 tasks against 2; without the leaning tasks 29 against 4 of 53, 26 tasks against
+  1). With a sentence, Indonesian was 12 (complete-reply: 7 tasks against 1, p = 0.07) and 11
+  (neutral: 7 against 2, p = 0.18) against 6 bare; no verdict registered.
 - **Post hoc, after the labels:** of the replies with more than one line, 33 of 50 noticed in
   English, 8 of 24 in Indonesian with the complete-reply sentence and 7 of 14 with the neutral
   one (one-line replies: 2 of 14 English, 4 of 40 and 4 of 50 Indonesian). These subsets are
@@ -1008,7 +1009,8 @@ translations and labels in [`ambiguous-2/`](docs/results/ambiguous-2/).
   as two instances that handled number formats and quoted Indonesian example sentences
   differently. The bootstrap seed was 11 (the shared helper's, as in S6aa), not the 0 the
   prereg says. The neutral sentence is not fully inert: in 2 answers (tahu, bisa) the model
-  answers it back, which shows the arm there (neither is a discordant pair). 1 reply was cut at 1,024 tokens (Indonesian with
+  answers it back, which shows the arm there (neither is a discordant pair). 1 reply was cut
+  at 1,024 tokens (Indonesian with
   the sentence, the passport fee). Answers took 79, 16, 73 and 28 s on a private cache-off
   Ollama 0.40.18 server (11436, "prompt cache is disabled" on all 4 loads), stopped after; the
   RAM watchdog took no action during the run (peak 17.68 GB RAM, 33.70 GB commit).
@@ -2866,8 +2868,8 @@ AI agents. The results that most need a person:
    of a gap on their own, at low per-model power. Claude wrote the
    requests and Claude instances labelled the answers (two blind labellers, 239 of 240
    agreed); a person's labels, ideally a native speaker's, are still the next step.
-   **Whether llama3.1:8b's short Indonesian replies explain it: tested
-   ([2026-12-15](#ambiguous-2)), not shown.** On 64 new requests (Claude-written, no native
+   **Whether llama3.1:8b's short Indonesian replies explain it: tested weakly
+   ([2026-12-15](#ambiguous-2); 40 of 64 replies still one line), not shown.** On 64 new requests (Claude-written, no native
    check), pre-registered, a sentence asking for a complete reply made its Indonesian replies
    somewhat longer (median 134 against 73 characters; 40 of 64 still one line) but noticed the
    ambiguity in 12 of 64 answers against 11 with a neutral sentence (5 vs 4, p = 1.0, 95% −0.08

@@ -245,8 +245,8 @@ tests; any change is listed in the write-up as a deviation.
 - **Section 6, last sentence, has the direction wrong.** For a fixed gap, a sentence that
   changes fewer answers gives *more* power, not less (at 64 tasks and a gap of 0.275:
   discordance 0.55 gives 0.825, 0.35 about 0.98). What lowers power is a smaller gap: post hoc,
-  at a gap of 0.10 with 15-20% of tasks discordant (near what was observed, 9 of 64), the power
-  is about 0.35-0.45 (`measure_traps.power`, 2,000 simulations). So this run could easily
+  at a gap of 0.10 with 14-20% of tasks discordant (near what was observed, 9 of 64), the power
+  is about 0.35-0.48 (`measure_traps.power`, 2,000 simulations). So this run could easily
   miss an effect of about 0.1.
 - **Section 5 says seed 0 for the bootstrap.** The code uses `measure_traps.bootstrap_mean`,
   whose seed is 11 (as in S6o to S6aa; the results file records it). No verdict depends on
@@ -254,4 +254,4 @@ tests; any change is listed in the write-up as a deviation.
 - **Section 4:** the briefs were given with which-half lines and a practical note added; the
   exact additions are in [`results/ambiguous-2/briefs-as-given.md`](results/ambiguous-2/briefs-as-given.md).
 - **Section 5's manipulation rule** was computed by hand in the first write-up; the summary
-  now records it (`manipulation_check.passed`, true).
+  now records it (`manipulation_passed`, true).

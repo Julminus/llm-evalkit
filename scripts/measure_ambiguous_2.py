@@ -319,7 +319,7 @@ def summarise(out: Path = OUT) -> dict[str, Any]:
         for rule in ("agreed only", "yes", "no", "labeller 1", "labeller 2")
     }
     res["manipulation_check"] = shape(load_arms(out))
-    res["manipulation_check"]["passed"] = manipulation_passed(res["manipulation_check"])
+    res["manipulation_passed"] = manipulation_passed(res["manipulation_check"])
     prim = res["registered"]["primary_full_vs_neutral"]
     lo, hi = prim["ci95"] or (None, None)
     res["reading"] = (

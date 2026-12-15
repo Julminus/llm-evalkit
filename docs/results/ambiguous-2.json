@@ -706,8 +706,8 @@
    "replies": 64,
    "median_characters": 73.0,
    "one_line": 50
-  },
-  "passed": true
+  }
  },
+ "manipulation_passed": true,
  "reading": "not shown: no evidence that asking for a complete reply helps beyond any sentence (Indonesian noticed with the complete-reply sentence 12 vs the neutral one 11 of 64, 5 vs 4 tasks, difference 0.016, 95% -0.078 to 0.109, exact McNemar p = 1.0)"
 }
