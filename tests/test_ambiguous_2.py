@@ -187,3 +187,25 @@ def test_leaning_tasks_exist_and_are_dropped_from_the_fair_secondary():
     fair = st["secondary_without_leaning_tasks"]
     assert fair["tasks"] == 64 - len(b.LEANING) == fair["first_only"]
     assert st["descriptive"]["en_bare_vs_id_bare_without_leaning_tasks"]["tasks"] == fair["tasks"]
+
+
+def test_manipulation_rule():
+    def sh(full_med, full_one, neutral_med=100.0, neutral_one=50):
+        return {
+            "id-full": {"median_characters": full_med, "one_line": full_one},
+            "id-neutral": {"median_characters": neutral_med, "one_line": neutral_one},
+        }
+
+    assert b.manipulation_passed(sh(150.0, 49))
+    assert not b.manipulation_passed(sh(149.9, 10))  # not 1.5 times longer
+    assert not b.manipulation_passed(sh(300.0, 50))  # one-line replies not fewer
+
+
+def test_a_task_missing_from_one_arm_drops_out_of_its_comparisons_only():
+    lab = labels({"en-bare": 40, "id-bare": 5, "id-full": 25, "id-neutral": 6})
+    del lab[f"id-full/id-{TASKS[0]}"]
+    st = b.tests(lab)
+    assert st["answers"]["id-full"] == 63
+    assert st["primary_full_vs_neutral"]["tasks"] == 63
+    assert st["secondary_en_bare_vs_id_full"]["tasks"] == 63
+    assert st["descriptive"]["en_bare_vs_id_bare"]["tasks"] == 64

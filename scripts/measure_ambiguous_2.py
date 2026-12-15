@@ -289,6 +289,14 @@ def shape(answers: dict[str, dict[str, str]]) -> dict[str, dict[str, float]]:
     return res
 
 
+def manipulation_passed(sh: dict[str, dict[str, float]]) -> bool:
+    """The registered rule: id-full's median reply at least 1.5 times id-neutral's, and fewer
+    one-line replies."""
+    full, neutral = sh["id-full"], sh["id-neutral"]
+    longer = full["median_characters"] >= 1.5 * neutral["median_characters"]
+    return longer and full["one_line"] < neutral["one_line"]
+
+
 def summarise(out: Path = OUT) -> dict[str, Any]:
     labels = json.loads((out / LABELS.name).read_text(encoding="utf-8"))
     meta = json.loads((out / "labels-meta.json").read_text(encoding="utf-8"))
@@ -311,6 +319,7 @@ def summarise(out: Path = OUT) -> dict[str, Any]:
         for rule in ("agreed only", "yes", "no", "labeller 1", "labeller 2")
     }
     res["manipulation_check"] = shape(load_arms(out))
+    res["manipulation_check"]["passed"] = manipulation_passed(res["manipulation_check"])
     prim = res["registered"]["primary_full_vs_neutral"]
     lo, hi = prim["ci95"] or (None, None)
     res["reading"] = (
