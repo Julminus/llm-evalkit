@@ -7,7 +7,6 @@ from html import unescape
 from pathlib import Path
 
 import pytest
-import yaml
 from markdown_it import MarkdownIt
 from typer.testing import CliRunner
 
@@ -35,7 +34,7 @@ from evalkit.report import (
     render_html,
     render_markdown,
 )
-from evalkit.schema import Dimension, load_suite
+from evalkit.schema import Dimension, _parse_yaml, load_suite
 from evalkit.taxonomy import FailureMode
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -851,20 +850,22 @@ def test_without_a_review_nothing_is_confirmed_and_every_flag_is_listed() -> Non
     )
     _, clean = failure_tables([run("j", case("a", response="x"))], None)
     assert clean.intro == "None."
+    _, with_ids = failure_tables([run("j", case("a", "fail", response="x"))], None)
+    assert "answer id '-'" not in with_ids.intro
 
 
 def test_answer_ids_read_as_strings_in_yaml() -> None:
     ids = [answer_id(str(i)) for i in range(2000)]
     assert len(set(ids)) == 2000
     assert all(re.fullmatch("[a-z2-7]{10}", i) for i in ids)
-    assert all(isinstance(yaml.safe_load(f"answer: {i}")["answer"], str) for i in ids)
+    assert all(isinstance(_parse_yaml(f"answer: {i}")["answer"], str) for i in ids)  # type: ignore[index]
 
 
 def test_a_review_needs_unique_run_names() -> None:
     twins = [run("m", case("a", "fail", response="1")), run("m", case("a", "fail", response="2"))]
     assert len(failure_tables(twins, None)[1].rows) == 2  # without a review, both are listed
     review = review_of({"run": "m", "case": "a", "answer": answer_id("2"), "verdict": "rejected"})
-    with pytest.raises(ReviewError, match="two runs in this report have the same name"):
+    with pytest.raises(ReviewError, match="two runs are named 'm'; name them apart with --name"):
         failure_tables(twins, review)
 
 
@@ -893,7 +894,7 @@ def test_only_verdicts_on_the_same_answer_count() -> None:
     assert confirmed.notes == [
         "Reviewed and rejected as not a failure: y's a (ok).",
         "Not counted, as the answer differs from the one reviewed, its text isn't at hand "
-        "or the run has no answer to that case: x's b, y's c, y's d.",
+        "or the run has no judged answer to that case: x's b, y's c, y's d.",
     ]
     # The stale verdicts' answers are still unreviewed; the rejected and confirmed ones aren't.
     assert [r[:2] for r in rows(unreviewed)] == [["x", "b"], ["y", "c"]]

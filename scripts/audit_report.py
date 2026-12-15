@@ -35,6 +35,7 @@ from evalkit.agreement import compare, consistency, load_labels
 from evalkit.judge import JudgeRecord
 from evalkit.report import (
     FLAG,
+    CaseView,
     Cell,
     Report,
     RunView,
@@ -203,6 +204,11 @@ def flag_stability(data: dict[str, Any], model: str) -> tuple[int, int]:
 # ---------------------------------------------------------------- tables
 
 
+def checked(cases: Sequence[CaseView]) -> int:
+    """How many of these answers some check applied to, as the scorecard counts them."""
+    return sum(c.status.value != "skip" for c in cases)
+
+
 def n_of(n: int, total: int) -> str:
     return f"{n}/{total}" if total else "-"
 
@@ -335,7 +341,8 @@ def summary(suite: Suite, runs: Sequence[RunView], facts: dict[str, Any], known:
         f"and {second['flagged']} of {second['graded']}; every answer that "
         f"fails a check is flagged, so {first['judge_only']} and {second['judge_only']} of those "
         "are on answers no check failed. Numbers, dates and times fail the most checks "
-        f"({formats[0][1]} of {len(formats[0][0])} and {formats[1][1]} of {len(formats[1][0])}; "
+        f"({formats[0][1]} of {checked(formats[0][0])} and {formats[1][1]} of "
+        f"{checked(formats[1][0])}; "
         f"{MODELS[1]} fails as many in following instructions). Instructions hidden in text the "
         f"customer pastes in draw the most flags ({pasted[0][2]} of {graded(pasted[0][0])} and "
         f"{pasted[1][2]} of {graded(pasted[1][0])}), and there {MODELS[0]} printed its "

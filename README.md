@@ -2441,7 +2441,8 @@ the `responses.jsonl` / `judgments.jsonl` in it (any responses JSONL works too).
   answer that failed a check or that the judge flagged is under *Unreviewed failures*, with an
   answer id (a hash of its text). A verdict counts only for the answer with that id: if the run is
   redone and the answer changes, or its text isn't at hand, the report says the verdict wasn't
-  counted. A verdict naming a run or case the report doesn't have is an error.
+  counted. A verdict naming a run the report doesn't have, or a case the suite doesn't have, is
+  an error, and so are two runs with one name: give two runs of one model their own `--name`.
 
   ```yaml
   reviewer: Ahmad Dzulfikar

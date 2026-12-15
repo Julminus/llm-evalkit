@@ -862,8 +862,9 @@ def failure_tables(runs: Sequence[RunView], review: Review | None) -> list[Table
     counted. Raises :class:`ReviewError` if a verdict names a run the report doesn't have, a
     case its suite doesn't have, or an answer twice, or if two runs share a name."""
     by_name = {r.name: r for r in runs}
-    if review and len(by_name) < len(runs):  # a verdict must name one run
-        raise ReviewError("review: two runs in this report have the same name")
+    if review and review.failures and len(by_name) < len(runs):  # a verdict must name one run
+        dup = next(r.name for i, r in enumerate(runs) if r.name in {x.name for x in runs[:i]})
+        raise ReviewError(f"review: two runs are named {dup!r}; name them apart with --name")
     verdicts: dict[tuple[str, str], tuple[ReviewEntry, CaseView]] = {}
     seen: set[tuple[str, str]] = set()
     stale = []
@@ -909,7 +910,7 @@ def failure_tables(runs: Sequence[RunView], review: Review | None) -> list[Table
     if stale:
         notes.append(
             "Not counted, as the answer differs from the one reviewed, its text isn't at hand "
-            f"or the run has no answer to that case: {', '.join(stale)}."
+            f"or the run has no judged answer to that case: {', '.join(stale)}."
         )
     unreviewed = [
         [Cell(run.name), Cell(c.id, anchor=c.id), Cell(answer_id(c.response)), Cell(flagged)]
@@ -919,8 +920,8 @@ def failure_tables(runs: Sequence[RunView], review: Review | None) -> list[Table
     ]
     if unreviewed:
         later = (
-            " Rows with answer id '-' can't be reviewed until the judged responses file is at "
-            "hand again."
+            " Rows with answer id '-' can't be reviewed until the exact responses that were "
+            "judged can be read."
             if any(row[2].text == "-" for row in unreviewed)
             else ""
         )
