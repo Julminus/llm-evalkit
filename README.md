@@ -768,6 +768,10 @@ paired, exact McNemar. Numbers:
   Under the strict rule English rose from 9 to 26 with the neutral sentence (18 vs 1, +0.425,
   +0.25 to +0.60, p = 0.0001). So S6v's strict English jump is not specific to the working
   sentence: the neutral one gave nearly the same jump (9 to 26, against 9 to 27).
+  So under the strict rule the gap went the other way here too, and its change was
+  significant: from −0.125 (−0.30 to +0.05) in S6p to +0.20 (0.0 to +0.40, p = 0.096), a
+  change of +0.325 (+0.10 to +0.525, sign-flip p = 0.01), driven by that English jump
+  (strict Indonesian 14 to 18).
 - **The expectation held except in one place.** It said at least 25 bare Indonesian replies
   (held, 28), Indonesian 15-20 with the neutral sentence (held, 20), 27-33 answers stated
   (held, 33), the primary test not rejecting with working ahead, so "unclear" (held), the
@@ -2865,8 +2869,9 @@ result.
   addressed its findings, none broke anything, and none of the three found anything of medium
   severity or higher. Of their low findings one was fixed: an invalid `OLLAMA_HOST` with a
   query (`?token=...`) printed it in the error, which S6q's fix had stripped only of a user
-  and password (`74ce517`). The other lows (wording, tests that could be stronger, a
-  significant strict-rule result in S6w's JSON the README doesn't mention) are left as they are.
+  and password (`74ce517`). A later pass added a significant strict-rule result in S6w's JSON
+  that the README left out (the strict gap's change, p = 0.01) to [its section](#traps-neutral).
+  The other lows (wording, tests that could be stronger) are left as they are.
 - From S3 on, the README's commands were re-run from a fresh clone at the end of each session.
 - **A whole-repo audit (S6q, 2026-12-14).** The kit had been reviewed one session's diff at a
   time; this pass read it as a whole, fuzzed every check in the example suites with degenerate
