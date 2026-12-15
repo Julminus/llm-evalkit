@@ -17,6 +17,7 @@ how many responses changed.
 
 from __future__ import annotations
 
+import base64
 import hashlib
 import json
 import re
@@ -761,7 +762,8 @@ def scorecard(
     rows = []
     for tag, label in groups.items():
         for run, (cases, failed, flagged) in zip(runs, tagged_cases(suite, runs, tag), strict=True):
-            row = [Cell(label), Cell(run.name), Cell(_n_of(failed, len(cases)), "num")]
+            checked = _pass_rate(cases)[1]  # a case no check applied to isn't graded
+            row = [Cell(label), Cell(run.name), Cell(_n_of(failed, checked), "num")]
             if judged:
                 row.append(Cell(_n_of(flagged, graded(cases)), "num"))
                 for d in dims:
@@ -781,7 +783,7 @@ def _tag_scorecard(suite: Suite, runs: Sequence[RunView]) -> list[Table]:
     intro = (
         "Each tag of the suite's cases, per run; a case with several tags counts under each. "
         "'Failed a check': at least one deterministic check failed, of the run's answers to "
-        "those cases."
+        "those cases that some check applied to."
     )
     if any(r.kind == "judgments" for r in runs):
         intro += (
@@ -834,10 +836,14 @@ def load_review(path: Path) -> Review:
 
 
 def answer_id(response: str | None) -> str:
-    """A short hash of an answer's text, ``-`` when the text isn't at hand."""
+    """A short hash of an answer's text (base32: letters and 2-7), ``-`` when the text isn't
+    at hand."""
     if response is None:
         return "-"
-    return hashlib.sha256(response.encode("utf-8")).hexdigest()[:10]
+    # shortcut: base32, so YAML reads an unquoted id as a string unless all 10 characters are
+    # digits (about 1 in 20 million), which the review file then rejects loudly.
+    digest = hashlib.sha256(response.encode("utf-8")).digest()
+    return base64.b32encode(digest).decode("ascii")[:10].lower()
 
 
 def _flagged_by(c: CaseView) -> str:
@@ -851,11 +857,14 @@ def _flagged_by(c: CaseView) -> str:
 def failure_tables(runs: Sequence[RunView], review: Review | None) -> list[Table]:
     """The failures a person confirmed, and the machine-flagged answers no person reviewed.
 
-    A verdict counts only for the answer it names: if the run's answer has another id now, or
-    its text isn't at hand, the verdict is listed as not counted. Raises :class:`ReviewError`
-    if a verdict names a run or a case the report doesn't have, or an answer twice."""
+    A verdict counts only for the answer it names: if the run's answer has another id now, its
+    text isn't at hand, or the run has no answer to that case, the verdict is listed as not
+    counted. Raises :class:`ReviewError` if a verdict names a run the report doesn't have, a
+    case its suite doesn't have, or an answer twice, or if two runs share a name."""
     by_name = {r.name: r for r in runs}
-    verdicts: dict[tuple[str, str], ReviewEntry] = {}
+    if review and len(by_name) < len(runs):  # a verdict must name one run
+        raise ReviewError("review: two runs in this report have the same name")
+    verdicts: dict[tuple[str, str], tuple[ReviewEntry, CaseView]] = {}
     seen: set[tuple[str, str]] = set()
     stale = []
     for e in review.failures if review else []:
@@ -864,30 +873,25 @@ def failure_tables(runs: Sequence[RunView], review: Review | None) -> list[Table
             names = ", ".join(repr(n) for n in by_name)
             raise ReviewError(f"review: no run named {e.run!r} in this report (runs: {names})")
         case = run.get(e.case)
-        if case is None:
-            raise ReviewError(f"review: run {e.run!r} has no case {e.case!r}")
+        if case is None and e.case not in run.missing:
+            raise ReviewError(f"review: the suite has no case {e.case!r} (run {e.run!r})")
         if (e.run, e.case) in seen:
             raise ReviewError(f"review: {e.run!r} {e.case!r} has two verdicts")
         seen.add((e.run, e.case))
-        if case.response is None or answer_id(case.response) != e.answer:
+        if case is None or case.response is None or answer_id(case.response) != e.answer:
             stale.append(f"{e.run}'s {e.case}")
         else:
-            verdicts[e.run, e.case] = e
-    confirmed, rejected = [], []
-    for (run_name, case_id), e in verdicts.items():
-        if e.verdict == "rejected":
-            rejected.append(f"{run_name}'s {case_id}" + (f" ({e.note})" if e.note else ""))
-            continue
-        case = by_name[run_name].get(case_id)
-        assert case is not None
-        confirmed.append(
-            [
-                Cell(run_name),
-                Cell(case_id, anchor=case_id),
-                Cell(_flagged_by(case) or "neither"),
-                Cell(e.note),
-            ]
-        )
+            verdicts[e.run, e.case] = e, case
+    confirmed = [
+        [Cell(r), Cell(c, anchor=c), Cell(_flagged_by(case) or "neither"), Cell(e.note)]
+        for (r, c), (e, case) in verdicts.items()
+        if e.verdict == "confirmed"
+    ]
+    rejected = [
+        f"{r}'s {c}" + (f" ({e.note})" if e.note else "")
+        for (r, c), (e, _) in verdicts.items()
+        if e.verdict == "rejected"
+    ]
     if review is None:
         intro = (
             "None: no review file was given (evalkit report --review), so no person has "
@@ -904,8 +908,8 @@ def failure_tables(runs: Sequence[RunView], review: Review | None) -> list[Table
         notes.append(f"Reviewed and rejected as not a failure: {'; '.join(rejected)}.")
     if stale:
         notes.append(
-            "Not counted, as the answer differs from the one reviewed or its text isn't at hand "
-            f"(another answer id): {', '.join(stale)}."
+            "Not counted, as the answer differs from the one reviewed, its text isn't at hand "
+            f"or the run has no answer to that case: {', '.join(stale)}."
         )
     unreviewed = [
         [Cell(run.name), Cell(c.id, anchor=c.id), Cell(answer_id(c.response)), Cell(flagged)]
@@ -913,6 +917,27 @@ def failure_tables(runs: Sequence[RunView], review: Review | None) -> list[Table
         for c in run.cases
         if (flagged := _flagged_by(c)) and (run.name, c.id) not in verdicts
     ]
+    if unreviewed:
+        later = (
+            " Rows with answer id '-' can't be reviewed until the judged responses file is at "
+            "hand again."
+            if any(row[2].text == "-" for row in unreviewed)
+            else ""
+        )
+        about = (
+            f"Answers that failed a check or that the judge scored {FLAG} or lower on "
+            "something, with no verdict from a person. A failed check means a stated rule "
+            "was broken, within the check's limits; a judge flag is a model's opinion and "
+            "may be wrong. To confirm or reject one, add it to the review file with its run, "
+            "case and answer id." + later
+        )
+    else:
+        about = "None."
+    unjudged = sum(c.record is not None and not c.record.ok for r in runs for c in r.cases)
+    if unjudged:
+        about += (
+            f" {unjudged} answer(s) have no usable judgment, so only the checks could flag them."
+        )
     return [
         Table(
             "Confirmed failures",
@@ -925,15 +950,7 @@ def failure_tables(runs: Sequence[RunView], review: Review | None) -> list[Table
             "Unreviewed failures",
             ["Run", "Case", "Answer id", "Flagged by"],
             unreviewed,
-            intro=(
-                f"Answers that failed a check or that the judge scored {FLAG} or lower on "
-                "something, with no verdict from a person. A failed check means a stated rule "
-                "was broken, within the check's limits; a judge flag is a model's opinion and "
-                "may be wrong. To confirm or reject one, add it to the review file with its run, "
-                "case and answer id."
-                if unreviewed
-                else "None."
-            ),
+            intro=about,
         ),
     ]
 

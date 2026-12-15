@@ -7,6 +7,7 @@ from html import unescape
 from pathlib import Path
 
 import pytest
+import yaml
 from markdown_it import MarkdownIt
 from typer.testing import CliRunner
 
@@ -777,10 +778,13 @@ def test_the_tag_scorecard_counts_each_tag_with_its_denominator() -> None:
         case("en-bullets-001", "fail", scores={IF: 2, HE: 4}, response="a"),
         case("id-bullets-001", scores={IF: 4, HE: 4}),
         case("en-math-001", error="no reply"),  # unusable: in "Failed a check", not the judge's
+        case("en-summary-001", "skip", scores={IF: 5}),  # no check applied: not in the checks' n
+        case("id-summary-001", "fail", scores={IF: 5}),
     )
     md = render_markdown(build_report(SUITE, [judged], now=NOW))
     assert "| Tag | Run | Failed a check | Judge scored ≤3 | IF | RQ | FA | HE |" in md
     assert "| format | j | 1/3 | 1/2 | 3.00 | - | - | 4.00 |" in md
+    assert "| summarization | j | 1/1 | 0/2 | 5.00 | - | - | - |" in md
     assert "| reasoning | j | 0/1 | - | - | - | - | - |" in md
     assert "| json | j | - | - | - | - | - | - |" in md  # no answers to these cases
     assert "'Judge scored ≤3'" in md
@@ -835,6 +839,33 @@ def test_without_a_review_nothing_is_confirmed_and_every_flag_is_listed() -> Non
     ]
     assert unreviewed.rows[0][1].anchor == "a"
     assert "a judge flag is a model's opinion" in unreviewed.intro
+    assert "Rows with answer id '-' can't be reviewed until" in unreviewed.intro
+    assert unreviewed.intro.endswith(
+        "1 answer(s) have no usable judgment, so only the checks could flag them."
+    )
+    # With nothing flagged, "None." still says that some answers couldn't be judged.
+    _, quiet = failure_tables([run("j", case("e", error="no reply"))], None)
+    assert (
+        quiet.intro
+        == "None. 1 answer(s) have no usable judgment, so only the checks could flag them."
+    )
+    _, clean = failure_tables([run("j", case("a", response="x"))], None)
+    assert clean.intro == "None."
+
+
+def test_answer_ids_read_as_strings_in_yaml() -> None:
+    ids = [answer_id(str(i)) for i in range(2000)]
+    assert len(set(ids)) == 2000
+    assert all(re.fullmatch("[a-z2-7]{10}", i) for i in ids)
+    assert all(isinstance(yaml.safe_load(f"answer: {i}")["answer"], str) for i in ids)
+
+
+def test_a_review_needs_unique_run_names() -> None:
+    twins = [run("m", case("a", "fail", response="1")), run("m", case("a", "fail", response="2"))]
+    assert len(failure_tables(twins, None)[1].rows) == 2  # without a review, both are listed
+    review = review_of({"run": "m", "case": "a", "answer": answer_id("2"), "verdict": "rejected"})
+    with pytest.raises(ReviewError, match="two runs in this report have the same name"):
+        failure_tables(twins, review)
 
 
 def test_only_verdicts_on_the_same_answer_count() -> None:
@@ -853,14 +884,16 @@ def test_only_verdicts_on_the_same_answer_count() -> None:
         {"run": "y", "case": "a", "answer": answer_id("meh"), "verdict": "rejected", "note": "ok"},
         {"run": "y", "case": "b", "answer": answer_id("fine"), "verdict": "confirmed"},
         {"run": "y", "case": "c", "answer": "-", "verdict": "confirmed"},  # text not at hand
+        {"run": "y", "case": "d", "answer": "abc", "verdict": "confirmed"},  # no answer in y
     )
+    runs[1].missing = ["d"]  # a suite case the redone run has no answer to
     confirmed, unreviewed = failure_tables(runs, review)
     assert rows(confirmed) == [["x", "a", "checks", "n1"], ["y", "b", "neither", ""]]
     assert confirmed.intro.startswith("2 answer(s) Ahmad read and confirmed as failures.")
     assert confirmed.notes == [
         "Reviewed and rejected as not a failure: y's a (ok).",
-        "Not counted, as the answer differs from the one reviewed or its text isn't at hand "
-        "(another answer id): x's b, y's c.",
+        "Not counted, as the answer differs from the one reviewed, its text isn't at hand "
+        "or the run has no answer to that case: x's b, y's c, y's d.",
     ]
     # The stale verdicts' answers are still unreviewed; the rejected and confirmed ones aren't.
     assert [r[:2] for r in rows(unreviewed)] == [["x", "b"], ["y", "c"]]
@@ -880,7 +913,7 @@ def test_all_reviewed_leaves_no_unreviewed_table_rows() -> None:
     ("entries", "message"),
     [
         ([{"run": "z", "case": "a"}], "no run named 'z' in this report \\(runs: 'x'\\)"),
-        ([{"run": "x", "case": "q"}], "run 'x' has no case 'q'"),
+        ([{"run": "x", "case": "q"}], "the suite has no case 'q' \\(run 'x'\\)"),
         ([{"run": "x", "case": "a"}, {"run": "x", "case": "a"}], "'x' 'a' has two verdicts"),
     ],
 )
@@ -893,13 +926,19 @@ def test_a_verdict_on_nothing_is_an_error(entries: list[dict[str, str]], message
 def test_review_text_is_escaped_in_both_formats() -> None:
     evil = "<script>alert(1)</script> | **x** [l](http://e.com)"
     runs = load_runs([SMOKE_RESPONSES], SUITE, [evil])
-    view = runs[0].get("en-math-001")
-    assert view is not None
-    review = review_of(
-        {"run": evil, "case": "en-math-001", "answer": answer_id(view.response),
-         "verdict": "confirmed", "note": evil},
-    )  # fmt: skip
+    entries = [
+        {"run": evil, "case": case_id, "answer": answer_id(runs[0].cases[i].response),
+         "verdict": verdict, "note": evil}
+        for i, (case_id, verdict) in enumerate(
+            [("en-bullets-001", "confirmed"), ("id-bullets-001", "rejected")]
+        )
+    ]  # fmt: skip
+    assert [c.id for c in runs[0].cases[:2]] == ["en-bullets-001", "id-bullets-001"]
+    review = Review.model_validate({"reviewer": evil, "failures": entries})
     report = build_report(SUITE, runs, now=NOW, review=review)
+    confirmed = next(t for t in report.tables if t.heading == "Confirmed failures")
+    assert len(confirmed.rows) == 1  # one row and one note with the text: both are rendered
+    assert confirmed.notes[0].startswith("Reviewed and rejected")
     html = render_html(report)
     assert "<script>" not in html
     assert "&lt;script&gt;alert(1)&lt;/script&gt;" in html
