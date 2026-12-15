@@ -259,10 +259,12 @@ class Judge:
         label: str,
         slots: asyncio.Semaphore | None = None,
         sample: int = 0,
+        shorten: str = "the rationale",
     ) -> Asked[_P]:
         """Send ``original`` and parse the reply, re-asking after an unusable one.
 
         ``parse`` raises :class:`JudgmentError` with the problems to send back.
+        ``shorten`` names what a reply cut at the token limit is asked to keep short.
         Never raises for a bad reply or a failed request: those end up in
         :attr:`Asked.error`.
         """
@@ -294,7 +296,7 @@ class Judge:
                 if completion.finish_reason == "length":
                     problems = [
                         *problems,
-                        "the reply was cut off at the token limit: keep the rationale short",
+                        f"the reply was cut off at the token limit: keep {shorten} short",
                     ]
                 if reasks == self.max_reasks:
                     tries = f" (after {reasks} re-asks)" if reasks else ""
@@ -337,6 +339,10 @@ class Judge:
             label=case.id,
             slots=slots,
             sample=sample,
+            # with rubric.claim_check (S6z) the claims list is the long part of a reply
+            shorten="the claims list and the rationale"
+            if case.rubric is not None and case.rubric.claim_check
+            else "the rationale",
         )
         parsed = asked.value
         if parsed is None:

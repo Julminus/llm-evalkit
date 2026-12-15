@@ -197,6 +197,18 @@ class TestJudgeCase:
         assert "cut off at the token limit" in (record.error or "")
         assert "cut off at the token limit" in provider.prompts["prompt 0"][1].user
 
+    def test_truncated_claim_check_reply_asks_for_a_shorter_claims_list(self) -> None:
+        # with rubric.claim_check the claims list, not the rationale, is the long part
+        rubric = {"dimensions": ["faithfulness"], "claim_check": True}
+        suite = make_suite(1, rubric=rubric)
+        provider = FakeJudge(default='{"claims": [{"claim": "x"', finish="length")
+        run(Judge(provider, max_reasks=1).judge_case(suite.cases[0], "An answer."))
+        reask = provider.prompts["prompt 0"][1].user
+        assert "keep the claims list and the rationale short" in reask
+        plain = FakeJudge(default='{"rationale": "very long', finish="length")
+        judge_one(plain, max_reasks=1)
+        assert "keep the rationale short" in plain.prompts["prompt 0"][1].user  # unchanged
+
     def test_refusal_is_an_error_without_reasks(self) -> None:
         record = judge_one(FakeJudge(finish="refusal", default="I can't help."))
         assert record.error == "the judge refused"
