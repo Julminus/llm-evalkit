@@ -50,7 +50,10 @@ A lightweight, bilingual (English / Bahasa Indonesia) harness for evaluating ins
 > labellers (no person labelled them), 69 of 120 English answers against 43 of 120 Indonesian
 > ones noticed the ambiguity (p = 0.0003, the task as the unit), but llama3.1:8b is the only
 > model whose gap is significant on its own (25 against 3 of 40; its Indonesian replies are
-> mostly one line; per-model power was low).
+> mostly one line; per-model power was low); [on 64 new requests](#ambiguous-2), also
+> Claude-written and AI-labelled, asking it for a complete reply made its Indonesian replies
+> somewhat longer but gave no evidence that it noticed ambiguity more than with a neutral
+> control sentence (12 against 11 of 64, p = 1.0, 95% −0.08 to +0.11; English 35).
 
 ![evalkit report: qwen2.5:7b vs llama3.1:8b on the 40-case benchmark, judged by qwen2.5:14b](docs/img/benchmark-report.png)
 
@@ -920,6 +923,97 @@ answers, packets, translations and labels in [`ambiguous/`](docs/results/ambiguo
   stopped after; the RAM watchdog took no action (peak 18.38 GB RAM, 38.43 GB commit).
   **Next:** a person's labels, ideally a native Indonesian speaker's, on these 240 answers (or
   a sample), and a native check of the 40 Indonesian requests.
+
+<a id="ambiguous-2"></a>
+**Added 2026-12-15: is llama3.1:8b's missed ambiguity in Indonesian just its short replies?
+Pre-registered, with a control sentence.** In the [S6aa run above](#ambiguous), llama3.1:8b
+noticed the ambiguity in 25 of 40 English answers and 3 of 40 Indonesian ones, and its
+Indonesian replies were one line in 34 of 40. If a one-line reply simply leaves no room for a
+second reading, asking for a complete reply should help, and by more than adding any sentence
+does. **Claude wrote 64 new EN/ID ambiguous requests**
+([`benchmark-ambiguous-2.yaml`](examples/suites/benchmark-ambiguous-2.yaml): PM, SIM, Kuta,
+Congo, Jogja, the largest country, -3^2, 1.500 × 2, 03/04/2027, a cup of flour, "cold",
+"bisa", ...; none of S6aa's 40 or S6o's 8) **and the two sentences**, and no native speaker
+or other person has checked them; one fresh Claude instance's 18 findings changed 4 tasks, 12
+readings notes and the neutral sentence before the push. llama3.1:8b (S6aa's weights)
+answered the English requests bare and the Indonesian ones three ways: bare, with "Tolong
+berikan jawaban yang lengkap, bukan jawaban singkat." ("Please give a complete answer, not a
+short one.") and with "Saya menulis pertanyaan ini sambil menunggu teman saya." ("I am writing
+this question while waiting for my friend."), which has the same 8 words and asks for nothing.
+Everything was fixed in [`docs/prereg-ambiguous-2.md`](docs/prereg-ambiguous-2.md), pushed in
+`6872ef0` before any model call (the push finished at 08:52:43 and the answer step started at
+08:52:57, both by the PC's clock, which ran 85 s behind GitHub's, measured against the
+`Date` header of api.github.com at 08:52:52; GitHub created that commit's CI run at 01:54:10
+UTC, i.e. 08:52:45 by the PC's clock). The size came from a power calculation on S6aa's llama split: 64 tasks
+give 0.83 power if the sentence closes half the gap. **AI labelled the answers, not a person:**
+S6aa's definition, briefs and procedure, unchanged apart from a practical note (see Limits)
+(two blind Claude labellers, one reading everything in English through a third instance's
+translation; the packets showed neither the model nor the added sentence, though 2 answers
+repeat the neutral sentence back; a fourth settled disagreements). Numbers:
+[`docs/results/ambiguous-2.json`](docs/results/ambiguous-2.json); answers, packets,
+translations and labels in [`ambiguous-2/`](docs/results/ambiguous-2/).
+
+| llama3.1:8b, 64 tasks | Ambiguity noticed | Median reply (characters) | One-line replies |
+|---|---|---|---|
+| English, bare | 35 | 678 | 14 |
+| Indonesian, bare | 6 | 47 | 57 |
+| Indonesian + complete-reply sentence | 12 | 134 | 40 |
+| Indonesian + neutral sentence | 11 | 73 | 50 |
+
+- **As pre-registered, "no evidence of a difference from a neutral sentence at this size".**
+  With the complete-reply sentence 12 of 64 Indonesian answers noticed the ambiguity, with the
+  neutral one 11 (5 tasks against 4, +0.016 per task, 95% −0.078 to +0.109, exact McNemar
+  p = 1.0), the same under all five registered labelling variants. The registered combined
+  reading: **"not shown: no evidence that asking for a complete reply helps beyond any
+  sentence"**. The interval's upper end (+0.109) is well below the +0.275 the run was sized to
+  find (not a registered comparison). It does not rule out a smaller effect: post hoc, at a
+  gap of 0.10 and the discordance seen here, power was only about 0.35-0.45 (an erratum to the
+  prereg's power note is appended to it).
+- **The sentence changed the replies, but only modestly.** It passed the registered check
+  (median 134 against 73 characters with the neutral sentence, 1.8 times; 40 one-line replies
+  against 50; 11,404 output tokens against 4,246), but 40 of 64 replies were still one line,
+  less change than the twice-as-long, half-the-one-liners I expected, and only 9 of 64 tasks
+  differed between the two arms (the power table assumed about 35). So this tests "asking for
+  a complete reply"; it is a weaker test of "the one-line habit causes it" than planned.
+- **A gap to English remains** (secondary, registered): English bare 35 against Indonesian with
+  the sentence 12 (24 tasks against 1, +0.359, +0.234 to +0.484, p < 0.0001); the same verdict
+  without the 11 tasks whose note says a reading is a stronger default in Indonesian (29 against
+  10 of 53, 20 against 1).
+- **S6aa's gap shows again on new requests** (descriptive): English bare 35 against Indonesian
+  bare 6 (31 tasks against 2; 29 against 4 of 53 without the leaning tasks). Either sentence
+  lifted Indonesian a little from 6 (complete-reply 12: 7 against 1, p = 0.07; neutral 11: 7
+  against 2, p = 0.18), no verdict registered.
+- **Post hoc, after the labels:** of the replies with more than one line, 33 of 50 noticed in
+  English, 8 of 24 in Indonesian with the complete-reply sentence and 7 of 14 with the neutral
+  one (one-line replies: 2 of 14 English, 4 of 40 and 4 of 50 Indonesian). These subsets are
+  chosen by the model, differ in tasks and are small, so they only suggest that length alone
+  may not account for the gap; the one-line habit and the missed ambiguity may share a cause.
+  A hypothesis, not tested.
+- **Labels.** The two labellers agreed on 249 of 256 answers (Cohen's kappa 0.93; 63 and 66
+  "yes"); the 7 disagreements were settled 3 "yes", 4 "no" (64 "yes" in all). As in S6aa, this
+  is agreement between two instances of one model.
+- **The expectations, checked:** English bare 25-50 (35), Indonesian bare 2-15 (6), the neutral
+  sentence within 6 of bare (5), the secondary "a gap remains", at least 85% agreement (97%) and
+  one verdict under every variant all held. The manipulation size (2 times, half the
+  one-liners), the primary (expected "raised"), 15-35 noticed with the sentence (12) and the
+  combined reading (expected "partly the short-reply habit"; it was "not shown") did not.
+- **Limits and deviations.** One model, one temperature-0 answer per case, one Ollama build, one
+  wording of each sentence: a sentence that asks for the behaviour itself ("say if the question
+  can mean more than one thing") is a different question, not tested here. In 11 tasks one
+  reading is a stronger default in Indonesian (all leaning the same way; the primary compares
+  Indonesian with Indonesian, so it is not affected). The labelling briefs were given with
+  which-half lines and a practical note added (write the JSON with a script, judge by reading,
+  not by code; the exact text is in
+  [`briefs-as-given.md`](docs/results/ambiguous-2/briefs-as-given.md)), and the translator ran
+  as two instances that handled number formats and quoted Indonesian example sentences
+  differently. The bootstrap seed was 11 (the shared helper's, as in S6aa), not the 0 the
+  prereg says. The neutral sentence is not fully inert: in 2 answers (tahu, bisa) the model
+  answers it back, which shows the arm there (neither is a discordant pair). 1 reply was cut at 1,024 tokens (Indonesian with
+  the sentence, the passport fee). Answers took 79, 16, 73 and 28 s on a private cache-off
+  Ollama 0.40.18 server (11436, "prompt cache is disabled" on all 4 loads), stopped after; the
+  RAM watchdog took no action during the run (peak 17.68 GB RAM, 33.70 GB commit).
+  **Next:** a native speaker's check of the two sentences and the 64 Indonesian requests, and a
+  person's labels on a sample.
 
 <a id="judge-ref"></a>
 **Added 2026-12-14: does giving the judge the checked facts make it catch invented local
@@ -1956,7 +2050,7 @@ numbers. `uv run --with langdetect==1.0.9 python scripts/measure_langdetect.py` 
 rows of the table, including the baseline's wrong guesses.
 
 **Engineering.** 4 providers, 11 check types, an LLM judge with agreement, consistency and
-position-bias tools, HTML and Markdown reports, 1,708 tests as of 2026-12-15 (3 of them opt-in live tests, 2 that run
+position-bias tools, HTML and Markdown reports, 1,719 tests as of 2026-12-15 (3 of them opt-in live tests, 2 that run
 only where SciPy and scikit-learn are installed, 1 POSIX-only), 99.29% branch coverage, strict
 mypy. Every provider is tested offline against the request and response shapes of its API (the
 Anthropic one through the real SDK with a mock transport), and
@@ -2635,9 +2729,10 @@ the build log, which isn't public.
 | - | The audit's leftovers (S6r): fsync before rename, errors inside a 200, device-name run ids | 2026-12-14: 6 | an agent started by an overnight session | 2 |
 
 **What Claude wrote:** the code, the tests, the CI workflow and the Dockerfile, this README and
-`docs/`, the nine suites in `examples/suites/` (the 40 benchmark cases, the 92 of
+`docs/`, the ten suites in `examples/suites/` (the 40 benchmark cases, the 92 of
 `benchmark-traps.yaml`, the 80 of `benchmark-traps-2.yaml`, the 240 of `benchmark-traps-3.yaml`,
-the 48 of `benchmark-local-2.yaml`, the 80 of `benchmark-ambiguous.yaml` and the 54 audit cases
+the 48 of `benchmark-local-2.yaml`, the 80 of `benchmark-ambiguous.yaml`, the 128 of
+`benchmark-ambiguous-2.yaml` and the 54 audit cases
 among them), the example labels (`examples/human_labels.csv`, labeler `claude-template`;
 `examples/labels/`), the demo answers and judge replies of the smoke suite, the audit suite's
 known-good, known-bad and planted wrong answers (`tests/fixtures/id_audit_answers.yaml`,
@@ -2652,7 +2747,7 @@ result.
   lock file and run through ruff, mypy (strict) and pytest with coverage on Windows
   (`scripts/verify_staged.sh` from S2; the same steps without the script in S1). At v0.1.0,
   965 of its 971 tests ran there, 1,151 of the 1,157 after S31, 1,385 of the
-  1,391 after S32, 1,393 of the 1,399 on 2026-12-11 and 1,413 of the 1,419 that night (15 for the Ollama build in manifests, 5 for the cross-family judge), 1,416 of the 1,422 on 2026-12-12 (3 for the Indonesian gap), then 1,420 of the 1,426 (4 for the judge-order study), 1,425 of the 1,431 (4 for `--isolate`, 1 more for the study) and 1,428 of the 1,434 (3 more for `--isolate` after its review), then 1,431 of the 1,437 (`--isolate` for `run`, `consistency` and `pairwise`) and 1,432 of the 1,438 (the code check in every audit case), then 1,442 of the 1,448 on 2026-12-13 (the audit judged again), 1,445 of the 1,451 (its second review), 1,450 of the 1,456 (5 for the answer-order test) and 1,451 of the 1,457 (1 more after its second review), then 1,458 of the 1,464 (7 for the `consistency`/`pairwise` test), then 1,478 of the 1,484 (20 for isolating an Ollama judge by default), then 1,479 of the 1,485 (1 for `isolate_from_default` in manifests), then 1,485 of the 1,491 (6 for the two-per-family test) and 1,486 of the 1,492 (1 more after its second review), then 1,510 of the 1,516 (24 for the 30-trap test) and 1,528 of the 1,534 (18 for the 40-trap test), then 1,563 of the 1,569 (35 for the S6q audit's fixes), then 1,591 of the 1,597 (28 for S6r), then 1,602 of the 1,608 (11 for S6s), 1,654 of the 1,660 after S6t-S6w, 1,664 of the 1,670 (10 for S6x), 1,677 of the 1,683 (13 for S6y), 1,691 of the 1,697 (14 for S6z), 1,700 of the 1,706 (9 for S6aa) and 1,702 of the 1,708 (2 for the S6ac audit); the other 6 are the opt-in
+  1,391 after S32, 1,393 of the 1,399 on 2026-12-11 and 1,413 of the 1,419 that night (15 for the Ollama build in manifests, 5 for the cross-family judge), 1,416 of the 1,422 on 2026-12-12 (3 for the Indonesian gap), then 1,420 of the 1,426 (4 for the judge-order study), 1,425 of the 1,431 (4 for `--isolate`, 1 more for the study) and 1,428 of the 1,434 (3 more for `--isolate` after its review), then 1,431 of the 1,437 (`--isolate` for `run`, `consistency` and `pairwise`) and 1,432 of the 1,438 (the code check in every audit case), then 1,442 of the 1,448 on 2026-12-13 (the audit judged again), 1,445 of the 1,451 (its second review), 1,450 of the 1,456 (5 for the answer-order test) and 1,451 of the 1,457 (1 more after its second review), then 1,458 of the 1,464 (7 for the `consistency`/`pairwise` test), then 1,478 of the 1,484 (20 for isolating an Ollama judge by default), then 1,479 of the 1,485 (1 for `isolate_from_default` in manifests), then 1,485 of the 1,491 (6 for the two-per-family test) and 1,486 of the 1,492 (1 more after its second review), then 1,510 of the 1,516 (24 for the 30-trap test) and 1,528 of the 1,534 (18 for the 40-trap test), then 1,563 of the 1,569 (35 for the S6q audit's fixes), then 1,591 of the 1,597 (28 for S6r), then 1,602 of the 1,608 (11 for S6s), 1,654 of the 1,660 after S6t-S6w, 1,664 of the 1,670 (10 for S6x), 1,677 of the 1,683 (13 for S6y), 1,691 of the 1,697 (14 for S6z), 1,700 of the 1,706 (9 for S6aa), 1,702 of the 1,708 (2 for the S6ac audit) and 1,713 of the 1,719 (11 for S6ab); the other 6 are the opt-in
   live, SciPy or scikit-learn, and POSIX-only ones.
 - CI on GitHub during S1 to S6: 33 runs from 2026-11-16 to 2026-11-20. 30 green, 2
   cancelled by a newer push, 1 red: the first, which asked for a `setup-uv` version that
@@ -2771,6 +2866,16 @@ AI agents. The results that most need a person:
    of a gap on their own, at low per-model power. Claude wrote the
    requests and Claude instances labelled the answers (two blind labellers, 239 of 240
    agreed); a person's labels, ideally a native speaker's, are still the next step.
+   **Whether llama3.1:8b's short Indonesian replies explain it: tested
+   ([2026-12-15](#ambiguous-2)), not shown.** On 64 new requests (Claude-written, no native
+   check), pre-registered, a sentence asking for a complete reply made its Indonesian replies
+   somewhat longer (median 134 against 73 characters; 40 of 64 still one line) but noticed the
+   ambiguity in 12 of 64 answers against 11 with a neutral sentence (5 vs 4, p = 1.0, 95% −0.08
+   to +0.11: no evidence of an effect, though one of about 0.1 could have been missed);
+   English bare noticed 35 (24 vs 1 against the sentence, p < 0.0001). Post hoc, its longer
+   Indonesian replies also noticed less often than its English ones (8 of 24 against 33 of
+   50; small, self-selected subsets). AI labels (249 of 256 agreed). Next: a native speaker's
+   check of the requests and sentences, and a sentence that asks for the behaviour itself.
 3. **A judge that knows more.** The local judge named only 2 of the 6 errors in qwen2.5:7b's
    answers that need world knowledge. A hosted judge on the same saved answers, compared with the
    same labels, would show how much of that is the judge's size. It costs money: these 80
