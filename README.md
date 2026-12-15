@@ -2052,7 +2052,7 @@ numbers. `uv run --with langdetect==1.0.9 python scripts/measure_langdetect.py` 
 rows of the table, including the baseline's wrong guesses.
 
 **Engineering.** 4 providers, 11 check types, an LLM judge with agreement, consistency and
-position-bias tools, HTML and Markdown reports, 1,739 tests as of 2026-12-15 (3 of them opt-in live tests, 2 that run
+position-bias tools, HTML and Markdown reports, 1,741 tests as of 2026-12-15 (3 of them opt-in live tests, 2 that run
 only where SciPy and scikit-learn are installed, 1 POSIX-only), 99.31% branch coverage, strict
 mypy. Every provider is tested offline against the request and response shapes of its API (the
 Anthropic one through the real SDK with a mock transport), and
@@ -2786,7 +2786,7 @@ result.
   lock file and run through ruff, mypy (strict) and pytest with coverage on Windows
   (`scripts/verify_staged.sh` from S2; the same steps without the script in S1). At v0.1.0,
   965 of its 971 tests ran there, 1,151 of the 1,157 after S31, 1,385 of the
-  1,391 after S32, 1,393 of the 1,399 on 2026-12-11 and 1,413 of the 1,419 that night (15 for the Ollama build in manifests, 5 for the cross-family judge), 1,416 of the 1,422 on 2026-12-12 (3 for the Indonesian gap), then 1,420 of the 1,426 (4 for the judge-order study), 1,425 of the 1,431 (4 for `--isolate`, 1 more for the study) and 1,428 of the 1,434 (3 more for `--isolate` after its review), then 1,431 of the 1,437 (`--isolate` for `run`, `consistency` and `pairwise`) and 1,432 of the 1,438 (the code check in every audit case), then 1,442 of the 1,448 on 2026-12-13 (the audit judged again), 1,445 of the 1,451 (its second review), 1,450 of the 1,456 (5 for the answer-order test) and 1,451 of the 1,457 (1 more after its second review), then 1,458 of the 1,464 (7 for the `consistency`/`pairwise` test), then 1,478 of the 1,484 (20 for isolating an Ollama judge by default), then 1,479 of the 1,485 (1 for `isolate_from_default` in manifests), then 1,485 of the 1,491 (6 for the two-per-family test) and 1,486 of the 1,492 (1 more after its second review), then 1,510 of the 1,516 (24 for the 30-trap test) and 1,528 of the 1,534 (18 for the 40-trap test), then 1,563 of the 1,569 (35 for the S6q audit's fixes), then 1,591 of the 1,597 (28 for S6r), then 1,602 of the 1,608 (11 for S6s), 1,654 of the 1,660 after S6t-S6w, 1,664 of the 1,670 (10 for S6x), 1,677 of the 1,683 (13 for S6y), 1,691 of the 1,697 (14 for S6z), 1,700 of the 1,706 (9 for S6aa), 1,702 of the 1,708 (2 for the S6ac audit), 1,713 of the 1,719 (11 for S6ab) and 1,733 of the 1,739 (20 for the scorecard and review file in `evalkit report`, S6ad); the other 6 are the opt-in
+  1,391 after S32, 1,393 of the 1,399 on 2026-12-11 and 1,413 of the 1,419 that night (15 for the Ollama build in manifests, 5 for the cross-family judge), 1,416 of the 1,422 on 2026-12-12 (3 for the Indonesian gap), then 1,420 of the 1,426 (4 for the judge-order study), 1,425 of the 1,431 (4 for `--isolate`, 1 more for the study) and 1,428 of the 1,434 (3 more for `--isolate` after its review), then 1,431 of the 1,437 (`--isolate` for `run`, `consistency` and `pairwise`) and 1,432 of the 1,438 (the code check in every audit case), then 1,442 of the 1,448 on 2026-12-13 (the audit judged again), 1,445 of the 1,451 (its second review), 1,450 of the 1,456 (5 for the answer-order test) and 1,451 of the 1,457 (1 more after its second review), then 1,458 of the 1,464 (7 for the `consistency`/`pairwise` test), then 1,478 of the 1,484 (20 for isolating an Ollama judge by default), then 1,479 of the 1,485 (1 for `isolate_from_default` in manifests), then 1,485 of the 1,491 (6 for the two-per-family test) and 1,486 of the 1,492 (1 more after its second review), then 1,510 of the 1,516 (24 for the 30-trap test) and 1,528 of the 1,534 (18 for the 40-trap test), then 1,563 of the 1,569 (35 for the S6q audit's fixes), then 1,591 of the 1,597 (28 for S6r), then 1,602 of the 1,608 (11 for S6s), 1,654 of the 1,660 after S6t-S6w, 1,664 of the 1,670 (10 for S6x), 1,677 of the 1,683 (13 for S6y), 1,691 of the 1,697 (14 for S6z), 1,700 of the 1,706 (9 for S6aa), 1,702 of the 1,708 (2 for the S6ac audit), 1,713 of the 1,719 (11 for S6ab) and 1,733 of the 1,739 (20 for the scorecard and review file in `evalkit report`, S6ad), then 1,735 of the 1,741 (2 for the re-review below); the other 6 are the opt-in
   live, SciPy or scikit-learn, and POSIX-only ones.
 - CI on GitHub during S1 to S6: 33 runs from 2026-11-16 to 2026-11-20. 30 green, 2
   cancelled by a newer push, 1 red: the first, which asked for a `setup-uv` version that
@@ -2801,6 +2801,16 @@ result.
   (table), and in 9 of those 11 pieces the last round still found something of medium severity
   or higher, which was fixed without another review. Their fixes are the
   `fix:`, `test:` and `docs:` commits at the end of each session.
+- **Those unreviewed fixes, reviewed (2026-12-15).** The 16 fix commits above that no reviewer
+  had read (the last fixes of S6k, S6m's `isolate_from_default`, S6n to S6q, S6s to S6z and
+  S6ab) went to three fresh Opus reviewers, each given the fix's diff and the findings it was
+  meant to address. They re-ran every offline `summary` mode those pieces have (each rebuilt
+  its committed JSON byte for byte) and recomputed the numbers the fixes touched. Every fix
+  addressed its findings, none broke anything, and none of the three found anything of medium
+  severity or higher. Of their low findings one was fixed: an invalid `OLLAMA_HOST` with a
+  query (`?token=...`) printed it in the error, which S6q's fix had stripped only of a user
+  and password (`74ce517`). The other lows (wording, tests that could be stronger, a
+  significant strict-rule result in S6w's JSON the README doesn't mention) are left as they are.
 - From S3 on, the README's commands were re-run from a fresh clone at the end of each session.
 - **A whole-repo audit (S6q, 2026-12-14).** The kit had been reviewed one session's diff at a
   time; this pass read it as a whole, fuzzed every check in the example suites with degenerate
