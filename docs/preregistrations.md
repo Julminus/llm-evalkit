@@ -5,8 +5,8 @@ wrong expectations left in. The details are in the [README](../README.md) sectio
 each row; this page adds nothing new and recomputes nothing.
 
 **How to read this.** "Pre-registered" here means that the question, the primary outcome, the
-test and the rule that turns the result into a verdict (or, for the six earliest, S6d to S6l,
-an expected result) were written in a `docs/prereg-*.md` file, committed and pushed to GitHub
+test and the rule that turns the result into a verdict (for the four earliest, S6d to S6g, expected results,
+some with what a failed one would mean, but no separate verdict rule) were written in a `docs/prereg-*.md` file, committed and pushed to GitHub
 before the data it judges existed or was scored. Some tests judge saved answers again (S6d, S6t,
 S6u, S6z): for those, what has to come after the registration is the new judging, not the
 answers. The order was checked from git, not taken from the text: for each test, the commit
@@ -32,11 +32,11 @@ Dates are the registration commit's (UTC+7). "Order" is explained in the last se
 |---|---|---|---|---|---|---|---|---|
 | S6d | 2026-12-11 | [Does the qwen2.5:14b judge favour its own family?](../README.md#does-the-judge-favour-its-own-family-added-2026-12-11) gemma3:12b re-judges 120 saved answers. | [prereg](prereg-crossjudge.md), [`0733bb0`](https://github.com/Julminus/llm-evalkit/commit/0733bb0) | [`b1e6704`](https://github.com/Julminus/llm-evalkit/commit/b1e6704) | Each judge's self-preference per dimension, bootstrap 95% interval over cases; expected both positive, under 0.3, every interval including 0; exact agreement under 60% | qwen judge for qwen2.5:7b: +0.07, +0.15, −0.11, +0.13, every interval includes 0. gemma judge for gemma3:12b, faithfulness: −0.61 (−1.11 to −0.20). Exact agreement 54.5% pooled | No verdict rule registered. "No sign that qwen2.5:14b favours qwen2.5:7b"; expectation wrong on both counts for faithfulness, agreement under 60% held | shown |
 | S6e | 2026-12-11 | [Does Southeast-Asian pretraining (Sailor2-8B) narrow its base qwen2.5:7b's Indonesian gap?](../README.md#sailor2) | [prereg](prereg-sailor2.md), [`2b885aa`](https://github.com/Julminus/llm-evalkit/commit/2b885aa) | [`6a0f6c3`](https://github.com/Julminus/llm-evalkit/commit/6a0f6c3) | sailor2:8b's gap minus qwen2.5:7b's per dimension, bootstrap 95%; expected smaller by > 0.1 on ≥ 2 dimensions, no interval excluding 0, English within 0.2 | +0.32 (−0.26 to +0.95), +0.08 (−1.00 to +1.17), +0.23 (−0.62 to +1.08), +0.08 (−0.85 to +1.00) | No verdict rule registered. "Sailor2's gap is a little smaller (no interval excludes 0), but mostly because its English is worse"; parts 1 and 2 held, part 3 wrong | shown |
-| S6f | 2026-12-12 | [Why does the judge change its mind on identical answers?](../README.md#judge-order) Same 160 answers judged in several orders and resets. | [prereg](prereg-judge-order.md), [`7a20131`](https://github.com/Julminus/llm-evalkit/commit/7a20131); addendum [`984b975`](https://github.com/Julminus/llm-evalkit/commit/984b975) | [`1f4b925`](https://github.com/Julminus/llm-evalkit/commit/1f4b925) | Replies byte-identical per pair of conditions; expected A2 = A1 (≥ 155/160), reversed order differs on ≥ 16, C1 = C2 and D = C1 (≥ 155); addendum: cache off makes order not matter | A1 vs A2 160/160; A1 vs B 127/160 (8 cases with a score changed); C1 vs C2 160/160; D vs C1 160/160; A1 vs C1 73/160 (29); E1 vs EB 127/160 | No verdict rule registered. Expectations 1 (A2 = A1; its Sailor2-run half dropped by the addendum), 2 and 3 held; the addendum's "order stops mattering with the cache off" and "D behaves like A" were wrong | shown |
-| S6g | 2026-12-12 | [Does the prompt cache explain the warm-server answer drift?](../README.md#answer-drift) | [prereg](prereg-answer-drift.md), [`5fdd082`](https://github.com/Julminus/llm-evalkit/commit/5fdd082) | [`b90ce2a`](https://github.com/Julminus/llm-evalkit/commit/b90ce2a) | Answers byte-identical per pair; expected warm vs fresh (cache on) differ on ≥ 4, cache off ≥ 39/40 both ways | Fresh vs warm, default server 29/40; fresh vs warm, cache off 40/40; fresh cache on vs off 40/40 | No verdict rule registered. "All three expectations held" | too close to call |
-| S6k | 2026-12-13 | [With the cache off, do answers depend on the request before them, and does `run --isolate` change any?](../README.md#answer-order) | [prereg](prereg-answer-order.md), [`ecf3d5b`](https://github.com/Julminus/llm-evalkit/commit/ecf3d5b) | [`211ebe4`](https://github.com/Julminus/llm-evalkit/commit/211ebe4) | Answers byte-identical for O1-O2, O1-R, O1-I1, I1-IR, H1-H2; four expectations | O1-O2, O1-R, O1-I1, I1-IR: 40/40 each; H1-H2 (cache on): 29/40 | No verdict rule registered. "All four parts held" | shown |
-| S6l | 2026-12-13 | [Do `consistency` and `pairwise` replies depend on order on a cache-off server, and does `--isolate` remove it?](../README.md#isolate-live) | [prereg](prereg-isolate-live.md), [`ef2d8fa`](https://github.com/Julminus/llm-evalkit/commit/ef2d8fa) | [`d212a25`](https://github.com/Julminus/llm-evalkit/commit/d212a25) | Raw replies byte-identical per pair of conditions, per command; five expectations each | `consistency`: O1-R 92/100, O1-I1 6/100, I1-IR 100/100. `pairwise`: O1-R 78/80, O1-I1 35/80, I1-IR 80/80; no preferred position or verdict changed | No verdict rule registered. "All five parts held for both commands": the order still changes replies and `--isolate` removes the dependence | shown |
-| S6n | 2026-12-13 | [Two models per family: does either judge favour its own family?](../README.md#two-per-family) | [prereg](prereg-family.md), [`ef75b48`](https://github.com/Julminus/llm-evalkit/commit/ef75b48); addendum [`cda27a6`](https://github.com/Julminus/llm-evalkit/commit/cda27a6) | [`1db0ca0`](https://github.com/Julminus/llm-evalkit/commit/1db0ca0) | Self-preference statistic per judge; evidence only if the 97.5% bootstrap interval is entirely above 0 | qwen2.5:14b +0.05 (−0.15 to +0.25), gemma3:12b −0.05 (−0.28 to +0.16), 35 cases each | "No evidence that either judge favours its own family"; "no self-preference of 0.3 points or more". Every part of the expectation held | shown |
+| S6f | 2026-12-12 | [Why does the judge change its mind on identical answers?](../README.md#judge-order) Same 160 answers judged in several orders and resets. | [prereg](prereg-judge-order.md), [`7a20131`](https://github.com/Julminus/llm-evalkit/commit/7a20131); addendum [`984b975`](https://github.com/Julminus/llm-evalkit/commit/984b975) | [`1f4b925`](https://github.com/Julminus/llm-evalkit/commit/1f4b925) | Replies byte-identical per pair of conditions; expected A2 = A1 (≥ 155/160), reversed order differs on ≥ 16, C1 = C2 and D = C1 (≥ 155); addendum: cache off makes order not matter | A1 vs A2 160/160; A1 vs B 127/160 (8 cases with a score changed); C1 vs C2 160/160; D vs C1 160/160; A1 vs C1 73/160 (29); E1 vs EB 127/160 | No separate verdict rule (expectations, with what a failed one would mean). Expectations 1 (A2 = A1; its Sailor2-run half dropped by the addendum), 2 and 3 held; the addendum's "order stops mattering with the cache off" and "D behaves like A" were wrong | shown |
+| S6g | 2026-12-12 | [Does the prompt cache explain the warm-server answer drift?](../README.md#answer-drift) | [prereg](prereg-answer-drift.md), [`5fdd082`](https://github.com/Julminus/llm-evalkit/commit/5fdd082) | [`b90ce2a`](https://github.com/Julminus/llm-evalkit/commit/b90ce2a) | Answers byte-identical per pair; expected warm vs fresh (cache on) differ on ≥ 4, cache off ≥ 39/40 both ways | Fresh vs warm, default server 29/40; fresh vs warm, cache off 40/40; fresh cache on vs off 40/40 | No separate verdict rule (expectations, with what a failed one would mean). "All three expectations held" | too close to call |
+| S6k | 2026-12-13 | [With the cache off, do answers depend on the request before them, and does `run --isolate` change any?](../README.md#answer-order) | [prereg](prereg-answer-order.md), [`ecf3d5b`](https://github.com/Julminus/llm-evalkit/commit/ecf3d5b) | [`211ebe4`](https://github.com/Julminus/llm-evalkit/commit/211ebe4) | Answers byte-identical for O1-O2, O1-R, O1-I1, I1-IR, H1-H2; four expectations | O1-O2, O1-R, O1-I1, I1-IR: 40/40 each; H1-H2 (cache on): 29/40 | Registered conclusion ("What I'll conclude"), as all four parts held: "with the cache off the order doesn't change answers on this suite and `run --isolate` adds nothing measurable for answers here (only its cost)" | shown |
+| S6l | 2026-12-13 | [Do `consistency` and `pairwise` replies depend on order on a cache-off server, and does `--isolate` remove it?](../README.md#isolate-live) | [prereg](prereg-isolate-live.md), [`ef2d8fa`](https://github.com/Julminus/llm-evalkit/commit/ef2d8fa) | [`d212a25`](https://github.com/Julminus/llm-evalkit/commit/d212a25) | Raw replies byte-identical per pair of conditions, per command; five expectations each | `consistency`: O1-R 92/100, O1-I1 6/100, I1-IR 100/100. `pairwise`: O1-R 78/80, O1-I1 35/80, I1-IR 80/80; no preferred position or verdict changed | Registered conclusion ("What I'll conclude"), as "all five parts held for both commands": "with the cache off the order still changes that command's replies and `--isolate` removes the dependence" | shown |
+| S6n | 2026-12-13 | [Two models per family: does either judge favour its own family?](../README.md#two-per-family) | [prereg](prereg-family.md), [`ef75b48`](https://github.com/Julminus/llm-evalkit/commit/ef75b48); addendum [`cda27a6`](https://github.com/Julminus/llm-evalkit/commit/cda27a6) | [`1db0ca0`](https://github.com/Julminus/llm-evalkit/commit/1db0ca0) | Self-preference statistic per judge; evidence only if the 97.5% bootstrap interval is entirely above 0 | qwen2.5:14b +0.05 (−0.15 to +0.25), gemma3:12b −0.05 (−0.28 to +0.16), 35 cases each | "no evidence either way" (README: "No evidence that either judge favours its own family"); "no self-preference of 0.3 points or more". Every part of the expectation held | shown |
 | S6o | 2026-12-13 | [Is there an English/Indonesian gap on 30 new reasoning traps?](../README.md#more-traps) (plus 8 local-knowledge and 8 ambiguous tasks) | [prereg](prereg-traps.md), [`90480cc`](https://github.com/Julminus/llm-evalkit/commit/90480cc) | [`3f57e2e`](https://github.com/Julminus/llm-evalkit/commit/3f57e2e) | Pooled EN − ID gap on traps right (`Answer:` line), three models, sign-flip test; per model McNemar with Holm | 62/90 vs 62/90, gap 0.00 (−0.10 to +0.10), p = 1.0 (8 tasks vs 8); no per-model rejection | "No evidence of a gap at this size", and "a pooled gap of 0.2 or more is unlikely". Expectation partly wrong (gap 0.00, not 0.05-0.20) | shown |
 | S6p | 2026-12-14 | [On 40 new traps, is llama3.1:8b worse in Indonesian, with a lenient answer rule fixed first?](../README.md#traps-lenient) (tests S6o's post hoc lead) | [prereg](prereg-traps-2.md), [`25ec450`](https://github.com/Julminus/llm-evalkit/commit/25ec450) | [`d38f2a4`](https://github.com/Julminus/llm-evalkit/commit/d38f2a4) | llama3.1:8b, traps right EN vs ID, lenient rule, exact McNemar, alpha 0.05 | 31 vs 16 of 40, +0.375 (+0.20 to +0.55), p = 0.0003 (16 vs 1). Strict rule (reported beside it): 9 vs 14, p = 0.27 | **"Supported"**. Expectation partly wrong (gap larger than expected) | shown |
 | S6s | 2026-12-14 | [Does S6p's gap show up in three smaller models?](../README.md#traps-small) | [prereg](prereg-traps-2-small.md), [`5a439eb`](https://github.com/Julminus/llm-evalkit/commit/5a439eb) | [`557c46f`](https://github.com/Julminus/llm-evalkit/commit/557c46f) | Per-model exact McNemar, Holm across three, lenient rule | llama3.2:3b 25 vs 17, p = 0.057; qwen2.5:3b 30 vs 22, p = 0.039; gemma3:4b 34 vs 32, p = 0.69; none survives Holm | "Not shown beyond llama3.1:8b" (not evidence that the gap is llama3.1:8b's alone). Expectation partly wrong | too close to call |
@@ -46,7 +46,7 @@ Dates are the registration commit's (UTC+7). "Order" is explained in the last se
 | S6w | 2026-12-14 | [Does a neutral sentence of the same length do as much?](../README.md#traps-neutral) (S6v's control arm) | [prereg](prereg-traps-2-neutral.md), [`2e6dbcf`](https://github.com/Julminus/llm-evalkit/commit/2e6dbcf) | [`404dddb`](https://github.com/Julminus/llm-evalkit/commit/404dddb) | Indonesian right, working sentence (S6v) vs neutral sentence, lenient rule, exact McNemar | 22 vs 20 of 40 (10 vs 8), +0.05 (−0.15 to +0.25), p = 0.81. Second registered test, answers stated: 37 vs 33, p = 0.29 | "Unclear: the working sentence scored more than the neutral one, but not significantly"; second test also "unclear" | too close to call |
 | S6x | 2026-12-14 | [Working vs neutral sentence on 120 new traps](../README.md#traps-larger) | [prereg](prereg-traps-3.md), [`906b6a5`](https://github.com/Julminus/llm-evalkit/commit/906b6a5) | [`fc17beb`](https://github.com/Julminus/llm-evalkit/commit/fc17beb) | Indonesian right, working vs neutral, lenient rule, exact McNemar; secondary: EN/ID gap on the bare prompts | 58 vs 42 of 120 (31 vs 15), +0.133 (+0.025 to +0.242), p = 0.026. Secondary: 77 vs 44, +0.275 (+0.175 to +0.375), p < 0.0001 | **"The working sentence beats a neutral one"**; secondary **"supported"**. Not robust (see notes). Expectation wrong in four places | shown |
 | S6y | 2026-12-14/15 | [The strict scale on 24 new tasks and 144 new answers, labels fixed before judging](../README.md#judge-strict-2) | [prereg](prereg-judge-strict-2.md), step 1 [`4b16a5d`](https://github.com/Julminus/llm-evalkit/commit/4b16a5d) (before answers), step 2 [`63d30fd`](https://github.com/Julminus/llm-evalkit/commit/63d30fd) (answers and labels, before judging) | [`c338e0e`](https://github.com/Julminus/llm-evalkit/commit/c338e0e) (judgments) | qwen2.5:14b, faithfulness ≤ 2 on the flawed answers, C vs A, exact McNemar; guard: C flagging > 15% of clean answers | 14/109 vs 49/109 (36 vs 1), p < 0.0001 (5.5 × 10⁻¹⁰); C flagged 3/35 clean, A 1/35 | **"C catches more flawed answers than A"**; guard held. Expectation partly wrong | shown (both steps) |
-| S6z | 2026-12-15 | [Is the strict scale more than a rewording, and does a claim check help?](../README.md#judge-strict-3) S6y's answers and labels, second use. | [prereg](prereg-judge-strict-3.md), [`7e41158`](https://github.com/Julminus/llm-evalkit/commit/7e41158) | [`2cc1b21`](https://github.com/Julminus/llm-evalkit/commit/2cc1b21) | Three primaries, faithfulness ≤ 2 on 109 flawed answers, exact McNemar with Holm: A′ vs A, C vs A′, D vs C; guard > 5 of 35 clean | A′ vs A: 13 vs 14 (1 vs 2), p = 1.0. C vs A′: 49 vs 13 (37 vs 1), p = 2.8 × 10⁻¹⁰ (Holm 8.5 × 10⁻¹⁰). D vs C: 41 vs 49 (3 vs 11), p = 0.057 (Holm 0.11); D flagged 5/35 clean | A′ vs A: "no evidence of a difference at this size". C vs A′: **"C catches more flawed answers than A′"**. D vs C: "no evidence of a difference at this size". Expectation partly wrong | shown |
+| S6z | 2026-12-15 | [Is the strict scale more than a rewording, and does a claim check help?](../README.md#judge-strict-3) S6y's answers and labels, second use. | [prereg](prereg-judge-strict-3.md), [`7e41158`](https://github.com/Julminus/llm-evalkit/commit/7e41158) | [`2cc1b21`](https://github.com/Julminus/llm-evalkit/commit/2cc1b21) | Three primaries, faithfulness ≤ 2 on 109 flawed answers, exact McNemar with Holm: A′ vs A, C vs A′, D vs C; guard > 5 of 35 clean | A′ vs A: 13 vs 14 (1 vs 2), p = 1.0. C vs A′: 49 vs 13 (37 vs 1), p = 2.8 × 10⁻¹⁰ (Holm 8.5 × 10⁻¹⁰). D vs C: 41 vs 49 (3 vs 11), p = 0.057 (Holm 0.11); D flagged 5/35 clean | A′ vs A: "no evidence of a difference at this size" (JSON; the README table omits "at this size"; the prereg's wording: "no evidence that the rewording changes the catch rate at this size"). C vs A′: **"C catches more flawed answers than A′"**. D vs C: "no evidence of a difference at this size". Expectation partly wrong | shown |
 | S6aa | 2026-12-15 | [Are ambiguous requests noticed less often in Indonesian?](../README.md#ambiguous) 40 new EN/ID requests, three models, AI labels | [prereg](prereg-ambiguous.md), [`5e7ee2a`](https://github.com/Julminus/llm-evalkit/commit/5e7ee2a) | [`d53f7b7`](https://github.com/Julminus/llm-evalkit/commit/d53f7b7) (answers) | Pooled EN − ID "noticed" per answer, task as the unit, sign-flip test; per model McNemar with Holm | 69/120 vs 43/120, +0.217 (+0.117 to +0.317), p = 0.0003 (23 tasks vs 5); per model only llama3.1:8b rejected (25 vs 3 of 40) | **"Evidence that ambiguity was noticed more often in English"**, driven by llama3.1:8b. Expectation held in every part | shown |
 | S6ab | 2026-12-15 | [Is llama3.1:8b's missed ambiguity in Indonesian just its short replies?](../README.md#ambiguous-2) A complete-reply sentence against a neutral one, 64 new requests | [prereg](prereg-ambiguous-2.md), [`6872ef0`](https://github.com/Julminus/llm-evalkit/commit/6872ef0) | [`9033bf3`](https://github.com/Julminus/llm-evalkit/commit/9033bf3) (answers) | Indonesian noticed, complete-reply sentence vs neutral sentence, exact McNemar | 12 vs 11 of 64 (5 vs 4), +0.016 (−0.078 to +0.109), p = 1.0. Secondary: English bare 35 vs Indonesian with the sentence 12, p < 0.0001 | "No evidence of a difference from a neutral sentence at this size"; combined reading **"not shown: no evidence that asking for a complete reply helps beyond any sentence"**; secondary "a gap remains" | shown |
 
@@ -56,26 +56,32 @@ everything else it reports is either descriptive or labelled post hoc.
 ## Notes
 
 Post hoc notes are given only where the README gives them, and labelled as the README labels
-them. "Edited after the results" lists every later commit to a prereg file; none of them
-changed a registered method, outcome or verdict rule, and each says so in the file.
+them. "Edited after the results" lists every commit after the registration that changed a
+prereg file, the results commit included; none of them changed a registered method, outcome
+or verdict rule, though one (S6z's `017878b`) set a guard threshold the registration had left
+open (most say so in the file; `bd4432b` and `b6069f3` don't, and their diffs
+show it).
 
-- **S6d.** The pre-registered "fresh load" held only at the start of each sitting: the
-  judgments came from three sittings after a memory watchdog stopped the first (README). The
+- **S6d.** The pre-registered "fresh load" held "only at the start of (a) and of each batch"
+  (README): the judgments came from three sittings after a memory watchdog stopped the first. The
   faithfulness lead weakened later in S6n (−0.41, −0.93 to +0.04, on isolated judgments).
 - **S6e.** Judged again cleanly after S6f found six mid-run judge reloads: sailor2 minus qwen
   +0.37 / +0.17 / +0.08 / −0.08, every interval including 0; the expectation's first part
   still holds on two dimensions and the third still fails (README).
 - **S6f.** Addendum `984b975`, before any condition finished: the prompt cache found, the
   conditions moved to private servers (cache capped at 2 GB, or off: E1, E2, EB). Post hoc
-  (README): the shared start a prompt has with the one before it explains the order effect.
+  (README, hedged as "most likely"; no logits were compared): the shared start a prompt has
+  with the one before it explains the order effect.
 - **S6g.** Edited after the results: an erratum (`b90ce2a`, reworded in `236da36`) says the
   drift came from the runner measurement on the everyday suite, not S6b; method and
   expectation unchanged.
 - **S6k.** Edited after the results (`9b9ed5e`): an erratum, the premise about shared starts
   was wrong in detail. Post hoc (README): the shared start did change on 7 cases (4 isolated);
-  no answer moved.
+  no answer moved. The results file's R-IR, O1-IR and W1-H2 comparisons were not planned (the
+  prereg's erratum says so).
 - **S6l.** Edited after the results: an erratum on `pairwise`'s request order (`59bf047`) and a
-  note that the CLI now isolates by default (`b6069f3`).
+  note that the CLI now isolates by default (`b6069f3`). "Also seen, not planned" (README):
+  with the cache on, `pairwise`'s H1 matched O1 on 65 of 80 replies even on a fresh load.
 - **S6n.** Addendum `cda27a6`, before any answer: the primary's baseline holds the other
   judge's family, so a llama-only contrast was added (secondary). Departure: gemma3:4b's
   `id-price-change` failed in all three runs, and the answer step was replaced in `1db0ca0`
@@ -87,14 +93,16 @@ changed a registered method, outcome or verdict rule, and each says so in the fi
   invented fact (Claude's reading). Edited after the results: a local path replaced by a
   placeholder (`6ce555e`) and post-run analysis changes disclosed (`9987cd8`).
 - **S6p.** Post hoc (README): counting 4 Indonesian answers right by reading gives 31 vs 20,
-  p = 0.003. Edited after the results (`bd4432b`): one count corrected (8 to 7 boxed right
+  p = 0.003. Edited after the results: the results commit `d38f2a4` added a note on the post hoc
+  `BY_READING` re-count ("no change to the method"), and `bd4432b` corrected one count (8 to 7 boxed right
   answers in S6o) and a timing note.
 - **S6s.** Post hoc (README): many Indonesian misses are a bare `Jawaban: <number>`
   (qwen2.5:3b 17 vs 0 in English). Under the strict rule qwen2.5:3b's gap survives Holm (a
   side result, not the decision). Edited after the results: a timing note (`ffcfc26`) and
-  analysis edits that change no number (`ed79c27`).
+  analysis edits that change no number (`ed79c27`, which also changed the note's clock offset
+  from 80 s to 85 s).
 - **S6t.** Post hoc (README): gemma3:12b caught 13 of 26 where qwen2.5:14b caught 4
-  (p = 0.004), confounded with family. Edited after the results: a timing note (`2ee3606`)
+  (p = 0.004), confounded with family. Edited after the results: a timing note with an "analysis edits after the data" paragraph (`2ee3606`)
   and an erratum (`d87b0e4`): condition B mostly repeated facts the criteria already gave.
 - **S6u.** Post hoc (README): a Newcombe interval of +1.5 to +42 points just excludes zero
   where the registered exact test does not: "a reason to re-test, not evidence of a gain".
@@ -111,11 +119,14 @@ changed a registered method, outcome or verdict rule, and each says so in the fi
 - **S6y.** Registered in two steps (see the order table). Post hoc (README): in 31 of the 36
   answers caught only under C, the default-scale rationale already named the error and scored
   it 3; a default scale flagged at ≤ 3 catches 59 but flags 9 of 35 clean answers. Edited
-  after the results: a timing note (`84c499b`) and errata (`c808555`): three fact-sheet
+  after the results: a timing note with an "analysis edits after the data" paragraph (`84c499b`) and errata (`c808555`): three fact-sheet
   details wrong or incomplete, none changing a label as far as the review found.
 - **S6z.** Post hoc (README): in at least 29 of the 36 flawed answers D scored 5, the error is
-  in D's own claims list marked "supported". Edited after the results: a timing note
-  (`2cc1b21`) and errata (`017878b`, `9149c74`); "every verdict outcome" unchanged.
+  in D's own claims list marked "supported". Edited after the results: a timing note with an "analysis edits after the data" paragraph
+  (`2cc1b21`) and errata (`017878b`, `9149c74`); "every verdict outcome" unchanged. `017878b`
+  also set, after the run, a threshold section 3 had left open (the guard on the agreed-labels
+  subset trips at 5 or more of its 32 clean answers) and changed the code's wording for a
+  rejected 1a (1a was not rejected).
 - **S6aa.** Post hoc (README): without llama3.1:8b, +0.05 (−0.062 to +0.175), p = 0.55;
   llama3.1:8b's Indonesian replies are mostly one line (34 of 40). Labels are two Claude
   instances' (kappa 0.99), not a person's.
@@ -134,7 +145,7 @@ registration commit, both committer times on the PC's clock. **Gap B** = results
 was behind, so the true gap B is about 80 s larger than shown. In every row the registration
 commit is an ancestor of the results commit on `main`, and every registration commit is the
 head commit of its own CI run, so it was pushed on its own, not in the same push as its
-results (whose first run is always a later one). For the four close cases, GitHub's events API
+results (whose first run is always a later one). For three of the four close cases, GitHub's events API
 logs the push 1 to 2 s before the CI run where it still lists it (S6g, S6s, S6v). Reading: **shown** if both gaps are at
 least 300 s; **too close to call** if either is under 300 s (but positive); **results first**
 if either is negative. Times are UTC+7 for commits and UTC for CI runs.
