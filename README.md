@@ -911,7 +911,7 @@ answers, packets, translations and labels in [`ambiguous/`](docs/results/ambiguo
   Indonesian (Papua rarely means Papua New Guinea; "tsunami 2004" probably means Aceh); a
   single-reading answer there counts as "no" though it is reasonable, so the gap can't be
   fully separated from the requests being less ambiguous in Indonesian (that would not explain
-  why only one model shows it). One temperature-0 answer per case, one Ollama build, three
+  why only one model's gap is significant on its own). One temperature-0 answer per case, one Ollama build, three
   models. Labeller 2's translations may still read as translations. gemma3:12b hit the 1,024
   token limit on 4 answers (labelled on what was there). Added after the prereg, descriptive
   only: the post hoc block in the results file (reply lengths, one-line replies, the test
@@ -1141,8 +1141,9 @@ temperature 0, seed 0, fresh loads, private cache-off Ollama 0.40.18 server). Nu
   error (review notes): there the judge didn't notice the error, and a scale only changes how
   a noticed error is scored. C is also not uniformly stricter: it scored 11 flawed answers
   higher than A did, 8 of them up to a 5 (`flawed_score_moves_a_to_c`), so part of the A/C
-  difference is the reply simply changing with the prompt; how much was not measured (a rerun
-  of A with a neutral wording change would size it). With C, more than half the flawed answers
+  difference is the reply simply changing with the prompt; S6z sized that afterwards: a
+  same-criteria rewording of A changed 26 of 144 scores but only 3 flags
+  ([judge-strict-3](#judge-strict-3)). With C, more than half the flawed answers
   (60 of 109) still pass the registered cut-off.
 - **The expectation was partly wrong.** It said 50-80 answers W (wrong: 109, three in four),
   the labellers agreeing on at least 80% (held, 94%), A catching 15-30% (wrong: 13%), C
@@ -1955,7 +1956,7 @@ numbers. `uv run --with langdetect==1.0.9 python scripts/measure_langdetect.py` 
 rows of the table, including the baseline's wrong guesses.
 
 **Engineering.** 4 providers, 11 check types, an LLM judge with agreement, consistency and
-position-bias tools, HTML and Markdown reports, 1,706 tests as of 2026-12-15 (3 of them opt-in live tests, 2 that run
+position-bias tools, HTML and Markdown reports, 1,708 tests as of 2026-12-15 (3 of them opt-in live tests, 2 that run
 only where SciPy and scikit-learn are installed, 1 POSIX-only), 99.29% branch coverage, strict
 mypy. Every provider is tested offline against the request and response shapes of its API (the
 Anthropic one through the real SDK with a mock transport), and
@@ -2199,6 +2200,11 @@ provider can be the judge. The judge replies with one JSON object:
   The judge is still asked about all seven, and the summary prints how often its tags for the
   checkable modes agreed with the checks ("both", "judge only", "checks only"), but only the
   checks' tags count. The Results above show why.
+- **Two opt-in faithfulness options** in a case's rubric, both off by default and left out of
+  the suite digest when off: `strict_faithfulness: true` (any wrong or invented claim caps
+  faithfulness at 2; [judge-strict](#judge-strict), [judge-strict-2](#judge-strict-2)) and `claim_check: true` (the judge first
+  lists each factual claim as supported, unsupported or wrong, so its reply starts with a
+  `"claims"` list the parser ignores; [judge-strict-3](#judge-strict-3)).
 - **The check results go into the prompt** as facts the judge should use instead of counting
   itself. `--no-checks` leaves them out.
 - **Bad replies are repaired or re-asked.** See the design decisions below. `--max-reasks`
@@ -2629,8 +2635,10 @@ the build log, which isn't public.
 | - | The audit's leftovers (S6r): fsync before rename, errors inside a 200, device-name run ids | 2026-12-14: 6 | an agent started by an overnight session | 2 |
 
 **What Claude wrote:** the code, the tests, the CI workflow and the Dockerfile, this README and
-`docs/`, the six suites in `examples/suites/` (the 40 benchmark cases, the 92 of
-`benchmark-traps.yaml`, the 80 of `benchmark-traps-2.yaml` and the 54 audit cases among them), the example labels (`examples/human_labels.csv`, labeler `claude-template`;
+`docs/`, the nine suites in `examples/suites/` (the 40 benchmark cases, the 92 of
+`benchmark-traps.yaml`, the 80 of `benchmark-traps-2.yaml`, the 240 of `benchmark-traps-3.yaml`,
+the 48 of `benchmark-local-2.yaml`, the 80 of `benchmark-ambiguous.yaml` and the 54 audit cases
+among them), the example labels (`examples/human_labels.csv`, labeler `claude-template`;
 `examples/labels/`), the demo answers and judge replies of the smoke suite, the audit suite's
 known-good, known-bad and planted wrong answers (`tests/fixtures/id_audit_answers.yaml`,
 `id_audit_planted.yaml`), the sample audit report and its choice of findings, the language labels of the
@@ -2644,7 +2652,7 @@ result.
   lock file and run through ruff, mypy (strict) and pytest with coverage on Windows
   (`scripts/verify_staged.sh` from S2; the same steps without the script in S1). At v0.1.0,
   965 of its 971 tests ran there, 1,151 of the 1,157 after S31, 1,385 of the
-  1,391 after S32, 1,393 of the 1,399 on 2026-12-11 and 1,413 of the 1,419 that night (15 for the Ollama build in manifests, 5 for the cross-family judge), 1,416 of the 1,422 on 2026-12-12 (3 for the Indonesian gap), then 1,420 of the 1,426 (4 for the judge-order study), 1,425 of the 1,431 (4 for `--isolate`, 1 more for the study) and 1,428 of the 1,434 (3 more for `--isolate` after its review), then 1,431 of the 1,437 (`--isolate` for `run`, `consistency` and `pairwise`) and 1,432 of the 1,438 (the code check in every audit case), then 1,442 of the 1,448 on 2026-12-13 (the audit judged again), 1,445 of the 1,451 (its second review), 1,450 of the 1,456 (5 for the answer-order test) and 1,451 of the 1,457 (1 more after its second review), then 1,458 of the 1,464 (7 for the `consistency`/`pairwise` test), then 1,478 of the 1,484 (20 for isolating an Ollama judge by default), then 1,479 of the 1,485 (1 for `isolate_from_default` in manifests), then 1,485 of the 1,491 (6 for the two-per-family test) and 1,486 of the 1,492 (1 more after its second review), then 1,510 of the 1,516 (24 for the 30-trap test) and 1,528 of the 1,534 (18 for the 40-trap test), then 1,563 of the 1,569 (35 for the S6q audit's fixes), then 1,591 of the 1,597 (28 for S6r), then 1,602 of the 1,608 (11 for S6s); the other 6 are the opt-in
+  1,391 after S32, 1,393 of the 1,399 on 2026-12-11 and 1,413 of the 1,419 that night (15 for the Ollama build in manifests, 5 for the cross-family judge), 1,416 of the 1,422 on 2026-12-12 (3 for the Indonesian gap), then 1,420 of the 1,426 (4 for the judge-order study), 1,425 of the 1,431 (4 for `--isolate`, 1 more for the study) and 1,428 of the 1,434 (3 more for `--isolate` after its review), then 1,431 of the 1,437 (`--isolate` for `run`, `consistency` and `pairwise`) and 1,432 of the 1,438 (the code check in every audit case), then 1,442 of the 1,448 on 2026-12-13 (the audit judged again), 1,445 of the 1,451 (its second review), 1,450 of the 1,456 (5 for the answer-order test) and 1,451 of the 1,457 (1 more after its second review), then 1,458 of the 1,464 (7 for the `consistency`/`pairwise` test), then 1,478 of the 1,484 (20 for isolating an Ollama judge by default), then 1,479 of the 1,485 (1 for `isolate_from_default` in manifests), then 1,485 of the 1,491 (6 for the two-per-family test) and 1,486 of the 1,492 (1 more after its second review), then 1,510 of the 1,516 (24 for the 30-trap test) and 1,528 of the 1,534 (18 for the 40-trap test), then 1,563 of the 1,569 (35 for the S6q audit's fixes), then 1,591 of the 1,597 (28 for S6r), then 1,602 of the 1,608 (11 for S6s), 1,654 of the 1,660 after S6t-S6w, 1,664 of the 1,670 (10 for S6x), 1,677 of the 1,683 (13 for S6y), 1,691 of the 1,697 (14 for S6z), 1,700 of the 1,706 (9 for S6aa) and 1,702 of the 1,708 (2 for the S6ac audit); the other 6 are the opt-in
   live, SciPy or scikit-learn, and POSIX-only ones.
 - CI on GitHub during S1 to S6: 33 runs from 2026-11-16 to 2026-11-20. 30 green, 2
   cancelled by a newer push, 1 red: the first, which asked for a `setup-uv` version that
@@ -2773,9 +2781,10 @@ AI agents. The results that most need a person:
    of a difference, p = 1.0; B minus A −15 to +15 points), and a review found the criteria
    already held most of those facts. gemma3:12b caught 12-13 with no false flags (post hoc,
    with family confounds on both sides). The judge sometimes names the error and still scores it
-   3, the rubric's "one clear wrong claim", so the next steps are the faithfulness anchors or
-   the cut-off rather than more facts, a prompt that tells the judge to check each claim, a
-   pre-registered judge comparison on new answers, and the hosted judge above. **A stricter
+   3, the rubric's "one clear wrong claim", so the next steps were the faithfulness anchors or
+   the cut-off rather than more facts, a prompt that tells the judge to check each claim and a
+   pre-registered judge comparison on new answers (all three done below), and the hosted judge
+   above (still open). **A stricter
    faithfulness scale ([2026-12-14](#judge-strict)):** with `rubric.strict_faithfulness`
    (any wrong or invented claim caps faithfulness at 2), qwen2.5:14b caught 10 of 26 against
    4 (7 vs 1, p = 0.070: pre-registered, no evidence at this size), with no false flags, and
