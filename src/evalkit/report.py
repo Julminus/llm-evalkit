@@ -64,6 +64,7 @@ __all__ = [
     "load_runs",
     "render_html",
     "render_markdown",
+    "review_template",
     "scorecard",
 ]
 
@@ -794,6 +795,7 @@ def _tag_scorecard(suite: Suite, runs: Sequence[RunView]) -> list[Table]:
 
 
 _Text = Annotated[str, StringConstraints(strip_whitespace=True, min_length=1)]
+_Name = Annotated[str, StringConstraints(min_length=1)]  # as in the runs: a template copies it
 
 
 class ReviewError(ValueError):
@@ -804,11 +806,13 @@ class ReviewEntry(BaseModel):
     """A person's verdict on one answer: a failure (``confirmed``) or not one (``rejected``)."""
 
     model_config = ConfigDict(extra="forbid", frozen=True)
-    run: _Text
-    case: _Text
+    run: _Name
+    case: _Name
     answer: _Text
     """The answer id the report shows, so a verdict can't carry over to a different answer."""
-    verdict: Literal["confirmed", "rejected"]
+    verdict: Literal["confirmed", "rejected"] | None
+    """``None`` (left blank in a template): not reviewed yet, so the entry is ignored. The key
+    itself is required, so a hand-written entry can't lose its verdict by accident."""
     note: str = ""
 
 
@@ -841,8 +845,9 @@ def answer_id(response: str | None) -> str:
     if response is None:
         return "-"
     # shortcut: base32, so YAML reads an unquoted id as a string unless all 10 characters are
-    # digits (about 1 in 20 million), which the review file then rejects loudly.
-    digest = hashlib.sha256(response.encode("utf-8")).digest()
+    # digits (about 1 in 20 million), which the review file then rejects loudly. surrogatepass:
+    # a JSON response can hold a lone surrogate ("\ud800"), which strict UTF-8 can't encode.
+    digest = hashlib.sha256(response.encode("utf-8", "surrogatepass")).digest()
     return base64.b32encode(digest).decode("ascii")[:10].lower()
 
 
@@ -854,17 +859,21 @@ def _flagged_by(c: CaseView) -> str:
     )
 
 
-def failure_tables(runs: Sequence[RunView], review: Review | None) -> list[Table]:
-    """The failures a person confirmed, and the machine-flagged answers no person reviewed.
-
-    A verdict counts only for the answer it names: if the run's answer has another id now, its
-    text isn't at hand, or the run has no answer to that case, the verdict is listed as not
-    counted. Raises :class:`ReviewError` if a verdict names a run the report doesn't have, a
-    case its suite doesn't have, or an answer twice, or if two runs share a name."""
-    by_name = {r.name: r for r in runs}
-    if review and review.failures and len(by_name) < len(runs):  # a verdict must name one run
-        dup = next(r.name for i, r in enumerate(runs) if r.name in {x.name for x in runs[:i]})
+def _check_unique_names(runs: Sequence[RunView]) -> None:
+    """A verdict must name one run."""
+    names = [r.name for r in runs]
+    if dup := next((n for i, n in enumerate(names) if n in names[:i]), None):
         raise ReviewError(f"review: two runs are named {dup!r}; name them apart with --name")
+
+
+def _verdicts(
+    runs: Sequence[RunView], review: Review | None
+) -> tuple[dict[tuple[str, str], tuple[ReviewEntry, CaseView]], list[ReviewEntry]]:
+    """The verdicts that count, by (run, case), and the ones not counted (see
+    :func:`failure_tables`). Blank verdicts are skipped."""
+    by_name = {r.name: r for r in runs}
+    if review and review.failures:
+        _check_unique_names(runs)
     verdicts: dict[tuple[str, str], tuple[ReviewEntry, CaseView]] = {}
     seen: set[tuple[str, str]] = set()
     stale = []
@@ -876,13 +885,39 @@ def failure_tables(runs: Sequence[RunView], review: Review | None) -> list[Table
         case = run.get(e.case)
         if case is None and e.case not in run.missing:
             raise ReviewError(f"review: the suite has no case {e.case!r} (run {e.run!r})")
+        if e.verdict is None:  # left blank: not reviewed yet
+            continue
         if (e.run, e.case) in seen:
             raise ReviewError(f"review: {e.run!r} {e.case!r} has two verdicts")
         seen.add((e.run, e.case))
         if case is None or case.response is None or answer_id(case.response) != e.answer:
-            stale.append(f"{e.run}'s {e.case}")
+            stale.append(e)
         else:
             verdicts[e.run, e.case] = e, case
+    return verdicts, stale
+
+
+def _unreviewed(
+    runs: Sequence[RunView], verdicts: Mapping[tuple[str, str], object]
+) -> list[tuple[RunView, CaseView, str]]:
+    """Each answer the checks or the judge flagged that has no counted verdict, and by whom."""
+    return [
+        (run, c, flagged)
+        for run in runs
+        for c in run.cases
+        if (flagged := _flagged_by(c)) and (run.name, c.id) not in verdicts
+    ]
+
+
+def failure_tables(runs: Sequence[RunView], review: Review | None) -> list[Table]:
+    """The failures a person confirmed, and the machine-flagged answers no person reviewed.
+
+    A verdict counts only for the answer it names: if the run's answer has another id now, its
+    text isn't at hand, or the run has no answer to that case, the verdict is listed as not
+    counted. A blank verdict is ignored. Raises :class:`ReviewError` if a verdict names a run
+    the report doesn't have, a case its suite doesn't have, or an answer twice, or if two runs
+    share a name."""
+    verdicts, stale = _verdicts(runs, review)
     confirmed = [
         [Cell(r), Cell(c, anchor=c), Cell(_flagged_by(case) or "neither"), Cell(e.note)]
         for (r, c), (e, case) in verdicts.items()
@@ -908,15 +943,14 @@ def failure_tables(runs: Sequence[RunView], review: Review | None) -> list[Table
     if rejected:
         notes.append(f"Reviewed and rejected as not a failure: {'; '.join(rejected)}.")
     if stale:
+        named = ", ".join(f"{e.run}'s {e.case}" for e in stale)
         notes.append(
             "Not counted, as the answer differs from the one reviewed, its text isn't at hand "
-            f"or the run has no judged answer to that case: {', '.join(stale)}."
+            f"or the run has no judged answer to that case: {named}."
         )
     unreviewed = [
         [Cell(run.name), Cell(c.id, anchor=c.id), Cell(answer_id(c.response)), Cell(flagged)]
-        for run in runs
-        for c in run.cases
-        if (flagged := _flagged_by(c)) and (run.name, c.id) not in verdicts
+        for run, c, flagged in _unreviewed(runs, verdicts)
     ]
     if unreviewed:
         later = (
@@ -930,7 +964,8 @@ def failure_tables(runs: Sequence[RunView], review: Review | None) -> list[Table
             "something, with no verdict from a person. A failed check means a stated rule "
             "was broken, within the check's limits; a judge flag is a model's opinion and "
             "may be wrong. To confirm or reject one, add it to the review file with its run, "
-            "case and answer id." + later
+            "case and answer id; evalkit report --review-template FILE writes such a file "
+            "listing them." + later
         )
     else:
         about = "None."
@@ -954,6 +989,90 @@ def failure_tables(runs: Sequence[RunView], review: Review | None) -> list[Table
             intro=about,
         ),
     ]
+
+
+def _comment(text: str, limit: int = 300) -> str:
+    """Text for one YAML comment line: runs of whitespace (line breaks too) become one space and
+    other unprintable characters are escaped, so nothing in it can end the comment."""
+    flat = " ".join(text.split())
+    flat = flat if len(flat) <= limit else flat[:limit] + "…"
+    return "".join(ch if ch.isprintable() else ascii(ch)[1:-1] for ch in flat)
+
+
+def review_template(runs: Sequence[RunView], review: Review | None = None) -> str:
+    """A review file for ``--review`` with one blank verdict per unreviewed failure.
+
+    It lists what the report's *Unreviewed failures* table lists, except answers whose text
+    isn't at hand (no verdict could count for them). With ``review``, its reviewer, the
+    verdicts that count and the notes on blank entries are kept, so the new file can replace
+    the old one; each verdict that no longer counts is shown in a comment and its answer, if
+    flagged and at hand, listed again. Raises :class:`ReviewError` if two runs share a name.
+    Run, case, answer id, kept verdicts and notes are written by ``yaml.safe_dump``; the answer
+    and the check and judge details only go into comments, one line each (:func:`_comment`),
+    so model output can't change the YAML around it."""
+    _check_unique_names(runs)
+    verdicts, stale = _verdicts(runs, review)
+    pending = _unreviewed(runs, verdicts)
+    todo = [(run, c, flagged) for run, c, flagged in pending if c.response is not None]
+    kept = [e.model_dump() for e, _ in verdicts.values()]
+    # A note on a blank entry stays with the answer it was written about, by its id.
+    blank = [e for e in review.failures if e.verdict is None and e.note] if review else []
+    listed = {(run.name, c.id, answer_id(c.response)) for run, c, _ in todo}
+    notes = {(e.run, e.case, e.answer): e.note for e in blank}
+    dropped = stale + [e for e in blank if (e.run, e.case, e.answer) not in listed]
+    lines = [
+        "# A review file for: evalkit report SUITE RUN... --review THIS_FILE (the same suite,",
+        "# runs and --name options as the report it was written with). One entry per answer the",
+        "# report lists as an unreviewed failure, after any verdicts kept from an earlier review",
+        "# file. For each answer you read, set verdict to confirmed (it is a failure) or rejected",
+        "# (it is not one); a blank verdict leaves that answer unreviewed. note is optional and",
+        "# shown in the report; put it in quotes if it has a colon or a # (double any ' in it).",
+        "# A file without a reviewer name is rejected.",
+        "# The comments are for reading only: the checks that failed, the judge's scores and tags,",
+        "# and the start of the answer on one line. The full answer is in report.html.",
+    ]
+    if skipped := len(pending) - len(todo):
+        lines.append(f"# Left out: {skipped} flagged answer(s) whose text isn't at hand.")
+    if review is None:
+        lines.append("reviewer: ''  # your name")
+    else:
+        lines += [
+            f"# Kept from the review file given: its reviewer and {len(kept)} verdict(s).",
+            "# Not kept, as the answer changed, isn't at hand, is gone or no longer flagged: "
+            f"{len(dropped)} verdict(s) or note(s)"
+            + (
+                ", each in a comment below (run, case, answer id, verdict, note)."
+                if dropped
+                else "."
+            ),
+        ]
+        lines += [
+            "#   not kept: "
+            + _comment(f"{e.run}, {e.case}, {e.answer}, {e.verdict or 'blank'} {e.note}".rstrip())
+            for e in dropped
+        ]
+        lines.append(yaml.safe_dump({"reviewer": review.reviewer}, allow_unicode=True).rstrip("\n"))
+    lines.append("failures:" if todo or kept else "failures: []")
+    if kept:
+        lines.append(yaml.safe_dump(kept, allow_unicode=True, sort_keys=False).rstrip("\n"))
+    for i, (run, c, flagged) in enumerate(todo, 1):
+        lines.append(f"# {i} of {len(todo)}, flagged by {flagged}")
+        if c.failed_checks:
+            lines.append(f"#   failed checks: {_comment('; '.join(c.failed_checks))}")
+        if c.record is not None and c.record.ok:
+            scores = ", ".join(f"{DIM_SHORT[d]} {s}" for d, s in c.scores.items())
+            tags = ", ".join(m.value for m in c.record.judge_failure_modes) or "none"
+            lines.append(f"#   judge: {scores}; tags: {tags}")
+        lines.append(f"#   answer: {_comment(c.response or '')}")
+        entry = {
+            "run": run.name,
+            "case": c.id,
+            "answer": answer_id(c.response),
+            "note": notes.get((run.name, c.id, answer_id(c.response)), ""),
+        }
+        lines.append(yaml.safe_dump([entry], allow_unicode=True, sort_keys=False).rstrip("\n"))
+        lines.append("  verdict:  # confirmed or rejected")
+    return "\n".join(lines) + "\n"
 
 
 def _signed(value: float) -> str:

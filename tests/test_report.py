@@ -2,6 +2,7 @@ import json
 import random
 import re
 import shutil
+from dataclasses import replace
 from datetime import UTC, datetime
 from html import unescape
 from pathlib import Path
@@ -33,6 +34,7 @@ from evalkit.report import (
     load_runs,
     render_html,
     render_markdown,
+    review_template,
 )
 from evalkit.schema import Dimension, _parse_yaml, load_suite
 from evalkit.taxonomy import FailureMode
@@ -977,6 +979,7 @@ def _write(tmp_path: Path, text: str) -> Path:
         ("reviewer: ' '\n", "reviewer: String should have at least 1 character"),
         ("reviewer: A\nfailures: [{run: x, case: a, answer: b, verdict: maybe}]\n", "verdict"),
         ("reviewer: A\nfailures: [{run: x, case: a, verdict: confirmed}]\n", "answer: Field req"),
+        ("reviewer: A\nfailures: [{run: x, case: a, answer: b}]\n", "verdict: Field req"),
         ("reviewer: A\nsigned: yes\n", "signed: Extra inputs"),
     ],
 )
@@ -991,3 +994,153 @@ def test_an_unreadable_review_file_is_an_error(tmp_path: Path) -> None:
     (tmp_path / "latin.yaml").write_bytes(b"reviewer: \xe9\n")
     with pytest.raises(ReviewError, match=r"latin\.yaml"):
         load_review(tmp_path / "latin.yaml")
+
+
+# ---------------------------------------------------------------- review template
+
+BLANK = "  verdict:  # confirmed or rejected"
+
+
+def fill(template: str, *verdicts: str, reviewer: str = "Ahmad") -> str:
+    """The template with a reviewer and the first verdicts filled in, in order."""
+    text = template.replace("reviewer: ''", f"reviewer: {reviewer}", 1)
+    for v in verdicts:
+        text = text.replace(BLANK, f"  verdict: {v}", 1)
+    return text
+
+
+def test_a_filled_template_round_trips_through_load_review(tmp_path: Path) -> None:
+    runs = [
+        run(
+            "x",
+            replace(case("a", "fail", response="bad"), failed_checks=("regex: matched",)),
+            case("b", scores={IF: 2, HE: 4}, judge_modes=(HA,), response="meh"),
+            case("c", "fail"),  # text not at hand: left out
+            case("d", scores={IF: 5}, response="fine"),  # not flagged
+        ),
+        run("y", case("a", "fail", scores={IF: 1}, response="worse")),
+    ]
+    template = review_template(runs)
+    assert template.count(BLANK) == 3
+    assert "# Left out: 1 flagged answer(s) whose text isn't at hand." in template
+    assert "#   failed checks: regex: matched" in template
+    assert "#   judge: IF 2, HE 4; tags: hallucination" in template
+    assert "#   answer: meh" in template
+
+    # Untouched, it has no reviewer and is rejected.
+    with pytest.raises(ReviewError, match="reviewer: String should have at least 1 character"):
+        load_review(_write(tmp_path, template))
+    # With a name and no verdict, it confirms nothing and the report is as without it.
+    blank = load_review(_write(tmp_path, fill(template)))
+    assert [e.verdict for e in blank.failures] == [None, None, None]
+    confirmed, unreviewed = failure_tables(runs, blank)
+    assert confirmed.rows == []
+    assert rows(unreviewed) == rows(failure_tables(runs, None)[1])
+    # Blank entries are still checked against the report: a template for other runs is an error.
+    with pytest.raises(ReviewError, match="no run named 'x'"):
+        failure_tables([run("z", case("a"))], blank)
+
+    review = load_review(_write(tmp_path, fill(template, "confirmed", "rejected")))
+    confirmed, unreviewed = failure_tables(runs, review)
+    assert rows(confirmed) == [["x", "a", "checks", ""]]
+    assert confirmed.notes == ["Reviewed and rejected as not a failure: x's b."]
+    assert [r[:2] for r in rows(unreviewed)] == [["x", "c"], ["y", "a"]]
+    # Written again with that review, it keeps the reviewer and the two verdicts and lists
+    # only what is still unreviewed, so it can replace the old file.
+    again = review_template(runs, review)
+    assert again.count(BLANK) == 1
+    assert "- run: y\n  case: a\n" in again
+    assert (
+        "# Kept from the review file given: its reviewer and 2 verdict(s).\n# Not kept, as the "
+        "answer changed, isn't at hand, is gone or no longer flagged: 0 verdict(s) or note(s)."
+        "\nreviewer: Ahmad\n" in again
+    )
+    kept = load_review(_write(tmp_path, again))
+    assert kept.reviewer == "Ahmad"
+    assert [(e.case, e.verdict) for e in kept.failures] == [
+        ("a", "confirmed"), ("b", "rejected"), ("a", None)
+    ]  # fmt: skip
+    assert failure_tables(runs, kept)[0].rows == confirmed.rows
+    # A verdict that no longer counts isn't kept but shown in a comment, and its answer listed
+    # again.
+    runs[0] = run("x", replace(runs[0].cases[0], response="changed"), *runs[0].cases[1:])
+    redone = review_template(runs, review)
+    assert redone.count(BLANK) == 2
+    assert "no longer flagged: 1 verdict(s) or note(s), each in a comment below" in redone
+    assert f"\n#   not kept: x, a, {answer_id('bad')}, confirmed\n" in redone
+    # Filled in, the new file loads and the report counts it with no "two verdicts" error.
+    redone_review = load_review(_write(tmp_path, fill(redone, "confirmed", "confirmed")))
+    confirmed, _ = failure_tables(runs, redone_review)
+    assert [r[:2] for r in rows(confirmed)] == [["x", "a"], ["y", "a"]]
+    assert confirmed.notes == ["Reviewed and rejected as not a failure: x's b."]
+
+
+def test_a_template_keeps_notes_on_blank_entries_and_needs_unique_run_names() -> None:
+    runs = [run("x", case("a", "fail", response="bad"))]
+    review = review_of(
+        {"run": "x", "case": "a", "answer": answer_id("bad"), "verdict": None, "note": "a: 'b'\n#c"}
+    )
+    raw = _parse_yaml(fill(review_template(runs, review), "rejected"))
+    assert raw["failures"][0]["note"] == "a: 'b'\n#c"  # type: ignore[index]
+    # A note written about another answer doesn't move to the new one; it is shown instead.
+    changed = [run("x", case("a", "fail", response="new"))]
+    moved = review_template(changed, review)
+    assert _parse_yaml(fill(moved))["failures"][0]["note"] == ""  # type: ignore[index]
+    assert f"\n#   not kept: x, a, {answer_id('bad')}, blank a: 'b' #c\n" in moved
+    twins = [*runs, run("x", case("a", "fail", response="2"))]
+    with pytest.raises(ReviewError, match="two runs are named 'x'"):
+        review_template(twins)
+
+
+def test_an_empty_template() -> None:
+    template = review_template([run("x", case("a", response="fine"))])
+    assert "failures: []" in template
+    assert _parse_yaml(template) == {"reviewer": "", "failures": []}
+
+
+NASTY = [
+    "a: b\n---\n- c\n... # d",
+    "\u2028\u2029\x85\r\n\t\x0b\x0c end",
+    "\x00\x07\x1b\x7f\x9f\ufeff\ufffe",  # a lone surrogate: see the random test
+    "'\"`{[&*!|>%@ ",
+    "null",
+    "123",
+    "\xe9 \xfc \u6f22\u5b57 \U0001f600 \u202e",
+    "verdict: confirmed\n  verdict: confirmed",
+]
+
+
+@pytest.mark.parametrize("text", NASTY)
+def test_template_text_from_runs_cannot_change_the_yaml(text: str) -> None:
+    flagged = replace(
+        case(text, "fail", scores={IF: 1}, response=text), failed_checks=(f"{text}: {text}",)
+    )
+    template = review_template([run(text, flagged)])
+    template.encode("utf-8")  # no lone surrogate left
+    raw = _parse_yaml(fill(template, "confirmed"))
+    assert raw["failures"] == [  # type: ignore[index]
+        {"run": text, "case": text, "answer": answer_id(text), "verdict": "confirmed", "note": ""}
+    ]
+    review = Review.model_validate(raw)
+    assert rows(failure_tables([run(text, flagged)], review)[0])[0][:2] == [text, text]
+    # Kept verdicts are YAML values too: the reviewer and the note go through safe_dump.
+    entry = review.failures[0].model_copy(update={"note": text})
+    review = review.model_copy(update={"reviewer": f"A{text}Z", "failures": [entry]})
+    assert Review.model_validate(_parse_yaml(review_template([run(text, flagged)], review))) == (
+        review
+    )
+
+
+def test_template_comments_are_one_line_of_printable_text() -> None:
+    rng = random.Random(6)
+    for _ in range(200):
+        text = "".join(chr(rng.randrange(0x110000)) for _ in range(rng.randrange(1, 40)))
+        template = review_template([run("r", case("a", "fail", response=text))])
+        entry = {"run": "r", "case": "a", "answer": answer_id(text), "verdict": "rejected"}
+        # Nothing in the answer added a key or an entry.
+        assert _parse_yaml(fill(template, "rejected")) == {
+            "reviewer": "Ahmad",
+            "failures": [{**entry, "note": ""}],
+        }
+        answer = next(line for line in template.split("\n") if line.startswith("#   answer: "))
+        assert answer.isprintable()

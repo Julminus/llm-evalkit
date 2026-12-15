@@ -76,6 +76,7 @@ from evalkit.report import (
     load_runs,
     render_html,
     render_markdown,
+    review_template,
 )
 from evalkit.report import Table as ReportTable
 from evalkit.runner import (
@@ -1686,6 +1687,16 @@ def report(
             dir_okay=False,
         ),
     ] = None,
+    template: Annotated[
+        Path | None,
+        typer.Option(
+            "--review-template",
+            help="Also write a file for --review: a blank verdict for every unreviewed failure "
+            "whose answer text is at hand; with --review, also that file's reviewer and the "
+            "verdicts that still count. Never overwrites a file.",
+            dir_okay=False,
+        ),
+    ] = None,
 ) -> None:
     """Write an HTML report and a Markdown summary of one or more runs.
 
@@ -1693,11 +1704,14 @@ def report(
     failures a person confirmed and those nobody reviewed, a side-by-side
     view of the runs, and what changed in each run against the first.
     """
+    if template is not None and template.exists():  # it may hold a person's verdicts
+        raise _exit_error(f"{template} exists; give --review-template a new file")
     suite = _load_or_exit(suite_path)
     views = _runs_or_exit(runs, suite, names)
     try:
         verdicts = None if review is None else load_review(review)
         built = build_report(suite, views, min_change=min_change, review=verdicts)
+        text = None if template is None else review_template(views, verdicts)
     except ReviewError as exc:
         raise _exit_error(str(exc)) from exc
     html, md = out / "report.html", out / "report.md"
@@ -1712,6 +1726,13 @@ def report(
         for note in view.notes:
             err_console.print(f"[yellow]note:[/] {escape(view.name)}: {escape(note)}")
     console.print(f"wrote {escape(str(html))} and {escape(str(md))}")
+    if template is not None and text is not None:
+        try:  # "x": never replace a file, even one made since the check above
+            with template.open("x", encoding="utf-8", newline="\n") as f:
+                f.write(text)
+        except OSError as exc:
+            raise _exit_error(f"cannot write the review template to {template}: {exc}") from exc
+        console.print(f"wrote {escape(str(template))}")
 
 
 @app.command("compare")

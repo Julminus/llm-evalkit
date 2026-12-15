@@ -97,6 +97,51 @@ def test_report_with_a_review(tmp_path: Path) -> None:
     assert "1 validation error(s)" in bad.output
 
 
+def test_report_writes_a_review_template_and_reads_it_back(tmp_path: Path) -> None:
+    out, template = tmp_path / "out", tmp_path / "review.yaml"
+    first = invoke("report", SMOKE_SUITE, SMOKE_RESPONSES, "-o", out, "--review-template", template)
+    assert first.exit_code == 0, first.output
+    assert f"wrote {template}" in first.output.replace("\n", "")
+    text = template.read_text(encoding="utf-8")
+    md = (out / "report.md").read_text(encoding="utf-8")
+    section = md.split("## Unreviewed failures")[1].split("\n## ")[0]
+    unreviewed = [line for line in section.splitlines() if line.startswith("| smoke | ")]
+    assert text.count("  verdict:  # confirmed or rejected") == len(unreviewed) > 1
+
+    again = invoke("report", SMOKE_SUITE, SMOKE_RESPONSES, "-o", out, "--review-template", template)
+    assert again.exit_code == 1
+    assert "exists; give --review-template a new file" in again.output
+    assert template.read_text(encoding="utf-8") == text  # a person's verdicts are never lost
+
+    filled = text.replace("reviewer: ''", "reviewer: Ahmad").replace(
+        "  verdict:  # confirmed or rejected", "  verdict: confirmed", 1
+    )
+    template.write_text(filled, encoding="utf-8")
+    result = invoke("report", SMOKE_SUITE, SMOKE_RESPONSES, "-o", out, "--review", template)
+    assert result.exit_code == 0, result.output
+    md = (out / "report.md").read_text(encoding="utf-8")
+    assert "1 answer(s) Ahmad read and confirmed as failures." in md
+    case = unreviewed[0].split("|")[2].strip()
+    assert f"| smoke | {case} | checks |  |" in md
+
+    # With --review, the new template keeps that verdict, so it can replace the old file.
+    nxt = tmp_path / "review-2.yaml"
+    both = ["-o", out, "--review", template, "--review-template", nxt]
+    assert invoke("report", SMOKE_SUITE, SMOKE_RESPONSES, *both).exit_code == 0
+    result = invoke("report", SMOKE_SUITE, SMOKE_RESPONSES, "-o", out, "--review", nxt)
+    assert result.exit_code == 0, result.output
+    assert "1 answer(s) Ahmad read and confirmed as failures." in (out / "report.md").read_text(
+        encoding="utf-8"
+    )
+    # Never written over the report itself, though report.md didn't exist when it started.
+    fresh = tmp_path / "fresh"
+    clash = invoke("report", SMOKE_SUITE, SMOKE_RESPONSES, "-o", fresh,
+                   "--review-template", fresh / "report.md")  # fmt: skip
+    assert clash.exit_code == 1
+    assert "cannot write the review template" in clash.output
+    assert (fresh / "report.md").read_text(encoding="utf-8").startswith("# ")
+
+
 def test_compare_two_runs() -> None:
     result = invoke("compare", SMOKE_SUITE, SMOKE_RESPONSES, SMOKE_B)
     assert result.exit_code == 0, result.output
