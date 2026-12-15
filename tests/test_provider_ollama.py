@@ -346,7 +346,15 @@ def test_credentials_in_the_host_are_kept_out_of_identity_and_errors() -> None:
 
 @pytest.mark.parametrize(
     "host",
-    ["localhost:abc", "::1", "user:SECRET@gpu:x", "http://u:SECRET@localhost:abc", "[::1:11434"],
+    [
+        "localhost:abc",
+        "::1",
+        "user:SECRET@gpu:x",
+        "http://u:SECRET@localhost:abc",
+        "[::1:11434",
+        "http://localhost:abc/?token=SECRET",
+        "http://localhost:abc/#SECRET",
+    ],
 )
 def test_a_host_without_a_valid_port_is_a_config_error(host: str) -> None:
     from evalkit.providers import ProviderConfigError

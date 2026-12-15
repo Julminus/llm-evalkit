@@ -60,7 +60,8 @@ def normalize_host(host: str) -> str:
         parts.port  # noqa: B018 - raises ValueError for a port that isn't a number
     except ValueError as exc:  # "localhost:abc", a bare "::1", "[::1:11434"
         raise ProviderConfigError(
-            f"ollama: host {host.rpartition('@')[2]!r} is not a valid host[:port]; "
+            f"ollama: host {host.rpartition('@')[2].partition('?')[0].partition('#')[0]!r} "
+            "is not a valid host[:port]; "
             "e.g. 127.0.0.1:11434 or [::1]:11434"
         ) from exc
     if parts.hostname == "0.0.0.0":
