@@ -872,11 +872,11 @@ S6p's 40 because of power (below). Pre-registered and pushed before any answer
 ([`docs/prereg-traps-3-models.md`](docs/prereg-traps-3-models.md), `f2dce2f`; GitHub's
 activity API logged the push at 01:16:12 UTC and created its CI run at 01:16:15 UTC; the
 answer step started at 08:15:18 by the PC's clock, which ran about 93 s behind GitHub's
-(api.github.com's Date header), so about 01:16:51 UTC, 39 s after the push; that margin rests
-on the clock correction, since uncorrected the start would read 54 s before the push, so by
-the 300 s rule of [`docs/preregistrations.md`](docs/preregistrations.md) the start of
-answering is too close to call from timestamps alone, while the results commit came 26
-minutes later). A fresh Claude
+(api.github.com's Date header), so about 01:16:51 UTC, 39 s after the push; on the PC's own
+clock git recorded the accepted push at 08:14:35, 43 s before the start, so the order needs
+no correction; still, 43 s is under the 300 s rule of
+[`docs/preregistrations.md`](docs/preregistrations.md), so the start of answering is too
+close to call from timestamps alone, while the results commit came 26 minutes later). A fresh Claude
 reviewer read the prereg and the script before that commit (2 high, 6 medium findings, all
 fixed in it; listed there). Weights pinned by their Ollama digests and the 240 cases by a
 SHA-256, both checked by the script before the first load and again before scoring. Per
@@ -904,7 +904,8 @@ answers in [`benchmark-traps-3-models/`](docs/results/benchmark-traps-3-models/)
 - **As pre-registered: "shown in 4 of 4 new models".** Every model answered the Indonesian
   version of these traps wrong more often than the English one, and every test survives Holm,
   under both rules. aya-expanse:8b's is the narrowest: p = 0.044 passes only at Holm's last
-  step (alpha 0.05); without the 21 tasks that have a cut reply in any model (a registered
+  step (alpha 0.05); without the 21 tasks that have a cut reply in any model (22 cut replies;
+  `id-trap-speed-late-early` was cut in two models; a registered
   descriptive check) it is p = 0.13, so its gap is the least secure of the four. The other
   three hold there (mistral:7b p = 0.014, the other two p < 0.0001).
 - **The secondary: "smaller", with the floor note, so not support for the hypothesis.**
@@ -922,16 +923,17 @@ answers in [`benchmark-traps-3-models/`](docs/results/benchmark-traps-3-models/)
   S6x's llama3.1:8b) are worse in Indonesian. The Indonesian versions were written by Claude,
   and **no native speaker has checked them**; something about this translation of these
   tasks (wording, a harder reading, a hint lost) could be doing part of the work. Against
-  that: on S6p's 40 traps, also Claude-written, qwen2.5:7b and gemma3:12b showed no gap, so
-  a Claude-written suite does not make every model worse in Indonesian (a different suite,
-  so this doesn't clear this one). A native speaker's check, or tasks written in Indonesian
+  that: on S6p's 40 traps, also Claude-written, qwen2.5:7b and gemma3:12b showed no evidence
+  of a gap at that size (+0.05 and −0.05; 40 tasks, low power), so a Claude-written suite has
+  not made every model measurably worse in Indonesian (a different suite, so this doesn't
+  clear this one). A native speaker's check, or tasks written in Indonesian
   first, would separate the two.
 - **Post hoc, found after looking (not tested):**
   - 41 of phi4-mini:3.8b's Indonesian replies use "Jawapan", the Malay word for "answer"
     (36 as a "Jawapan:" label, 29 of those on the last line), which neither rule reads as a
     label (77 of its Indonesian replies have no
     `Jawaban:` line of their own; the strict rule finds 18 right). Counting "Jawapan:" as a
-    label gives 46 Indonesian right instead of 34; the gap stays +0.475 (+0.375 to +0.575).
+    label gives 46 Indonesian right instead of 34; the gap is still +0.475 (+0.375 to +0.575; was +0.575).
   - granite3.3:8b's Indonesian replies are short (median 140 characters, against 973 in
     English; rounded), shorter still than llama3.1:8b's on the same bare prompts in S6x (342
     against 867); it boxes 20 English answers and no Indonesian one.
@@ -3060,7 +3062,7 @@ AI agents. The results that most need a person:
    floor rule fixed in advance that is not support for the hypothesis that listing
    Indonesian narrows the gap; with five of five models worse in Indonesian on this set, the
    gap points at the Claude-written suite as much as at the models (though S6p's 40
-   Claude-written traps showed no gap in two of three models). Next: a native speaker's check of the 120 tasks (and both
+   Claude-written traps two of three models showed no evidence of a gap). Next: a native speaker's check of the 120 tasks (and both
    sentences), or traps written in Indonesian first, then a second new set to see whether
    p = 0.026 holds up. S6o's post hoc
    reading that ambiguous requests are noticed less in Indonesian (18 of 24 English answers

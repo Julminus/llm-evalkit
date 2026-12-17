@@ -144,9 +144,10 @@ show it).
   stated answer is wrong (mistral:7b Indonesian 17 to 11); no reading changes. With five of
   five models worse in Indonesian on this suite, the gap points at the Claude-written suite
   as much as at the models (the prereg's wording; no native speaker has checked it). Order:
-  the answer step began about 40 s after GitHub logged the prereg's push, a margin that
-  rests on the PC clock correction (about 93 s; uncorrected it reads 54 s before), so the
-  start of answering is too close to call from timestamps by this page's rule; the table
+  the answer step began about 40 s after the prereg's push (43 s by the PC's own clock, where
+  git recorded the accepted push at 08:14:35; 39 s against GitHub's activity API with the
+  93 s correction), under this page's 300 s, so the start of answering is too close to call
+  from timestamps; the table
   below measures the results commit, which came about 26 minutes after the answer step began.
 
 ## How the order was checked
@@ -156,7 +157,7 @@ commit contains it (run id, created time in UTC, by GitHub's clock); the first c
 the results it registers, and that commit's first run. **Gap A** = results commit minus
 registration commit, both committer times on the PC's clock. **Gap B** = results commit
 (committer time, PC clock) minus the registration's first CI run (GitHub clock); the PC's clock
-was behind, so the true gap B is about 76 to 95 s larger than shown. In every row the registration
+was behind, so the true gap B is about 76 to 93 s larger than shown. In every row the registration
 commit is an ancestor of the results commit on `main`, and every registration commit is the
 head commit of its own CI run, so it was pushed on its own, not in the same push as its
 results (whose first run is always a later one). For three of the four close cases, GitHub's events API
