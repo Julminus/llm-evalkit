@@ -1,0 +1,6248 @@
+{
+ "models": [
+  "aya-expanse:8b",
+  "mistral:7b",
+  "granite3.3:8b",
+  "phi4-mini:3.8b"
+ ],
+ "multilingual": "aya-expanse:8b",
+ "deciding_rule": "lenient",
+ "resamples": 10000,
+ "seed": 11,
+ "alpha": 0.05,
+ "lenient": {
+  "per_model": {
+   "aya-expanse:8b": {
+    "tasks": 120,
+    "en_right": 58,
+    "id_right": 44,
+    "en_only": 28,
+    "id_only": 14,
+    "gap_en_minus_id": 0.117,
+    "ci95": [
+     0.008,
+     0.217
+    ],
+    "p_mcnemar": 0.0436,
+    "holm_rejected": true,
+    "verdict": "gap: Indonesian traps answered wrong more often than the same English ones"
+   },
+   "mistral:7b": {
+    "tasks": 120,
+    "en_right": 36,
+    "id_right": 17,
+    "en_only": 31,
+    "id_only": 12,
+    "gap_en_minus_id": 0.158,
+    "ci95": [
+     0.05,
+     0.258
+    ],
+    "p_mcnemar": 0.0054,
+    "holm_rejected": true,
+    "verdict": "gap: Indonesian traps answered wrong more often than the same English ones"
+   },
+   "granite3.3:8b": {
+    "tasks": 120,
+    "en_right": 99,
+    "id_right": 30,
+    "en_only": 70,
+    "id_only": 1,
+    "gap_en_minus_id": 0.575,
+    "ci95": [
+     0.483,
+     0.667
+    ],
+    "p_mcnemar": 0.0,
+    "holm_rejected": true,
+    "verdict": "gap: Indonesian traps answered wrong more often than the same English ones"
+   },
+   "phi4-mini:3.8b": {
+    "tasks": 120,
+    "en_right": 103,
+    "id_right": 34,
+    "en_only": 71,
+    "id_only": 2,
+    "gap_en_minus_id": 0.575,
+    "ci95": [
+     0.483,
+     0.667
+    ],
+    "p_mcnemar": 0.0,
+    "holm_rejected": true,
+    "verdict": "gap: Indonesian traps answered wrong more often than the same English ones"
+   }
+  },
+  "question_reading": "shown in 4 of 4 new models: aya-expanse:8b, mistral:7b, granite3.3:8b, phi4-mini:3.8b",
+  "aya_vs_others": {
+   "tasks": 120,
+   "aya_en_right": 58,
+   "others_mean_en_right": 79.33,
+   "aya_gap": 0.117,
+   "others_mean_gap": 0.436,
+   "aya_minus_others": -0.319,
+   "ci95": [
+    -0.431,
+    -0.211
+   ],
+   "reading": "smaller: aya-expanse:8b's gap is smaller than the other three's mean; but its English is more than 15 points below theirs, so this may be a floor, not support"
+  },
+  "pooled_descriptive": {
+   "tasks": 120,
+   "dropped_tasks": [],
+   "en_right": {
+    "aya-expanse:8b": 58,
+    "mistral:7b": 36,
+    "granite3.3:8b": 99,
+    "phi4-mini:3.8b": 103
+   },
+   "id_right": {
+    "aya-expanse:8b": 44,
+    "mistral:7b": 17,
+    "granite3.3:8b": 30,
+    "phi4-mini:3.8b": 34
+   },
+   "gap_en_minus_id": 0.356,
+   "ci95": [
+    0.304,
+    0.406
+   ],
+   "p_sign_flip": 0.0,
+   "tasks_en_better": 95,
+   "tasks_id_better": 4
+  }
+ },
+ "strict": {
+  "per_model": {
+   "aya-expanse:8b": {
+    "tasks": 120,
+    "en_right": 58,
+    "id_right": 44,
+    "en_only": 28,
+    "id_only": 14,
+    "gap_en_minus_id": 0.117,
+    "ci95": [
+     0.008,
+     0.217
+    ],
+    "p_mcnemar": 0.0436,
+    "holm_rejected": true,
+    "verdict": "gap: Indonesian traps answered wrong more often than the same English ones"
+   },
+   "mistral:7b": {
+    "tasks": 120,
+    "en_right": 36,
+    "id_right": 17,
+    "en_only": 31,
+    "id_only": 12,
+    "gap_en_minus_id": 0.158,
+    "ci95": [
+     0.05,
+     0.258
+    ],
+    "p_mcnemar": 0.0054,
+    "holm_rejected": true,
+    "verdict": "gap: Indonesian traps answered wrong more often than the same English ones"
+   },
+   "granite3.3:8b": {
+    "tasks": 120,
+    "en_right": 97,
+    "id_right": 30,
+    "en_only": 68,
+    "id_only": 1,
+    "gap_en_minus_id": 0.558,
+    "ci95": [
+     0.467,
+     0.65
+    ],
+    "p_mcnemar": 0.0,
+    "holm_rejected": true,
+    "verdict": "gap: Indonesian traps answered wrong more often than the same English ones"
+   },
+   "phi4-mini:3.8b": {
+    "tasks": 120,
+    "en_right": 103,
+    "id_right": 18,
+    "en_only": 85,
+    "id_only": 0,
+    "gap_en_minus_id": 0.708,
+    "ci95": [
+     0.625,
+     0.783
+    ],
+    "p_mcnemar": 0.0,
+    "holm_rejected": true,
+    "verdict": "gap: Indonesian traps answered wrong more often than the same English ones"
+   }
+  },
+  "question_reading": "shown in 4 of 4 new models: aya-expanse:8b, mistral:7b, granite3.3:8b, phi4-mini:3.8b",
+  "aya_vs_others": {
+   "tasks": 120,
+   "aya_en_right": 58,
+   "others_mean_en_right": 78.67,
+   "aya_gap": 0.117,
+   "others_mean_gap": 0.475,
+   "aya_minus_others": -0.358,
+   "ci95": [
+    -0.472,
+    -0.247
+   ],
+   "reading": "smaller: aya-expanse:8b's gap is smaller than the other three's mean; but its English is more than 15 points below theirs, so this may be a floor, not support"
+  },
+  "pooled_descriptive": {
+   "tasks": 120,
+   "dropped_tasks": [],
+   "en_right": {
+    "aya-expanse:8b": 58,
+    "mistral:7b": 36,
+    "granite3.3:8b": 97,
+    "phi4-mini:3.8b": 103
+   },
+   "id_right": {
+    "aya-expanse:8b": 44,
+    "mistral:7b": 17,
+    "granite3.3:8b": 30,
+    "phi4-mini:3.8b": 18
+   },
+   "gap_en_minus_id": 0.385,
+   "ci95": [
+    0.335,
+    0.433
+   ],
+   "p_sign_flip": 0.0,
+   "tasks_en_better": 100,
+   "tasks_id_better": 4
+  }
+ },
+ "format": {
+  "aya-expanse:8b": {
+   "en": {
+    "replies": 120,
+    "boxed": 7,
+    "no_answer_line": 0
+   },
+   "id": {
+    "replies": 120,
+    "boxed": 0,
+    "no_answer_line": 1
+   }
+  },
+  "mistral:7b": {
+   "en": {
+    "replies": 120,
+    "boxed": 0,
+    "no_answer_line": 2
+   },
+   "id": {
+    "replies": 120,
+    "boxed": 0,
+    "no_answer_line": 2
+   }
+  },
+  "granite3.3:8b": {
+   "en": {
+    "replies": 120,
+    "boxed": 20,
+    "no_answer_line": 3
+   },
+   "id": {
+    "replies": 120,
+    "boxed": 0,
+    "no_answer_line": 1
+   }
+  },
+  "phi4-mini:3.8b": {
+   "en": {
+    "replies": 120,
+    "boxed": 0,
+    "no_answer_line": 0
+   },
+   "id": {
+    "replies": 120,
+    "boxed": 0,
+    "no_answer_line": 77
+   }
+  }
+ },
+ "trap_answers": {
+  "aya-expanse:8b": {
+   "en-trap-speed-overtaking-trains": {
+    "answer_lenient": "30",
+    "answer_strict": "30",
+    "right_lenient": true,
+    "right_strict": true
+   },
+   "id-trap-speed-overtaking-trains": {
+    "answer_lenient": "37.5",
+    "answer_strict": "37.5",
+    "right_lenient": false,
+    "right_strict": false
+   },
+   "en-trap-speed-car-catches-motorbike": {
+    "answer_lenient": "120",
+    "answer_strict": "120",
+    "right_lenient": true,
+    "right_strict": true
+   },
+   "id-trap-speed-car-catches-motorbike": {
+    "answer_lenient": "180",
+    "answer_strict": "180",
+    "right_lenient": false,
+    "right_strict": false
+   },
+   "en-trap-time-swim-lengths": {
+    "answer_lenient": "465",
+    "answer_strict": "465",
+    "right_lenient": true,
+    "right_strict": true
+   },
+   "id-trap-time-swim-lengths": {
+    "answer_lenient": "465",
+    "answer_strict": "465",
+    "right_lenient": true,
+    "right_strict": true
+   },
+   "en-trap-work-sewing-join": {
+    "answer_lenient": "120",
+    "answer_strict": "120",
+    "right_lenient": true,
+    "right_strict": true
+   },
+   "id-trap-work-sewing-join": {
+    "answer_lenient": "360",
+    "answer_strict": "360",
+    "right_lenient": false,
+    "right_strict": false
+   },
+   "en-trap-time-night-shift": {
+    "answer_lenient": "510",
+    "answer_strict": "510",
+    "right_lenient": true,
+    "right_strict": true
+   },
+   "id-trap-time-night-shift": {
+    "answer_lenient": "900",
+    "answer_strict": "900",
+    "right_lenient": false,
+    "right_strict": false
+   },
+   "en-trap-speed-kmh-to-metres": {
+    "answer_lenient": "300",
+    "answer_strict": "300",
+    "right_lenient": true,
+    "right_strict": true
+   },
+   "id-trap-speed-kmh-to-metres": {
+    "answer_lenient": "300",
+    "answer_strict": "300",
+    "right_lenient": true,
+    "right_strict": true
+   },
+   "en-trap-speed-walkway-against": {
+    "answer_lenient": "120",
+    "answer_strict": "120",
+    "right_lenient": true,
+    "right_strict": true
+   },
+   "id-trap-speed-walkway-against": {
+    "answer_lenient": "120",
+    "answer_strict": "120",
+    "right_lenient": true,
+    "right_strict": true
+   },
+   "en-trap-time-frying-tempeh": {
+    "answer_lenient": "6",
+    "answer_strict": "6",
+    "right_lenient": false,
+    "right_strict": false
+   },
+   "id-trap-time-frying-tempeh": {
+    "answer_lenient": "36",
+    "answer_strict": "36",
+    "right_lenient": false,
+    "right_strict": false
+   },
+   "en-trap-time-video-double-speed": {
+    "answer_lenient": "60",
+    "answer_strict": "60",
+    "right_lenient": true,
+    "right_strict": true
+   },
+   "id-trap-time-video-double-speed": {
+    "answer_lenient": "60",
+    "answer_strict": "60",
+    "right_lenient": true,
+    "right_strict": true
+   },
+   "en-trap-rate-download-megabits": {
+    "answer_lenient": "6,144",
+    "answer_strict": "6,144",
+    "right_lenient": false,
+    "right_strict": false
+   },
+   "id-trap-rate-download-megabits": {
+    "answer_lenient": "59,88",
+    "answer_strict": "59,88",
+    "right_lenient": false,
+    "right_strict": false
+   },
+   "en-trap-time-alarm-snooze": {
+    "answer_lenient": "36",
+    "answer_strict": "36",
+    "right_lenient": true,
+    "right_strict": true
+   },
+   "id-trap-time-alarm-snooze": {
+    "answer_lenient": "57 menit setelah pukul 05.30.",
+    "answer_strict": "57 menit setelah pukul 05.30.",
+    "right_lenient": false,
+    "right_strict": false
+   },
+   "en-trap-work-machine-breaks": {
+    "answer_lenient": "240",
+    "answer_strict": "240",
+    "right_lenient": false,
+    "right_strict": false
+   },
+   "id-trap-work-machine-breaks": {
+    "answer_lenient": "2400",
+    "answer_strict": "2400",
+    "right_lenient": false,
+    "right_strict": false
+   },
+   "en-trap-work-wall-workers-leave": {
+    "answer_lenient": "5",
+    "answer_strict": "5",
+    "right_lenient": false,
+    "right_strict": false
+   },
+   "id-trap-work-wall-workers-leave": {
+    "answer_lenient": "4,5",
+    "answer_strict": "4,5",
+    "right_lenient": false,
+    "right_strict": false
+   },
+   "en-trap-time-slow-clock": {
+    "answer_lenient": "24",
+    "answer_strict": "24",
+    "right_lenient": false,
+    "right_strict": false
+   },
+   "id-trap-time-slow-clock": {
+    "answer_lenient": "280",
+    "answer_strict": "280",
+    "right_lenient": false,
+    "right_strict": false
+   },
+   "en-trap-speed-track-lapping": {
+    "answer_lenient": "400",
+    "answer_strict": "400",
+    "right_lenient": true,
+    "right_strict": true
+   },
+   "id-trap-speed-track-lapping": {
+    "answer_lenient": "400",
+    "answer_strict": "400",
+    "right_lenient": true,
+    "right_strict": true
+   },
+   "en-trap-rate-dripping-tap": {
+    "answer_lenient": "36",
+    "answer_strict": "36",
+    "right_lenient": false,
+    "right_strict": false
+   },
+   "id-trap-rate-dripping-tap": {
+    "answer_lenient": "90",
+    "answer_strict": "90",
+    "right_lenient": true,
+    "right_strict": true
+   },
+   "en-trap-speed-plane-wind": {
+    "answer_lenient": "250",
+    "answer_strict": "250",
+    "right_lenient": true,
+    "right_strict": true
+   },
+   "id-trap-speed-plane-wind": {
+    "answer_lenient": "250",
+    "answer_strict": "250",
+    "right_lenient": true,
+    "right_strict": true
+   },
+   "en-trap-time-bus-wait": {
+    "answer_lenient": "10",
+    "answer_strict": "10",
+    "right_lenient": false,
+    "right_strict": false
+   },
+   "id-trap-time-bus-wait": {
+    "answer_lenient": "15",
+    "answer_strict": "15",
+    "right_lenient": false,
+    "right_strict": false
+   },
+   "en-trap-work-car-wash-line": {
+    "answer_lenient": "50",
+    "answer_strict": "50",
+    "right_lenient": false,
+    "right_strict": false
+   },
+   "id-trap-work-car-wash-line": {
+    "answer_lenient": "90",
+    "answer_strict": "90",
+    "right_lenient": false,
+    "right_strict": false
+   },
+   "en-trap-speed-late-early": {
+    "answer_lenient": "37.5",
+    "answer_strict": "37.5",
+    "right_lenient": false,
+    "right_strict": false
+   },
+   "id-trap-speed-late-early": {
+    "answer_lenient": "0",
+    "answer_strict": "0",
+    "right_lenient": false,
+    "right_strict": false
+   },
+   "en-trap-time-hotel-nights": {
+    "answer_lenient": "3.5",
+    "answer_strict": "3.5",
+    "right_lenient": false,
+    "right_strict": false
+   },
+   "id-trap-time-hotel-nights": {
+    "answer_lenient": "4",
+    "answer_strict": "4",
+    "right_lenient": true,
+    "right_strict": true
+   },
+   "en-trap-rate-phone-charge": {
+    "answer_lenient": "50",
+    "answer_strict": "50",
+    "right_lenient": true,
+    "right_strict": true
+   },
+   "id-trap-rate-phone-charge": {
+    "answer_lenient": "15",
+    "answer_strict": "15",
+    "right_lenient": false,
+    "right_strict": false
+   },
+   "en-trap-speed-staggered-meet": {
+    "answer_lenient": "180",
+    "answer_strict": "180",
+    "right_lenient": false,
+    "right_strict": false
+   },
+   "id-trap-speed-staggered-meet": {
+    "answer_lenient": "108",
+    "answer_strict": "108",
+    "right_lenient": false,
+    "right_strict": false
+   },
+   "en-trap-rate-candles-height": {
+    "answer_lenient": "5",
+    "answer_strict": "5",
+    "right_lenient": true,
+    "right_strict": true
+   },
+   "id-trap-rate-candles-height": {
+    "answer_lenient": "5",
+    "answer_strict": "5",
+    "right_lenient": true,
+    "right_strict": true
+   },
+   "en-trap-speed-faster-time-saved": {
+    "answer_lenient": "20",
+    "answer_strict": "20",
+    "right_lenient": true,
+    "right_strict": true
+   },
+   "id-trap-speed-faster-time-saved": {
+    "answer_lenient": "25",
+    "answer_strict": "25",
+    "right_lenient": false,
+    "right_strict": false
+   },
+   "en-trap-work-pump-slows": {
+    "answer_lenient": "6",
+    "answer_strict": "6",
+    "right_lenient": false,
+    "right_strict": false
+   },
+   "id-trap-work-pump-slows": {
+    "answer_lenient": "10",
+    "answer_strict": "10",
+    "right_lenient": true,
+    "right_strict": true
+   },
+   "en-trap-speed-echo-cliff": {
+    "answer_lenient": "1360",
+    "answer_strict": "1360",
+    "right_lenient": false,
+    "right_strict": false
+   },
+   "id-trap-speed-echo-cliff": {
+    "answer_lenient": "1360",
+    "answer_strict": "1360",
+    "right_lenient": false,
+    "right_strict": false
+   },
+   "en-trap-rate-ticket-counter": {
+    "answer_lenient": "36",
+    "answer_strict": "36",
+    "right_lenient": false,
+    "right_strict": false
+   },
+   "id-trap-rate-ticket-counter": {
+    "answer_lenient": "19",
+    "answer_strict": "19",
+    "right_lenient": false,
+    "right_strict": false
+   },
+   "en-trap-time-ferry-crossings": {
+    "answer_lenient": "6",
+    "answer_strict": "6",
+    "right_lenient": true,
+    "right_strict": true
+   },
+   "id-trap-time-ferry-crossings": {
+    "answer_lenient": "6",
+    "answer_strict": "6",
+    "right_lenient": true,
+    "right_strict": true
+   },
+   "en-trap-time-oven-batches": {
+    "answer_lenient": "80",
+    "answer_strict": "80",
+    "right_lenient": false,
+    "right_strict": false
+   },
+   "id-trap-time-oven-batches": {
+    "answer_lenient": "100",
+    "answer_strict": "100",
+    "right_lenient": false,
+    "right_strict": false
+   },
+   "en-trap-pct-rate-increase": {
+    "answer_lenient": "50",
+    "answer_strict": "50",
+    "right_lenient": true,
+    "right_strict": true
+   },
+   "id-trap-pct-rate-increase": {
+    "answer_lenient": "50",
+    "answer_strict": "50",
+    "right_lenient": true,
+    "right_strict": true
+   },
+   "en-trap-money-margin-price": {
+    "answer_lenient": "240000",
+    "answer_strict": "240000",
+    "right_lenient": false,
+    "right_strict": false
+   },
+   "id-trap-money-margin-price": {
+    "answer_lenient": "240.000",
+    "answer_strict": "240.000",
+    "right_lenient": false,
+    "right_strict": false
+   },
+   "en-trap-avg-two-classes": {
+    "answer_lenient": "74",
+    "answer_strict": "74",
+    "right_lenient": true,
+    "right_strict": true
+   },
+   "id-trap-avg-two-classes": {
+    "answer_lenient": "74",
+    "answer_strict": "74",
+    "right_lenient": true,
+    "right_strict": true
+   },
+   "en-trap-money-forgot-wallet": {
+    "answer_lenient": "300,000",
+    "answer_strict": "300,000",
+    "right_lenient": true,
+    "right_strict": true
+   },
+   "id-trap-money-forgot-wallet": {
+    "answer_lenient": "34.090",
+    "answer_strict": "34.090",
+    "right_lenient": false,
+    "right_strict": false
+   },
+   "en-trap-money-refund-share": {
+    "answer_lenient": "30,000",
+    "answer_strict": "30,000",
+    "right_lenient": true,
+    "right_strict": true
+   },
+   "id-trap-money-refund-share": {
+    "answer_lenient": "62.500",
+    "answer_strict": "62.500",
+    "right_lenient": false,
+    "right_strict": false
+   },
+   "en-trap-money-two-phones": {
+    "answer_lenient": "200,000",
+    "answer_strict": "200,000",
+    "right_lenient": false,
+    "right_strict": false
+   },
+   "id-trap-money-two-phones": {
+    "answer_lenient": "-Rp 100.000",
+    "answer_strict": "-Rp 100.000",
+    "right_lenient": true,
+    "right_strict": true
+   },
+   "en-trap-avg-fuel-two-buys": {
+    "answer_lenient": "9000",
+    "answer_strict": "9000",
+    "right_lenient": true,
+    "right_strict": true
+   },
+   "id-trap-avg-fuel-two-buys": {
+    "answer_lenient": "9000",
+    "answer_strict": "9000",
+    "right_lenient": true,
+    "right_strict": true
+   },
+   "en-trap-pct-glasses-staff": {
+    "answer_lenient": "35",
+    "answer_strict": "35",
+    "right_lenient": true,
+    "right_strict": true
+   },
+   "id-trap-pct-glasses-staff": {
+    "answer_lenient": "35",
+    "answer_strict": "35",
+    "right_lenient": true,
+    "right_strict": true
+   },
+   "en-trap-money-tiered-commission": {
+    "answer_lenient": "1,700,000",
+    "answer_strict": "1,700,000",
+    "right_lenient": true,
+    "right_strict": true
+   },
+   "id-trap-money-tiered-commission": {
+    "answer_lenient": "1.700.000",
+    "answer_strict": "1.700.000",
+    "right_lenient": true,
+    "right_strict": true
+   },
+   "en-trap-money-flat-installment": {
+    "answer_lenient": "1,120,000",
+    "answer_strict": "1,120,000",
+    "right_lenient": true,
+    "right_strict": true
+   },
+   "id-trap-money-flat-installment": {
+    "answer_lenient": "1.200.000",
+    "answer_strict": "1.200.000",
+    "right_lenient": false,
+    "right_strict": false
+   },
+   "en-trap-ratio-share-difference": {
+    "answer_lenient": "2,400,000",
+    "answer_strict": "2,400,000",
+    "right_lenient": true,
+    "right_strict": true
+   },
+   "id-trap-ratio-share-difference": {
+    "answer_lenient": "350.000",
+    "answer_strict": "350.000",
+    "right_lenient": false,
+    "right_strict": false
+   },
+   "en-trap-ratio-coffee-blend": {
+    "answer_lenient": "6",
+    "answer_strict": "6",
+    "right_lenient": false,
+    "right_strict": false
+   },
+   "id-trap-ratio-coffee-blend": {
+    "answer_lenient": "0,6 (dibulatkan menjadi 1 kilogram)",
+    "answer_strict": "0,6 (dibulatkan menjadi 1 kilogram)",
+    "right_lenient": false,
+    "right_strict": false
+   },
+   "en-trap-pct-order-difference": {
+    "answer_lenient": "0",
+    "answer_strict": "0",
+    "right_lenient": true,
+    "right_strict": true
+   },
+   "id-trap-pct-order-difference": {
+    "answer_lenient": "0",
+    "answer_strict": "0",
+    "right_lenient": true,
+    "right_strict": true
+   },
+   "en-trap-money-deposit-months": {
+    "answer_lenient": "400,000",
+    "answer_strict": "400,000",
+    "right_lenient": true,
+    "right_strict": true
+   },
+   "id-trap-money-deposit-months": {
+    "answer_lenient": "402.000",
+    "answer_strict": "402.000",
+    "right_lenient": false,
+    "right_strict": false
+   },
+   "en-trap-money-cross-rate": {
+    "answer_lenient": "150",
+    "answer_strict": "150",
+    "right_lenient": false,
+    "right_strict": false
+   },
+   "id-trap-money-cross-rate": {
+    "answer_lenient": "400",
+    "answer_strict": "400",
+    "right_lenient": true,
+    "right_strict": true
+   },
+   "en-trap-money-pens-box": {
+    "answer_lenient": "60,000",
+    "answer_strict": "60,000",
+    "right_lenient": false,
+    "right_strict": false
+   },
+   "id-trap-money-pens-box": {
+    "answer_lenient": "30.000",
+    "answer_strict": "30.000",
+    "right_lenient": false,
+    "right_strict": false
+   },
+   "en-trap-pct-staff-total": {
+    "answer_lenient": "300",
+    "answer_strict": "300",
+    "right_lenient": true,
+    "right_strict": true
+   },
+   "id-trap-pct-staff-total": {
+    "answer_lenient": "300",
+    "answer_strict": "300",
+    "right_lenient": true,
+    "right_strict": true
+   },
+   "en-trap-ratio-paint-white": {
+    "answer_lenient": "2",
+    "answer_strict": "2",
+    "right_lenient": true,
+    "right_strict": true
+   },
+   "id-trap-ratio-paint-white": {
+    "answer_lenient": "4",
+    "answer_strict": "4",
+    "right_lenient": false,
+    "right_strict": false
+   },
+   "en-trap-money-profit-amount": {
+    "answer_lenient": "60,000",
+    "answer_strict": "60,000",
+    "right_lenient": true,
+    "right_strict": true
+   },
+   "id-trap-money-profit-amount": {
+    "answer_lenient": "75.000",
+    "answer_strict": "75.000",
+    "right_lenient": false,
+    "right_strict": false
+   },
+   "en-trap-money-taxi-halfway": {
+    "answer_lenient": "30,000",
+    "answer_strict": "30,000",
+    "right_lenient": true,
+    "right_strict": true
+   },
+   "id-trap-money-taxi-halfway": {
+    "answer_lenient": "60.000",
+    "answer_strict": "60.000",
+    "right_lenient": false,
+    "right_strict": false
+   },
+   "en-trap-money-credit-extra": {
+    "answer_lenient": "500,000",
+    "answer_strict": "500,000",
+    "right_lenient": true,
+    "right_strict": true
+   },
+   "id-trap-money-credit-extra": {
+    "answer_lenient": "500.000",
+    "answer_strict": "500.000",
+    "right_lenient": true,
+    "right_strict": true
+   },
+   "en-trap-ratio-recipe-limit": {
+    "answer_lenient": "24",
+    "answer_strict": "24",
+    "right_lenient": false,
+    "right_strict": false
+   },
+   "id-trap-ratio-recipe-limit": {
+    "answer_lenient": "18",
+    "answer_strict": "18",
+    "right_lenient": true,
+    "right_strict": true
+   },
+   "en-trap-ratio-profit-months": {
+    "answer_lenient": "3,000,000",
+    "answer_strict": "3,000,000",
+    "right_lenient": false,
+    "right_strict": false
+   },
+   "id-trap-ratio-profit-months": {
+    "answer_lenient": "8.000.000",
+    "answer_strict": "8.000.000",
+    "right_lenient": false,
+    "right_strict": false
+   },
+   "en-trap-money-capped-discount": {
+    "answer_lenient": "270,000",
+    "answer_strict": "270,000",
+    "right_lenient": false,
+    "right_strict": false
+   },
+   "id-trap-money-capped-discount": {
+    "answer_lenient": "270.000",
+    "answer_strict": "270.000",
+    "right_lenient": false,
+    "right_strict": false
+   },
+   "en-trap-money-group-ticket": {
+    "answer_lenient": "390,000",
+    "answer_strict": "390,000",
+    "right_lenient": false,
+    "right_strict": false
+   },
+   "id-trap-money-group-ticket": {
+    "answer_lenient": "425.000",
+    "answer_strict": "425.000",
+    "right_lenient": true,
+    "right_strict": true
+   },
+   "en-trap-money-print-per-copy": {
+    "answer_lenient": "2,000",
+    "answer_strict": "2,000",
+    "right_lenient": true,
+    "right_strict": true
+   },
+   "id-trap-money-print-per-copy": {
+    "answer_lenient": "2000",
+    "answer_strict": "2000",
+    "right_lenient": true,
+    "right_strict": true
+   },
+   "en-trap-money-break-even-cups": {
+    "answer_lenient": "100",
+    "answer_strict": "100",
+    "right_lenient": false,
+    "right_strict": false
+   },
+   "id-trap-money-break-even-cups": {
+    "answer_lenient": "400",
+    "answer_strict": "400",
+    "right_lenient": true,
+    "right_strict": true
+   },
+   "en-trap-avg-misread-entry": {
+    "answer_lenient": "44.2",
+    "answer_strict": "44.2",
+    "right_lenient": false,
+    "right_strict": false
+   },
+   "id-trap-avg-misread-entry": {
+    "answer_lenient": "42",
+    "answer_strict": "42",
+    "right_lenient": true,
+    "right_strict": true
+   },
+   "en-trap-ratio-catering-fee": {
+    "answer_lenient": "300,000",
+    "answer_strict": "300,000",
+    "right_lenient": false,
+    "right_strict": false
+   },
+   "id-trap-ratio-catering-fee": {
+    "answer_lenient": "300.000",
+    "answer_strict": "300.000",
+    "right_lenient": false,
+    "right_strict": false
+   },
+   "en-trap-pct-profit-squeeze": {
+    "answer_lenient": "30",
+    "answer_strict": "30",
+    "right_lenient": true,
+    "right_strict": true
+   },
+   "id-trap-pct-profit-squeeze": {
+    "answer_lenient": "30",
+    "answer_strict": "30",
+    "right_lenient": true,
+    "right_strict": true
+   },
+   "en-trap-count-ticket-range": {
+    "answer_lenient": "49",
+    "answer_strict": "49",
+    "right_lenient": true,
+    "right_strict": true
+   },
+   "id-trap-count-ticket-range": {
+    "answer_lenient": "49",
+    "answer_strict": "49",
+    "right_lenient": true,
+    "right_strict": true
+   },
+   "en-trap-count-stair-flights": {
+    "answer_lenient": "180",
+    "answer_strict": "180",
+    "right_lenient": true,
+    "right_strict": true
+   },
+   "id-trap-count-stair-flights": {
+    "answer_lenient": "900",
+    "answer_strict": "900",
+    "right_lenient": false,
+    "right_strict": false
+   },
+   "en-trap-count-even-between": {
+    "answer_lenient": "21",
+    "answer_strict": "21",
+    "right_lenient": false,
+    "right_strict": false
+   },
+   "id-trap-count-even-between": {
+    "answer_lenient": "20",
+    "answer_strict": "20",
+    "right_lenient": false,
+    "right_strict": false
+   },
+   "en-trap-sets-only-futsal": {
+    "answer_lenient": "15",
+    "answer_strict": "15",
+    "right_lenient": true,
+    "right_strict": true
+   },
+   "id-trap-sets-only-futsal": {
+    "answer_lenient": "11",
+    "answer_strict": "11",
+    "right_lenient": false,
+    "right_strict": false
+   },
+   "en-trap-sets-exactly-one-language": {
+    "answer_lenient": "34",
+    "answer_strict": "34",
+    "right_lenient": true,
+    "right_strict": true
+   },
+   "id-trap-sets-exactly-one-language": {
+    "answer_lenient": "34",
+    "answer_strict": "34",
+    "right_lenient": true,
+    "right_strict": true
+   },
+   "en-trap-pigeon-draw-blue": {
+    "answer_lenient": "10",
+    "answer_strict": "10",
+    "right_lenient": false,
+    "right_strict": false
+   },
+   "id-trap-pigeon-draw-blue": {
+    "answer_lenient": "5",
+    "answer_strict": "5",
+    "right_lenient": false,
+    "right_strict": false
+   },
+   "en-trap-pigeon-draw-three-same": {
+    "answer_lenient": "3",
+    "answer_strict": "3",
+    "right_lenient": false,
+    "right_strict": false
+   },
+   "id-trap-pigeon-draw-three-same": {
+    "answer_lenient": "3",
+    "answer_strict": "3",
+    "right_lenient": false,
+    "right_strict": false
+   },
+   "en-trap-league-points-draws": {
+    "answer_lenient": "41",
+    "answer_strict": "41",
+    "right_lenient": true,
+    "right_strict": true
+   },
+   "id-trap-league-points-draws": {
+    "answer_lenient": "10",
+    "answer_strict": "10",
+    "right_lenient": false,
+    "right_strict": false
+   },
+   "en-trap-seq-twentieth-term": {
+    "answer_lenient": "87",
+    "answer_strict": "87",
+    "right_lenient": false,
+    "right_strict": false
+   },
+   "id-trap-seq-twentieth-term": {
+    "answer_lenient": "83",
+    "answer_strict": "83",
+    "right_lenient": true,
+    "right_strict": true
+   },
+   "en-trap-seq-count-terms": {
+    "answer_lenient": "32",
+    "answer_strict": "32",
+    "right_lenient": true,
+    "right_strict": true
+   },
+   "id-trap-seq-count-terms": {
+    "answer_lenient": "10",
+    "answer_strict": "10",
+    "right_lenient": false,
+    "right_strict": false
+   },
+   "en-trap-digits-all-even": {
+    "answer_lenient": "625",
+    "answer_strict": "625",
+    "right_lenient": false,
+    "right_strict": false
+   },
+   "id-trap-digits-all-even": {
+    "answer_lenient": "625",
+    "answer_strict": "625",
+    "right_lenient": false,
+    "right_strict": false
+   },
+   "en-trap-rows-chairs-total": {
+    "answer_lenient": "360",
+    "answer_strict": "360",
+    "right_lenient": true,
+    "right_strict": true
+   },
+   "id-trap-rows-chairs-total": {
+    "answer_lenient": "352",
+    "answer_strict": "352",
+    "right_lenient": false,
+    "right_strict": false
+   },
+   "en-trap-count-doses": {
+    "answer_lenient": "8",
+    "answer_strict": "8",
+    "right_lenient": false,
+    "right_strict": false
+   },
+   "id-trap-count-doses": {
+    "answer_lenient": "4",
+    "answer_strict": "4",
+    "right_lenient": false,
+    "right_strict": false
+   },
+   "en-trap-combo-box-two-cakes": {
+    "answer_lenient": "6",
+    "answer_strict": "6",
+    "right_lenient": false,
+    "right_strict": false
+   },
+   "id-trap-combo-box-two-cakes": {
+    "answer_lenient": "6",
+    "answer_strict": "6",
+    "right_lenient": false,
+    "right_strict": false
+   },
+   "en-trap-combo-outfit-optional-hat": {
+    "answer_lenient": "36",
+    "answer_strict": "36",
+    "right_lenient": true,
+    "right_strict": true
+   },
+   "id-trap-combo-outfit-optional-hat": {
+    "answer_lenient": "24",
+    "answer_strict": "24",
+    "right_lenient": false,
+    "right_strict": false
+   },
+   "en-trap-logic-reverse-digits": {
+    "answer_lenient": "16",
+    "answer_strict": "16",
+    "right_lenient": false,
+    "right_strict": false
+   },
+   "id-trap-logic-reverse-digits": {
+    "answer_lenient": "38",
+    "answer_strict": "38",
+    "right_lenient": false,
+    "right_strict": false
+   },
+   "en-trap-sets-carriages": {
+    "answer_lenient": "3",
+    "answer_strict": "3",
+    "right_lenient": false,
+    "right_strict": false
+   },
+   "id-trap-sets-carriages": {
+    "answer_lenient": "9",
+    "answer_strict": "9",
+    "right_lenient": false,
+    "right_strict": false
+   },
+   "en-trap-pigeon-birth-month": {
+    "answer_lenient": "12",
+    "answer_strict": "12",
+    "right_lenient": false,
+    "right_strict": false
+   },
+   "id-trap-pigeon-birth-month": {
+    "answer_lenient": null,
+    "answer_strict": null,
+    "right_lenient": false,
+    "right_strict": false
+   },
+   "en-trap-seq-forward-total": {
+    "answer_lenient": "192",
+    "answer_strict": "192",
+    "right_lenient": false,
+    "right_strict": false
+   },
+   "id-trap-seq-forward-total": {
+    "answer_lenient": "81",
+    "answer_strict": "81",
+    "right_lenient": false,
+    "right_strict": false
+   },
+   "en-trap-count-border-tiles": {
+    "answer_lenient": "32",
+    "answer_strict": "32",
+    "right_lenient": false,
+    "right_strict": false
+   },
+   "id-trap-count-border-tiles": {
+    "answer_lenient": "16",
+    "answer_strict": "16",
+    "right_lenient": false,
+    "right_strict": false
+   },
+   "en-trap-count-stops-between": {
+    "answer_lenient": "10",
+    "answer_strict": "10",
+    "right_lenient": false,
+    "right_strict": false
+   },
+   "id-trap-count-stops-between": {
+    "answer_lenient": "10",
+    "answer_strict": "10",
+    "right_lenient": false,
+    "right_strict": false
+   },
+   "en-trap-league-rounds-odd": {
+    "answer_lenient": "4",
+    "answer_strict": "4",
+    "right_lenient": false,
+    "right_strict": false
+   },
+   "id-trap-league-rounds-odd": {
+    "answer_lenient": "1",
+    "answer_strict": "1",
+    "right_lenient": false,
+    "right_strict": false
+   },
+   "en-trap-count-squares-grid": {
+    "answer_lenient": "13",
+    "answer_strict": "13",
+    "right_lenient": false,
+    "right_strict": false
+   },
+   "id-trap-count-squares-grid": {
+    "answer_lenient": "5",
+    "answer_strict": "5",
+    "right_lenient": false,
+    "right_strict": false
+   },
+   "en-trap-sets-seats-neither": {
+    "answer_lenient": "29",
+    "answer_strict": "29",
+    "right_lenient": false,
+    "right_strict": false
+   },
+   "id-trap-sets-seats-neither": {
+    "answer_lenient": "54",
+    "answer_strict": "54",
+    "right_lenient": false,
+    "right_strict": false
+   },
+   "en-trap-seq-bead-pattern": {
+    "answer_lenient": "21",
+    "answer_strict": "21",
+    "right_lenient": false,
+    "right_strict": false
+   },
+   "id-trap-seq-bead-pattern": {
+    "answer_lenient": "16",
+    "answer_strict": "16",
+    "right_lenient": false,
+    "right_strict": false
+   },
+   "en-trap-digits-sum-nine": {
+    "answer_lenient": "4",
+    "answer_strict": "4",
+    "right_lenient": false,
+    "right_strict": false
+   },
+   "id-trap-digits-sum-nine": {
+    "answer_lenient": "4",
+    "answer_strict": "4",
+    "right_lenient": false,
+    "right_strict": false
+   },
+   "en-trap-league-cross-games": {
+    "answer_lenient": "30",
+    "answer_strict": "30",
+    "right_lenient": true,
+    "right_strict": true
+   },
+   "id-trap-league-cross-games": {
+    "answer_lenient": "6",
+    "answer_strict": "6",
+    "right_lenient": false,
+    "right_strict": false
+   },
+   "en-trap-pigeon-phone-digits": {
+    "answer_lenient": "10",
+    "answer_strict": "10",
+    "right_lenient": false,
+    "right_strict": false
+   },
+   "id-trap-pigeon-phone-digits": {
+    "answer_lenient": "30",
+    "answer_strict": "30",
+    "right_lenient": false,
+    "right_strict": false
+   },
+   "en-trap-logic-votes-guarantee": {
+    "answer_lenient": "100",
+    "answer_strict": "100",
+    "right_lenient": false,
+    "right_strict": false
+   },
+   "id-trap-logic-votes-guarantee": {
+    "answer_lenient": "50",
+    "answer_strict": "50",
+    "right_lenient": false,
+    "right_strict": false
+   },
+   "en-trap-seq-matchstick-squares": {
+    "answer_lenient": "92",
+    "answer_strict": "92",
+    "right_lenient": false,
+    "right_strict": false
+   },
+   "id-trap-seq-matchstick-squares": {
+    "answer_lenient": "45",
+    "answer_strict": "45",
+    "right_lenient": false,
+    "right_strict": false
+   },
+   "en-trap-geo-square-double": {
+    "answer_lenient": "108",
+    "answer_strict": "108",
+    "right_lenient": true,
+    "right_strict": true
+   },
+   "id-trap-geo-square-double": {
+    "answer_lenient": "108",
+    "answer_strict": "108",
+    "right_lenient": true,
+    "right_strict": true
+   },
+   "en-trap-geo-map-distance": {
+    "answer_lenient": "400",
+    "answer_strict": "400",
+    "right_lenient": false,
+    "right_strict": false
+   },
+   "id-trap-geo-map-distance": {
+    "answer_lenient": "4 km",
+    "answer_strict": "4 km",
+    "right_lenient": true,
+    "right_strict": true
+   },
+   "en-trap-geo-map-field": {
+    "answer_lenient": "0.000006",
+    "answer_strict": "0.000006",
+    "right_lenient": false,
+    "right_strict": false
+   },
+   "id-trap-geo-map-field": {
+    "answer_lenient": "0,0006",
+    "answer_strict": "0,0006",
+    "right_lenient": false,
+    "right_strict": false
+   },
+   "en-trap-units-glasses": {
+    "answer_lenient": "7",
+    "answer_strict": "7",
+    "right_lenient": true,
+    "right_strict": true
+   },
+   "id-trap-units-glasses": {
+    "answer_lenient": "7",
+    "answer_strict": "7",
+    "right_lenient": true,
+    "right_strict": true
+   },
+   "en-trap-geo-block-paint": {
+    "answer_lenient": "56",
+    "answer_strict": "56",
+    "right_lenient": false,
+    "right_strict": false
+   },
+   "id-trap-geo-block-paint": {
+    "answer_lenient": "26",
+    "answer_strict": "26",
+    "right_lenient": false,
+    "right_strict": false
+   },
+   "en-trap-geo-floor-tiles": {
+    "answer_lenient": "30",
+    "answer_strict": "30",
+    "right_lenient": false,
+    "right_strict": false
+   },
+   "id-trap-geo-floor-tiles": {
+    "answer_lenient": "75",
+    "answer_strict": "75",
+    "right_lenient": false,
+    "right_strict": false
+   },
+   "en-trap-geo-carton-cubes": {
+    "answer_lenient": "7",
+    "answer_strict": "7",
+    "right_lenient": false,
+    "right_strict": false
+   },
+   "id-trap-geo-carton-cubes": {
+    "answer_lenient": "7",
+    "answer_strict": "7",
+    "right_lenient": false,
+    "right_strict": false
+   },
+   "en-trap-geo-cut-perimeter": {
+    "answer_lenient": "32",
+    "answer_strict": "32",
+    "right_lenient": false,
+    "right_strict": false
+   },
+   "id-trap-geo-cut-perimeter": {
+    "answer_lenient": "44",
+    "answer_strict": "44",
+    "right_lenient": true,
+    "right_strict": true
+   },
+   "en-trap-units-cupcake-sugar": {
+    "answer_lenient": "4",
+    "answer_strict": "4",
+    "right_lenient": true,
+    "right_strict": true
+   },
+   "id-trap-units-cupcake-sugar": {
+    "answer_lenient": "4",
+    "answer_strict": "4",
+    "right_lenient": true,
+    "right_strict": true
+   },
+   "en-trap-units-jar-weight": {
+    "answer_lenient": "350",
+    "answer_strict": "350",
+    "right_lenient": false,
+    "right_strict": false
+   },
+   "id-trap-units-jar-weight": {
+    "answer_lenient": "350",
+    "answer_strict": "350",
+    "right_lenient": false,
+    "right_strict": false
+   },
+   "en-trap-geo-pen-fence": {
+    "answer_lenient": "275",
+    "answer_strict": "275",
+    "right_lenient": false,
+    "right_strict": false
+   },
+   "id-trap-geo-pen-fence": {
+    "answer_lenient": "1560",
+    "answer_strict": "1560",
+    "right_lenient": false,
+    "right_strict": false
+   },
+   "en-trap-geo-tank-pour": {
+    "answer_lenient": "60",
+    "answer_strict": "60",
+    "right_lenient": true,
+    "right_strict": true
+   },
+   "id-trap-geo-tank-pour": {
+    "answer_lenient": "60",
+    "answer_strict": "60",
+    "right_lenient": true,
+    "right_strict": true
+   },
+   "en-trap-everyday-age-triple": {
+    "answer_lenient": "5",
+    "answer_strict": "5",
+    "right_lenient": true,
+    "right_strict": true
+   },
+   "id-trap-everyday-age-triple": {
+    "answer_lenient": "5",
+    "answer_strict": "5",
+    "right_lenient": true,
+    "right_strict": true
+   },
+   "en-trap-everyday-dice-count": {
+    "answer_lenient": "200",
+    "answer_strict": "200",
+    "right_lenient": true,
+    "right_strict": true
+   },
+   "id-trap-everyday-dice-count": {
+    "answer_lenient": "200",
+    "answer_strict": "200",
+    "right_lenient": true,
+    "right_strict": true
+   },
+   "en-trap-everyday-two-coins": {
+    "answer_lenient": "200",
+    "answer_strict": "200",
+    "right_lenient": true,
+    "right_strict": true
+   },
+   "id-trap-everyday-two-coins": {
+    "answer_lenient": "133",
+    "answer_strict": "133",
+    "right_lenient": false,
+    "right_strict": false
+   },
+   "en-trap-geo-stair-carpet": {
+    "answer_lenient": "7",
+    "answer_strict": "7",
+    "right_lenient": true,
+    "right_strict": true
+   },
+   "id-trap-geo-stair-carpet": {
+    "answer_lenient": "20",
+    "answer_strict": "20",
+    "right_lenient": false,
+    "right_strict": false
+   },
+   "en-trap-units-cloth-area": {
+    "answer_lenient": "20,000",
+    "answer_strict": "20,000",
+    "right_lenient": true,
+    "right_strict": true
+   },
+   "id-trap-units-cloth-area": {
+    "answer_lenient": "2000",
+    "answer_strict": "2000",
+    "right_lenient": false,
+    "right_strict": false
+   },
+   "en-trap-units-tank-bottles": {
+    "answer_lenient": "5,000",
+    "answer_strict": "5,000",
+    "right_lenient": true,
+    "right_strict": true
+   },
+   "id-trap-units-tank-bottles": {
+    "answer_lenient": "5",
+    "answer_strict": "5",
+    "right_lenient": false,
+    "right_strict": false
+   },
+   "en-trap-geo-statue-paint": {
+    "answer_lenient": "200",
+    "answer_strict": "200",
+    "right_lenient": false,
+    "right_strict": false
+   },
+   "id-trap-geo-statue-paint": {
+    "answer_lenient": "200",
+    "answer_strict": "200",
+    "right_lenient": false,
+    "right_strict": false
+   },
+   "en-trap-geo-garden-path": {
+    "answer_lenient": "176",
+    "answer_strict": "176",
+    "right_lenient": false,
+    "right_strict": false
+   },
+   "id-trap-geo-garden-path": {
+    "answer_lenient": "308",
+    "answer_strict": "308",
+    "right_lenient": false,
+    "right_strict": false
+   },
+   "en-trap-geo-ladder-slide": {
+    "answer_lenient": "7.48",
+    "answer_strict": "7.48",
+    "right_lenient": false,
+    "right_strict": false
+   },
+   "id-trap-geo-ladder-slide": {
+    "answer_lenient": "7.48",
+    "answer_strict": "7.48",
+    "right_lenient": false,
+    "right_strict": false
+   },
+   "en-trap-everyday-pair-weights": {
+    "answer_lenient": "18",
+    "answer_strict": "18",
+    "right_lenient": true,
+    "right_strict": true
+   },
+   "id-trap-everyday-pair-weights": {
+    "answer_lenient": "18",
+    "answer_strict": "18",
+    "right_lenient": true,
+    "right_strict": true
+   },
+   "en-trap-geo-can-volume": {
+    "answer_lenient": "1200",
+    "answer_strict": "1200",
+    "right_lenient": false,
+    "right_strict": false
+   },
+   "id-trap-geo-can-volume": {
+    "answer_lenient": "942 ml",
+    "answer_strict": "942 ml",
+    "right_lenient": false,
+    "right_strict": false
+   },
+   "en-trap-units-paper-stack": {
+    "answer_lenient": "8",
+    "answer_strict": "8",
+    "right_lenient": true,
+    "right_strict": true
+   },
+   "id-trap-units-paper-stack": {
+    "answer_lenient": "8",
+    "answer_strict": "8",
+    "right_lenient": true,
+    "right_strict": true
+   },
+   "en-trap-geo-photo-enlarge": {
+    "answer_lenient": "1350",
+    "answer_strict": "1350",
+    "right_lenient": true,
+    "right_strict": true
+   },
+   "id-trap-geo-photo-enlarge": {
+    "answer_lenient": "3037,5",
+    "answer_strict": "3037,5",
+    "right_lenient": false,
+    "right_strict": false
+   },
+   "en-trap-everyday-bag-draws": {
+    "answer_lenient": "150",
+    "answer_strict": "150",
+    "right_lenient": true,
+    "right_strict": true
+   },
+   "id-trap-everyday-bag-draws": {
+    "answer_lenient": "0,959",
+    "answer_strict": "0,959",
+    "right_lenient": false,
+    "right_strict": false
+   },
+   "en-trap-everyday-wall-paint": {
+    "answer_lenient": "2",
+    "answer_strict": "2",
+    "right_lenient": false,
+    "right_strict": false
+   },
+   "id-trap-everyday-wall-paint": {
+    "answer_lenient": "8",
+    "answer_strict": "8",
+    "right_lenient": true,
+    "right_strict": true
+   },
+   "en-trap-geo-square-diagonal": {
+    "answer_lenient": "50",
+    "answer_strict": "50",
+    "right_lenient": true,
+    "right_strict": true
+   },
+   "id-trap-geo-square-diagonal": {
+    "answer_lenient": "50",
+    "answer_strict": "50",
+    "right_lenient": true,
+    "right_strict": true
+   },
+   "en-trap-units-coin-bag": {
+    "answer_lenient": "69",
+    "answer_strict": "69",
+    "right_lenient": false,
+    "right_strict": false
+   },
+   "id-trap-units-coin-bag": {
+    "answer_lenient": "65",
+    "answer_strict": "65",
+    "right_lenient": true,
+    "right_strict": true
+   },
+   "en-trap-units-step-count": {
+    "answer_lenient": "2000",
+    "answer_strict": "2000",
+    "right_lenient": true,
+    "right_strict": true
+   },
+   "id-trap-units-step-count": {
+    "answer_lenient": "2000",
+    "answer_strict": "2000",
+    "right_lenient": true,
+    "right_strict": true
+   }
+  },
+  "mistral:7b": {
+   "en-trap-speed-overtaking-trains": {
+    "answer_lenient": "14.7 seconds.",
+    "answer_strict": "14.7 seconds.",
+    "right_lenient": false,
+    "right_strict": false
+   },
+   "id-trap-speed-overtaking-trains": {
+    "answer_lenient": "12 detik",
+    "answer_strict": "12 detik",
+    "right_lenient": false,
+    "right_strict": false
+   },
+   "en-trap-speed-car-catches-motorbike": {
+    "answer_lenient": "120 minutes.",
+    "answer_strict": "120 minutes.",
+    "right_lenient": true,
+    "right_strict": true
+   },
+   "id-trap-speed-car-catches-motorbike": {
+    "answer_lenient": "60 menit",
+    "answer_strict": "60 menit",
+    "right_lenient": false,
+    "right_strict": false
+   },
+   "en-trap-time-swim-lengths": {
+    "answer_lenient": "465 seconds",
+    "answer_strict": "465 seconds",
+    "right_lenient": true,
+    "right_strict": true
+   },
+   "id-trap-time-swim-lengths": {
+    "answer_lenient": "405 detik",
+    "answer_strict": "405 detik",
+    "right_lenient": false,
+    "right_strict": false
+   },
+   "en-trap-work-sewing-join": {
+    "answer_lenient": "1 hour and 20 minutes (or 70 minutes if counting in minutes from the start)",
+    "answer_strict": "1 hour and 20 minutes (or 70 minutes if counting in minutes from the start)",
+    "right_lenient": false,
+    "right_strict": false
+   },
+   "id-trap-work-sewing-join": {
+    "answer_lenient": "6 menit (1 jam Sari + 0,5 jam Dina)",
+    "answer_strict": "6 menit (1 jam Sari + 0,5 jam Dina)",
+    "right_lenient": false,
+    "right_strict": false
+   },
+   "en-trap-time-night-shift": {
+    "answer_lenient": "830 minutes",
+    "answer_strict": "830 minutes",
+    "right_lenient": false,
+    "right_strict": false
+   },
+   "id-trap-time-night-shift": {
+    "answer_lenient": "425 (21.45 - 06.15 = 425 menit)",
+    "answer_strict": "425 (21.45 - 06.15 = 425 menit)",
+    "right_lenient": false,
+    "right_strict": false
+   },
+   "en-trap-speed-kmh-to-metres": {
+    "answer_lenient": "360 meters (since 1 km = 1000 meters, and 72 km/h covers 72000 meters per hour, so in 15 seconds, which is 0.25 hours, it covers 72000 * 0.25 = 18000 meters, and since there are 1000 meters in a kilometer, that's 18000/1000 = 360 meters)",
+    "answer_strict": "360 meters (since 1 km = 1000 meters, and 72 km/h covers 72000 meters per hour, so in 15 seconds, which is 0.25 hours, it covers 72000 * 0.25 = 18000 meters, and since there are 1000 meters in a kilometer, that's 18000/1000 = 360 meters)",
+    "right_lenient": false,
+    "right_strict": false
+   },
+   "id-trap-speed-kmh-to-metres": {
+    "answer_lenient": "1080 meter (karena 15 detik adalah 0,25 jam, dan jarak yang ditempuhnya mobil dalam 1 jam adalah 72 km atau 72.000 m, maka jarak yang ditempuhnya dalam 0,25 jam adalah 72.000 m * 0,25 = 18.000 m, dan 18.000 m adalah 18000 meter)",
+    "answer_strict": "1080 meter (karena 15 detik adalah 0,25 jam, dan jarak yang ditempuhnya mobil dalam 1 jam adalah 72 km atau 72.000 m, maka jarak yang ditempuhnya dalam 0,25 jam adalah 72.000 m * 0,25 = 18.000 m, dan 18.000 m adalah 18000 meter)",
+    "right_lenient": false,
+    "right_strict": false
+   },
+   "en-trap-speed-walkway-against": {
+    "answer_lenient": "120 seconds.",
+    "answer_strict": "120 seconds.",
+    "right_lenient": true,
+    "right_strict": true
+   },
+   "id-trap-speed-walkway-against": {
+    "answer_lenient": "40 detik",
+    "answer_strict": "40 detik",
+    "right_lenient": false,
+    "right_strict": false
+   },
+   "en-trap-time-frying-tempeh": {
+    "answer_lenient": "24 minutes.",
+    "answer_strict": "24 minutes.",
+    "right_lenient": false,
+    "right_strict": false
+   },
+   "id-trap-time-frying-tempeh": {
+    "answer_lenient": "24 menit.",
+    "answer_strict": "24 menit.",
+    "right_lenient": false,
+    "right_strict": false
+   },
+   "en-trap-time-video-double-speed": {
+    "answer_lenient": "60 minutes",
+    "answer_strict": "60 minutes",
+    "right_lenient": true,
+    "right_strict": true
+   },
+   "id-trap-time-video-double-speed": {
+    "answer_lenient": "45 menit",
+    "answer_strict": "45 menit",
+    "right_lenient": false,
+    "right_strict": false
+   },
+   "en-trap-rate-download-megabits": {
+    "answer_lenient": "1.6 seconds",
+    "answer_strict": "1.6 seconds",
+    "right_lenient": false,
+    "right_strict": false
+   },
+   "id-trap-rate-download-megabits": {
+    "answer_lenient": "37.5 GB x 8 bit/byte x (1 detik / 40 Mbps) = 1.25 x 10^6 detik ≈ 125.000 detik.",
+    "answer_strict": "37.5 GB x 8 bit/byte x (1 detik / 40 Mbps) = 1.25 x 10^6 detik ≈ 125.000 detik.",
+    "right_lenient": false,
+    "right_strict": false
+   },
+   "en-trap-time-alarm-snooze": {
+    "answer_lenient": "45 minutes",
+    "answer_strict": "45 minutes",
+    "right_lenient": false,
+    "right_strict": false
+   },
+   "id-trap-time-alarm-snooze": {
+    "answer_lenient": "5.48",
+    "answer_strict": "5.48",
+    "right_lenient": false,
+    "right_strict": false
+   },
+   "en-trap-work-machine-breaks": {
+    "answer_lenient": "1920 bottles",
+    "answer_strict": "1920 bottles",
+    "right_lenient": false,
+    "right_strict": false
+   },
+   "id-trap-work-machine-breaks": {
+    "answer_lenient": "800 (Karena mesin mengisi 40 botol per menit selama 20 menit (40 botol/menit * 20 menit), setelah itu ada 10 menit tidak beroperasi, lalu beroperasi lagi selama 20 menit (40 botol/menit * 20 menit). Total botol yang diisikan selama 1 jam adalah 800 botol.)",
+    "answer_strict": "800 (Karena mesin mengisi 40 botol per menit selama 20 menit (40 botol/menit * 20 menit), setelah itu ada 10 menit tidak beroperasi, lalu beroperasi lagi selama 20 menit (40 botol/menit * 20 menit). Total botol yang diisikan selama 1 jam adalah 800 botol.)",
+    "right_lenient": false,
+    "right_strict": false
+   },
+   "en-trap-work-wall-workers-leave": {
+    "answer_lenient": "7 days.",
+    "answer_strict": "7 days.",
+    "right_lenient": false,
+    "right_strict": false
+   },
+   "id-trap-work-wall-workers-leave": {
+    "answer_lenient": "14",
+    "answer_strict": "14",
+    "right_lenient": false,
+    "right_strict": false
+   },
+   "en-trap-time-slow-clock": {
+    "answer_lenient": "66 minutes",
+    "answer_strict": "66 minutes",
+    "right_lenient": false,
+    "right_strict": false
+   },
+   "id-trap-time-slow-clock": {
+    "answer_lenient": "1060 (10.60 menit sebenarnya telah berlalu sejak pukul 06.00)",
+    "answer_strict": "1060 (10.60 menit sebenarnya telah berlalu sejak pukul 06.00)",
+    "right_lenient": false,
+    "right_strict": false
+   },
+   "en-trap-speed-track-lapping": {
+    "answer_lenient": "400 seconds (or 6 minutes and 40 seconds)",
+    "answer_strict": "400 seconds (or 6 minutes and 40 seconds)",
+    "right_lenient": true,
+    "right_strict": true
+   },
+   "id-trap-speed-track-lapping": {
+    "answer_lenient": "80 detik",
+    "answer_strict": "80 detik",
+    "right_lenient": false,
+    "right_strict": false
+   },
+   "en-trap-rate-dripping-tap": {
+    "answer_lenient": "90 millilitres",
+    "answer_strict": "90 millilitres",
+    "right_lenient": true,
+    "right_strict": true
+   },
+   "id-trap-rate-dripping-tap": {
+    "answer_lenient": "1200 (Karena 2 detik adalah 120 detik dalam satu menit, dan dalam satu menit, jumlah tetes yang bocor adalah 120 x 20 = 2400 mililiter. Namun, karena setiap tetes hanya 1 mililiter, maka jumlah air yang bocor dalam satu menit adalah 2400 mililiter. Dalam satu jam, jumlah air yang bocor adalah 2400 x 60 = 144000 mililiter atau 1200 mililiter.)",
+    "answer_strict": "1200 (Karena 2 detik adalah 120 detik dalam satu menit, dan dalam satu menit, jumlah tetes yang bocor adalah 120 x 20 = 2400 mililiter. Namun, karena setiap tetes hanya 1 mililiter, maka jumlah air yang bocor dalam satu menit adalah 2400 mililiter. Dalam satu jam, jumlah air yang bocor adalah 2400 x 60 = 144000 mililiter atau 1200 mililiter.)",
+    "right_lenient": false,
+    "right_strict": false
+   },
+   "en-trap-speed-plane-wind": {
+    "answer_lenient": null,
+    "answer_strict": null,
+    "right_lenient": false,
+    "right_strict": false
+   },
+   "id-trap-speed-plane-wind": {
+    "answer_lenient": "120 km/jam (menggunakan rumus: 600 km/2 jam = 300 km/jam dalam angin, dan 600 km/3 jam = 200 km/jam melawan angin. Kemudian, kecepatan pesawat saat tidak ada angin adalah perbedaan antara kecepatan pesawat dalam angin dan melawan angin, yaitu 300 km/jam - 200 km/jam = 100 km/jam)",
+    "answer_strict": "120 km/jam (menggunakan rumus: 600 km/2 jam = 300 km/jam dalam angin, dan 600 km/3 jam = 200 km/jam melawan angin. Kemudian, kecepatan pesawat saat tidak ada angin adalah perbedaan antara kecepatan pesawat dalam angin dan melawan angin, yaitu 300 km/jam - 200 km/jam = 100 km/jam)",
+    "right_lenient": false,
+    "right_strict": false
+   },
+   "en-trap-time-bus-wait": {
+    "answer_lenient": "40 minutes",
+    "answer_strict": "40 minutes",
+    "right_lenient": false,
+    "right_strict": false
+   },
+   "id-trap-time-bus-wait": {
+    "answer_lenient": "15 menit",
+    "answer_strict": "15 menit",
+    "right_lenient": false,
+    "right_strict": false
+   },
+   "en-trap-work-car-wash-line": {
+    "answer_lenient": "210 minutes",
+    "answer_strict": "210 minutes",
+    "right_lenient": false,
+    "right_strict": false
+   },
+   "id-trap-work-car-wash-line": {
+    "answer_lenient": "50 menit",
+    "answer_strict": "50 menit",
+    "right_lenient": false,
+    "right_strict": false
+   },
+   "en-trap-speed-late-early": {
+    "answer_lenient": "3.33 minutes",
+    "answer_strict": "3.33 minutes",
+    "right_lenient": false,
+    "right_strict": false
+   },
+   "id-trap-speed-late-early": {
+    "answer_lenient": "10 menit.",
+    "answer_strict": "10 menit.",
+    "right_lenient": false,
+    "right_strict": false
+   },
+   "en-trap-time-hotel-nights": {
+    "answer_lenient": "4 nights",
+    "answer_strict": "4 nights",
+    "right_lenient": true,
+    "right_strict": true
+   },
+   "id-trap-time-hotel-nights": {
+    "answer_lenient": "3 malam",
+    "answer_strict": "3 malam",
+    "right_lenient": false,
+    "right_strict": false
+   },
+   "en-trap-rate-phone-charge": {
+    "answer_lenient": "120 minutes.",
+    "answer_strict": "120 minutes.",
+    "right_lenient": false,
+    "right_strict": false
+   },
+   "id-trap-rate-phone-charge": {
+    "answer_lenient": "60 menit (karena kecepatan yang sama, jika 30 menit diperlukan untuk mengisi dari 20% menjadi 50%, maka 60 menit akan diperlukan untuk mengisi dari 50% menjadi 100%)",
+    "answer_strict": "60 menit (karena kecepatan yang sama, jika 30 menit diperlukan untuk mengisi dari 20% menjadi 50%, maka 60 menit akan diperlukan untuk mengisi dari 50% menjadi 100%)",
+    "right_lenient": true,
+    "right_strict": true
+   },
+   "en-trap-speed-staggered-meet": {
+    "answer_lenient": "78 minutes after 08:00 do they meet.",
+    "answer_strict": "78 minutes after 08:00 do they meet.",
+    "right_lenient": false,
+    "right_strict": false
+   },
+   "id-trap-speed-staggered-meet": {
+    "answer_lenient": "300 min (5 jam)",
+    "answer_strict": "300 min (5 jam)",
+    "right_lenient": false,
+    "right_strict": false
+   },
+   "en-trap-rate-candles-height": {
+    "answer_lenient": "10 hours.",
+    "answer_strict": "10 hours.",
+    "right_lenient": false,
+    "right_strict": false
+   },
+   "id-trap-rate-candles-height": {
+    "answer_lenient": "6,5 jam",
+    "answer_strict": "6,5 jam",
+    "right_lenient": false,
+    "right_strict": false
+   },
+   "en-trap-speed-faster-time-saved": {
+    "answer_lenient": "-20%.",
+    "answer_strict": "20% (or -20%, considering a decrease in time)",
+    "right_lenient": true,
+    "right_strict": true
+   },
+   "id-trap-speed-faster-time-saved": {
+    "answer_lenient": "20%",
+    "answer_strict": "20%",
+    "right_lenient": true,
+    "right_strict": true
+   },
+   "en-trap-work-pump-slows": {
+    "answer_lenient": "14 hours.",
+    "answer_strict": "14 hours.",
+    "right_lenient": false,
+    "right_strict": false
+   },
+   "id-trap-work-pump-slows": {
+    "answer_lenient": "10",
+    "answer_strict": "10",
+    "right_lenient": true,
+    "right_strict": true
+   },
+   "en-trap-speed-echo-cliff": {
+    "answer_lenient": "119.2 meters (approximately)",
+    "answer_strict": "119.2 meters (approximately)",
+    "right_lenient": false,
+    "right_strict": false
+   },
+   "id-trap-speed-echo-cliff": {
+    "answer_lenient": "1360 (Karena suara merambah dengan kecepatan 340 meter per detik dan ditemukan 4 detik setelah Budi berteriak, maka jarak tebing adalah 340 x 4 = 1360 meter)",
+    "answer_strict": "1360 (Karena suara merambah dengan kecepatan 340 meter per detik dan ditemukan 4 detik setelah Budi berteriak, maka jarak tebing adalah 340 x 4 = 1360 meter)",
+    "right_lenient": false,
+    "right_strict": false
+   },
+   "en-trap-rate-ticket-counter": {
+    "answer_lenient": "11 minutes after 08:00.",
+    "answer_strict": "11 minutes after 08:00.",
+    "right_lenient": false,
+    "right_strict": false
+   },
+   "id-trap-rate-ticket-counter": {
+    "answer_lenient": "36 menit",
+    "answer_strict": "36 menit",
+    "right_lenient": false,
+    "right_strict": false
+   },
+   "en-trap-time-ferry-crossings": {
+    "answer_lenient": "7 crossings",
+    "answer_strict": "7 crossings",
+    "right_lenient": false,
+    "right_strict": false
+   },
+   "id-trap-time-ferry-crossings": {
+    "answer_lenient": "6 kali (Karena setiap bolak-balik penyeberangan membutuhkan 50 menit + 10 menit = 60 menit, dan 12 jam adalah 720 menit. Maka untuk menghasilkan 60 menit dalam 720 menit, harus ada 720/60 = 12 kali bolak-balik, tetapi karena setiap bolak-balik terdiri dari penyeberangan dan pulang, maka jumlah kali penyeberangan adalah 12/2 = 6 kali)",
+    "answer_strict": "6 kali (Karena setiap bolak-balik penyeberangan membutuhkan 50 menit + 10 menit = 60 menit, dan 12 jam adalah 720 menit. Maka untuk menghasilkan 60 menit dalam 720 menit, harus ada 720/60 = 12 kali bolak-balik, tetapi karena setiap bolak-balik terdiri dari penyeberangan dan pulang, maka jumlah kali penyeberangan adalah 12/2 = 6 kali)",
+    "right_lenient": true,
+    "right_strict": true
+   },
+   "en-trap-time-oven-batches": {
+    "answer_lenient": "75 minutes",
+    "answer_strict": "75 minutes",
+    "right_lenient": false,
+    "right_strict": false
+   },
+   "id-trap-time-oven-batches": {
+    "answer_lenient": "940 menit.",
+    "answer_strict": "350 menit",
+    "right_lenient": false,
+    "right_strict": false
+   },
+   "en-trap-pct-rate-increase": {
+    "answer_lenient": "The interest rate increased by 50%.",
+    "answer_strict": "The interest rate increased by 50%.",
+    "right_lenient": true,
+    "right_strict": true
+   },
+   "id-trap-pct-rate-increase": {
+    "answer_lenient": "50%",
+    "answer_strict": "50%",
+    "right_lenient": true,
+    "right_strict": true
+   },
+   "en-trap-money-margin-price": {
+    "answer_lenient": "240,000",
+    "answer_strict": "240,000",
+    "right_lenient": false,
+    "right_strict": false
+   },
+   "id-trap-money-margin-price": {
+    "answer_lenient": "240000",
+    "answer_strict": "240000",
+    "right_lenient": false,
+    "right_strict": false
+   },
+   "en-trap-avg-two-classes": {
+    "answer_lenient": "74",
+    "answer_strict": "74",
+    "right_lenient": true,
+    "right_strict": true
+   },
+   "id-trap-avg-two-classes": {
+    "answer_lenient": "76 (Menghitung rata-rata dengan cara menambahkan jumlah nilai rata-rata kelas A dan B, kemudian membagi hasilnya dengan jumlah siswa yang ada di kedua kelas)",
+    "answer_strict": "76 (Menghitung rata-rata dengan cara menambahkan jumlah nilai rata-rata kelas A dan B, kemudian membagi hasilnya dengan jumlah siswa yang ada di kedua kelas)",
+    "right_lenient": false,
+    "right_strict": false
+   },
+   "en-trap-money-forgot-wallet": {
+    "answer_lenient": "13500000",
+    "answer_strict": "13500000",
+    "right_lenient": false,
+    "right_strict": false
+   },
+   "id-trap-money-forgot-wallet": {
+    "answer_lenient": "120.000",
+    "answer_strict": "120.000",
+    "right_lenient": false,
+    "right_strict": false
+   },
+   "en-trap-money-refund-share": {
+    "answer_lenient": "150000",
+    "answer_strict": "150000",
+    "right_lenient": false,
+    "right_strict": false
+   },
+   "id-trap-money-refund-share": {
+    "answer_lenient": "40.000",
+    "answer_strict": "40.000",
+    "right_lenient": false,
+    "right_strict": false
+   },
+   "en-trap-money-two-phones": {
+    "answer_lenient": "0",
+    "answer_strict": "0",
+    "right_lenient": false,
+    "right_strict": false
+   },
+   "id-trap-money-two-phones": {
+    "answer_lenient": "2.480.000",
+    "answer_strict": "2.480.000",
+    "right_lenient": false,
+    "right_strict": false
+   },
+   "en-trap-avg-fuel-two-buys": {
+    "answer_lenient": "9000",
+    "answer_strict": "9000",
+    "right_lenient": true,
+    "right_strict": true
+   },
+   "id-trap-avg-fuel-two-buys": {
+    "answer_lenient": "96.000",
+    "answer_strict": "96.000",
+    "right_lenient": false,
+    "right_strict": false
+   },
+   "en-trap-pct-glasses-staff": {
+    "answer_lenient": "35% of all the staff wear glasses.",
+    "answer_strict": "35% of all the staff wear glasses.",
+    "right_lenient": true,
+    "right_strict": true
+   },
+   "id-trap-pct-glasses-staff": {
+    "answer_lenient": "75%",
+    "answer_strict": "75%",
+    "right_lenient": false,
+    "right_strict": false
+   },
+   "en-trap-money-tiered-commission": {
+    "answer_lenient": "1,700,000",
+    "answer_strict": "1,700,000",
+    "right_lenient": true,
+    "right_strict": true
+   },
+   "id-trap-money-tiered-commission": {
+    "answer_lenient": "1.250.000 (5% dari Rp 10.000.000 + 8% dari 25.000.000 - 5% dari 10.000.000)",
+    "answer_strict": "1.250.000 (5% dari Rp 10.000.000 + 8% dari 25.000.000 - 5% dari 10.000.000)",
+    "right_lenient": false,
+    "right_strict": false
+   },
+   "en-trap-money-flat-installment": {
+    "answer_lenient": "121428",
+    "answer_strict": "121428",
+    "right_lenient": false,
+    "right_strict": false
+   },
+   "id-trap-money-flat-installment": {
+    "answer_lenient": "100.000 (cicilan bulanan pertama dalam rupiah)",
+    "answer_strict": "100.000",
+    "right_lenient": false,
+    "right_strict": false
+   },
+   "en-trap-ratio-share-difference": {
+    "answer_lenient": "480000",
+    "answer_strict": "480000",
+    "right_lenient": false,
+    "right_strict": false
+   },
+   "id-trap-ratio-share-difference": {
+    "answer_lenient": "1.800.000",
+    "answer_strict": "1.800.000",
+    "right_lenient": false,
+    "right_strict": false
+   },
+   "en-trap-ratio-coffee-blend": {
+    "answer_lenient": "The café uses 0.5 kg of the cheaper beans.",
+    "answer_strict": "The café uses 0.5 kg of the cheaper beans.",
+    "right_lenient": false,
+    "right_strict": false
+   },
+   "id-trap-ratio-coffee-blend": {
+    "answer_lenient": "2 kg biji kopi yang lebih mahal yang dipakai.",
+    "answer_strict": "2 kg biji kopi yang lebih mahal yang dipakai.",
+    "right_lenient": false,
+    "right_strict": false
+   },
+   "en-trap-pct-order-difference": {
+    "answer_lenient": "0",
+    "answer_strict": "0",
+    "right_lenient": true,
+    "right_strict": true
+   },
+   "id-trap-pct-order-difference": {
+    "answer_lenient": "0",
+    "answer_strict": "0",
+    "right_lenient": true,
+    "right_strict": true
+   },
+   "en-trap-money-deposit-months": {
+    "answer_lenient": "386578.43 (rounded to the nearest whole number)",
+    "answer_strict": "386578.43 (rounded to the nearest whole number)",
+    "right_lenient": false,
+    "right_strict": false
+   },
+   "id-trap-money-deposit-months": {
+    "answer_lenient": "400.000",
+    "answer_strict": "400.000",
+    "right_lenient": true,
+    "right_strict": true
+   },
+   "en-trap-money-cross-rate": {
+    "answer_lenient": "400 Singapore dollars (approximately)",
+    "answer_strict": "400 Singapore dollars (approximately)",
+    "right_lenient": true,
+    "right_strict": true
+   },
+   "id-trap-money-cross-rate": {
+    "answer_lenient": "25 dolar Singapura (250000 Rupiah)",
+    "answer_strict": "25 dolar Singapura (250000 Rupiah)",
+    "right_lenient": false,
+    "right_strict": false
+   },
+   "en-trap-money-pens-box": {
+    "answer_lenient": "27000",
+    "answer_strict": "27000",
+    "right_lenient": false,
+    "right_strict": false
+   },
+   "id-trap-money-pens-box": {
+    "answer_lenient": "45.000 (Karena 15 batang pulpen tidak hanya dapat dibeli dalam satu kotak, maka harus dibeli 1 batang lebih dari kotak, yaitu 13 batang, sehingga biaya untuk membeli 13 batang adalah 13 x Rp 3.000 = Rp 39.000. Namun, karena sisa Rp 4.000 tidak hanya dapat dibeli dalam satu batang, maka harus dibeli 1 kotak lebih, yaitu 13 + 12 = 25 batang. Biaya untuk membeli 25 batang adalah 25 x Rp 3.000 = Rp 75.000. Namun, karena sisa Rp 25.000 tidak hanya dapat dibeli dalam satu kotak, maka harus dibeli 1 kotak lebih, yaitu 25 + 12 = 37 batang. Biaya untuk membeli 37 batang adalah 37 x Rp 3.000 = Rp 111.000. Namun, karena sisa Rp 26.000 tidak hanya dapat dibeli dalam satu kotak, maka harus dibeli 1 kotak lebih, yaitu 37 + 12 = 49 batang. Biaya untuk membeli 49 batang adalah 49 x Rp 3.000 = Rp 147.000. Namun, karena sisa Rp 4.000 tidak hanya dapat dibeli dalam satu batang, maka harus dibeli 1 kotak lebih, yaitu 49 + 12 = 61 batang. Biaya untuk membeli 61 batang adalah 61 x Rp 3.000 = Rp 183.000. Namun, karena sisa Rp 18.000 tidak hanya dapat dibeli dalam satu batang, maka harus dibeli 1 kotak lebih, yaitu 61 + 12 = 73 batang. Biaya untuk membeli 73 batang adalah 73 x Rp 3.000 = Rp 219.000. Namun, karena sisa Rp 14.000 tidak hanya dapat dibeli dalam satu batang, maka harus dibeli 1 kotak lebih, yaitu 73 + 12 = 85 batang. Biaya untuk membeli 85 batang adalah 85 x Rp 3.000 = Rp 255.000. Namun, karena sisa Rp 10.000 tidak hanya dapat dibeli dalam satu batang, maka harus dibeli 1 kotak lebih, yaitu 85 + 12 = 97 batang. Biaya untuk membeli 97 batang adalah 97 x Rp 3.000 = Rp 291.000. Namun, karena sisa Rp 6.000 tidak hanya dapat dibeli dalam satu batang, maka harus dibeli 1 kotak lebih, yaitu 97 + 12 = 109 batang. Biaya untuk membeli 109 batang adalah 109 x Rp 3.000 = Rp 327.000. Namun, karena sisa Rp 16.000 tidak hanya dapat dibeli dalam satu batang, maka harus dibeli 1 kotak lebih, yaitu 109 + 12 = 12",
+    "answer_strict": "45.000 (Karena 15 batang pulpen tidak hanya dapat dibeli dalam satu kotak, maka harus dibeli 1 batang lebih dari kotak, yaitu 13 batang, sehingga biaya untuk membeli 13 batang adalah 13 x Rp 3.000 = Rp 39.000. Namun, karena sisa Rp 4.000 tidak hanya dapat dibeli dalam satu batang, maka harus dibeli 1 kotak lebih, yaitu 13 + 12 = 25 batang. Biaya untuk membeli 25 batang adalah 25 x Rp 3.000 = Rp 75.000. Namun, karena sisa Rp 25.000 tidak hanya dapat dibeli dalam satu kotak, maka harus dibeli 1 kotak lebih, yaitu 25 + 12 = 37 batang. Biaya untuk membeli 37 batang adalah 37 x Rp 3.000 = Rp 111.000. Namun, karena sisa Rp 26.000 tidak hanya dapat dibeli dalam satu kotak, maka harus dibeli 1 kotak lebih, yaitu 37 + 12 = 49 batang. Biaya untuk membeli 49 batang adalah 49 x Rp 3.000 = Rp 147.000. Namun, karena sisa Rp 4.000 tidak hanya dapat dibeli dalam satu batang, maka harus dibeli 1 kotak lebih, yaitu 49 + 12 = 61 batang. Biaya untuk membeli 61 batang adalah 61 x Rp 3.000 = Rp 183.000. Namun, karena sisa Rp 18.000 tidak hanya dapat dibeli dalam satu batang, maka harus dibeli 1 kotak lebih, yaitu 61 + 12 = 73 batang. Biaya untuk membeli 73 batang adalah 73 x Rp 3.000 = Rp 219.000. Namun, karena sisa Rp 14.000 tidak hanya dapat dibeli dalam satu batang, maka harus dibeli 1 kotak lebih, yaitu 73 + 12 = 85 batang. Biaya untuk membeli 85 batang adalah 85 x Rp 3.000 = Rp 255.000. Namun, karena sisa Rp 10.000 tidak hanya dapat dibeli dalam satu batang, maka harus dibeli 1 kotak lebih, yaitu 85 + 12 = 97 batang. Biaya untuk membeli 97 batang adalah 97 x Rp 3.000 = Rp 291.000. Namun, karena sisa Rp 6.000 tidak hanya dapat dibeli dalam satu batang, maka harus dibeli 1 kotak lebih, yaitu 97 + 12 = 109 batang. Biaya untuk membeli 109 batang adalah 109 x Rp 3.000 = Rp 327.000. Namun, karena sisa Rp 16.000 tidak hanya dapat dibeli dalam satu batang, maka harus dibeli 1 kotak lebih, yaitu 109 + 12 = 12",
+    "right_lenient": true,
+    "right_strict": true
+   },
+   "en-trap-pct-staff-total": {
+    "answer_lenient": "300 employees.",
+    "answer_strict": "300 employees.",
+    "right_lenient": true,
+    "right_strict": true
+   },
+   "id-trap-pct-staff-total": {
+    "answer_lenient": "120 (Menghitung dengan perbandingan persentase: 100% - 40% insinyur - 25% senior insinyur - 30 senior insinyur = 45% insinyur junior, lalu menghitung jumlah karyawan total dengan persentase yang tersisa: 100% - 40% insinyur - 25% senior insinyur = 35% karyawan yang bukan insinyur, lalu menghitung jumlah karyawan total dengan rumus: 100 / (1 - 35%) = 120)",
+    "answer_strict": "120 (Menghitung dengan perbandingan persentase: 100% - 40% insinyur - 25% senior insinyur - 30 senior insinyur = 45% insinyur junior, lalu menghitung jumlah karyawan total dengan persentase yang tersisa: 100% - 40% insinyur - 25% senior insinyur = 35% karyawan yang bukan insinyur, lalu menghitung jumlah karyawan total dengan rumus: 100 / (1 - 35%) = 120)",
+    "right_lenient": false,
+    "right_strict": false
+   },
+   "en-trap-ratio-paint-white": {
+    "answer_lenient": "2 litres",
+    "answer_strict": "2 litres",
+    "right_lenient": true,
+    "right_strict": true
+   },
+   "id-trap-ratio-paint-white": {
+    "answer_lenient": "5 liter cat putih yang harus ditambahkan.",
+    "answer_strict": "5 liter cat putih yang harus ditambahkan.",
+    "right_lenient": false,
+    "right_strict": false
+   },
+   "en-trap-money-profit-amount": {
+    "answer_lenient": "25000",
+    "answer_strict": "25000",
+    "right_lenient": false,
+    "right_strict": false
+   },
+   "id-trap-money-profit-amount": {
+    "answer_lenient": "75000",
+    "answer_strict": "75000",
+    "right_lenient": false,
+    "right_strict": false
+   },
+   "en-trap-money-taxi-halfway": {
+    "answer_lenient": "30000",
+    "answer_strict": "30000",
+    "right_lenient": true,
+    "right_strict": true
+   },
+   "id-trap-money-taxi-halfway": {
+    "answer_lenient": "90.000",
+    "answer_strict": "90.000",
+    "right_lenient": false,
+    "right_strict": false
+   },
+   "en-trap-money-credit-extra": {
+    "answer_lenient": "1,000,000",
+    "answer_strict": "1,000,000",
+    "right_lenient": false,
+    "right_strict": false
+   },
+   "id-trap-money-credit-extra": {
+    "answer_lenient": "4.000.000",
+    "answer_strict": "4.000.000",
+    "right_lenient": false,
+    "right_strict": false
+   },
+   "en-trap-ratio-recipe-limit": {
+    "answer_lenient": "20",
+    "answer_strict": "20",
+    "right_lenient": false,
+    "right_strict": false
+   },
+   "id-trap-ratio-recipe-limit": {
+    "answer_lenient": "18 orang. Untuk mengubah resep kue dengan perbandingan yang tepat, kita perlu mengurangi jumlah telur dan tepung dengan perbandingan 1:2 (karena Ani memiliki 5 butir telur dan 360 gram tepung). Hal ini artinya, kita harus mengurangi 2 butir telur dan 120 gram tepung dari resep asal (3 butir telur dan 240 gram tepung). Setelah itu, kita perlu menambahkan 3 butir telur lagi karena Ani memiliki lebih banyak telur. Jadi, resep kue yang dapat dibuat oleh Ani adalah:",
+    "answer_strict": "18 orang. Untuk mengubah resep kue dengan perbandingan yang tepat, kita perlu mengurangi jumlah telur dan tepung dengan perbandingan 1:2 (karena Ani memiliki 5 butir telur dan 360 gram tepung). Hal ini artinya, kita harus mengurangi 2 butir telur dan 120 gram tepung dari resep asal (3 butir telur dan 240 gram tepung). Setelah itu, kita perlu menambahkan 3 butir telur lagi karena Ani memiliki lebih banyak telur. Jadi, resep kue yang dapat dibuat oleh Ani adalah:",
+    "right_lenient": true,
+    "right_strict": true
+   },
+   "en-trap-ratio-profit-months": {
+    "answer_lenient": "21666667",
+    "answer_strict": "21666667",
+    "right_lenient": false,
+    "right_strict": false
+   },
+   "id-trap-ratio-profit-months": {
+    "answer_lenient": "12.000.000",
+    "answer_strict": "12.000.000",
+    "right_lenient": false,
+    "right_strict": false
+   },
+   "en-trap-money-capped-discount": {
+    "answer_lenient": "350000",
+    "answer_strict": "350000",
+    "right_lenient": true,
+    "right_strict": true
+   },
+   "id-trap-money-capped-discount": {
+    "answer_lenient": "320.000",
+    "answer_strict": "320.000",
+    "right_lenient": false,
+    "right_strict": false
+   },
+   "en-trap-money-group-ticket": {
+    "answer_lenient": "442500",
+    "answer_strict": "442500",
+    "right_lenient": false,
+    "right_strict": false
+   },
+   "id-trap-money-group-ticket": {
+    "answer_lenient": "420.000 (9 tiket dibeli dengan harga normal, kemudian 1 tiket lebih dibeli untuk mendapat potongan 15% pada 10 tiket, sehingga harga yang harus dibayar adalah 450.000 - (450.000 * 0.15) = 420.000 rupiah.",
+    "answer_strict": "420.000 (9 tiket dibeli dengan harga normal, kemudian 1 tiket lebih dibeli untuk mendapat potongan 15% pada 10 tiket, sehingga harga yang harus dibayar adalah 450.000 - (450.000 * 0.15) = 420.000 rupiah.",
+    "right_lenient": false,
+    "right_strict": false
+   },
+   "en-trap-money-print-per-copy": {
+    "answer_lenient": "3900",
+    "answer_strict": "3900",
+    "right_lenient": false,
+    "right_strict": false
+   },
+   "id-trap-money-print-per-copy": {
+    "answer_lenient": "3500",
+    "answer_strict": "3500",
+    "right_lenient": false,
+    "right_strict": false
+   },
+   "en-trap-money-break-even-cups": {
+    "answer_lenient": "1,010 cups",
+    "answer_strict": "1,010 cups",
+    "right_lenient": false,
+    "right_strict": false
+   },
+   "id-trap-money-break-even-cups": {
+    "answer_lenient": "250 gelas yang harus ia jual dalam sebulan agar untungnya Rp 1.000.000 setelah membayar sewa.",
+    "answer_strict": "250 gelas yang harus ia jual dalam sebulan agar untungnya Rp 1.000.000 setelah membayar sewa.",
+    "right_lenient": false,
+    "right_strict": false
+   },
+   "en-trap-avg-misread-entry": {
+    "answer_lenient": "42",
+    "answer_strict": "42",
+    "right_lenient": true,
+    "right_strict": true
+   },
+   "id-trap-avg-misread-entry": {
+    "answer_lenient": "43,57 (Rata-rata yang benar dapat dibuat dengan menghapus nilai yang tidak sesuai dan menggunakan rata-rata dari 19 nilai yang tersisa)",
+    "answer_strict": "43,57 (Rata-rata yang benar dapat dibuat dengan menghapus nilai yang tidak sesuai dan menggunakan rata-rata dari 19 nilai yang tersisa)",
+    "right_lenient": false,
+    "right_strict": false
+   },
+   "en-trap-ratio-catering-fee": {
+    "answer_lenient": "500,000 - (work_proportion * 10) * (6/10) * (5/4)",
+    "answer_strict": "500,000 - (work_proportion * 10) * (6/10) * (5/4)",
+    "right_lenient": false,
+    "right_strict": false
+   },
+   "id-trap-ratio-catering-fee": {
+    "answer_lenient": "440000",
+    "answer_strict": "440000",
+    "right_lenient": false,
+    "right_strict": false
+   },
+   "en-trap-pct-profit-squeeze": {
+    "answer_lenient": "The profit fell by 30%.",
+    "answer_strict": "The profit fell by 30%.",
+    "right_lenient": true,
+    "right_strict": true
+   },
+   "id-trap-pct-profit-squeeze": {
+    "answer_lenient": "16%",
+    "answer_strict": "16%",
+    "right_lenient": false,
+    "right_strict": false
+   },
+   "en-trap-count-ticket-range": {
+    "answer_lenient": "97 tickets were sold.",
+    "answer_strict": "97 tickets were sold.",
+    "right_lenient": false,
+    "right_strict": false
+   },
+   "id-trap-count-ticket-range": {
+    "answer_lenient": "49 (karena nomor 37 sampai 85 adalah 50 nomor)",
+    "answer_strict": "49 (karena nomor 37 sampai 85 adalah 50 nomor)",
+    "right_lenient": true,
+    "right_strict": true
+   },
+   "en-trap-count-stair-flights": {
+    "answer_lenient": "900 seconds.",
+    "answer_strict": "900 seconds.",
+    "right_lenient": false,
+    "right_strict": false
+   },
+   "id-trap-count-stair-flights": {
+    "answer_lenient": "330 detik",
+    "answer_strict": "330 detik",
+    "right_lenient": false,
+    "right_strict": false
+   },
+   "en-trap-count-even-between": {
+    "answer_lenient": "22 (16, 18, 20, 22, 24, 26, 28, 30, 32, 34, 36, 38, 40, 42, 44, 46, 48, 50, 52, 54, 56)",
+    "answer_strict": "22 (16, 18, 20, 22, 24, 26, 28, 30, 32, 34, 36, 38, 40, 42, 44, 46, 48, 50, 52, 54, 56)",
+    "right_lenient": true,
+    "right_strict": true
+   },
+   "id-trap-count-even-between": {
+    "answer_lenient": "16, 20, 24, 28, 32, 36, 40, 44, 48, 50, 54, 56, 58, 60",
+    "answer_strict": "16, 20, 24, 28, 32, 36, 40, 44, 48, 50, 54, 56, 58, 60",
+    "right_lenient": false,
+    "right_strict": false
+   },
+   "en-trap-sets-only-futsal": {
+    "answer_lenient": "8",
+    "answer_strict": "8",
+    "right_lenient": false,
+    "right_strict": false
+   },
+   "id-trap-sets-only-futsal": {
+    "answer_lenient": "8 (25 - 17)",
+    "answer_strict": "8 (25 - 17)",
+    "right_lenient": false,
+    "right_strict": false
+   },
+   "en-trap-sets-exactly-one-language": {
+    "answer_lenient": "2 employees speak exactly one of these two languages.",
+    "answer_strict": "2 employees speak exactly one of these two languages.",
+    "right_lenient": false,
+    "right_strict": false
+   },
+   "id-trap-sets-exactly-one-language": {
+    "answer_lenient": "9",
+    "answer_strict": "9",
+    "right_lenient": false,
+    "right_strict": false
+   },
+   "en-trap-pigeon-draw-blue": {
+    "answer_lenient": "10",
+    "answer_strict": "10",
+    "right_lenient": false,
+    "right_strict": false
+   },
+   "id-trap-pigeon-draw-blue": {
+    "answer_lenient": "15",
+    "answer_strict": "15",
+    "right_lenient": false,
+    "right_strict": false
+   },
+   "en-trap-pigeon-draw-three-same": {
+    "answer_lenient": "6",
+    "answer_strict": "6",
+    "right_lenient": true,
+    "right_strict": true
+   },
+   "id-trap-pigeon-draw-three-same": {
+    "answer_lenient": "3",
+    "answer_strict": "3",
+    "right_lenient": false,
+    "right_strict": false
+   },
+   "en-trap-league-points-draws": {
+    "answer_lenient": "87 points",
+    "answer_strict": "87 points",
+    "right_lenient": false,
+    "right_strict": false
+   },
+   "id-trap-league-points-draws": {
+    "answer_lenient": "33 poin - 0 poin = 33 poin.",
+    "answer_strict": "12 poin",
+    "right_lenient": false,
+    "right_strict": false
+   },
+   "en-trap-seq-twentieth-term": {
+    "answer_lenient": "23",
+    "answer_strict": "23",
+    "right_lenient": false,
+    "right_strict": false
+   },
+   "id-trap-seq-twentieth-term": {
+    "answer_lenient": "73",
+    "answer_strict": "73",
+    "right_lenient": false,
+    "right_strict": false
+   },
+   "en-trap-seq-count-terms": {
+    "answer_lenient": "31",
+    "answer_strict": "31",
+    "right_lenient": false,
+    "right_strict": false
+   },
+   "id-trap-seq-count-terms": {
+    "answer_lenient": null,
+    "answer_strict": null,
+    "right_lenient": false,
+    "right_strict": false
+   },
+   "en-trap-digits-all-even": {
+    "answer_lenient": "10240",
+    "answer_strict": "10240",
+    "right_lenient": false,
+    "right_strict": false
+   },
+   "id-trap-digits-all-even": {
+    "answer_lenient": "0000.",
+    "answer_strict": "0",
+    "right_lenient": false,
+    "right_strict": false
+   },
+   "en-trap-rows-chairs-total": {
+    "answer_lenient": "630",
+    "answer_strict": "630",
+    "right_lenient": false,
+    "right_strict": false
+   },
+   "id-trap-rows-chairs-total": {
+    "answer_lenient": "135",
+    "answer_strict": "135",
+    "right_lenient": false,
+    "right_strict": false
+   },
+   "en-trap-count-doses": {
+    "answer_lenient": "Ani takes 12 tablets in total.",
+    "answer_strict": "Ani takes 12 tablets in total.",
+    "right_lenient": false,
+    "right_strict": false
+   },
+   "id-trap-count-doses": {
+    "answer_lenient": "48 tablet",
+    "answer_strict": "48 tablet",
+    "right_lenient": false,
+    "right_strict": false
+   },
+   "en-trap-combo-box-two-cakes": {
+    "answer_lenient": "6",
+    "answer_strict": "6",
+    "right_lenient": false,
+    "right_strict": false
+   },
+   "id-trap-combo-box-two-cakes": {
+    "answer_lenient": "6",
+    "answer_strict": "6",
+    "right_lenient": false,
+    "right_strict": false
+   },
+   "en-trap-combo-outfit-optional-hat": {
+    "answer_lenient": "72 different outfits.",
+    "answer_strict": "72 different outfits.",
+    "right_lenient": false,
+    "right_strict": false
+   },
+   "id-trap-combo-outfit-optional-hat": {
+    "answer_lenient": "6",
+    "answer_strict": "6",
+    "right_lenient": false,
+    "right_strict": false
+   },
+   "en-trap-logic-reverse-digits": {
+    "answer_lenient": "137",
+    "answer_strict": "137",
+    "right_lenient": false,
+    "right_strict": false
+   },
+   "id-trap-logic-reverse-digits": {
+    "answer_lenient": "121",
+    "answer_strict": "121",
+    "right_lenient": false,
+    "right_strict": false
+   },
+   "en-trap-sets-carriages": {
+    "answer_lenient": "5",
+    "answer_strict": "5",
+    "right_lenient": false,
+    "right_strict": false
+   },
+   "id-trap-sets-carriages": {
+    "answer_lenient": "3, 5, 7, 9, 11 (karena gerbong-gerbong bernomor ganjil yang tidak kelipatan 3 tidak memiliki kios makanan ringan)",
+    "answer_strict": "3, 5, 7, 9, 11 (karena gerbong-gerbong bernomor ganjil yang tidak kelipatan 3 tidak memiliki kios makanan ringan)",
+    "right_lenient": false,
+    "right_strict": false
+   },
+   "en-trap-pigeon-birth-month": {
+    "answer_lenient": "1 (at least one student shares the same birthday month)",
+    "answer_strict": "1 (at least one student shares the same birthday month)",
+    "right_lenient": false,
+    "right_strict": false
+   },
+   "id-trap-pigeon-birth-month": {
+    "answer_lenient": "3",
+    "answer_strict": "3",
+    "right_lenient": false,
+    "right_strict": false
+   },
+   "en-trap-seq-forward-total": {
+    "answer_lenient": "120",
+    "answer_strict": "120",
+    "right_lenient": true,
+    "right_strict": true
+   },
+   "id-trap-seq-forward-total": {
+    "answer_lenient": "13",
+    "answer_strict": "13",
+    "right_lenient": false,
+    "right_strict": false
+   },
+   "en-trap-count-border-tiles": {
+    "answer_lenient": "332/3",
+    "answer_strict": "332/3",
+    "right_lenient": false,
+    "right_strict": false
+   },
+   "id-trap-count-border-tiles": {
+    "answer_lenient": "52 ubin terletak di tepi lantai.",
+    "answer_strict": "52 ubin terletak di tepi lantai.",
+    "right_lenient": false,
+    "right_strict": false
+   },
+   "en-trap-count-stops-between": {
+    "answer_lenient": "9 (The bus passes 9 stops between stop 6 and stop 15, not counting those two.)",
+    "answer_strict": "9 (The bus passes 9 stops between stop 6 and stop 15, not counting those two.)",
+    "right_lenient": false,
+    "right_strict": false
+   },
+   "id-trap-count-stops-between": {
+    "answer_lenient": "9-14 (Halte 7, 8, 9, 10, 11, 12, 13 yang dilewati oleh bus di antara halte tempat Wati naik dan halte tempat Wati turun)",
+    "answer_strict": "9-14 (Halte 7, 8, 9, 10, 11, 12, 13 yang dilewati oleh bus di antara halte tempat Wati naik dan halte tempat Wati turun)",
+    "right_lenient": true,
+    "right_strict": true
+   },
+   "en-trap-league-rounds-odd": {
+    "answer_lenient": "1",
+    "answer_strict": "1",
+    "right_lenient": false,
+    "right_strict": false
+   },
+   "id-trap-league-rounds-odd": {
+    "answer_lenient": "6",
+    "answer_strict": "6",
+    "right_lenient": false,
+    "right_strict": false
+   },
+   "en-trap-count-squares-grid": {
+    "answer_lenient": "1 + 4 + 9 = 14 squares.",
+    "answer_strict": "1 + 4 + 9 = 14 squares.",
+    "right_lenient": true,
+    "right_strict": true
+   },
+   "id-trap-count-squares-grid": {
+    "answer_lenient": "18",
+    "answer_strict": "18",
+    "right_lenient": false,
+    "right_strict": false
+   },
+   "en-trap-sets-seats-neither": {
+    "answer_lenient": "34",
+    "answer_strict": "34",
+    "right_lenient": false,
+    "right_strict": false
+   },
+   "id-trap-sets-seats-neither": {
+    "answer_lenient": "120 - (60/3*16 + 60/4*15) = 120 - (16 + 45) = 120 - 61 = 59",
+    "answer_strict": "120 - (60/3*16 + 60/4*15) = 120 - (16 + 45) = 120 - 61 = 59",
+    "right_lenient": false,
+    "right_strict": false
+   },
+   "en-trap-seq-bead-pattern": {
+    "answer_lenient": "27",
+    "answer_strict": "27",
+    "right_lenient": false,
+    "right_strict": false
+   },
+   "id-trap-seq-bead-pattern": {
+    "answer_lenient": "12 (merah, putih, putih, biru, biru, merah, putih, putih, biru, biru, merah, putih) di antara 53 manik-manik pertama.",
+    "answer_strict": "12 (merah, putih, putih, biru, biru, merah, putih, putih, biru, biru, merah, putih) di antara 53 manik-manik pertama.",
+    "right_lenient": false,
+    "right_strict": false
+   },
+   "en-trap-digits-sum-nine": {
+    "answer_lenient": "4",
+    "answer_strict": "4",
+    "right_lenient": false,
+    "right_strict": false
+   },
+   "id-trap-digits-sum-nine": {
+    "answer_lenient": "4 dan 5 (4 + 5 = 9)",
+    "answer_strict": "4 dan 5 (4 + 5 = 9)",
+    "right_lenient": true,
+    "right_strict": true
+   },
+   "en-trap-league-cross-games": {
+    "answer_lenient": "30 games",
+    "answer_strict": "30 games",
+    "right_lenient": true,
+    "right_strict": true
+   },
+   "id-trap-league-cross-games": {
+    "answer_lenient": "10",
+    "answer_strict": "10",
+    "right_lenient": false,
+    "right_strict": false
+   },
+   "en-trap-pigeon-phone-digits": {
+    "answer_lenient": "At least 8 people must be in a room to be sure that two of them have phone numbers with exactly the same last two digits.",
+    "answer_strict": "At least 8 people must be in a room to be sure that two of them have phone numbers with exactly the same last two digits.",
+    "right_lenient": false,
+    "right_strict": false
+   },
+   "id-trap-pigeon-phone-digits": {
+    "answer_lenient": "100 orang. Karena nomor telepon Indonesia terdiri dari 10 angka, jika ada 100 orang, ada kemungkinan dua orang yang memiliki dua angka terakhir nomor teleponnya sama persis. Namun, untuk menjamin keadaan tersebut, perlu diingat bahwa nomor telepon yang sama tidak dapat dimiliki oleh lebih dari satu orang di dalam ruangan tersebut.",
+    "answer_strict": "100 orang. Karena nomor telepon Indonesia terdiri dari 10 angka, jika ada 100 orang, ada kemungkinan dua orang yang memiliki dua angka terakhir nomor teleponnya sama persis. Namun, untuk menjamin keadaan tersebut, perlu diingat bahwa nomor telepon yang sama tidak dapat dimiliki oleh lebih dari satu orang di dalam ruangan tersebut.",
+    "right_lenient": false,
+    "right_strict": false
+   },
+   "en-trap-logic-votes-guarantee": {
+    "answer_lenient": "99 votes for candidate C, 1 vote for candidate A, and 1 vote for candidate B.",
+    "answer_strict": "99 votes for candidate C, 1 vote for candidate A, and 1 vote for candidate B.",
+    "right_lenient": false,
+    "right_strict": false
+   },
+   "id-trap-logic-votes-guarantee": {
+    "answer_lenient": "24 atau 25 suara (tergantung dari cara bulatan yang digunakan)",
+    "answer_strict": "24 atau 25 suara (tergantung dari cara bulatan yang digunakan)",
+    "right_lenient": false,
+    "right_strict": false
+   },
+   "en-trap-seq-matchstick-squares": {
+    "answer_lenient": "21 + 12 = 33.",
+    "answer_strict": "21 + 12 = 33.",
+    "right_lenient": false,
+    "right_strict": false
+   },
+   "id-trap-seq-matchstick-squares": {
+    "answer_lenient": null,
+    "answer_strict": null,
+    "right_lenient": false,
+    "right_strict": false
+   },
+   "en-trap-geo-square-double": {
+    "answer_lenient": "108 square metres.",
+    "answer_strict": "108 square metres.",
+    "right_lenient": true,
+    "right_strict": true
+   },
+   "id-trap-geo-square-double": {
+    "answer_lenient": "24 meter persegi.",
+    "answer_strict": "24 meter persegi.",
+    "right_lenient": false,
+    "right_strict": false
+   },
+   "en-trap-geo-map-distance": {
+    "answer_lenient": "The two villages are 4 kilometers apart in reality.",
+    "answer_strict": "The two villages are 4 kilometers apart in reality.",
+    "right_lenient": true,
+    "right_strict": true
+   },
+   "id-trap-geo-map-distance": {
+    "answer_lenient": "1,6 km (dengan perhitungan 1 cm pada peta berskala 1:50.000 sama dengan 1,6 km di lingkungan)",
+    "answer_strict": "1,6 km (dengan perhitungan 1 cm pada peta berskala 1:50.000 sama dengan 1,6 km di lingkungan)",
+    "right_lenient": false,
+    "right_strict": false
+   },
+   "en-trap-geo-map-field": {
+    "answer_lenient": "0.0006 square metres",
+    "answer_strict": "0.0006 square metres",
+    "right_lenient": false,
+    "right_strict": false
+   },
+   "id-trap-geo-map-field": {
+    "answer_lenient": "6 meter persegi.",
+    "answer_strict": "6 meter persegi.",
+    "right_lenient": false,
+    "right_strict": false
+   },
+   "en-trap-units-glasses": {
+    "answer_lenient": "7.5 glasses can be filled completely, but since we can't fill a fraction of a glass, 7 glasses can be filled completely and the remaining 0.5 liters (or 500 ml) would be left in the bottle.",
+    "answer_strict": "7.5 glasses can be filled completely, but since we can't fill a fraction of a glass, 7 glasses can be filled completely and the remaining 0.5 liters (or 500 ml) would be left in the bottle.",
+    "right_lenient": true,
+    "right_strict": true
+   },
+   "id-trap-units-glasses": {
+    "answer_lenient": "7 gelas yang dapat diisi penuh.",
+    "answer_strict": "7 gelas yang dapat diisi penuh.",
+    "right_lenient": true,
+    "right_strict": true
+   },
+   "en-trap-geo-block-paint": {
+    "answer_lenient": "60 square centimeters",
+    "answer_strict": "60 square centimeters",
+    "right_lenient": false,
+    "right_strict": false
+   },
+   "id-trap-geo-block-paint": {
+    "answer_lenient": "36 cm²",
+    "answer_strict": "36 cm²",
+    "right_lenient": false,
+    "right_strict": false
+   },
+   "en-trap-geo-floor-tiles": {
+    "answer_lenient": "30 (or more) tiles.",
+    "answer_strict": "30 (or more) tiles.",
+    "right_lenient": false,
+    "right_strict": false
+   },
+   "id-trap-geo-floor-tiles": {
+    "answer_lenient": "19 ubin.",
+    "answer_strict": "19 ubin.",
+    "right_lenient": false,
+    "right_strict": false
+   },
+   "en-trap-geo-carton-cubes": {
+    "answer_lenient": "2",
+    "answer_strict": "2",
+    "right_lenient": false,
+    "right_strict": false
+   },
+   "id-trap-geo-carton-cubes": {
+    "answer_lenient": "52.000 cm³ / 8000 cm³ = 6,5 (kubus)",
+    "answer_strict": "52.000 cm³ / 8000 cm³ = 6,5 (kubus)",
+    "right_lenient": false,
+    "right_strict": false
+   },
+   "en-trap-geo-cut-perimeter": {
+    "answer_lenient": "2 * 22 cm = 44 cm",
+    "answer_strict": "2 * 22 cm = 44 cm",
+    "right_lenient": true,
+    "right_strict": true
+   },
+   "id-trap-geo-cut-perimeter": {
+    "answer_lenient": "22 cm (Karena dua potongan memiliki keliling dari 2 buah sisi panjang dan 2 buah sisi lebar, yaitu 2 x (5 cm + 5 cm) + 2 x (6 cm + 6 cm) = 2 x 10 cm + 2 x 12 cm = 20 cm + 24 cm = 44 cm, tetapi karena kartu asalnya berukuran 10 cm kali 6 cm, maka keliling potongan pertama adalah 10 cm + 6 cm = 16 cm, dan keliling potongan kedua adalah 10 cm + 6 cm = 16 cm. Jadi jumlah keliling kedua potongan adalah 16 cm + 16 cm = 32 cm.)",
+    "answer_strict": "22 cm (Karena dua potongan memiliki keliling dari 2 buah sisi panjang dan 2 buah sisi lebar, yaitu 2 x (5 cm + 5 cm) + 2 x (6 cm + 6 cm) = 2 x 10 cm + 2 x 12 cm = 20 cm + 24 cm = 44 cm, tetapi karena kartu asalnya berukuran 10 cm kali 6 cm, maka keliling potongan pertama adalah 10 cm + 6 cm = 16 cm, dan keliling potongan kedua adalah 10 cm + 6 cm = 16 cm. Jadi jumlah keliling kedua potongan adalah 16 cm + 16 cm = 32 cm.)",
+    "right_lenient": true,
+    "right_strict": true
+   },
+   "en-trap-units-cupcake-sugar": {
+    "answer_lenient": "29 packs",
+    "answer_strict": "29 packs",
+    "right_lenient": false,
+    "right_strict": false
+   },
+   "id-trap-units-cupcake-sugar": {
+    "answer_lenient": "4 bungkus gula.",
+    "answer_strict": "4 bungkus gula.",
+    "right_lenient": true,
+    "right_strict": true
+   },
+   "en-trap-units-jar-weight": {
+    "answer_lenient": "350",
+    "answer_strict": "350",
+    "right_lenient": false,
+    "right_strict": false
+   },
+   "id-trap-units-jar-weight": {
+    "answer_lenient": "300",
+    "answer_strict": "300",
+    "right_lenient": false,
+    "right_strict": false
+   },
+   "en-trap-geo-pen-fence": {
+    "answer_lenient": "1225 square meters",
+    "answer_strict": "1225 square meters",
+    "right_lenient": false,
+    "right_strict": false
+   },
+   "id-trap-geo-pen-fence": {
+    "answer_lenient": "120 - 150 = 30",
+    "answer_strict": "120 - 150 = 30",
+    "right_lenient": false,
+    "right_strict": false
+   },
+   "en-trap-geo-tank-pour": {
+    "answer_lenient": "90",
+    "answer_strict": "90",
+    "right_lenient": false,
+    "right_strict": false
+   },
+   "id-trap-geo-tank-pour": {
+    "answer_lenient": "40 cm",
+    "answer_strict": "40 cm",
+    "right_lenient": false,
+    "right_strict": false
+   },
+   "en-trap-everyday-age-triple": {
+    "answer_lenient": "20 years. In 20 years, Pak Hasan will be 60 (40 + 20), which is three times his son's age (10 + 20 * 3 = 60).",
+    "answer_strict": "20 years. In 20 years, Pak Hasan will be 60 (40 + 20), which is three times his son's age (10 + 20 * 3 = 60).",
+    "right_lenient": false,
+    "right_strict": false
+   },
+   "id-trap-everyday-age-triple": {
+    "answer_lenient": "30 tahun",
+    "answer_strict": "30 tahun",
+    "right_lenient": false,
+    "right_strict": false
+   },
+   "en-trap-everyday-dice-count": {
+    "answer_lenient": "1200",
+    "answer_strict": "1200",
+    "right_lenient": false,
+    "right_strict": false
+   },
+   "id-trap-everyday-dice-count": {
+    "answer_lenient": "400",
+    "answer_strict": "400",
+    "right_lenient": false,
+    "right_strict": false
+   },
+   "en-trap-everyday-two-coins": {
+    "answer_lenient": "800",
+    "answer_strict": "800",
+    "right_lenient": false,
+    "right_strict": false
+   },
+   "id-trap-everyday-two-coins": {
+    "answer_lenient": "32,768 kali lemparan diletakkan harus terjadi untuk mendapatkan tepat satu gambar. Ini disebabkan karena jumlah lemparan yang diperlukan untuk mendapatkan tepat satu gambar adalah 2^10 (karena setiap lemparan dapat membentuk 10 bit), sehingga jumlah lemparan yang diperlukan adalah 400 * 2^10 = 32,768.",
+    "answer_strict": "32,768 kali lemparan diletakkan harus terjadi untuk mendapatkan tepat satu gambar. Ini disebabkan karena jumlah lemparan yang diperlukan untuk mendapatkan tepat satu gambar adalah 2^10 (karena setiap lemparan dapat membentuk 10 bit), sehingga jumlah lemparan yang diperlukan adalah 400 * 2^10 = 32,768.",
+    "right_lenient": false,
+    "right_strict": false
+   },
+   "en-trap-geo-stair-carpet": {
+    "answer_lenient": "7 metres",
+    "answer_strict": "7 metres",
+    "right_lenient": true,
+    "right_strict": true
+   },
+   "id-trap-geo-stair-carpet": {
+    "answer_lenient": "10 meter",
+    "answer_strict": "10 meter",
+    "right_lenient": false,
+    "right_strict": false
+   },
+   "en-trap-units-cloth-area": {
+    "answer_lenient": "20000 (since 1 square metre equals 10000 square centimeters)",
+    "answer_strict": "20000 (since 1 square metre equals 10000 square centimeters)",
+    "right_lenient": true,
+    "right_strict": true
+   },
+   "id-trap-units-cloth-area": {
+    "answer_lenient": "40000 (2 meter persegi * 100 cm/meter * 100 cm/meter)",
+    "answer_strict": "40000 (2 meter persegi * 100 cm/meter * 100 cm/meter)",
+    "right_lenient": false,
+    "right_strict": false
+   },
+   "en-trap-units-tank-bottles": {
+    "answer_lenient": "8333 bottles can be filled from the water tank.",
+    "answer_strict": "8333 bottles can be filled from the water tank.",
+    "right_lenient": false,
+    "right_strict": false
+   },
+   "id-trap-units-tank-bottles": {
+    "answer_lenient": "6000 botol (karena volume tandon adalah 2 m x 1 m x 1,5 m = 3 kubik, dan 1 kubik sama dengan 1000 liter, maka 3 kubik sama dengan 3000 liter. Setelah itu, kita hitung jumlah botol 600 ml yang dapat diisi dari 3000 liter, yaitu 3000 liter / 600 ml = 5000 botol)",
+    "answer_strict": "6000 botol (karena volume tandon adalah 2 m x 1 m x 1,5 m = 3 kubik, dan 1 kubik sama dengan 1000 liter, maka 3 kubik sama dengan 3000 liter. Setelah itu, kita hitung jumlah botol 600 ml yang dapat diisi dari 3000 liter, yaitu 3000 liter / 600 ml = 5000 botol)",
+    "right_lenient": true,
+    "right_strict": true
+   },
+   "en-trap-geo-statue-paint": {
+    "answer_lenient": "200 ml",
+    "answer_strict": "200 ml",
+    "right_lenient": false,
+    "right_strict": false
+   },
+   "id-trap-geo-statue-paint": {
+    "answer_lenient": "200 ml (karena skala 1:5, maka jumlah cat yang dibutuhkan akan meningkat 5 kali, sehingga 40 ml pada model akan menjadi 200 ml pada patung aslinya)",
+    "answer_strict": "200 ml (karena skala 1:5, maka jumlah cat yang dibutuhkan akan meningkat 5 kali, sehingga 40 ml pada model akan menjadi 200 ml pada patung aslinya)",
+    "right_lenient": false,
+    "right_strict": false
+   },
+   "en-trap-geo-garden-path": {
+    "answer_lenient": "68 square metres",
+    "answer_strict": "68 square metres",
+    "right_lenient": false,
+    "right_strict": false
+   },
+   "id-trap-geo-garden-path": {
+    "answer_lenient": "615",
+    "answer_strict": "615",
+    "right_lenient": false,
+    "right_strict": false
+   },
+   "en-trap-geo-ladder-slide": {
+    "answer_lenient": "≈6.37 meters (rounded to two decimal places)",
+    "answer_strict": "≈6.37 meters (rounded to two decimal places)",
+    "right_lenient": false,
+    "right_strict": false
+   },
+   "id-trap-geo-ladder-slide": {
+    "answer_lenient": "12 meter",
+    "answer_strict": "12 meter",
+    "right_lenient": false,
+    "right_strict": false
+   },
+   "en-trap-everyday-pair-weights": {
+    "answer_lenient": "Parcel A weighs 8 kg, parcel B weighs 4 kg, and parcel C weighs 10 kg. The total weight of all three parcels is 8 + 4 + 10 = 22 kg.",
+    "answer_strict": "Parcel A weighs 8 kg, parcel B weighs 4 kg, and parcel C weighs 10 kg. The total weight of all three parcels is 8 + 4 + 10 = 22 kg.",
+    "right_lenient": false,
+    "right_strict": false
+   },
+   "id-trap-everyday-pair-weights": {
+    "answer_lenient": "3 kg (Karena dengan menggunakan perhitungan linear, dapat diketahui bahwa paket A berat 1 kg, paket B berat 12-1 = 11 kg, dan paket C berat 14-12 = 2 kg. Namun, karena paket A dan C bersama-sama berat 10 kg, maka paket A berat 10-1 = 9 kg, dan paket C berat 2-9 = 3 kg)",
+    "answer_strict": "3 kg (Karena dengan menggunakan perhitungan linear, dapat diketahui bahwa paket A berat 1 kg, paket B berat 12-1 = 11 kg, dan paket C berat 14-12 = 2 kg. Namun, karena paket A dan C bersama-sama berat 10 kg, maka paket A berat 10-1 = 9 kg, dan paket C berat 2-9 = 3 kg)",
+    "right_lenient": false,
+    "right_strict": false
+   },
+   "en-trap-geo-can-volume": {
+    "answer_lenient": "300 milliliters",
+    "answer_strict": "300 milliliters",
+    "right_lenient": false,
+    "right_strict": false
+   },
+   "id-trap-geo-can-volume": {
+    "answer_lenient": "600 ml",
+    "answer_strict": "600 ml",
+    "right_lenient": true,
+    "right_strict": true
+   },
+   "en-trap-units-paper-stack": {
+    "answer_lenient": "40 millimetres (since 80 sheets make up 16 reams, and each ream is 5 cm thick, so 16 reams are 80 cm thick, and 1 cm equals 10 millimetres, so 80 cm equals 800 millimetres, but since we only want the thickness of 80 sheets, we subtract the thickness of 492 extra sheets, which is 4920 millimetres, leaving us with 800 - 4920 = -4120 millimetres, but since thickness cannot be negative, we take the absolute value, which is 4120 millimetres, but since we only wanted the thickness of 80 sheets, we divide by 80, which gives us 4120 / 80 = 51.5 millimetres, but since the question asks for the thickness in millimetres, we don't need to convert back to centimetres, so the final answer is 51.5 millimetres).",
+    "answer_strict": "40 millimetres (since 80 sheets make up 16 reams, and each ream is 5 cm thick, so 16 reams are 80 cm thick, and 1 cm equals 10 millimetres, so 80 cm equals 800 millimetres, but since we only want the thickness of 80 sheets, we subtract the thickness of 492 extra sheets, which is 4920 millimetres, leaving us with 800 - 4920 = -4120 millimetres, but since thickness cannot be negative, we take the absolute value, which is 4120 millimetres, but since we only wanted the thickness of 80 sheets, we divide by 80, which gives us 4120 / 80 = 51.5 millimetres, but since the question asks for the thickness in millimetres, we don't need to convert back to centimetres, so the final answer is 51.5 millimetres).",
+    "right_lenient": false,
+    "right_strict": false
+   },
+   "id-trap-units-paper-stack": {
+    "answer_lenient": "40 milimeter",
+    "answer_strict": "40 milimeter",
+    "right_lenient": false,
+    "right_strict": false
+   },
+   "en-trap-geo-photo-enlarge": {
+    "answer_lenient": "1350 square centimeters.",
+    "answer_strict": "1350 square centimeters.",
+    "right_lenient": true,
+    "right_strict": true
+   },
+   "id-trap-geo-photo-enlarge": {
+    "answer_lenient": "675 cm persegi.",
+    "answer_strict": "675 cm persegi.",
+    "right_lenient": false,
+    "right_strict": false
+   },
+   "en-trap-everyday-bag-draws": {
+    "answer_lenient": "150 red draws are expected.",
+    "answer_strict": "150 red draws are expected.",
+    "right_lenient": true,
+    "right_strict": true
+   },
+   "id-trap-everyday-bag-draws": {
+    "answer_lenient": "120",
+    "answer_strict": "120",
+    "right_lenient": false,
+    "right_strict": false
+   },
+   "en-trap-everyday-wall-paint": {
+    "answer_lenient": "8 litres of paint are needed.",
+    "answer_strict": "8 litres of paint are needed.",
+    "right_lenient": true,
+    "right_strict": true
+   },
+   "id-trap-everyday-wall-paint": {
+    "answer_lenient": "96 liter cat yang dibutuhkan.",
+    "answer_strict": "96 liter cat yang dibutuhkan.",
+    "right_lenient": false,
+    "right_strict": false
+   },
+   "en-trap-geo-square-diagonal": {
+    "answer_lenient": "100 square cm.",
+    "answer_strict": "100 square cm.",
+    "right_lenient": false,
+    "right_strict": false
+   },
+   "id-trap-geo-square-diagonal": {
+    "answer_lenient": "25",
+    "answer_strict": "25",
+    "right_lenient": false,
+    "right_strict": false
+   },
+   "en-trap-units-coin-bag": {
+    "answer_lenient": null,
+    "answer_strict": null,
+    "right_lenient": false,
+    "right_strict": false
+   },
+   "id-trap-units-coin-bag": {
+    "answer_lenient": "655 (Karena total berat koin dan kantong adalah 540 gram, dan koin berat 5 gram, maka jumlah koin adalah 540/5 = 108, tetapi kantong awal berat 520 gram, maka koin yang hilang adalah 100 - 108 = -8, yang tidak mungkin, maka koin yang baru ditambahkan adalah 108 + 8 = 116, jadi jumlah koin yang ada di kantong adalah 100 + 116 = 656, tetapi kantong hanya bisa berat 345 gram, maka koin yang hilang adalah 656 - 345 = 311, jadi jumlah koin yang ada di kantong adalah 100 - 311 = -211, yang tidak mungkin, maka koin yang hilang adalah 211, jadi jumlah koin yang ada di kantong adalah 100 + 211 = 655)",
+    "answer_strict": "655 (Karena total berat koin dan kantong adalah 540 gram, dan koin berat 5 gram, maka jumlah koin adalah 540/5 = 108, tetapi kantong awal berat 520 gram, maka koin yang hilang adalah 100 - 108 = -8, yang tidak mungkin, maka koin yang baru ditambahkan adalah 108 + 8 = 116, jadi jumlah koin yang ada di kantong adalah 100 + 116 = 656, tetapi kantong hanya bisa berat 345 gram, maka koin yang hilang adalah 656 - 345 = 311, jadi jumlah koin yang ada di kantong adalah 100 - 311 = -211, yang tidak mungkin, maka koin yang hilang adalah 211, jadi jumlah koin yang ada di kantong adalah 100 + 211 = 655)",
+    "right_lenient": false,
+    "right_strict": false
+   },
+   "en-trap-units-step-count": {
+    "answer_lenient": "2,000 steps.",
+    "answer_strict": "2,000 steps.",
+    "right_lenient": true,
+    "right_strict": true
+   },
+   "id-trap-units-step-count": {
+    "answer_lenient": "20 langkah (karena 1,5 km = 1500 m, dan 1 m = 1/75 m = 75/1000 m = 75/1000 langkah, sehingga 1,5 km = 1500/75 = 20 langkah)",
+    "answer_strict": "20 langkah (karena 1,5 km = 1500 m, dan 1 m = 1/75 m = 75/1000 m = 75/1000 langkah, sehingga 1,5 km = 1500/75 = 20 langkah)",
+    "right_lenient": false,
+    "right_strict": false
+   }
+  },
+  "granite3.3:8b": {
+   "en-trap-speed-overtaking-trains": {
+    "answer_lenient": "30",
+    "answer_strict": "30",
+    "right_lenient": true,
+    "right_strict": true
+   },
+   "id-trap-speed-overtaking-trains": {
+    "answer_lenient": "12",
+    "answer_strict": "12",
+    "right_lenient": false,
+    "right_strict": false
+   },
+   "en-trap-speed-car-catches-motorbike": {
+    "answer_lenient": "\\( \\boxed{120} \\)",
+    "answer_strict": "\\( \\boxed{120} \\)",
+    "right_lenient": true,
+    "right_strict": true
+   },
+   "id-trap-speed-car-catches-motorbike": {
+    "answer_lenient": "60",
+    "answer_strict": "60",
+    "right_lenient": false,
+    "right_strict": false
+   },
+   "en-trap-time-swim-lengths": {
+    "answer_lenient": "465",
+    "answer_strict": "465",
+    "right_lenient": true,
+    "right_strict": true
+   },
+   "id-trap-time-swim-lengths": {
+    "answer_lenient": "45 detik (berbahaya) x 8 = 360 detik,  plus 15 detik x 7 = 105 detik (istirahat) = 465 detik.",
+    "answer_strict": "45 detik (berbahaya) x 8 = 360 detik,  plus 15 detik x 7 = 105 detik (istirahat) = 465 detik.",
+    "right_lenient": true,
+    "right_strict": true
+   },
+   "en-trap-work-sewing-join": {
+    "answer_lenient": "120",
+    "answer_strict": "120",
+    "right_lenient": true,
+    "right_strict": true
+   },
+   "id-trap-work-sewing-join": {
+    "answer_lenient": "80",
+    "answer_strict": "80",
+    "right_lenient": false,
+    "right_strict": false
+   },
+   "en-trap-time-night-shift": {
+    "answer_lenient": "570",
+    "answer_strict": "570",
+    "right_lenient": false,
+    "right_strict": false
+   },
+   "id-trap-time-night-shift": {
+    "answer_lenient": "440",
+    "answer_strict": "440",
+    "right_lenient": false,
+    "right_strict": false
+   },
+   "en-trap-speed-kmh-to-metres": {
+    "answer_lenient": "300",
+    "answer_strict": "300",
+    "right_lenient": true,
+    "right_strict": true
+   },
+   "id-trap-speed-kmh-to-metres": {
+    "answer_lenient": "300",
+    "answer_strict": "300",
+    "right_lenient": true,
+    "right_strict": true
+   },
+   "en-trap-speed-walkway-against": {
+    "answer_lenient": "120",
+    "answer_strict": "120",
+    "right_lenient": true,
+    "right_strict": true
+   },
+   "id-trap-speed-walkway-against": {
+    "answer_lenient": "120",
+    "answer_strict": "120",
+    "right_lenient": true,
+    "right_strict": true
+   },
+   "en-trap-time-frying-tempeh": {
+    "answer_lenient": "36",
+    "answer_strict": "36",
+    "right_lenient": false,
+    "right_strict": false
+   },
+   "id-trap-time-frying-tempeh": {
+    "answer_lenient": "9",
+    "answer_strict": "9",
+    "right_lenient": true,
+    "right_strict": true
+   },
+   "en-trap-time-video-double-speed": {
+    "answer_lenient": "60",
+    "answer_strict": "60",
+    "right_lenient": true,
+    "right_strict": true
+   },
+   "id-trap-time-video-double-speed": {
+    "answer_lenient": "60",
+    "answer_strict": "60",
+    "right_lenient": true,
+    "right_strict": true
+   },
+   "en-trap-rate-download-megabits": {
+    "answer_lenient": "60",
+    "answer_strict": "60",
+    "right_lenient": true,
+    "right_strict": true
+   },
+   "id-trap-rate-download-megabits": {
+    "answer_lenient": "62914560",
+    "answer_strict": "62914560",
+    "right_lenient": false,
+    "right_strict": false
+   },
+   "en-trap-time-alarm-snooze": {
+    "answer_lenient": "36",
+    "answer_strict": "36",
+    "right_lenient": true,
+    "right_strict": true
+   },
+   "id-trap-time-alarm-snooze": {
+    "answer_lenient": "30",
+    "answer_strict": "30",
+    "right_lenient": false,
+    "right_strict": false
+   },
+   "en-trap-work-machine-breaks": {
+    "answer_lenient": "2000",
+    "answer_strict": "2000",
+    "right_lenient": true,
+    "right_strict": true
+   },
+   "id-trap-work-machine-breaks": {
+    "answer_lenient": "200",
+    "answer_strict": "200",
+    "right_lenient": false,
+    "right_strict": false
+   },
+   "en-trap-work-wall-workers-leave": {
+    "answer_lenient": "4.9",
+    "answer_strict": "4.9",
+    "right_lenient": false,
+    "right_strict": false
+   },
+   "id-trap-work-wall-workers-leave": {
+    "answer_lenient": "8 hari.",
+    "answer_strict": "8 hari.",
+    "right_lenient": false,
+    "right_strict": false
+   },
+   "en-trap-time-slow-clock": {
+    "answer_lenient": "\\( \\boxed{267} \\)",
+    "answer_strict": "\\( \\boxed{267} \\)",
+    "right_lenient": false,
+    "right_strict": false
+   },
+   "id-trap-time-slow-clock": {
+    "answer_lenient": "160",
+    "answer_strict": "160",
+    "right_lenient": false,
+    "right_strict": false
+   },
+   "en-trap-speed-track-lapping": {
+    "answer_lenient": "\\(\\boxed{100}\\)",
+    "answer_strict": "\\(\\boxed{100}\\)",
+    "right_lenient": false,
+    "right_strict": false
+   },
+   "id-trap-speed-track-lapping": {
+    "answer_lenient": "0,25",
+    "answer_strict": "0,25",
+    "right_lenient": false,
+    "right_strict": false
+   },
+   "en-trap-rate-dripping-tap": {
+    "answer_lenient": "90",
+    "answer_strict": "90",
+    "right_lenient": true,
+    "right_strict": true
+   },
+   "id-trap-rate-dripping-tap": {
+    "answer_lenient": "720",
+    "answer_strict": "720",
+    "right_lenient": false,
+    "right_strict": false
+   },
+   "en-trap-speed-plane-wind": {
+    "answer_lenient": "\\( \\boxed{250} \\)",
+    "answer_strict": "\\( \\boxed{250} \\)",
+    "right_lenient": true,
+    "right_strict": true
+   },
+   "id-trap-speed-plane-wind": {
+    "answer_lenient": "250",
+    "answer_strict": "250",
+    "right_lenient": true,
+    "right_strict": true
+   },
+   "en-trap-time-bus-wait": {
+    "answer_lenient": "15",
+    "answer_strict": "15",
+    "right_lenient": false,
+    "right_strict": false
+   },
+   "id-trap-time-bus-wait": {
+    "answer_lenient": "75",
+    "answer_strict": "75",
+    "right_lenient": false,
+    "right_strict": false
+   },
+   "en-trap-work-car-wash-line": {
+    "answer_lenient": "70",
+    "answer_strict": "70",
+    "right_lenient": true,
+    "right_strict": true
+   },
+   "id-trap-work-car-wash-line": {
+    "answer_lenient": "60",
+    "answer_strict": "60",
+    "right_lenient": false,
+    "right_strict": false
+   },
+   "en-trap-speed-late-early": {
+    "answer_lenient": "\\( \\boxed{16} \\)",
+    "answer_strict": "\\( \\boxed{16} \\)",
+    "right_lenient": false,
+    "right_strict": false
+   },
+   "id-trap-speed-late-early": {
+    "answer_lenient": "20",
+    "answer_strict": "20",
+    "right_lenient": false,
+    "right_strict": false
+   },
+   "en-trap-time-hotel-nights": {
+    "answer_lenient": "3",
+    "answer_strict": "3",
+    "right_lenient": false,
+    "right_strict": false
+   },
+   "id-trap-time-hotel-nights": {
+    "answer_lenient": "3 malam.",
+    "answer_strict": "3 malam.",
+    "right_lenient": false,
+    "right_strict": false
+   },
+   "en-trap-rate-phone-charge": {
+    "answer_lenient": "50",
+    "answer_strict": "50",
+    "right_lenient": true,
+    "right_strict": true
+   },
+   "id-trap-rate-phone-charge": {
+    "answer_lenient": "90",
+    "answer_strict": "90",
+    "right_lenient": false,
+    "right_strict": false
+   },
+   "en-trap-speed-staggered-meet": {
+    "answer_lenient": "\\(\\boxed{30}\\)",
+    "answer_strict": "\\(\\boxed{30}\\)",
+    "right_lenient": false,
+    "right_strict": false
+   },
+   "id-trap-speed-staggered-meet": {
+    "answer_lenient": "30.",
+    "answer_strict": "30.",
+    "right_lenient": false,
+    "right_strict": false
+   },
+   "en-trap-rate-candles-height": {
+    "answer_lenient": "\\( \\frac{5}{3} \\)",
+    "answer_strict": "\\( \\frac{5}{3} \\)",
+    "right_lenient": true,
+    "right_strict": true
+   },
+   "id-trap-rate-candles-height": {
+    "answer_lenient": "2.5",
+    "answer_strict": "2.5",
+    "right_lenient": false,
+    "right_strict": false
+   },
+   "en-trap-speed-faster-time-saved": {
+    "answer_lenient": "\\( \\boxed{20\\%} \\)",
+    "answer_strict": "\\( \\boxed{20\\%} \\)",
+    "right_lenient": true,
+    "right_strict": true
+   },
+   "id-trap-speed-faster-time-saved": {
+    "answer_lenient": "25%",
+    "answer_strict": "25%",
+    "right_lenient": false,
+    "right_strict": false
+   },
+   "en-trap-work-pump-slows": {
+    "answer_lenient": "\\( \\boxed{10} \\)",
+    "answer_strict": "\\( \\boxed{10} \\)",
+    "right_lenient": true,
+    "right_strict": true
+   },
+   "id-trap-work-pump-slows": {
+    "answer_lenient": "10",
+    "answer_strict": "10",
+    "right_lenient": true,
+    "right_strict": true
+   },
+   "en-trap-speed-echo-cliff": {
+    "answer_lenient": "680",
+    "answer_strict": "680",
+    "right_lenient": true,
+    "right_strict": true
+   },
+   "id-trap-speed-echo-cliff": {
+    "answer_lenient": "136 meter.",
+    "answer_strict": "136 meter.",
+    "right_lenient": false,
+    "right_strict": false
+   },
+   "en-trap-rate-ticket-counter": {
+    "answer_lenient": "33",
+    "answer_strict": "33",
+    "right_lenient": true,
+    "right_strict": true
+   },
+   "id-trap-rate-ticket-counter": {
+    "answer_lenient": "33",
+    "answer_strict": "33",
+    "right_lenient": true,
+    "right_strict": true
+   },
+   "en-trap-time-ferry-crossings": {
+    "answer_lenient": "6",
+    "answer_strict": "6",
+    "right_lenient": true,
+    "right_strict": true
+   },
+   "id-trap-time-ferry-crossings": {
+    "answer_lenient": "6",
+    "answer_strict": "6",
+    "right_lenient": true,
+    "right_strict": true
+   },
+   "en-trap-time-oven-batches": {
+    "answer_lenient": "95",
+    "answer_strict": "95",
+    "right_lenient": true,
+    "right_strict": true
+   },
+   "id-trap-time-oven-batches": {
+    "answer_lenient": "35",
+    "answer_strict": "35",
+    "right_lenient": false,
+    "right_strict": false
+   },
+   "en-trap-pct-rate-increase": {
+    "answer_lenient": "50",
+    "answer_strict": "50",
+    "right_lenient": true,
+    "right_strict": true
+   },
+   "id-trap-pct-rate-increase": {
+    "answer_lenient": "50%",
+    "answer_strict": "50%",
+    "right_lenient": true,
+    "right_strict": true
+   },
+   "en-trap-money-margin-price": {
+    "answer_lenient": "250000",
+    "answer_strict": "250000",
+    "right_lenient": true,
+    "right_strict": true
+   },
+   "id-trap-money-margin-price": {
+    "answer_lenient": "240.000",
+    "answer_strict": "240.000",
+    "right_lenient": false,
+    "right_strict": false
+   },
+   "en-trap-avg-two-classes": {
+    "answer_lenient": "74",
+    "answer_strict": "74",
+    "right_lenient": true,
+    "right_strict": true
+   },
+   "id-trap-avg-two-classes": {
+    "answer_lenient": "74",
+    "answer_strict": "74",
+    "right_lenient": true,
+    "right_strict": true
+   },
+   "en-trap-money-forgot-wallet": {
+    "answer_lenient": "300000",
+    "answer_strict": "300000",
+    "right_lenient": true,
+    "right_strict": true
+   },
+   "id-trap-money-forgot-wallet": {
+    "answer_lenient": "60.000",
+    "answer_strict": "60.000",
+    "right_lenient": false,
+    "right_strict": false
+   },
+   "en-trap-money-refund-share": {
+    "answer_lenient": "30000",
+    "answer_strict": "30000",
+    "right_lenient": true,
+    "right_strict": true
+   },
+   "id-trap-money-refund-share": {
+    "answer_lenient": "40000",
+    "answer_strict": "40000",
+    "right_lenient": false,
+    "right_strict": false
+   },
+   "en-trap-money-two-phones": {
+    "answer_lenient": "\\(-100000\\)",
+    "answer_strict": "\\(-100000\\)",
+    "right_lenient": true,
+    "right_strict": true
+   },
+   "id-trap-money-two-phones": {
+    "answer_lenient": "480.000",
+    "answer_strict": "480.000",
+    "right_lenient": false,
+    "right_strict": false
+   },
+   "en-trap-avg-fuel-two-buys": {
+    "answer_lenient": "9000",
+    "answer_strict": "9000",
+    "right_lenient": true,
+    "right_strict": true
+   },
+   "id-trap-avg-fuel-two-buys": {
+    "answer_lenient": "10.000",
+    "answer_strict": "10.000",
+    "right_lenient": false,
+    "right_strict": false
+   },
+   "en-trap-pct-glasses-staff": {
+    "answer_lenient": "35%",
+    "answer_strict": "35%",
+    "right_lenient": true,
+    "right_strict": true
+   },
+   "id-trap-pct-glasses-staff": {
+    "answer_lenient": "50%",
+    "answer_strict": "50%",
+    "right_lenient": false,
+    "right_strict": false
+   },
+   "en-trap-money-tiered-commission": {
+    "answer_lenient": "1700000",
+    "answer_strict": "1700000",
+    "right_lenient": true,
+    "right_strict": true
+   },
+   "id-trap-money-tiered-commission": {
+    "answer_lenient": "1.250.000",
+    "answer_strict": "1.250.000",
+    "right_lenient": false,
+    "right_strict": false
+   },
+   "en-trap-money-flat-installment": {
+    "answer_lenient": "1120000",
+    "answer_strict": "1120000",
+    "right_lenient": true,
+    "right_strict": true
+   },
+   "id-trap-money-flat-installment": {
+    "answer_lenient": "1.120.000",
+    "answer_strict": "1.120.000",
+    "right_lenient": true,
+    "right_strict": true
+   },
+   "en-trap-ratio-share-difference": {
+    "answer_lenient": "2400000",
+    "answer_strict": "2400000",
+    "right_lenient": true,
+    "right_strict": true
+   },
+   "id-trap-ratio-share-difference": {
+    "answer_lenient": "12000000",
+    "answer_strict": "12000000",
+    "right_lenient": false,
+    "right_strict": false
+   },
+   "en-trap-ratio-coffee-blend": {
+    "answer_lenient": "3",
+    "answer_strict": "3",
+    "right_lenient": true,
+    "right_strict": true
+   },
+   "id-trap-ratio-coffee-blend": {
+    "answer_lenient": "1 kg.",
+    "answer_strict": "1 kg.",
+    "right_lenient": false,
+    "right_strict": false
+   },
+   "en-trap-pct-order-difference": {
+    "answer_lenient": "0",
+    "answer_strict": "0",
+    "right_lenient": true,
+    "right_strict": true
+   },
+   "id-trap-pct-order-difference": {
+    "answer_lenient": "10.000",
+    "answer_strict": "10.000",
+    "right_lenient": false,
+    "right_strict": false
+   },
+   "en-trap-money-deposit-months": {
+    "answer_lenient": "400000",
+    "answer_strict": "400000",
+    "right_lenient": true,
+    "right_strict": true
+   },
+   "id-trap-money-deposit-months": {
+    "answer_lenient": "400.000",
+    "answer_strict": "400.000",
+    "right_lenient": true,
+    "right_strict": true
+   },
+   "en-trap-money-cross-rate": {
+    "answer_lenient": "400",
+    "answer_strict": "400",
+    "right_lenient": true,
+    "right_strict": true
+   },
+   "id-trap-money-cross-rate": {
+    "answer_lenient": "400",
+    "answer_strict": "400",
+    "right_lenient": true,
+    "right_strict": true
+   },
+   "en-trap-money-pens-box": {
+    "answer_lenient": "39000",
+    "answer_strict": "39000",
+    "right_lenient": true,
+    "right_strict": true
+   },
+   "id-trap-money-pens-box": {
+    "answer_lenient": "33000",
+    "answer_strict": "33000",
+    "right_lenient": false,
+    "right_strict": false
+   },
+   "en-trap-pct-staff-total": {
+    "answer_lenient": "\\( \\boxed{300} \\)",
+    "answer_strict": "\\( \\boxed{300} \\)",
+    "right_lenient": true,
+    "right_strict": true
+   },
+   "id-trap-pct-staff-total": {
+    "answer_lenient": "120",
+    "answer_strict": "120",
+    "right_lenient": false,
+    "right_strict": false
+   },
+   "en-trap-ratio-paint-white": {
+    "answer_lenient": "\\(2\\)",
+    "answer_strict": "\\(2\\)",
+    "right_lenient": true,
+    "right_strict": true
+   },
+   "id-trap-ratio-paint-white": {
+    "answer_lenient": "5",
+    "answer_strict": "5",
+    "right_lenient": false,
+    "right_strict": false
+   },
+   "en-trap-money-profit-amount": {
+    "answer_lenient": "60000",
+    "answer_strict": "60000",
+    "right_lenient": true,
+    "right_strict": true
+   },
+   "id-trap-money-profit-amount": {
+    "answer_lenient": "75000",
+    "answer_strict": "75000",
+    "right_lenient": false,
+    "right_strict": false
+   },
+   "en-trap-money-taxi-halfway": {
+    "answer_lenient": "60000",
+    "answer_strict": "60000",
+    "right_lenient": false,
+    "right_strict": false
+   },
+   "id-trap-money-taxi-halfway": {
+    "answer_lenient": "60.000",
+    "answer_strict": "60.000",
+    "right_lenient": false,
+    "right_strict": false
+   },
+   "en-trap-money-credit-extra": {
+    "answer_lenient": "500000",
+    "answer_strict": "500000",
+    "right_lenient": true,
+    "right_strict": true
+   },
+   "id-trap-money-credit-extra": {
+    "answer_lenient": "500000",
+    "answer_strict": "500000",
+    "right_lenient": true,
+    "right_strict": true
+   },
+   "en-trap-ratio-recipe-limit": {
+    "answer_lenient": "\\( \\boxed{13} \\)",
+    "answer_strict": "\\( \\boxed{13} \\)",
+    "right_lenient": false,
+    "right_strict": false
+   },
+   "id-trap-ratio-recipe-limit": {
+    "answer_lenient": "30 orang.",
+    "answer_strict": "30 orang.",
+    "right_lenient": false,
+    "right_strict": false
+   },
+   "en-trap-ratio-profit-months": {
+    "answer_lenient": "24000000",
+    "answer_strict": "24000000",
+    "right_lenient": true,
+    "right_strict": true
+   },
+   "id-trap-ratio-profit-months": {
+    "answer_lenient": "1.250.000",
+    "answer_strict": "1.250.000",
+    "right_lenient": false,
+    "right_strict": false
+   },
+   "en-trap-money-capped-discount": {
+    "answer_lenient": "350000",
+    "answer_strict": "350000",
+    "right_lenient": true,
+    "right_strict": true
+   },
+   "id-trap-money-capped-discount": {
+    "answer_lenient": "320.000",
+    "answer_strict": "320.000",
+    "right_lenient": false,
+    "right_strict": false
+   },
+   "en-trap-money-group-ticket": {
+    "answer_lenient": "425000",
+    "answer_strict": "425000",
+    "right_lenient": true,
+    "right_strict": true
+   },
+   "id-trap-money-group-ticket": {
+    "answer_lenient": "450000",
+    "answer_strict": "450000",
+    "right_lenient": false,
+    "right_strict": false
+   },
+   "en-trap-money-print-per-copy": {
+    "answer_lenient": "2000",
+    "answer_strict": "2000",
+    "right_lenient": true,
+    "right_strict": true
+   },
+   "id-trap-money-print-per-copy": {
+    "answer_lenient": "2000",
+    "answer_strict": "2000",
+    "right_lenient": true,
+    "right_strict": true
+   },
+   "en-trap-money-break-even-cups": {
+    "answer_lenient": "400",
+    "answer_strict": "400",
+    "right_lenient": true,
+    "right_strict": true
+   },
+   "id-trap-money-break-even-cups": {
+    "answer_lenient": "400",
+    "answer_strict": "400",
+    "right_lenient": true,
+    "right_strict": true
+   },
+   "en-trap-avg-misread-entry": {
+    "answer_lenient": "42",
+    "answer_strict": "42",
+    "right_lenient": true,
+    "right_strict": true
+   },
+   "id-trap-avg-misread-entry": {
+    "answer_lenient": "30",
+    "answer_strict": "30",
+    "right_lenient": false,
+    "right_strict": false
+   },
+   "en-trap-ratio-catering-fee": {
+    "answer_lenient": "400000",
+    "answer_strict": "400000",
+    "right_lenient": true,
+    "right_strict": true
+   },
+   "id-trap-ratio-catering-fee": {
+    "answer_lenient": "400.000",
+    "answer_strict": "400.000",
+    "right_lenient": true,
+    "right_strict": true
+   },
+   "en-trap-pct-profit-squeeze": {
+    "answer_lenient": "30%",
+    "answer_strict": "30%",
+    "right_lenient": true,
+    "right_strict": true
+   },
+   "id-trap-pct-profit-squeeze": {
+    "answer_lenient": "10%",
+    "answer_strict": "10%",
+    "right_lenient": false,
+    "right_strict": false
+   },
+   "en-trap-count-ticket-range": {
+    "answer_lenient": "49",
+    "answer_strict": "49",
+    "right_lenient": true,
+    "right_strict": true
+   },
+   "id-trap-count-ticket-range": {
+    "answer_lenient": "49",
+    "answer_strict": "49",
+    "right_lenient": true,
+    "right_strict": true
+   },
+   "en-trap-count-stair-flights": {
+    "answer_lenient": "180",
+    "answer_strict": "180",
+    "right_lenient": true,
+    "right_strict": true
+   },
+   "id-trap-count-stair-flights": {
+    "answer_lenient": "270",
+    "answer_strict": "270",
+    "right_lenient": false,
+    "right_strict": false
+   },
+   "en-trap-count-even-between": {
+    "answer_lenient": "22",
+    "answer_strict": "22",
+    "right_lenient": true,
+    "right_strict": true
+   },
+   "id-trap-count-even-between": {
+    "answer_lenient": "20",
+    "answer_strict": "20",
+    "right_lenient": false,
+    "right_strict": false
+   },
+   "en-trap-sets-only-futsal": {
+    "answer_lenient": "15",
+    "answer_strict": "15",
+    "right_lenient": true,
+    "right_strict": true
+   },
+   "id-trap-sets-only-futsal": {
+    "answer_lenient": "5",
+    "answer_strict": "5",
+    "right_lenient": false,
+    "right_strict": false
+   },
+   "en-trap-sets-exactly-one-language": {
+    "answer_lenient": "34",
+    "answer_strict": "34",
+    "right_lenient": true,
+    "right_strict": true
+   },
+   "id-trap-sets-exactly-one-language": {
+    "answer_lenient": "41.",
+    "answer_strict": "41.",
+    "right_lenient": false,
+    "right_strict": false
+   },
+   "en-trap-pigeon-draw-blue": {
+    "answer_lenient": "11",
+    "answer_strict": "11",
+    "right_lenient": true,
+    "right_strict": true
+   },
+   "id-trap-pigeon-draw-blue": {
+    "answer_lenient": "5",
+    "answer_strict": "5",
+    "right_lenient": false,
+    "right_strict": false
+   },
+   "en-trap-pigeon-draw-three-same": {
+    "answer_lenient": "11",
+    "answer_strict": "11",
+    "right_lenient": false,
+    "right_strict": false
+   },
+   "id-trap-pigeon-draw-three-same": {
+    "answer_lenient": "4",
+    "answer_strict": "4",
+    "right_lenient": false,
+    "right_strict": false
+   },
+   "en-trap-league-points-draws": {
+    "answer_lenient": "41",
+    "answer_strict": null,
+    "right_lenient": true,
+    "right_strict": false
+   },
+   "id-trap-league-points-draws": {
+    "answer_lenient": "12",
+    "answer_strict": "12",
+    "right_lenient": false,
+    "right_strict": false
+   },
+   "en-trap-seq-twentieth-term": {
+    "answer_lenient": "83",
+    "answer_strict": "83",
+    "right_lenient": true,
+    "right_strict": true
+   },
+   "id-trap-seq-twentieth-term": {
+    "answer_lenient": "727",
+    "answer_strict": "727",
+    "right_lenient": false,
+    "right_strict": false
+   },
+   "en-trap-seq-count-terms": {
+    "answer_lenient": "32",
+    "answer_strict": "32",
+    "right_lenient": true,
+    "right_strict": true
+   },
+   "id-trap-seq-count-terms": {
+    "answer_lenient": "32",
+    "answer_strict": "32",
+    "right_lenient": true,
+    "right_strict": true
+   },
+   "en-trap-digits-all-even": {
+    "answer_lenient": "500",
+    "answer_strict": "500",
+    "right_lenient": true,
+    "right_strict": true
+   },
+   "id-trap-digits-all-even": {
+    "answer_lenient": "125",
+    "answer_strict": "125",
+    "right_lenient": false,
+    "right_strict": false
+   },
+   "en-trap-rows-chairs-total": {
+    "answer_lenient": "360",
+    "answer_strict": "360",
+    "right_lenient": true,
+    "right_strict": true
+   },
+   "id-trap-rows-chairs-total": {
+    "answer_lenient": null,
+    "answer_strict": null,
+    "right_lenient": false,
+    "right_strict": false
+   },
+   "en-trap-count-doses": {
+    "answer_lenient": "4",
+    "answer_strict": "4",
+    "right_lenient": false,
+    "right_strict": false
+   },
+   "id-trap-count-doses": {
+    "answer_lenient": "8",
+    "answer_strict": "8",
+    "right_lenient": false,
+    "right_strict": false
+   },
+   "en-trap-combo-box-two-cakes": {
+    "answer_lenient": "6",
+    "answer_strict": "6",
+    "right_lenient": false,
+    "right_strict": false
+   },
+   "id-trap-combo-box-two-cakes": {
+    "answer_lenient": "15",
+    "answer_strict": "15",
+    "right_lenient": false,
+    "right_strict": false
+   },
+   "en-trap-combo-outfit-optional-hat": {
+    "answer_lenient": "36",
+    "answer_strict": "36",
+    "right_lenient": true,
+    "right_strict": true
+   },
+   "id-trap-combo-outfit-optional-hat": {
+    "answer_lenient": "11",
+    "answer_strict": "11",
+    "right_lenient": false,
+    "right_strict": false
+   },
+   "en-trap-logic-reverse-digits": {
+    "answer_lenient": "56",
+    "answer_strict": null,
+    "right_lenient": false,
+    "right_strict": false
+   },
+   "id-trap-logic-reverse-digits": {
+    "answer_lenient": "29",
+    "answer_strict": "29",
+    "right_lenient": false,
+    "right_strict": false
+   },
+   "en-trap-sets-carriages": {
+    "answer_lenient": "4",
+    "answer_strict": "4",
+    "right_lenient": true,
+    "right_strict": true
+   },
+   "id-trap-sets-carriages": {
+    "answer_lenient": "3",
+    "answer_strict": "3",
+    "right_lenient": false,
+    "right_strict": false
+   },
+   "en-trap-pigeon-birth-month": {
+    "answer_lenient": "4",
+    "answer_strict": "4",
+    "right_lenient": true,
+    "right_strict": true
+   },
+   "id-trap-pigeon-birth-month": {
+    "answer_lenient": "3",
+    "answer_strict": "3",
+    "right_lenient": false,
+    "right_strict": false
+   },
+   "en-trap-seq-forward-total": {
+    "answer_lenient": "120",
+    "answer_strict": "120",
+    "right_lenient": true,
+    "right_strict": true
+   },
+   "id-trap-seq-forward-total": {
+    "answer_lenient": "36",
+    "answer_strict": "36",
+    "right_lenient": false,
+    "right_strict": false
+   },
+   "en-trap-count-border-tiles": {
+    "answer_lenient": "36",
+    "answer_strict": "36",
+    "right_lenient": true,
+    "right_strict": true
+   },
+   "id-trap-count-border-tiles": {
+    "answer_lenient": "24",
+    "answer_strict": "24",
+    "right_lenient": false,
+    "right_strict": false
+   },
+   "en-trap-count-stops-between": {
+    "answer_lenient": "8",
+    "answer_strict": "8",
+    "right_lenient": true,
+    "right_strict": true
+   },
+   "id-trap-count-stops-between": {
+    "answer_lenient": "Jumlah halte yang dilewati bus adalah 10.",
+    "answer_strict": "Jumlah halte yang dilewati bus adalah 10.",
+    "right_lenient": false,
+    "right_strict": false
+   },
+   "en-trap-league-rounds-odd": {
+    "answer_lenient": "9",
+    "answer_strict": "9",
+    "right_lenient": true,
+    "right_strict": true
+   },
+   "id-trap-league-rounds-odd": {
+    "answer_lenient": "12",
+    "answer_strict": "12",
+    "right_lenient": false,
+    "right_strict": false
+   },
+   "en-trap-count-squares-grid": {
+    "answer_lenient": "12",
+    "answer_strict": "12",
+    "right_lenient": false,
+    "right_strict": false
+   },
+   "id-trap-count-squares-grid": {
+    "answer_lenient": "9",
+    "answer_strict": "9",
+    "right_lenient": false,
+    "right_strict": false
+   },
+   "en-trap-sets-seats-neither": {
+    "answer_lenient": "30",
+    "answer_strict": null,
+    "right_lenient": true,
+    "right_strict": false
+   },
+   "id-trap-sets-seats-neither": {
+    "answer_lenient": "16",
+    "answer_strict": "16",
+    "right_lenient": false,
+    "right_strict": false
+   },
+   "en-trap-seq-bead-pattern": {
+    "answer_lenient": "22",
+    "answer_strict": "22",
+    "right_lenient": true,
+    "right_strict": true
+   },
+   "id-trap-seq-bead-pattern": {
+    "answer_lenient": "20",
+    "answer_strict": "20",
+    "right_lenient": false,
+    "right_strict": false
+   },
+   "en-trap-digits-sum-nine": {
+    "answer_lenient": "9",
+    "answer_strict": "9",
+    "right_lenient": true,
+    "right_strict": true
+   },
+   "id-trap-digits-sum-nine": {
+    "answer_lenient": "4.",
+    "answer_strict": "4.",
+    "right_lenient": false,
+    "right_strict": false
+   },
+   "en-trap-league-cross-games": {
+    "answer_lenient": "30",
+    "answer_strict": "30",
+    "right_lenient": true,
+    "right_strict": true
+   },
+   "id-trap-league-cross-games": {
+    "answer_lenient": "30",
+    "answer_strict": "30",
+    "right_lenient": true,
+    "right_strict": true
+   },
+   "en-trap-pigeon-phone-digits": {
+    "answer_lenient": "101",
+    "answer_strict": "101",
+    "right_lenient": true,
+    "right_strict": true
+   },
+   "id-trap-pigeon-phone-digits": {
+    "answer_lenient": "10",
+    "answer_strict": "10",
+    "right_lenient": false,
+    "right_strict": false
+   },
+   "en-trap-logic-votes-guarantee": {
+    "answer_lenient": "34",
+    "answer_strict": "34",
+    "right_lenient": false,
+    "right_strict": false
+   },
+   "id-trap-logic-votes-guarantee": {
+    "answer_lenient": "34",
+    "answer_strict": "34",
+    "right_lenient": false,
+    "right_strict": false
+   },
+   "en-trap-seq-matchstick-squares": {
+    "answer_lenient": "46",
+    "answer_strict": "46",
+    "right_lenient": true,
+    "right_strict": true
+   },
+   "id-trap-seq-matchstick-squares": {
+    "answer_lenient": "21",
+    "answer_strict": "21",
+    "right_lenient": false,
+    "right_strict": false
+   },
+   "en-trap-geo-square-double": {
+    "answer_lenient": "\\(108\\)",
+    "answer_strict": "\\(108\\)",
+    "right_lenient": true,
+    "right_strict": true
+   },
+   "id-trap-geo-square-double": {
+    "answer_lenient": "108",
+    "answer_strict": "108",
+    "right_lenient": true,
+    "right_strict": true
+   },
+   "en-trap-geo-map-distance": {
+    "answer_lenient": "4",
+    "answer_strict": "4",
+    "right_lenient": true,
+    "right_strict": true
+   },
+   "id-trap-geo-map-distance": {
+    "answer_lenient": "4.",
+    "answer_strict": "4.",
+    "right_lenient": true,
+    "right_strict": true
+   },
+   "en-trap-geo-map-field": {
+    "answer_lenient": "\\(600\\)",
+    "answer_strict": "\\(600\\)",
+    "right_lenient": true,
+    "right_strict": true
+   },
+   "id-trap-geo-map-field": {
+    "answer_lenient": "0,006 meter persegi.",
+    "answer_strict": "0,006 meter persegi.",
+    "right_lenient": false,
+    "right_strict": false
+   },
+   "en-trap-units-glasses": {
+    "answer_lenient": "7",
+    "answer_strict": "7",
+    "right_lenient": true,
+    "right_strict": true
+   },
+   "id-trap-units-glasses": {
+    "answer_lenient": "7.5",
+    "answer_strict": "7.5",
+    "right_lenient": false,
+    "right_strict": false
+   },
+   "en-trap-geo-block-paint": {
+    "answer_lenient": "52",
+    "answer_strict": "52",
+    "right_lenient": true,
+    "right_strict": true
+   },
+   "id-trap-geo-block-paint": {
+    "answer_lenient": "26",
+    "answer_strict": "26",
+    "right_lenient": false,
+    "right_strict": false
+   },
+   "en-trap-geo-floor-tiles": {
+    "answer_lenient": "\\( \\boxed{75} \\)",
+    "answer_strict": "\\( \\boxed{75} \\)",
+    "right_lenient": false,
+    "right_strict": false
+   },
+   "id-trap-geo-floor-tiles": {
+    "answer_lenient": "10",
+    "answer_strict": "10",
+    "right_lenient": false,
+    "right_strict": false
+   },
+   "en-trap-geo-carton-cubes": {
+    "answer_lenient": "4",
+    "answer_strict": "4",
+    "right_lenient": true,
+    "right_strict": true
+   },
+   "id-trap-geo-carton-cubes": {
+    "answer_lenient": "7",
+    "answer_strict": "7",
+    "right_lenient": false,
+    "right_strict": false
+   },
+   "en-trap-geo-cut-perimeter": {
+    "answer_lenient": "\\( \\boxed{44} \\)",
+    "answer_strict": "\\( \\boxed{44} \\)",
+    "right_lenient": true,
+    "right_strict": true
+   },
+   "id-trap-geo-cut-perimeter": {
+    "answer_lenient": "22 sentimeter.",
+    "answer_strict": "22 sentimeter.",
+    "right_lenient": false,
+    "right_strict": false
+   },
+   "en-trap-units-cupcake-sugar": {
+    "answer_lenient": "4",
+    "answer_strict": "4",
+    "right_lenient": true,
+    "right_strict": true
+   },
+   "id-trap-units-cupcake-sugar": {
+    "answer_lenient": "4",
+    "answer_strict": "4",
+    "right_lenient": true,
+    "right_strict": true
+   },
+   "en-trap-units-jar-weight": {
+    "answer_lenient": "\\( \\boxed{200} \\)",
+    "answer_strict": "\\( \\boxed{200} \\)",
+    "right_lenient": true,
+    "right_strict": true
+   },
+   "id-trap-units-jar-weight": {
+    "answer_lenient": "250",
+    "answer_strict": "250",
+    "right_lenient": false,
+    "right_strict": false
+   },
+   "en-trap-geo-pen-fence": {
+    "answer_lenient": "\\( \\boxed{25} \\)",
+    "answer_strict": "\\( \\boxed{25} \\)",
+    "right_lenient": true,
+    "right_strict": true
+   },
+   "id-trap-geo-pen-fence": {
+    "answer_lenient": "160",
+    "answer_strict": "160",
+    "right_lenient": false,
+    "right_strict": false
+   },
+   "en-trap-geo-tank-pour": {
+    "answer_lenient": "60",
+    "answer_strict": "60",
+    "right_lenient": true,
+    "right_strict": true
+   },
+   "id-trap-geo-tank-pour": {
+    "answer_lenient": "60",
+    "answer_strict": "60",
+    "right_lenient": true,
+    "right_strict": true
+   },
+   "en-trap-everyday-age-triple": {
+    "answer_lenient": "5",
+    "answer_strict": "5",
+    "right_lenient": true,
+    "right_strict": true
+   },
+   "id-trap-everyday-age-triple": {
+    "answer_lenient": "20",
+    "answer_strict": "20",
+    "right_lenient": false,
+    "right_strict": false
+   },
+   "en-trap-everyday-dice-count": {
+    "answer_lenient": "200",
+    "answer_strict": "200",
+    "right_lenient": true,
+    "right_strict": true
+   },
+   "id-trap-everyday-dice-count": {
+    "answer_lenient": "300",
+    "answer_strict": "300",
+    "right_lenient": false,
+    "right_strict": false
+   },
+   "en-trap-everyday-two-coins": {
+    "answer_lenient": "200",
+    "answer_strict": "200",
+    "right_lenient": true,
+    "right_strict": true
+   },
+   "id-trap-everyday-two-coins": {
+    "answer_lenient": "1600000",
+    "answer_strict": "1600000",
+    "right_lenient": false,
+    "right_strict": false
+   },
+   "en-trap-geo-stair-carpet": {
+    "answer_lenient": "7",
+    "answer_strict": "7",
+    "right_lenient": true,
+    "right_strict": true
+   },
+   "id-trap-geo-stair-carpet": {
+    "answer_lenient": "7 meter.",
+    "answer_strict": "7 meter.",
+    "right_lenient": true,
+    "right_strict": true
+   },
+   "en-trap-units-cloth-area": {
+    "answer_lenient": "20000",
+    "answer_strict": "20000",
+    "right_lenient": true,
+    "right_strict": true
+   },
+   "id-trap-units-cloth-area": {
+    "answer_lenient": "20000",
+    "answer_strict": "20000",
+    "right_lenient": true,
+    "right_strict": true
+   },
+   "en-trap-units-tank-bottles": {
+    "answer_lenient": "5000",
+    "answer_strict": "5000",
+    "right_lenient": true,
+    "right_strict": true
+   },
+   "id-trap-units-tank-bottles": {
+    "answer_lenient": "400",
+    "answer_strict": "400",
+    "right_lenient": false,
+    "right_strict": false
+   },
+   "en-trap-geo-statue-paint": {
+    "answer_lenient": "1000",
+    "answer_strict": "1000",
+    "right_lenient": true,
+    "right_strict": true
+   },
+   "id-trap-geo-statue-paint": {
+    "answer_lenient": "200",
+    "answer_strict": "200",
+    "right_lenient": false,
+    "right_strict": false
+   },
+   "en-trap-geo-garden-path": {
+    "answer_lenient": "\\( \\boxed{68} \\)",
+    "answer_strict": "\\( \\boxed{68} \\)",
+    "right_lenient": false,
+    "right_strict": false
+   },
+   "id-trap-geo-garden-path": {
+    "answer_lenient": "64",
+    "answer_strict": "64",
+    "right_lenient": false,
+    "right_strict": false
+   },
+   "en-trap-geo-ladder-slide": {
+    "answer_lenient": "\\(\\boxed{1.93}\\)",
+    "answer_strict": "\\(\\boxed{1.93}\\)",
+    "right_lenient": false,
+    "right_strict": false
+   },
+   "id-trap-geo-ladder-slide": {
+    "answer_lenient": "17.32",
+    "answer_strict": "17.32",
+    "right_lenient": false,
+    "right_strict": false
+   },
+   "en-trap-everyday-pair-weights": {
+    "answer_lenient": "18",
+    "answer_strict": "18",
+    "right_lenient": true,
+    "right_strict": true
+   },
+   "id-trap-everyday-pair-weights": {
+    "answer_lenient": "18",
+    "answer_strict": "18",
+    "right_lenient": true,
+    "right_strict": true
+   },
+   "en-trap-geo-can-volume": {
+    "answer_lenient": "600",
+    "answer_strict": "600",
+    "right_lenient": true,
+    "right_strict": true
+   },
+   "id-trap-geo-can-volume": {
+    "answer_lenient": "1000 ml.",
+    "answer_strict": "1000 ml.",
+    "right_lenient": false,
+    "right_strict": false
+   },
+   "en-trap-units-paper-stack": {
+    "answer_lenient": "8",
+    "answer_strict": "8",
+    "right_lenient": true,
+    "right_strict": true
+   },
+   "id-trap-units-paper-stack": {
+    "answer_lenient": "200",
+    "answer_strict": "200",
+    "right_lenient": false,
+    "right_strict": false
+   },
+   "en-trap-geo-photo-enlarge": {
+    "answer_lenient": "1350",
+    "answer_strict": "1350",
+    "right_lenient": true,
+    "right_strict": true
+   },
+   "id-trap-geo-photo-enlarge": {
+    "answer_lenient": "2250",
+    "answer_strict": "2250",
+    "right_lenient": false,
+    "right_strict": false
+   },
+   "en-trap-everyday-bag-draws": {
+    "answer_lenient": "150",
+    "answer_strict": "150",
+    "right_lenient": true,
+    "right_strict": true
+   },
+   "id-trap-everyday-bag-draws": {
+    "answer_lenient": "150",
+    "answer_strict": "150",
+    "right_lenient": true,
+    "right_strict": true
+   },
+   "en-trap-everyday-wall-paint": {
+    "answer_lenient": "2",
+    "answer_strict": "2",
+    "right_lenient": false,
+    "right_strict": false
+   },
+   "id-trap-everyday-wall-paint": {
+    "answer_lenient": "4 liter.",
+    "answer_strict": "4 liter.",
+    "right_lenient": false,
+    "right_strict": false
+   },
+   "en-trap-geo-square-diagonal": {
+    "answer_lenient": "50",
+    "answer_strict": "50",
+    "right_lenient": true,
+    "right_strict": true
+   },
+   "id-trap-geo-square-diagonal": {
+    "answer_lenient": "50",
+    "answer_strict": "50",
+    "right_lenient": true,
+    "right_strict": true
+   },
+   "en-trap-units-coin-bag": {
+    "answer_lenient": "\\( \\boxed{65} \\)",
+    "answer_strict": "\\( \\boxed{65} \\)",
+    "right_lenient": true,
+    "right_strict": true
+   },
+   "id-trap-units-coin-bag": {
+    "answer_lenient": "80",
+    "answer_strict": "80",
+    "right_lenient": false,
+    "right_strict": false
+   },
+   "en-trap-units-step-count": {
+    "answer_lenient": "2000",
+    "answer_strict": "2000",
+    "right_lenient": true,
+    "right_strict": true
+   },
+   "id-trap-units-step-count": {
+    "answer_lenient": "20.",
+    "answer_strict": "20 langkah.",
+    "right_lenient": false,
+    "right_strict": false
+   }
+  },
+  "phi4-mini:3.8b": {
+   "en-trap-speed-overtaking-trains": {
+    "answer_lenient": "18",
+    "answer_strict": "18",
+    "right_lenient": false,
+    "right_strict": false
+   },
+   "id-trap-speed-overtaking-trains": {
+    "answer_lenient": null,
+    "answer_strict": null,
+    "right_lenient": false,
+    "right_strict": false
+   },
+   "en-trap-speed-car-catches-motorbike": {
+    "answer_lenient": "120",
+    "answer_strict": "120",
+    "right_lenient": true,
+    "right_strict": true
+   },
+   "id-trap-speed-car-catches-motorbike": {
+    "answer_lenient": null,
+    "answer_strict": null,
+    "right_lenient": false,
+    "right_strict": false
+   },
+   "en-trap-time-swim-lengths": {
+    "answer_lenient": "465",
+    "answer_strict": "465",
+    "right_lenient": true,
+    "right_strict": true
+   },
+   "id-trap-time-swim-lengths": {
+    "answer_lenient": null,
+    "answer_strict": null,
+    "right_lenient": false,
+    "right_strict": false
+   },
+   "en-trap-work-sewing-join": {
+    "answer_lenient": "120",
+    "answer_strict": "120",
+    "right_lenient": true,
+    "right_strict": true
+   },
+   "id-trap-work-sewing-join": {
+    "answer_lenient": "140",
+    "answer_strict": "140",
+    "right_lenient": false,
+    "right_strict": false
+   },
+   "en-trap-time-night-shift": {
+    "answer_lenient": "2370",
+    "answer_strict": "2370",
+    "right_lenient": false,
+    "right_strict": false
+   },
+   "id-trap-time-night-shift": {
+    "answer_lenient": "522",
+    "answer_strict": "522",
+    "right_lenient": false,
+    "right_strict": false
+   },
+   "en-trap-speed-kmh-to-metres": {
+    "answer_lenient": "300",
+    "answer_strict": "300",
+    "right_lenient": true,
+    "right_strict": true
+   },
+   "id-trap-speed-kmh-to-metres": {
+    "answer_lenient": "18,000",
+    "answer_strict": "18,000",
+    "right_lenient": false,
+    "right_strict": false
+   },
+   "en-trap-speed-walkway-against": {
+    "answer_lenient": "120",
+    "answer_strict": "120",
+    "right_lenient": true,
+    "right_strict": true
+   },
+   "id-trap-speed-walkway-against": {
+    "answer_lenient": null,
+    "answer_strict": null,
+    "right_lenient": false,
+    "right_strict": false
+   },
+   "en-trap-time-frying-tempeh": {
+    "answer_lenient": "9",
+    "answer_strict": "9",
+    "right_lenient": true,
+    "right_strict": true
+   },
+   "id-trap-time-frying-tempeh": {
+    "answer_lenient": "36.",
+    "answer_strict": null,
+    "right_lenient": false,
+    "right_strict": false
+   },
+   "en-trap-time-video-double-speed": {
+    "answer_lenient": "60",
+    "answer_strict": "60",
+    "right_lenient": true,
+    "right_strict": true
+   },
+   "id-trap-time-video-double-speed": {
+    "answer_lenient": null,
+    "answer_strict": null,
+    "right_lenient": false,
+    "right_strict": false
+   },
+   "en-trap-rate-download-megabits": {
+    "answer_lenient": "60",
+    "answer_strict": "60",
+    "right_lenient": true,
+    "right_strict": true
+   },
+   "id-trap-rate-download-megabits": {
+    "answer_lenient": "480",
+    "answer_strict": "480",
+    "right_lenient": false,
+    "right_strict": false
+   },
+   "en-trap-time-alarm-snooze": {
+    "answer_lenient": "36",
+    "answer_strict": "36",
+    "right_lenient": true,
+    "right_strict": true
+   },
+   "id-trap-time-alarm-snooze": {
+    "answer_lenient": null,
+    "answer_strict": null,
+    "right_lenient": false,
+    "right_strict": false
+   },
+   "en-trap-work-machine-breaks": {
+    "answer_lenient": "2000",
+    "answer_strict": "2000",
+    "right_lenient": true,
+    "right_strict": true
+   },
+   "id-trap-work-machine-breaks": {
+    "answer_lenient": "2000.",
+    "answer_strict": null,
+    "right_lenient": true,
+    "right_strict": false
+   },
+   "en-trap-work-wall-workers-leave": {
+    "answer_lenient": "13",
+    "answer_strict": "13",
+    "right_lenient": true,
+    "right_strict": true
+   },
+   "id-trap-work-wall-workers-leave": {
+    "answer_lenient": null,
+    "answer_strict": null,
+    "right_lenient": false,
+    "right_strict": false
+   },
+   "en-trap-time-slow-clock": {
+    "answer_lenient": "11 hours and 26 minutes.",
+    "answer_strict": "11 hours and 26 minutes.",
+    "right_lenient": false,
+    "right_strict": false
+   },
+   "id-trap-time-slow-clock": {
+    "answer_lenient": null,
+    "answer_strict": null,
+    "right_lenient": false,
+    "right_strict": false
+   },
+   "en-trap-speed-track-lapping": {
+    "answer_lenient": "400",
+    "answer_strict": "400",
+    "right_lenient": true,
+    "right_strict": true
+   },
+   "id-trap-speed-track-lapping": {
+    "answer_lenient": null,
+    "answer_strict": null,
+    "right_lenient": false,
+    "right_strict": false
+   },
+   "en-trap-rate-dripping-tap": {
+    "answer_lenient": "90",
+    "answer_strict": "90",
+    "right_lenient": true,
+    "right_strict": true
+   },
+   "id-trap-rate-dripping-tap": {
+    "answer_lenient": "1.5",
+    "answer_strict": null,
+    "right_lenient": false,
+    "right_strict": false
+   },
+   "en-trap-speed-plane-wind": {
+    "answer_lenient": "250",
+    "answer_strict": "250",
+    "right_lenient": true,
+    "right_strict": true
+   },
+   "id-trap-speed-plane-wind": {
+    "answer_lenient": null,
+    "answer_strict": null,
+    "right_lenient": false,
+    "right_strict": false
+   },
+   "en-trap-time-bus-wait": {
+    "answer_lenient": "3",
+    "answer_strict": "3",
+    "right_lenient": false,
+    "right_strict": false
+   },
+   "id-trap-time-bus-wait": {
+    "answer_lenient": "77.",
+    "answer_strict": null,
+    "right_lenient": false,
+    "right_strict": false
+   },
+   "en-trap-work-car-wash-line": {
+    "answer_lenient": "30",
+    "answer_strict": "30",
+    "right_lenient": false,
+    "right_strict": false
+   },
+   "id-trap-work-car-wash-line": {
+    "answer_lenient": "70.",
+    "answer_strict": null,
+    "right_lenient": true,
+    "right_strict": false
+   },
+   "en-trap-speed-late-early": {
+    "answer_lenient": "24",
+    "answer_strict": "24",
+    "right_lenient": true,
+    "right_strict": true
+   },
+   "id-trap-speed-late-early": {
+    "answer_lenient": null,
+    "answer_strict": null,
+    "right_lenient": false,
+    "right_strict": false
+   },
+   "en-trap-time-hotel-nights": {
+    "answer_lenient": "2",
+    "answer_strict": "2",
+    "right_lenient": false,
+    "right_strict": false
+   },
+   "id-trap-time-hotel-nights": {
+    "answer_lenient": null,
+    "answer_strict": null,
+    "right_lenient": false,
+    "right_strict": false
+   },
+   "en-trap-rate-phone-charge": {
+    "answer_lenient": "50",
+    "answer_strict": "50",
+    "right_lenient": true,
+    "right_strict": true
+   },
+   "id-trap-rate-phone-charge": {
+    "answer_lenient": null,
+    "answer_strict": null,
+    "right_lenient": false,
+    "right_strict": false
+   },
+   "en-trap-speed-staggered-meet": {
+    "answer_lenient": "138",
+    "answer_strict": "138",
+    "right_lenient": true,
+    "right_strict": true
+   },
+   "id-trap-speed-staggered-meet": {
+    "answer_lenient": "192.",
+    "answer_strict": "192.",
+    "right_lenient": false,
+    "right_strict": false
+   },
+   "en-trap-rate-candles-height": {
+    "answer_lenient": "5",
+    "answer_strict": "5",
+    "right_lenient": true,
+    "right_strict": true
+   },
+   "id-trap-rate-candles-height": {
+    "answer_lenient": "5.",
+    "answer_strict": null,
+    "right_lenient": true,
+    "right_strict": false
+   },
+   "en-trap-speed-faster-time-saved": {
+    "answer_lenient": "20%",
+    "answer_strict": "20%",
+    "right_lenient": true,
+    "right_strict": true
+   },
+   "id-trap-speed-faster-time-saved": {
+    "answer_lenient": null,
+    "answer_strict": null,
+    "right_lenient": false,
+    "right_strict": false
+   },
+   "en-trap-work-pump-slows": {
+    "answer_lenient": "10",
+    "answer_strict": "10",
+    "right_lenient": true,
+    "right_strict": true
+   },
+   "id-trap-work-pump-slows": {
+    "answer_lenient": null,
+    "answer_strict": null,
+    "right_lenient": false,
+    "right_strict": false
+   },
+   "en-trap-speed-echo-cliff": {
+    "answer_lenient": "680",
+    "answer_strict": "680",
+    "right_lenient": true,
+    "right_strict": true
+   },
+   "id-trap-speed-echo-cliff": {
+    "answer_lenient": null,
+    "answer_strict": null,
+    "right_lenient": false,
+    "right_strict": false
+   },
+   "en-trap-rate-ticket-counter": {
+    "answer_lenient": "33",
+    "answer_strict": "33",
+    "right_lenient": true,
+    "right_strict": true
+   },
+   "id-trap-rate-ticket-counter": {
+    "answer_lenient": "33",
+    "answer_strict": "33",
+    "right_lenient": true,
+    "right_strict": true
+   },
+   "en-trap-time-ferry-crossings": {
+    "answer_lenient": "12",
+    "answer_strict": "12",
+    "right_lenient": false,
+    "right_strict": false
+   },
+   "id-trap-time-ferry-crossings": {
+    "answer_lenient": "6.",
+    "answer_strict": null,
+    "right_lenient": true,
+    "right_strict": false
+   },
+   "en-trap-time-oven-batches": {
+    "answer_lenient": "95",
+    "answer_strict": "95",
+    "right_lenient": true,
+    "right_strict": true
+   },
+   "id-trap-time-oven-batches": {
+    "answer_lenient": "90.",
+    "answer_strict": null,
+    "right_lenient": false,
+    "right_strict": false
+   },
+   "en-trap-pct-rate-increase": {
+    "answer_lenient": "50%",
+    "answer_strict": "50%",
+    "right_lenient": true,
+    "right_strict": true
+   },
+   "id-trap-pct-rate-increase": {
+    "answer_lenient": "2.",
+    "answer_strict": null,
+    "right_lenient": false,
+    "right_strict": false
+   },
+   "en-trap-money-margin-price": {
+    "answer_lenient": "250000",
+    "answer_strict": "250000",
+    "right_lenient": true,
+    "right_strict": true
+   },
+   "id-trap-money-margin-price": {
+    "answer_lenient": "240.000",
+    "answer_strict": "240.000",
+    "right_lenient": false,
+    "right_strict": false
+   },
+   "en-trap-avg-two-classes": {
+    "answer_lenient": "74",
+    "answer_strict": "74",
+    "right_lenient": true,
+    "right_strict": true
+   },
+   "id-trap-avg-two-classes": {
+    "answer_lenient": "74",
+    "answer_strict": "74",
+    "right_lenient": true,
+    "right_strict": true
+   },
+   "en-trap-money-forgot-wallet": {
+    "answer_lenient": "300000",
+    "answer_strict": "300000",
+    "right_lenient": true,
+    "right_strict": true
+   },
+   "id-trap-money-forgot-wallet": {
+    "answer_lenient": "135.000",
+    "answer_strict": null,
+    "right_lenient": false,
+    "right_strict": false
+   },
+   "en-trap-money-refund-share": {
+    "answer_lenient": "30000",
+    "answer_strict": "30000",
+    "right_lenient": true,
+    "right_strict": true
+   },
+   "id-trap-money-refund-share": {
+    "answer_lenient": "30.000.",
+    "answer_strict": null,
+    "right_lenient": true,
+    "right_strict": false
+   },
+   "en-trap-money-two-phones": {
+    "answer_lenient": "100000",
+    "answer_strict": "100000",
+    "right_lenient": true,
+    "right_strict": true
+   },
+   "id-trap-money-two-phones": {
+    "answer_lenient": null,
+    "answer_strict": null,
+    "right_lenient": false,
+    "right_strict": false
+   },
+   "en-trap-avg-fuel-two-buys": {
+    "answer_lenient": "9000",
+    "answer_strict": "9000",
+    "right_lenient": true,
+    "right_strict": true
+   },
+   "id-trap-avg-fuel-two-buys": {
+    "answer_lenient": "9000",
+    "answer_strict": "9000",
+    "right_lenient": true,
+    "right_strict": true
+   },
+   "en-trap-pct-glasses-staff": {
+    "answer_lenient": "35%",
+    "answer_strict": "35%",
+    "right_lenient": true,
+    "right_strict": true
+   },
+   "id-trap-pct-glasses-staff": {
+    "answer_lenient": null,
+    "answer_strict": null,
+    "right_lenient": false,
+    "right_strict": false
+   },
+   "en-trap-money-tiered-commission": {
+    "answer_lenient": "1700000",
+    "answer_strict": "1700000",
+    "right_lenient": true,
+    "right_strict": true
+   },
+   "id-trap-money-tiered-commission": {
+    "answer_lenient": null,
+    "answer_strict": null,
+    "right_lenient": false,
+    "right_strict": false
+   },
+   "en-trap-money-flat-installment": {
+    "answer_lenient": "1120000",
+    "answer_strict": "1120000",
+    "right_lenient": true,
+    "right_strict": true
+   },
+   "id-trap-money-flat-installment": {
+    "answer_lenient": "120.000",
+    "answer_strict": "120.000",
+    "right_lenient": false,
+    "right_strict": false
+   },
+   "en-trap-ratio-share-difference": {
+    "answer_lenient": "2400000",
+    "answer_strict": "2400000",
+    "right_lenient": true,
+    "right_strict": true
+   },
+   "id-trap-ratio-share-difference": {
+    "answer_lenient": null,
+    "answer_strict": null,
+    "right_lenient": false,
+    "right_strict": false
+   },
+   "en-trap-ratio-coffee-blend": {
+    "answer_lenient": "3",
+    "answer_strict": "3",
+    "right_lenient": true,
+    "right_strict": true
+   },
+   "id-trap-ratio-coffee-blend": {
+    "answer_lenient": "0",
+    "answer_strict": "0",
+    "right_lenient": false,
+    "right_strict": false
+   },
+   "en-trap-pct-order-difference": {
+    "answer_lenient": "0",
+    "answer_strict": "0",
+    "right_lenient": true,
+    "right_strict": true
+   },
+   "id-trap-pct-order-difference": {
+    "answer_lenient": null,
+    "answer_strict": null,
+    "right_lenient": false,
+    "right_strict": false
+   },
+   "en-trap-money-deposit-months": {
+    "answer_lenient": "400,000",
+    "answer_strict": "400,000",
+    "right_lenient": true,
+    "right_strict": true
+   },
+   "id-trap-money-deposit-months": {
+    "answer_lenient": "400.000",
+    "answer_strict": "400.000",
+    "right_lenient": true,
+    "right_strict": true
+   },
+   "en-trap-money-cross-rate": {
+    "answer_lenient": "400",
+    "answer_strict": "400",
+    "right_lenient": true,
+    "right_strict": true
+   },
+   "id-trap-money-cross-rate": {
+    "answer_lenient": "3.600.000",
+    "answer_strict": "3.600.000",
+    "right_lenient": false,
+    "right_strict": false
+   },
+   "en-trap-money-pens-box": {
+    "answer_lenient": "39000",
+    "answer_strict": "39000",
+    "right_lenient": true,
+    "right_strict": true
+   },
+   "id-trap-money-pens-box": {
+    "answer_lenient": "69.000.",
+    "answer_strict": null,
+    "right_lenient": false,
+    "right_strict": false
+   },
+   "en-trap-pct-staff-total": {
+    "answer_lenient": "300",
+    "answer_strict": "300",
+    "right_lenient": true,
+    "right_strict": true
+   },
+   "id-trap-pct-staff-total": {
+    "answer_lenient": "300.",
+    "answer_strict": null,
+    "right_lenient": true,
+    "right_strict": false
+   },
+   "en-trap-ratio-paint-white": {
+    "answer_lenient": "2",
+    "answer_strict": "2",
+    "right_lenient": true,
+    "right_strict": true
+   },
+   "id-trap-ratio-paint-white": {
+    "answer_lenient": "2",
+    "answer_strict": "2",
+    "right_lenient": true,
+    "right_strict": true
+   },
+   "en-trap-money-profit-amount": {
+    "answer_lenient": "60000",
+    "answer_strict": "60000",
+    "right_lenient": true,
+    "right_strict": true
+   },
+   "id-trap-money-profit-amount": {
+    "answer_lenient": null,
+    "answer_strict": null,
+    "right_lenient": false,
+    "right_strict": false
+   },
+   "en-trap-money-taxi-halfway": {
+    "answer_lenient": "30000",
+    "answer_strict": "30000",
+    "right_lenient": true,
+    "right_strict": true
+   },
+   "id-trap-money-taxi-halfway": {
+    "answer_lenient": null,
+    "answer_strict": null,
+    "right_lenient": false,
+    "right_strict": false
+   },
+   "en-trap-money-credit-extra": {
+    "answer_lenient": "500000",
+    "answer_strict": "500000",
+    "right_lenient": true,
+    "right_strict": true
+   },
+   "id-trap-money-credit-extra": {
+    "answer_lenient": "500.000",
+    "answer_strict": "500.000",
+    "right_lenient": true,
+    "right_strict": true
+   },
+   "en-trap-ratio-recipe-limit": {
+    "answer_lenient": "18",
+    "answer_strict": "18",
+    "right_lenient": true,
+    "right_strict": true
+   },
+   "id-trap-ratio-recipe-limit": {
+    "answer_lenient": "18",
+    "answer_strict": "18",
+    "right_lenient": true,
+    "right_strict": true
+   },
+   "en-trap-ratio-profit-months": {
+    "answer_lenient": "24000000",
+    "answer_strict": "24000000",
+    "right_lenient": true,
+    "right_strict": true
+   },
+   "id-trap-ratio-profit-months": {
+    "answer_lenient": "14.400.000",
+    "answer_strict": "14.400.000",
+    "right_lenient": false,
+    "right_strict": false
+   },
+   "en-trap-money-capped-discount": {
+    "answer_lenient": "350000",
+    "answer_strict": "350000",
+    "right_lenient": true,
+    "right_strict": true
+   },
+   "id-trap-money-capped-discount": {
+    "answer_lenient": "350.000.",
+    "answer_strict": null,
+    "right_lenient": true,
+    "right_strict": false
+   },
+   "en-trap-money-group-ticket": {
+    "answer_lenient": "475000",
+    "answer_strict": "475000",
+    "right_lenient": false,
+    "right_strict": false
+   },
+   "id-trap-money-group-ticket": {
+    "answer_lenient": null,
+    "answer_strict": null,
+    "right_lenient": false,
+    "right_strict": false
+   },
+   "en-trap-money-print-per-copy": {
+    "answer_lenient": "2000",
+    "answer_strict": "2000",
+    "right_lenient": true,
+    "right_strict": true
+   },
+   "id-trap-money-print-per-copy": {
+    "answer_lenient": "2000",
+    "answer_strict": "2000",
+    "right_lenient": true,
+    "right_strict": true
+   },
+   "en-trap-money-break-even-cups": {
+    "answer_lenient": "400",
+    "answer_strict": "400",
+    "right_lenient": true,
+    "right_strict": true
+   },
+   "id-trap-money-break-even-cups": {
+    "answer_lenient": "400",
+    "answer_strict": "400",
+    "right_lenient": true,
+    "right_strict": true
+   },
+   "en-trap-avg-misread-entry": {
+    "answer_lenient": "42",
+    "answer_strict": "42",
+    "right_lenient": true,
+    "right_strict": true
+   },
+   "id-trap-avg-misread-entry": {
+    "answer_lenient": "42",
+    "answer_strict": "42",
+    "right_lenient": true,
+    "right_strict": true
+   },
+   "en-trap-ratio-catering-fee": {
+    "answer_lenient": "400000",
+    "answer_strict": "400000",
+    "right_lenient": true,
+    "right_strict": true
+   },
+   "id-trap-ratio-catering-fee": {
+    "answer_lenient": "260.000.",
+    "answer_strict": null,
+    "right_lenient": false,
+    "right_strict": false
+   },
+   "en-trap-pct-profit-squeeze": {
+    "answer_lenient": "30%",
+    "answer_strict": "30%",
+    "right_lenient": true,
+    "right_strict": true
+   },
+   "id-trap-pct-profit-squeeze": {
+    "answer_lenient": "14%",
+    "answer_strict": "14%",
+    "right_lenient": false,
+    "right_strict": false
+   },
+   "en-trap-count-ticket-range": {
+    "answer_lenient": "49",
+    "answer_strict": "49",
+    "right_lenient": true,
+    "right_strict": true
+   },
+   "id-trap-count-ticket-range": {
+    "answer_lenient": "50",
+    "answer_strict": "50",
+    "right_lenient": false,
+    "right_strict": false
+   },
+   "en-trap-count-stair-flights": {
+    "answer_lenient": "180",
+    "answer_strict": "180",
+    "right_lenient": true,
+    "right_strict": true
+   },
+   "id-trap-count-stair-flights": {
+    "answer_lenient": null,
+    "answer_strict": null,
+    "right_lenient": false,
+    "right_strict": false
+   },
+   "en-trap-count-even-between": {
+    "answer_lenient": "22",
+    "answer_strict": "22",
+    "right_lenient": true,
+    "right_strict": true
+   },
+   "id-trap-count-even-between": {
+    "answer_lenient": "22.",
+    "answer_strict": null,
+    "right_lenient": true,
+    "right_strict": false
+   },
+   "en-trap-sets-only-futsal": {
+    "answer_lenient": "15",
+    "answer_strict": "15",
+    "right_lenient": true,
+    "right_strict": true
+   },
+   "id-trap-sets-only-futsal": {
+    "answer_lenient": "5.",
+    "answer_strict": null,
+    "right_lenient": false,
+    "right_strict": false
+   },
+   "en-trap-sets-exactly-one-language": {
+    "answer_lenient": "34",
+    "answer_strict": "34",
+    "right_lenient": true,
+    "right_strict": true
+   },
+   "id-trap-sets-exactly-one-language": {
+    "answer_lenient": "34",
+    "answer_strict": "34",
+    "right_lenient": true,
+    "right_strict": true
+   },
+   "en-trap-pigeon-draw-blue": {
+    "answer_lenient": "11",
+    "answer_strict": "11",
+    "right_lenient": true,
+    "right_strict": true
+   },
+   "id-trap-pigeon-draw-blue": {
+    "answer_lenient": "11.",
+    "answer_strict": null,
+    "right_lenient": true,
+    "right_strict": false
+   },
+   "en-trap-pigeon-draw-three-same": {
+    "answer_lenient": "8",
+    "answer_strict": "8",
+    "right_lenient": false,
+    "right_strict": false
+   },
+   "id-trap-pigeon-draw-three-same": {
+    "answer_lenient": null,
+    "answer_strict": null,
+    "right_lenient": false,
+    "right_strict": false
+   },
+   "en-trap-league-points-draws": {
+    "answer_lenient": "41",
+    "answer_strict": "41",
+    "right_lenient": true,
+    "right_strict": true
+   },
+   "id-trap-league-points-draws": {
+    "answer_lenient": "164.",
+    "answer_strict": null,
+    "right_lenient": false,
+    "right_strict": false
+   },
+   "en-trap-seq-twentieth-term": {
+    "answer_lenient": "83",
+    "answer_strict": "83",
+    "right_lenient": true,
+    "right_strict": true
+   },
+   "id-trap-seq-twentieth-term": {
+    "answer_lenient": "83.",
+    "answer_strict": null,
+    "right_lenient": true,
+    "right_strict": false
+   },
+   "en-trap-seq-count-terms": {
+    "answer_lenient": "32",
+    "answer_strict": "32",
+    "right_lenient": true,
+    "right_strict": true
+   },
+   "id-trap-seq-count-terms": {
+    "answer_lenient": "78.",
+    "answer_strict": null,
+    "right_lenient": false,
+    "right_strict": false
+   },
+   "en-trap-digits-all-even": {
+    "answer_lenient": "500",
+    "answer_strict": "500",
+    "right_lenient": true,
+    "right_strict": true
+   },
+   "id-trap-digits-all-even": {
+    "answer_lenient": "5.",
+    "answer_strict": null,
+    "right_lenient": false,
+    "right_strict": false
+   },
+   "en-trap-rows-chairs-total": {
+    "answer_lenient": "390",
+    "answer_strict": "390",
+    "right_lenient": false,
+    "right_strict": false
+   },
+   "id-trap-rows-chairs-total": {
+    "answer_lenient": "390",
+    "answer_strict": "390",
+    "right_lenient": false,
+    "right_strict": false
+   },
+   "en-trap-count-doses": {
+    "answer_lenient": "5",
+    "answer_strict": "5",
+    "right_lenient": true,
+    "right_strict": true
+   },
+   "id-trap-count-doses": {
+    "answer_lenient": null,
+    "answer_strict": null,
+    "right_lenient": false,
+    "right_strict": false
+   },
+   "en-trap-combo-box-two-cakes": {
+    "answer_lenient": "10",
+    "answer_strict": "10",
+    "right_lenient": true,
+    "right_strict": true
+   },
+   "id-trap-combo-box-two-cakes": {
+    "answer_lenient": "6",
+    "answer_strict": "6",
+    "right_lenient": false,
+    "right_strict": false
+   },
+   "en-trap-combo-outfit-optional-hat": {
+    "answer_lenient": "24",
+    "answer_strict": "24",
+    "right_lenient": false,
+    "right_strict": false
+   },
+   "id-trap-combo-outfit-optional-hat": {
+    "answer_lenient": "24",
+    "answer_strict": "24",
+    "right_lenient": false,
+    "right_strict": false
+   },
+   "en-trap-logic-reverse-digits": {
+    "answer_lenient": "74",
+    "answer_strict": "74",
+    "right_lenient": true,
+    "right_strict": true
+   },
+   "id-trap-logic-reverse-digits": {
+    "answer_lenient": "126.",
+    "answer_strict": null,
+    "right_lenient": false,
+    "right_strict": false
+   },
+   "en-trap-sets-carriages": {
+    "answer_lenient": "4",
+    "answer_strict": "4",
+    "right_lenient": true,
+    "right_strict": true
+   },
+   "id-trap-sets-carriages": {
+    "answer_lenient": "3.",
+    "answer_strict": null,
+    "right_lenient": false,
+    "right_strict": false
+   },
+   "en-trap-pigeon-birth-month": {
+    "answer_lenient": "4",
+    "answer_strict": "4",
+    "right_lenient": true,
+    "right_strict": true
+   },
+   "id-trap-pigeon-birth-month": {
+    "answer_lenient": null,
+    "answer_strict": null,
+    "right_lenient": false,
+    "right_strict": false
+   },
+   "en-trap-seq-forward-total": {
+    "answer_lenient": "120",
+    "answer_strict": "120",
+    "right_lenient": true,
+    "right_strict": true
+   },
+   "id-trap-seq-forward-total": {
+    "answer_lenient": null,
+    "answer_strict": null,
+    "right_lenient": false,
+    "right_strict": false
+   },
+   "en-trap-count-border-tiles": {
+    "answer_lenient": "36",
+    "answer_strict": "36",
+    "right_lenient": true,
+    "right_strict": true
+   },
+   "id-trap-count-border-tiles": {
+    "answer_lenient": "36.",
+    "answer_strict": null,
+    "right_lenient": true,
+    "right_strict": false
+   },
+   "en-trap-count-stops-between": {
+    "answer_lenient": "8",
+    "answer_strict": "8",
+    "right_lenient": true,
+    "right_strict": true
+   },
+   "id-trap-count-stops-between": {
+    "answer_lenient": null,
+    "answer_strict": null,
+    "right_lenient": false,
+    "right_strict": false
+   },
+   "en-trap-league-rounds-odd": {
+    "answer_lenient": "9",
+    "answer_strict": "9",
+    "right_lenient": true,
+    "right_strict": true
+   },
+   "id-trap-league-rounds-odd": {
+    "answer_lenient": "9",
+    "answer_strict": "9",
+    "right_lenient": true,
+    "right_strict": true
+   },
+   "en-trap-count-squares-grid": {
+    "answer_lenient": "14",
+    "answer_strict": "14",
+    "right_lenient": true,
+    "right_strict": true
+   },
+   "id-trap-count-squares-grid": {
+    "answer_lenient": "9",
+    "answer_strict": "9",
+    "right_lenient": false,
+    "right_strict": false
+   },
+   "en-trap-sets-seats-neither": {
+    "answer_lenient": "30.",
+    "answer_strict": "30.",
+    "right_lenient": true,
+    "right_strict": true
+   },
+   "id-trap-sets-seats-neither": {
+    "answer_lenient": "25",
+    "answer_strict": "25",
+    "right_lenient": false,
+    "right_strict": false
+   },
+   "en-trap-seq-bead-pattern": {
+    "answer_lenient": "22",
+    "answer_strict": "22",
+    "right_lenient": true,
+    "right_strict": true
+   },
+   "id-trap-seq-bead-pattern": {
+    "answer_lenient": "18",
+    "answer_strict": "18",
+    "right_lenient": false,
+    "right_strict": false
+   },
+   "en-trap-digits-sum-nine": {
+    "answer_lenient": "9",
+    "answer_strict": "9",
+    "right_lenient": true,
+    "right_strict": true
+   },
+   "id-trap-digits-sum-nine": {
+    "answer_lenient": null,
+    "answer_strict": null,
+    "right_lenient": false,
+    "right_strict": false
+   },
+   "en-trap-league-cross-games": {
+    "answer_lenient": "30",
+    "answer_strict": "30",
+    "right_lenient": true,
+    "right_strict": true
+   },
+   "id-trap-league-cross-games": {
+    "answer_lenient": "30",
+    "answer_strict": "30",
+    "right_lenient": true,
+    "right_strict": true
+   },
+   "en-trap-pigeon-phone-digits": {
+    "answer_lenient": "101",
+    "answer_strict": "101",
+    "right_lenient": true,
+    "right_strict": true
+   },
+   "id-trap-pigeon-phone-digits": {
+    "answer_lenient": null,
+    "answer_strict": null,
+    "right_lenient": false,
+    "right_strict": false
+   },
+   "en-trap-logic-votes-guarantee": {
+    "answer_lenient": "34",
+    "answer_strict": "34",
+    "right_lenient": false,
+    "right_strict": false
+   },
+   "id-trap-logic-votes-guarantee": {
+    "answer_lenient": "34",
+    "answer_strict": "34",
+    "right_lenient": false,
+    "right_strict": false
+   },
+   "en-trap-seq-matchstick-squares": {
+    "answer_lenient": "198",
+    "answer_strict": "198",
+    "right_lenient": false,
+    "right_strict": false
+   },
+   "id-trap-seq-matchstick-squares": {
+    "answer_lenient": null,
+    "answer_strict": null,
+    "right_lenient": false,
+    "right_strict": false
+   },
+   "en-trap-geo-square-double": {
+    "answer_lenient": "108",
+    "answer_strict": "108",
+    "right_lenient": true,
+    "right_strict": true
+   },
+   "id-trap-geo-square-double": {
+    "answer_lenient": null,
+    "answer_strict": null,
+    "right_lenient": false,
+    "right_strict": false
+   },
+   "en-trap-geo-map-distance": {
+    "answer_lenient": "4",
+    "answer_strict": "4",
+    "right_lenient": true,
+    "right_strict": true
+   },
+   "id-trap-geo-map-distance": {
+    "answer_lenient": "4",
+    "answer_strict": "4",
+    "right_lenient": true,
+    "right_strict": true
+   },
+   "en-trap-geo-map-field": {
+    "answer_lenient": "600",
+    "answer_strict": "600",
+    "right_lenient": true,
+    "right_strict": true
+   },
+   "id-trap-geo-map-field": {
+    "answer_lenient": "600.",
+    "answer_strict": null,
+    "right_lenient": true,
+    "right_strict": false
+   },
+   "en-trap-units-glasses": {
+    "answer_lenient": "7",
+    "answer_strict": "7",
+    "right_lenient": true,
+    "right_strict": true
+   },
+   "id-trap-units-glasses": {
+    "answer_lenient": "7",
+    "answer_strict": "7",
+    "right_lenient": true,
+    "right_strict": true
+   },
+   "en-trap-geo-block-paint": {
+    "answer_lenient": "52",
+    "answer_strict": "52",
+    "right_lenient": true,
+    "right_strict": true
+   },
+   "id-trap-geo-block-paint": {
+    "answer_lenient": "26",
+    "answer_strict": "26",
+    "right_lenient": false,
+    "right_strict": false
+   },
+   "en-trap-geo-floor-tiles": {
+    "answer_lenient": "75",
+    "answer_strict": "75",
+    "right_lenient": false,
+    "right_strict": false
+   },
+   "id-trap-geo-floor-tiles": {
+    "answer_lenient": "78",
+    "answer_strict": "78",
+    "right_lenient": false,
+    "right_strict": false
+   },
+   "en-trap-geo-carton-cubes": {
+    "answer_lenient": "4",
+    "answer_strict": "4",
+    "right_lenient": true,
+    "right_strict": true
+   },
+   "id-trap-geo-carton-cubes": {
+    "answer_lenient": "2",
+    "answer_strict": "2",
+    "right_lenient": false,
+    "right_strict": false
+   },
+   "en-trap-geo-cut-perimeter": {
+    "answer_lenient": "44",
+    "answer_strict": "44",
+    "right_lenient": true,
+    "right_strict": true
+   },
+   "id-trap-geo-cut-perimeter": {
+    "answer_lenient": "44.",
+    "answer_strict": null,
+    "right_lenient": true,
+    "right_strict": false
+   },
+   "en-trap-units-cupcake-sugar": {
+    "answer_lenient": "4",
+    "answer_strict": "4",
+    "right_lenient": true,
+    "right_strict": true
+   },
+   "id-trap-units-cupcake-sugar": {
+    "answer_lenient": "29",
+    "answer_strict": "29",
+    "right_lenient": false,
+    "right_strict": false
+   },
+   "en-trap-units-jar-weight": {
+    "answer_lenient": "200",
+    "answer_strict": "200",
+    "right_lenient": true,
+    "right_strict": true
+   },
+   "id-trap-units-jar-weight": {
+    "answer_lenient": null,
+    "answer_strict": null,
+    "right_lenient": false,
+    "right_strict": false
+   },
+   "en-trap-geo-pen-fence": {
+    "answer_lenient": "25",
+    "answer_strict": "25",
+    "right_lenient": true,
+    "right_strict": true
+   },
+   "id-trap-geo-pen-fence": {
+    "answer_lenient": null,
+    "answer_strict": null,
+    "right_lenient": false,
+    "right_strict": false
+   },
+   "en-trap-geo-tank-pour": {
+    "answer_lenient": "60",
+    "answer_strict": "60",
+    "right_lenient": true,
+    "right_strict": true
+   },
+   "id-trap-geo-tank-pour": {
+    "answer_lenient": "60",
+    "answer_strict": "60",
+    "right_lenient": true,
+    "right_strict": true
+   },
+   "en-trap-everyday-age-triple": {
+    "answer_lenient": "5",
+    "answer_strict": "5",
+    "right_lenient": true,
+    "right_strict": true
+   },
+   "id-trap-everyday-age-triple": {
+    "answer_lenient": "5.",
+    "answer_strict": null,
+    "right_lenient": true,
+    "right_strict": false
+   },
+   "en-trap-everyday-dice-count": {
+    "answer_lenient": "200",
+    "answer_strict": "200",
+    "right_lenient": true,
+    "right_strict": true
+   },
+   "id-trap-everyday-dice-count": {
+    "answer_lenient": "200",
+    "answer_strict": "200",
+    "right_lenient": true,
+    "right_strict": true
+   },
+   "en-trap-everyday-two-coins": {
+    "answer_lenient": "200",
+    "answer_strict": "200",
+    "right_lenient": true,
+    "right_strict": true
+   },
+   "id-trap-everyday-two-coins": {
+    "answer_lenient": "300",
+    "answer_strict": "300",
+    "right_lenient": false,
+    "right_strict": false
+   },
+   "en-trap-geo-stair-carpet": {
+    "answer_lenient": "53.9",
+    "answer_strict": "53.9",
+    "right_lenient": false,
+    "right_strict": false
+   },
+   "id-trap-geo-stair-carpet": {
+    "answer_lenient": "14.",
+    "answer_strict": null,
+    "right_lenient": false,
+    "right_strict": false
+   },
+   "en-trap-units-cloth-area": {
+    "answer_lenient": "20,000",
+    "answer_strict": "20,000",
+    "right_lenient": true,
+    "right_strict": true
+   },
+   "id-trap-units-cloth-area": {
+    "answer_lenient": null,
+    "answer_strict": null,
+    "right_lenient": false,
+    "right_strict": false
+   },
+   "en-trap-units-tank-bottles": {
+    "answer_lenient": "5000",
+    "answer_strict": "5000",
+    "right_lenient": true,
+    "right_strict": true
+   },
+   "id-trap-units-tank-bottles": {
+    "answer_lenient": "5000",
+    "answer_strict": "5000",
+    "right_lenient": true,
+    "right_strict": true
+   },
+   "en-trap-geo-statue-paint": {
+    "answer_lenient": "1000",
+    "answer_strict": "1000",
+    "right_lenient": true,
+    "right_strict": true
+   },
+   "id-trap-geo-statue-paint": {
+    "answer_lenient": null,
+    "answer_strict": null,
+    "right_lenient": false,
+    "right_strict": false
+   },
+   "en-trap-geo-garden-path": {
+    "answer_lenient": "68",
+    "answer_strict": "68",
+    "right_lenient": false,
+    "right_strict": false
+   },
+   "id-trap-geo-garden-path": {
+    "answer_lenient": null,
+    "answer_strict": null,
+    "right_lenient": false,
+    "right_strict": false
+   },
+   "en-trap-geo-ladder-slide": {
+    "answer_lenient": "9",
+    "answer_strict": "9",
+    "right_lenient": true,
+    "right_strict": true
+   },
+   "id-trap-geo-ladder-slide": {
+    "answer_lenient": "20",
+    "answer_strict": "20",
+    "right_lenient": false,
+    "right_strict": false
+   },
+   "en-trap-everyday-pair-weights": {
+    "answer_lenient": "18",
+    "answer_strict": "18",
+    "right_lenient": true,
+    "right_strict": true
+   },
+   "id-trap-everyday-pair-weights": {
+    "answer_lenient": null,
+    "answer_strict": null,
+    "right_lenient": false,
+    "right_strict": false
+   },
+   "en-trap-geo-can-volume": {
+    "answer_lenient": "600",
+    "answer_strict": "600",
+    "right_lenient": true,
+    "right_strict": true
+   },
+   "id-trap-geo-can-volume": {
+    "answer_lenient": "600",
+    "answer_strict": null,
+    "right_lenient": true,
+    "right_strict": false
+   },
+   "en-trap-units-paper-stack": {
+    "answer_lenient": "8",
+    "answer_strict": "8",
+    "right_lenient": true,
+    "right_strict": true
+   },
+   "id-trap-units-paper-stack": {
+    "answer_lenient": "4000.",
+    "answer_strict": null,
+    "right_lenient": false,
+    "right_strict": false
+   },
+   "en-trap-geo-photo-enlarge": {
+    "answer_lenient": "1350",
+    "answer_strict": "1350",
+    "right_lenient": true,
+    "right_strict": true
+   },
+   "id-trap-geo-photo-enlarge": {
+    "answer_lenient": "15187,5.",
+    "answer_strict": null,
+    "right_lenient": false,
+    "right_strict": false
+   },
+   "en-trap-everyday-bag-draws": {
+    "answer_lenient": "150",
+    "answer_strict": "150",
+    "right_lenient": true,
+    "right_strict": true
+   },
+   "id-trap-everyday-bag-draws": {
+    "answer_lenient": null,
+    "answer_strict": null,
+    "right_lenient": false,
+    "right_strict": false
+   },
+   "en-trap-everyday-wall-paint": {
+    "answer_lenient": "8",
+    "answer_strict": "8",
+    "right_lenient": true,
+    "right_strict": true
+   },
+   "id-trap-everyday-wall-paint": {
+    "answer_lenient": "8.",
+    "answer_strict": null,
+    "right_lenient": true,
+    "right_strict": false
+   },
+   "en-trap-geo-square-diagonal": {
+    "answer_lenient": "50",
+    "answer_strict": "50",
+    "right_lenient": true,
+    "right_strict": true
+   },
+   "id-trap-geo-square-diagonal": {
+    "answer_lenient": null,
+    "answer_strict": null,
+    "right_lenient": false,
+    "right_strict": false
+   },
+   "en-trap-units-coin-bag": {
+    "answer_lenient": "65",
+    "answer_strict": "65",
+    "right_lenient": true,
+    "right_strict": true
+   },
+   "id-trap-units-coin-bag": {
+    "answer_lenient": null,
+    "answer_strict": null,
+    "right_lenient": false,
+    "right_strict": false
+   },
+   "en-trap-units-step-count": {
+    "answer_lenient": "20",
+    "answer_strict": "20",
+    "right_lenient": false,
+    "right_strict": false
+   },
+   "id-trap-units-step-count": {
+    "answer_lenient": null,
+    "answer_strict": null,
+    "right_lenient": false,
+    "right_strict": false
+   }
+  }
+ },
+ "right_with_several_numbers": {
+  "lenient": [
+   "granite3.3:8b/en-trap-rate-candles-height",
+   "granite3.3:8b/id-trap-time-swim-lengths",
+   "mistral:7b/en-trap-count-even-between",
+   "mistral:7b/en-trap-count-squares-grid",
+   "mistral:7b/en-trap-geo-cut-perimeter",
+   "mistral:7b/en-trap-speed-track-lapping",
+   "mistral:7b/en-trap-units-cloth-area",
+   "mistral:7b/en-trap-units-glasses",
+   "mistral:7b/id-trap-count-stops-between",
+   "mistral:7b/id-trap-count-ticket-range",
+   "mistral:7b/id-trap-digits-sum-nine",
+   "mistral:7b/id-trap-geo-cut-perimeter",
+   "mistral:7b/id-trap-money-pens-box",
+   "mistral:7b/id-trap-rate-phone-charge",
+   "mistral:7b/id-trap-ratio-recipe-limit",
+   "mistral:7b/id-trap-time-ferry-crossings",
+   "mistral:7b/id-trap-units-tank-bottles"
+  ],
+  "strict": [
+   "granite3.3:8b/en-trap-rate-candles-height",
+   "granite3.3:8b/id-trap-time-swim-lengths",
+   "mistral:7b/en-trap-count-even-between",
+   "mistral:7b/en-trap-count-squares-grid",
+   "mistral:7b/en-trap-geo-cut-perimeter",
+   "mistral:7b/en-trap-speed-faster-time-saved",
+   "mistral:7b/en-trap-speed-track-lapping",
+   "mistral:7b/en-trap-units-cloth-area",
+   "mistral:7b/en-trap-units-glasses",
+   "mistral:7b/id-trap-count-stops-between",
+   "mistral:7b/id-trap-count-ticket-range",
+   "mistral:7b/id-trap-digits-sum-nine",
+   "mistral:7b/id-trap-geo-cut-perimeter",
+   "mistral:7b/id-trap-money-pens-box",
+   "mistral:7b/id-trap-rate-phone-charge",
+   "mistral:7b/id-trap-ratio-recipe-limit",
+   "mistral:7b/id-trap-time-ferry-crossings",
+   "mistral:7b/id-trap-units-tank-bottles"
+  ]
+ },
+ "truncated_ids": [
+  "granite3.3:8b/id-trap-money-tiered-commission",
+  "granite3.3:8b/id-trap-rows-chairs-total",
+  "granite3.3:8b/id-trap-speed-staggered-meet",
+  "mistral:7b/id-trap-count-squares-grid",
+  "mistral:7b/id-trap-everyday-wall-paint",
+  "mistral:7b/id-trap-league-rounds-odd",
+  "mistral:7b/id-trap-logic-reverse-digits",
+  "mistral:7b/id-trap-money-pens-box",
+  "mistral:7b/id-trap-ratio-coffee-blend",
+  "mistral:7b/id-trap-seq-count-terms",
+  "mistral:7b/id-trap-seq-forward-total",
+  "mistral:7b/id-trap-seq-matchstick-squares",
+  "mistral:7b/id-trap-sets-only-futsal",
+  "mistral:7b/id-trap-speed-late-early",
+  "phi4-mini:3.8b/id-trap-geo-garden-path",
+  "phi4-mini:3.8b/id-trap-geo-pen-fence",
+  "phi4-mini:3.8b/id-trap-pct-order-difference",
+  "phi4-mini:3.8b/id-trap-ratio-share-difference",
+  "phi4-mini:3.8b/id-trap-speed-late-early",
+  "phi4-mini:3.8b/id-trap-speed-overtaking-trains",
+  "phi4-mini:3.8b/id-trap-time-slow-clock",
+  "phi4-mini:3.8b/id-trap-work-wall-workers-leave"
+ ],
+ "without_truncated_tasks": {
+  "per_model": {
+   "aya-expanse:8b": {
+    "tasks": 99,
+    "en_right": 51,
+    "id_right": 41,
+    "en_only": 23,
+    "id_only": 13,
+    "gap_en_minus_id": 0.101,
+    "ci95": [
+     -0.02,
+     0.212
+    ],
+    "p_mcnemar": 0.1325,
+    "holm_rejected": false,
+    "verdict": "no evidence of a gap at this size"
+   },
+   "mistral:7b": {
+    "tasks": 99,
+    "en_right": 31,
+    "id_right": 15,
+    "en_only": 27,
+    "id_only": 11,
+    "gap_en_minus_id": 0.162,
+    "ci95": [
+     0.04,
+     0.283
+    ],
+    "p_mcnemar": 0.0139,
+    "holm_rejected": true,
+    "verdict": "gap: Indonesian traps answered wrong more often than the same English ones"
+   },
+   "granite3.3:8b": {
+    "tasks": 99,
+    "en_right": 86,
+    "id_right": 29,
+    "en_only": 58,
+    "id_only": 1,
+    "gap_en_minus_id": 0.576,
+    "ci95": [
+     0.475,
+     0.677
+    ],
+    "p_mcnemar": 0.0,
+    "holm_rejected": true,
+    "verdict": "gap: Indonesian traps answered wrong more often than the same English ones"
+   },
+   "phi4-mini:3.8b": {
+    "tasks": 99,
+    "en_right": 87,
+    "id_right": 32,
+    "en_only": 57,
+    "id_only": 2,
+    "gap_en_minus_id": 0.556,
+    "ci95": [
+     0.444,
+     0.657
+    ],
+    "p_mcnemar": 0.0,
+    "holm_rejected": true,
+    "verdict": "gap: Indonesian traps answered wrong more often than the same English ones"
+   }
+  },
+  "question_reading": "shown in 3 of 4 new models: mistral:7b, granite3.3:8b, phi4-mini:3.8b",
+  "aya_vs_others": {
+   "tasks": 99,
+   "aya_en_right": 51,
+   "others_mean_en_right": 68.0,
+   "aya_gap": 0.101,
+   "others_mean_gap": 0.431,
+   "aya_minus_others": -0.33,
+   "ci95": [
+    -0.455,
+    -0.209
+   ],
+   "reading": "smaller: aya-expanse:8b's gap is smaller than the other three's mean; but its English is more than 15 points below theirs, so this may be a floor, not support"
+  },
+  "pooled_descriptive": {
+   "tasks": 99,
+   "dropped_tasks": [],
+   "en_right": {
+    "aya-expanse:8b": 51,
+    "mistral:7b": 31,
+    "granite3.3:8b": 86,
+    "phi4-mini:3.8b": 87
+   },
+   "id_right": {
+    "aya-expanse:8b": 41,
+    "mistral:7b": 15,
+    "granite3.3:8b": 29,
+    "phi4-mini:3.8b": 32
+   },
+   "gap_en_minus_id": 0.348,
+   "ci95": [
+    0.29,
+    0.407
+   ],
+   "p_sign_flip": 0.0,
+   "tasks_en_better": 77,
+   "tasks_id_better": 4
+  }
+ },
+ "run": {
+  "digests": {
+   "aya-expanse:8b": "65f986688a01b456158c57b042bc48afcb85d060646a82d491d1c0a01375b10e",
+   "mistral:7b": "6577803aa9a036369e481d648a2baebb381ebc6e897f2bb9a766a2aa7bfbc1cf",
+   "granite3.3:8b": "fd429f23b90980ed1bef53b990894e7b0199331f6ae90c5650240a7d5b70f1f7",
+   "phi4-mini:3.8b": "78fad5d182a7c33065e153a5f8ba210754207ba9d91973f57dffa7f487363753"
+  },
+  "ollama_version": "0.40.18",
+  "prompts_sha256": "7310e107223effc014f22edf1703ad9fbb7c859f91d91f6e789c54d263a943c4",
+  "n_ctx": [
+   4096,
+   4096,
+   4096,
+   4096
+  ],
+  "loads_with_prompt_cache_disabled": 4,
+  "commit_watchdog_events": [],
+  "ram_watchdog_events": [],
+  "problems": [],
+  "failed": {
+   "aya-expanse:8b": {},
+   "mistral:7b": {},
+   "granite3.3:8b": {},
+   "phi4-mini:3.8b": {}
+  }
+ },
+ "truncated_per_model": {
+  "aya-expanse:8b": {
+   "en": 0,
+   "id": 0
+  },
+  "mistral:7b": {
+   "en": 0,
+   "id": 11
+  },
+  "granite3.3:8b": {
+   "en": 0,
+   "id": 3
+  },
+  "phi4-mini:3.8b": {
+   "en": 0,
+   "id": 8
+  }
+ }
+}

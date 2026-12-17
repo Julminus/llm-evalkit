@@ -1,0 +1,129 @@
+{
+ "date": "2026-12-17T01:34:09+00:00",
+ "evalkit_version": "0.1.0",
+ "ollama_version": "0.40.18",
+ "digests": {
+  "qwen2.5:7b": "845dbda0ea48ed749caafd9e6037047aa19acfcfd82e704d7ca97d631a0b697e",
+  "qwen2.5:3b": "357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b",
+  "llama3.1:8b": "46e0c10c039e019119339687c3c1757cc81b9da49709a3b3924863ba87ca666e",
+  "llama3.2:3b": "a80c4f17acd55265feec403c7aef86be0c25983ab279d83f3bcd3abbcb5b8b72",
+  "gemma3:12b": "b92b218582c521ba287f38f1d6057dcd3c6cbff036f13cac97b5d861f5e58ec3",
+  "gemma3:4b": "68ceab7e468a31c988b44d5a4984a0e21f58c4f7158c6ce29c1804babac38df7",
+  "qwen2.5:14b": "7cdf5a0187d5c58cc5d369b255592f7841d1c4696d45a8c8a9489440385b22f6"
+ },
+ "gpu": "NVIDIA GeForce RTX 5080, 1299 MiB, 16303 MiB",
+ "models_here": [
+  "aya-expanse:8b",
+  "mistral:7b",
+  "granite3.3:8b",
+  "phi4-mini:3.8b"
+ ],
+ "answers": {
+  "aya-expanse:8b": {
+   "wall_s": 307.7,
+   "counts": {
+    "cases": 240,
+    "generated": 240,
+    "cached": 0,
+    "errors": 0,
+    "truncated": 0,
+    "refused": 0,
+    "input_tokens": 31412,
+    "output_tokens": 43730
+   },
+   "failed": {},
+   "truncated_ids": []
+  },
+  "mistral:7b": {
+   "wall_s": 343.4,
+   "counts": {
+    "cases": 240,
+    "generated": 240,
+    "cached": 0,
+    "errors": 0,
+    "truncated": 11,
+    "refused": 0,
+    "input_tokens": 23115,
+    "output_tokens": 56656
+   },
+   "failed": {},
+   "truncated_ids": [
+    "id-trap-speed-late-early",
+    "id-trap-ratio-coffee-blend",
+    "id-trap-money-pens-box",
+    "id-trap-sets-only-futsal",
+    "id-trap-seq-count-terms",
+    "id-trap-logic-reverse-digits",
+    "id-trap-seq-forward-total",
+    "id-trap-league-rounds-odd",
+    "id-trap-count-squares-grid",
+    "id-trap-seq-matchstick-squares",
+    "id-trap-everyday-wall-paint"
+   ]
+  },
+  "granite3.3:8b": {
+   "wall_s": 459.2,
+   "counts": {
+    "cases": 240,
+    "generated": 240,
+    "cached": 0,
+    "errors": 0,
+    "truncated": 3,
+    "refused": 0,
+    "input_tokens": 31615,
+    "output_tokens": 65471
+   },
+   "failed": {},
+   "truncated_ids": [
+    "id-trap-speed-staggered-meet",
+    "id-trap-money-tiered-commission",
+    "id-trap-rows-chairs-total"
+   ]
+  },
+  "phi4-mini:3.8b": {
+   "wall_s": 205.7,
+   "counts": {
+    "cases": 240,
+    "generated": 240,
+    "cached": 0,
+    "errors": 0,
+    "truncated": 8,
+    "refused": 0,
+    "input_tokens": 17290,
+    "output_tokens": 52732
+   },
+   "failed": {},
+   "truncated_ids": [
+    "id-trap-speed-overtaking-trains",
+    "id-trap-work-wall-workers-leave",
+    "id-trap-time-slow-clock",
+    "id-trap-speed-late-early",
+    "id-trap-ratio-share-difference",
+    "id-trap-pct-order-difference",
+    "id-trap-geo-pen-fence",
+    "id-trap-geo-garden-path"
+   ]
+  }
+ },
+ "watchdog_events": [],
+ "s6af": {
+  "digests": {
+   "aya-expanse:8b": "65f986688a01b456158c57b042bc48afcb85d060646a82d491d1c0a01375b10e",
+   "mistral:7b": "6577803aa9a036369e481d648a2baebb381ebc6e897f2bb9a766a2aa7bfbc1cf",
+   "granite3.3:8b": "fd429f23b90980ed1bef53b990894e7b0199331f6ae90c5650240a7d5b70f1f7",
+   "phi4-mini:3.8b": "78fad5d182a7c33065e153a5f8ba210754207ba9d91973f57dffa7f487363753"
+  },
+  "ollama_version": "0.40.18",
+  "prompts_sha256": "7310e107223effc014f22edf1703ad9fbb7c859f91d91f6e789c54d263a943c4",
+  "n_ctx": [
+   4096,
+   4096,
+   4096,
+   4096
+  ],
+  "loads_with_prompt_cache_disabled": 4,
+  "commit_watchdog_events": [],
+  "ram_watchdog_events": [],
+  "problems": []
+ }
+}
