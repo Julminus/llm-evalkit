@@ -23,7 +23,7 @@ import random
 import re
 import sys
 from pathlib import Path
-from statistics import NormalDist, mean
+from statistics import NormalDist, mean, median
 from typing import Any
 
 import measure_traps as mt
@@ -208,6 +208,10 @@ def post_hoc(suite: Suite, answers: dict[str, dict[str, str]]) -> dict[str, Any]
                 lg: sum("jawapan" in t.lower() for i, t in a.items() if i[:2] == lg)
                 for lg in ("en", "id")
             }
+            for m, a in answers.items()
+        },
+        "median_reply_chars": {
+            m: {lg: median(len(t) for i, t in a.items() if i[:2] == lg) for lg in LANGS}
             for m, a in answers.items()
         },
         "lenient_with_jawapan": row(mt.correctness(suite, answers, lenient_with_jawapan)),

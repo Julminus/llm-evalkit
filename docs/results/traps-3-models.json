@@ -6221,6 +6221,24 @@
     "id": 41
    }
   },
+  "median_reply_chars": {
+   "aya-expanse:8b": {
+    "en": 433.0,
+    "id": 573.5
+   },
+   "mistral:7b": {
+    "en": 607.0,
+    "id": 315.5
+   },
+   "granite3.3:8b": {
+    "en": 973.0,
+    "id": 139.5
+   },
+   "phi4-mini:3.8b": {
+    "en": 636.0,
+    "id": 467.5
+   }
+  },
   "lenient_with_jawapan": {
    "aya-expanse:8b": {
     "en_right": 58,
