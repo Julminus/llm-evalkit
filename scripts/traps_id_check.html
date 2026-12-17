@@ -1,0 +1,280 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<title>Check the Indonesian traps (S6ag)</title>
+<style>
+  :root { --ink:#16202c; --muted:#4f5a68; --line:#d5dbe3; --bg:#f6f8fb; --card:#fff; --accent:#1f5fbf; --ok:#1d7a46; --awk:#8a5a00; --dif:#b3261e; }
+  * { box-sizing: border-box; }
+  body { margin:0; font:16px/1.5 system-ui, "Segoe UI", sans-serif; color:var(--ink); background:var(--bg); }
+  header { position:sticky; top:0; z-index:2; background:var(--card); border-bottom:1px solid var(--line); padding:10px 18px; display:flex; flex-wrap:wrap; gap:10px 18px; align-items:center; }
+  header h1 { font-size:17px; margin:0; }
+  .progress { color:var(--muted); }
+  .wrap { max-width:1200px; margin:0 auto; padding:18px; }
+  section, details.intro { background:var(--card); border:1px solid var(--line); border-radius:8px; padding:14px 16px; margin-bottom:16px; }
+  details.intro summary { cursor:pointer; font-weight:600; }
+  h2 { font-size:15px; margin:0 0 6px; color:var(--muted); text-transform:uppercase; letter-spacing:.04em; }
+  .pair { display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+  @media (max-width: 800px) { .pair { grid-template-columns:1fr; } }
+  .text { white-space:pre-wrap; overflow-wrap:anywhere; background:#fbfcfe; border:1px solid var(--line); border-radius:6px; padding:10px 12px; }
+  .meta { color:var(--muted); font-size:14px; margin-bottom:8px; }
+  .ref { margin-top:12px; }
+  .ref strong { font-size:18px; }
+  fieldset { border:1px solid var(--line); border-radius:6px; margin:12px 0; padding:8px 12px 10px; }
+  legend { font-weight:600; padding:0 4px; }
+  .choice { display:flex; gap:10px; align-items:flex-start; border:1px solid var(--line); border-radius:6px; padding:8px 10px; margin:6px 0; cursor:pointer; }
+  .choice:has(input:checked) { border-width:2px; padding:7px 9px; }
+  .choice.v-ok:has(input:checked) { border-color:var(--ok); background:#eef8f1; }
+  .choice.v-awkward:has(input:checked) { border-color:var(--awk); background:#fdf6e9; }
+  .choice.v-differs:has(input:checked) { border-color:var(--dif); background:#fcefee; }
+  .choice input { margin-top:5px; width:18px; height:18px; }
+  .choice small { display:block; color:var(--muted); }
+  kbd { font:13px ui-monospace, Consolas, monospace; border:1px solid var(--line); border-bottom-width:2px; border-radius:4px; padding:0 5px; background:#fff; }
+  textarea { width:100%; min-height:64px; font:inherit; border:1px solid var(--line); border-radius:6px; padding:6px; }
+  button { font:inherit; padding:8px 14px; border-radius:6px; border:1px solid var(--line); background:var(--card); color:var(--ink); cursor:pointer; min-height:40px; display:inline-flex; align-items:center; }
+  button.primary { background:var(--accent); border-color:var(--accent); color:#fff; }
+  button:disabled { opacity:.5; cursor:default; }
+  :focus-visible { outline:3px solid #f0b400; outline-offset:2px; }
+  .nav { display:flex; gap:8px; flex-wrap:wrap; align-items:center; }
+  .status { font-size:14px; min-height:1.5em; }
+  .status.ok { color:var(--ok); } .status.warn { color:var(--dif); }
+  .grid { display:grid; grid-template-columns:repeat(auto-fill, minmax(40px, 1fr)); gap:4px; }
+  .grid button { min-height:32px; padding:2px 0; justify-content:center; font-size:13px; }
+  .grid button.v-ok { background:#e3f3e8; border-color:var(--ok); }
+  .grid button.v-awkward { background:#fbeed3; border-color:var(--awk); }
+  .grid button.v-differs { background:#f8dedb; border-color:var(--dif); }
+  .grid button[aria-current="true"] { outline:3px solid var(--accent); outline-offset:1px; }
+  .legend { font-size:13px; color:var(--muted); margin-top:6px; }
+  footer { color:var(--muted); font-size:13px; overflow-wrap:anywhere; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Check the Indonesian traps</h1>
+  <span class="progress" id="progress" role="status" aria-live="polite"></span>
+  <span style="flex:1"></span>
+  <button id="open" type="button">Open a saved CSV</button>
+  <input id="file" type="file" accept=".csv,text/csv" hidden>
+  <button id="download" class="primary">Download CSV</button>
+</header>
+
+<div class="wrap">
+<details class="intro" id="intro" open>
+  <summary>What this is and how to do it (read once, about 3 minutes)</summary>
+  <p>Each of the 120 reasoning traps below was written by Claude (an AI) in English and in
+  Indonesian, with the same numbers, and no native speaker has read the Indonesian. Your
+  marks decide which pairs a pre-registered re-analysis keeps. For each pair, read the
+  English, then the Indonesian, and pick one:</p>
+  <ul>
+    <li><strong>ok</strong> (<kbd>1</kbd>): the Indonesian is natural and asks exactly the same question, with the same numbers and the same trap.</li>
+    <li><strong>awkward</strong> (<kbd>2</kbd>): unnatural or stiff Indonesian (a translation smell, an odd word), but the same meaning, numbers and trap; a reader would still solve the same problem.</li>
+    <li><strong>differs</strong> (<kbd>3</kbd>): the meaning, a number, a unit or the trap is different from the English, something is missing or added, or the Indonesian can reasonably be read two ways (ambiguous).</li>
+  </ul>
+  <p><strong>Planted errors.</strong> In 8 of the 120 pairs a number in the Indonesian was
+  changed on purpose, to measure how closely the check reads (they are not marked, and they
+  are left out of the analysis). Catching them is part of the check: if fewer than 7 of the 8
+  are marked <strong>differs</strong>, the sheet doesn't count.</p>
+  <p>A note is optional; a few words on <em>what</em> is awkward or different help a lot.
+  Indonesian number style is on purpose and is not a difference: decimal commas, dots for
+  thousands (Rp 1.000.000), times like pukul 06.30. The last sentence of each prompt (the
+  answer line, "Jawaban: &lt;angka&gt;") is part of what the models saw: judge it too. The
+  reference answer and the note on the trap (English, from the suite) are there so you can
+  tell whether the trap survived; you don't need to solve the problems. If the English itself
+  looks wrong, judge the Indonesian against it anyway and say so in the note.</p>
+  <p><strong>Keep it blind.</strong> Until you have downloaded the finished CSV, don't open the
+  models' answers or per-task results (anything in <code>llm-evalkit/docs/results/</code> whose
+  name starts with <code>benchmark-traps-3</code> or <code>traps-3</code>), the README's trap
+  sections, or LEARNING.md's "do this by hand" exercises on these traps. This page shows none
+  of them. Don't re-save the CSV in Excel (it may change the separators); use the downloaded
+  file as it is.</p>
+  <p><strong>Keys:</strong> <kbd>1</kbd> ok, <kbd>2</kbd> awkward, <kbd>3</kbd> differs,
+  <kbd>n</kbd> next, <kbd>p</kbd> previous, <kbd>u</kbd> next unchecked, <kbd>e</kbd> write a
+  note (<kbd>Esc</kbd> leaves the note). Your marks are saved in this browser as you go; the
+  Download button saves a CSV you can open again here later. When all 120 are checked,
+  download the CSV and run the command in <code>llm-evalkit/docs/prereg-traps-3-id-check.md</code>, section 8 ("How to run").</p>
+</details>
+
+<section aria-labelledby="pairhead">
+  <div class="meta" id="pairhead"></div>
+  <div class="pair">
+    <article lang="en"><h2>English</h2><div class="text" id="en"></div></article>
+    <article lang="id"><h2>Bahasa Indonesia</h2><div class="text" id="idtext"></div></article>
+  </div>
+  <div class="ref">Reference answer: <strong id="reference"></strong></div>
+  <div class="meta" id="criteria" lang="en"></div>
+  <fieldset id="verdict">
+    <legend>Your verdict for this pair</legend>
+    <label class="choice v-ok"><input type="radio" name="verdict" value="ok"><span><kbd>1</kbd> <strong>ok</strong><small>natural Indonesian; same question, numbers and trap</small></span></label>
+    <label class="choice v-awkward"><input type="radio" name="verdict" value="awkward"><span><kbd>2</kbd> <strong>awkward</strong><small>unnatural, but the same meaning, numbers and trap</small></span></label>
+    <label class="choice v-differs"><input type="radio" name="verdict" value="differs"><span><kbd>3</kbd> <strong>differs</strong><small>meaning, a number or the trap differs, or the Indonesian is ambiguous</small></span></label>
+  </fieldset>
+  <label for="note"><strong>Note</strong> (optional)</label>
+  <textarea id="note" lang="id"></textarea>
+  <p class="status" id="status" role="status" aria-live="polite"></p>
+  <div class="nav">
+    <button id="prev">Previous (p)</button>
+    <button id="next" class="primary">Next (n)</button>
+    <button id="nextTodo">Next unchecked (u)</button>
+  </div>
+</section>
+
+<section aria-labelledby="gridhead">
+  <h2 id="gridhead">All 120 pairs</h2>
+  <div class="grid" id="grid"></div>
+  <div class="legend">Green ok, amber awkward, red differs, white not checked yet. The outlined one is open.</div>
+</section>
+
+<footer id="footer"></footer>
+</div>
+
+<script id="data" type="application/json">__DATA__</script>
+<script>
+"use strict";
+const DATA = JSON.parse(document.getElementById('data').textContent);
+const TASKS = DATA.tasks, SHA = DATA.suite_sha256, HEADER = DATA.header, VERDICTS = DATA.verdicts;
+const KEY = 'traps-id-check:' + SHA;
+const $ = id => document.getElementById(id);
+let marks = {}, idx = 0;  // marks: task_id -> {verdict, note}
+
+// CSV: RFC 4180, as label.html; CRLF line ends, UTF-8 with a BOM (Excel opens it as UTF-8).
+function parseCSV(text) {
+  if (text.charCodeAt(0) === 0xfeff) text = text.slice(1);
+  const rows = []; let row = [], field = '', i = 0, quoted = false;
+  while (i < text.length) {
+    const c = text[i];
+    if (quoted) {
+      if (c === '"') { if (text[i + 1] === '"') { field += '"'; i += 2; continue; } quoted = false; i++; continue; }
+      field += c; i++; continue;
+    }
+    if (c === '"') { quoted = true; i++; continue; }
+    if (c === ',') { row.push(field); field = ''; i++; continue; }
+    if (c === '\r' || c === '\n') {
+      row.push(field); rows.push(row); row = []; field = '';
+      i += (c === '\r' && text[i + 1] === '\n') ? 2 : 1; continue;
+    }
+    field += c; i++;
+  }
+  if (field !== '' || row.length) { row.push(field); rows.push(row); }
+  return rows;
+}
+const quoteField = v => /[",\r\n]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v;
+function sheet() {
+  const rows = [HEADER, ...TASKS.map(t => {
+    const m = marks[t.task_id] || {};
+    return [t.task_id, m.verdict || '', (m.note || '').replace(/\r\n?/g, '\n'), SHA];
+  })];
+  return '﻿' + rows.map(r => r.map(quoteField).join(',')).join('\r\n') + '\r\n';
+}
+
+function save() {
+  try { localStorage.setItem(KEY, JSON.stringify({ marks, idx })); }
+  catch (e) { say('Could not save in this browser: download the CSV now and then.', true); }
+}
+function load() {
+  try {
+    const kept = JSON.parse(localStorage.getItem(KEY) || 'null');
+    if (kept && kept.marks) { marks = kept.marks; idx = Math.min(kept.idx || 0, TASKS.length - 1); }
+  } catch (e) { /* nothing saved */ }
+}
+const checked = () => TASKS.filter(t => VERDICTS.includes((marks[t.task_id] || {}).verdict)).length;
+function say(text, warn) { $('status').textContent = text; $('status').className = 'status' + (warn ? ' warn' : (text ? ' ok' : '')); }
+
+function renderProgress() {
+  const n = {}; VERDICTS.forEach(v => n[v] = 0);
+  TASKS.forEach(t => { const v = (marks[t.task_id] || {}).verdict; if (v in n) n[v]++; });
+  $('progress').textContent = `${checked()} of ${TASKS.length} checked · ok ${n.ok} · awkward ${n.awkward} · differs ${n.differs}`;
+}
+function renderGrid() {
+  const grid = $('grid');
+  if (!grid.children.length) {
+    TASKS.forEach((t, i) => {
+      const b = document.createElement('button'); b.type = 'button'; b.textContent = i + 1;
+      b.addEventListener('click', () => go(i)); grid.append(b);
+    });
+  }
+  TASKS.forEach((t, i) => {
+    const b = grid.children[i], v = (marks[t.task_id] || {}).verdict || '';
+    b.className = v ? 'v-' + v : '';
+    b.setAttribute('aria-label', `Pair ${i + 1}: ${v || 'not checked'}`);
+    b.setAttribute('aria-current', i === idx ? 'true' : 'false');
+  });
+}
+function render() {
+  const t = TASKS[idx], m = marks[t.task_id] || {};
+  $('pairhead').textContent = `Pair ${idx + 1} of ${TASKS.length} · ${t.task_id} · ${t.tags.join(', ')}`;
+  $('en').textContent = t.en; $('idtext').textContent = t.id;
+  $('reference').textContent = t.reference;
+  $('criteria').textContent = 'The trap: ' + t.criteria.join(' ');
+  document.querySelectorAll('input[name=verdict]').forEach(r => { r.checked = r.value === m.verdict; });
+  $('note').value = m.note || '';
+  $('prev').disabled = idx === 0; $('next').disabled = idx === TASKS.length - 1;
+  renderProgress(); renderGrid();
+}
+function go(i) { idx = Math.max(0, Math.min(TASKS.length - 1, i)); save(); say(''); render(); window.scrollTo({ top: 0 }); }
+function setVerdict(v) {
+  const t = TASKS[idx]; marks[t.task_id] = { ...(marks[t.task_id] || {}), verdict: v }; save();
+  document.querySelectorAll('input[name=verdict]').forEach(r => { r.checked = r.value === v; });
+  renderProgress(); renderGrid();
+  say(checked() === TASKS.length ? 'All 120 checked. Download the CSV.' : `Pair ${idx + 1}: ${v}. Saved in this browser.`);
+}
+function nextTodo() {
+  for (let k = 1; k <= TASKS.length; k++) {
+    const i = (idx + k) % TASKS.length;
+    if (!VERDICTS.includes((marks[TASKS[i].task_id] || {}).verdict)) { go(i); return; }
+  }
+  say('All 120 checked. Download the CSV.');
+}
+
+document.querySelectorAll('input[name=verdict]').forEach(r => r.addEventListener('change', () => setVerdict(r.value)));
+$('note').addEventListener('input', e => {
+  const t = TASKS[idx]; marks[t.task_id] = { ...(marks[t.task_id] || {}), note: e.target.value }; save();
+});
+$('prev').addEventListener('click', () => go(idx - 1));
+$('next').addEventListener('click', () => go(idx + 1));
+$('nextTodo').addEventListener('click', nextTodo);
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape' && e.target.id === 'note') { e.target.blur(); return; }
+  if (e.ctrlKey || e.metaKey || e.altKey || e.target.closest('textarea, input[type=text]')) return;
+  const k = e.key.toLowerCase();
+  if (k >= '1' && k <= '3') setVerdict(VERDICTS[+k - 1]);
+  else if (k === 'n') go(idx + 1);
+  else if (k === 'p') go(idx - 1);
+  else if (k === 'u') nextTodo();
+  else if (k === 'e') $('note').focus();
+  else return;
+  e.preventDefault();
+});
+
+$('download').addEventListener('click', () => {
+  const left = TASKS.length - checked();
+  const name = `traps-id-check-${SHA.slice(0, 12)}${left ? '-PARTIAL' : ''}.csv`;
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([sheet()], { type: 'text/csv;charset=utf-8' }));
+  a.download = name; document.body.append(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+  if (left) say(`Saved ${name} as a backup: ${left} pair(s) still unchecked, and the analysis only accepts a complete sheet.`, true);
+  else say(`Saved ${name}. That is the file for the lock step (section 8 of the prereg).`);
+});
+
+$('open').addEventListener('click', () => $('file').click());
+$('file').addEventListener('change', async e => {
+  const f = e.target.files[0]; e.target.value = ''; if (!f) return;
+  const rows = parseCSV(await f.text()).filter(r => r.length > 1 || r[0] !== '');
+  if (rows.length < 1 || rows[0].join(',') !== HEADER.join(',')) { say(`${f.name}: not a sheet from this page (first line must be ${HEADER.join(',')}).`, true); return; }
+  const known = new Set(TASKS.map(t => t.task_id)), got = {};
+  for (const r of rows.slice(1)) {
+    if (r[3] !== SHA) { say(`${f.name}: made for another version of the suite (its hash differs); not opened.`, true); return; }
+    if (!known.has(r[0])) { say(`${f.name}: unknown pair ${r[0]}; not opened.`, true); return; }
+    got[r[0]] = { verdict: VERDICTS.includes(r[1]) ? r[1] : '', note: r[2] || '' };
+  }
+  if (checked() && !confirm('Replace what this browser has saved with the file\'s marks?')) return;
+  marks = got; save(); render(); say(`Opened ${f.name}: ${checked()} of ${TASKS.length} checked.`);
+});
+
+$('footer').textContent = `Generated by ${DATA.generated_by} from ${DATA.suite}, suite SHA-256 ${SHA} (every case's fields as loaded). The CSV carries this hash on every row; the analysis refuses a sheet for any other version.`;
+load(); render();
+</script>
+</body>
+</html>
