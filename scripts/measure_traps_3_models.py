@@ -21,7 +21,9 @@ import hashlib
 import json
 import random
 import re
+import subprocess
 import sys
+from datetime import UTC, datetime
 from pathlib import Path
 from statistics import NormalDist, mean, median
 from typing import Any
@@ -157,13 +159,13 @@ def summarise(
 
 # ---------------------------------------------------------------- post hoc, after the run
 
-# Post hoc (2026-12-17, after the run; not registered): phi4-mini:3.8b ends 41 of its 120
-# Indonesian replies with "Jawapan:", the Malay word, which neither rule reads as a label.
+# Post hoc (2026-12-17, after the run; not registered): 41 of phi4-mini:3.8b's 120 Indonesian
+# replies use "Jawapan", the Malay word (36 as a "Jawapan:" label), which no rule reads.
 JAWAPAN = re.compile(r"\b(?:answer|jawaban|jawapan)[ \t*_]*:([^\n]*)", re.I)
 BOXED = re.compile(r"\\boxed\{([^{}]*)\}")
 # Post hoc: Claude's reading of the right-scored answer lines that hold several numbers (the
-# registered step 9 lists them): these state a wrong value first and pass only because the
-# reference appears later on the line. Not used by any registered test.
+# registered step 9 lists them): the answer each line gives is wrong, and the reference appears
+# only in its working (or, for granite, as the numerator of 5/3). Not used by any registered test.
 WRONG_BY_READING: dict[str, list[str]] = {
     "granite3.3:8b": ["en-trap-rate-candles-height"],  # 5/3 hours
     "mistral:7b": [
@@ -344,6 +346,10 @@ def cmd_answer(host: str, log: Path) -> None:
     if not (COMMIT_LOG.exists() and mt.WATCHDOG_LOG.exists()):
         raise SystemExit("a watchdog log is missing: start both watchdogs first")
     log_at, commit_at, ram_at = size(log), size(COMMIT_LOG), size(mt.WATCHDOG_LOG)
+    # added after the S6af run (review): the run's own start and code; the top-level "date" and
+    # "digests" are measure_traps' per call (the last model's start; measure_family's models)
+    started = datetime.now(UTC).isoformat(timespec="seconds")
+    head = subprocess.run(["git", "rev-parse", "HEAD"], capture_output=True, text=True).stdout
     for model in MODELS:
         asyncio.run(unload(host))
         gb = commit_gb()
@@ -360,6 +366,8 @@ def cmd_answer(host: str, log: Path) -> None:
         "digests": {m: tags.get(m) for m in MODELS},
         "ollama_version": meta["ollama_version"],
         "prompts_sha256": PROMPTS_SHA256,
+        "started_utc": started,
+        "git_head": head.strip(),
         **provenance(
             read_from(log, log_at),
             read_from(COMMIT_LOG, commit_at),

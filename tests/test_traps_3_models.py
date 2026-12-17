@@ -214,3 +214,13 @@ def test_saved_run_numbers() -> None:
     assert ph["jawapan_replies"]["phi4-mini:3.8b"] == {"en": 0, "id": 41}
     assert ph["lenient_with_jawapan"]["phi4-mini:3.8b"]["id_right"] == 46
     assert ph["lenient_without_wrong_by_reading"]["mistral:7b"]["id_right"] == 11
+
+
+def test_floor_boundary_gives_no_note() -> None:
+    """Exactly 0.15 x tasks below the others' mean is not "more than": no floor note."""
+    # 20 tasks: aya 17 right in English, others 20 -> 3 below = 0.15 x 20
+    aya = [(True, True)] * 17 + [(False, False)] * 3
+    got = s.contrast(four(aya, EN_ONLY, EN_ONLY, EN_ONLY))
+    assert (got["aya_en_right"], got["others_mean_en_right"]) == (17, 20)
+    assert got["reading"].startswith("smaller")
+    assert "floor" not in got["reading"]
