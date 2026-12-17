@@ -180,3 +180,37 @@ def test_floor_qualifies_smaller() -> None:
 def test_power_rows_in_the_prereg() -> None:
     """The prereg's contrast power row (normal approximation; seeded, so it can be pinned)."""
     assert s.contrast_power(120, 0.41, 0.0, 0.2, sims=200) > 0.7
+
+
+def test_jawapan_is_read_only_post_hoc() -> None:
+    text = "Langkah...\nJawapan: 465."
+    assert s.lenient_with_jawapan(text) == "465."
+    assert s.final_answer_lenient(text) is None  # the registered rule doesn't read it
+
+
+def test_saved_run_numbers() -> None:
+    """The README's S6af numbers, from the saved answers (re-run `summary` if this moves)."""
+    res = s.summarise(SUITE, mt.load_answers(s.MODELS, ROOT / s.OUT))
+    got = {
+        rule: {
+            m: (r["en_right"], r["id_right"], r["en_only"], r["id_only"], r["p_mcnemar"])
+            for m, r in res[rule]["per_model"].items()
+        }
+        for rule in ("lenient", "strict")
+    }
+    assert got["lenient"] == {
+        "aya-expanse:8b": (58, 44, 28, 14, 0.0436),
+        "mistral:7b": (36, 17, 31, 12, 0.0054),
+        "granite3.3:8b": (99, 30, 70, 1, 0.0),
+        "phi4-mini:3.8b": (103, 34, 71, 2, 0.0),
+    }
+    assert got["strict"]["phi4-mini:3.8b"][:2] == (103, 18)
+    assert all(r["holm_rejected"] for r in res["lenient"]["per_model"].values())
+    assert res["lenient"]["question_reading"].startswith("shown in 4 of 4")
+    aya = res["lenient"]["aya_vs_others"]
+    assert (aya["aya_minus_others"], aya["ci95"]) == (-0.319, [-0.431, -0.211])
+    assert aya["reading"].endswith("so this may be a floor, not support")
+    ph = s.post_hoc(SUITE, mt.load_answers(s.MODELS, ROOT / s.OUT))
+    assert ph["jawapan_replies"]["phi4-mini:3.8b"] == {"en": 0, "id": 41}
+    assert ph["lenient_with_jawapan"]["phi4-mini:3.8b"]["id_right"] == 46
+    assert ph["lenient_without_wrong_by_reading"]["mistral:7b"]["id_right"] == 11

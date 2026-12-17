@@ -6201,6 +6201,140 @@
    "tasks_id_better": 4
   }
  },
+ "post_hoc": {
+  "note": "post hoc: chosen after seeing the answers; not a test of the prereg",
+  "jawapan_replies": {
+   "aya-expanse:8b": {
+    "en": 0,
+    "id": 0
+   },
+   "mistral:7b": {
+    "en": 0,
+    "id": 0
+   },
+   "granite3.3:8b": {
+    "en": 0,
+    "id": 0
+   },
+   "phi4-mini:3.8b": {
+    "en": 0,
+    "id": 41
+   }
+  },
+  "lenient_with_jawapan": {
+   "aya-expanse:8b": {
+    "en_right": 58,
+    "id_right": 44,
+    "en_only": 28,
+    "id_only": 14,
+    "gap_en_minus_id": 0.117,
+    "ci95": [
+     0.008,
+     0.217
+    ],
+    "p_mcnemar": 0.0436
+   },
+   "mistral:7b": {
+    "en_right": 36,
+    "id_right": 17,
+    "en_only": 31,
+    "id_only": 12,
+    "gap_en_minus_id": 0.158,
+    "ci95": [
+     0.05,
+     0.258
+    ],
+    "p_mcnemar": 0.0054
+   },
+   "granite3.3:8b": {
+    "en_right": 99,
+    "id_right": 30,
+    "en_only": 70,
+    "id_only": 1,
+    "gap_en_minus_id": 0.575,
+    "ci95": [
+     0.483,
+     0.667
+    ],
+    "p_mcnemar": 0.0
+   },
+   "phi4-mini:3.8b": {
+    "en_right": 103,
+    "id_right": 46,
+    "en_only": 60,
+    "id_only": 3,
+    "gap_en_minus_id": 0.475,
+    "ci95": [
+     0.375,
+     0.575
+    ],
+    "p_mcnemar": 0.0
+   }
+  },
+  "wrong_by_reading": {
+   "granite3.3:8b": [
+    "en-trap-rate-candles-height"
+   ],
+   "mistral:7b": [
+    "id-trap-count-stops-between",
+    "id-trap-digits-sum-nine",
+    "id-trap-geo-cut-perimeter",
+    "id-trap-money-pens-box",
+    "id-trap-rate-phone-charge",
+    "id-trap-units-tank-bottles"
+   ]
+  },
+  "lenient_without_wrong_by_reading": {
+   "aya-expanse:8b": {
+    "en_right": 58,
+    "id_right": 44,
+    "en_only": 28,
+    "id_only": 14,
+    "gap_en_minus_id": 0.117,
+    "ci95": [
+     0.008,
+     0.217
+    ],
+    "p_mcnemar": 0.0436
+   },
+   "mistral:7b": {
+    "en_right": 36,
+    "id_right": 11,
+    "en_only": 32,
+    "id_only": 7,
+    "gap_en_minus_id": 0.208,
+    "ci95": [
+     0.108,
+     0.3
+    ],
+    "p_mcnemar": 0.0001
+   },
+   "granite3.3:8b": {
+    "en_right": 98,
+    "id_right": 30,
+    "en_only": 69,
+    "id_only": 1,
+    "gap_en_minus_id": 0.567,
+    "ci95": [
+     0.475,
+     0.658
+    ],
+    "p_mcnemar": 0.0
+   },
+   "phi4-mini:3.8b": {
+    "en_right": 103,
+    "id_right": 34,
+    "en_only": 71,
+    "id_only": 2,
+    "gap_en_minus_id": 0.575,
+    "ci95": [
+     0.483,
+     0.667
+    ],
+    "p_mcnemar": 0.0
+   }
+  }
+ },
  "run": {
   "digests": {
    "aya-expanse:8b": "65f986688a01b456158c57b042bc48afcb85d060646a82d491d1c0a01375b10e",

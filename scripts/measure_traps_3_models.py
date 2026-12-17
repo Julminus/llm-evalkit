@@ -29,6 +29,7 @@ from typing import Any
 import measure_traps as mt
 import measure_traps_2 as m2
 import measure_traps_2_small as s6s
+from measure_benchmark import final_answer_lenient
 from measure_family import read_from, server_meta, size, watchdog_events
 
 from evalkit.files import write_text_atomic
@@ -51,6 +52,7 @@ PROMPTS_SHA256 = "7310e107223effc014f22edf1703ad9fbb7c859f91d91f6e789c54d263a943
 OLLAMA_VERSION = "0.40.18"
 MAX_FAILED = 2  # more failed cases than this in any model: the run is invalid
 COMMIT_LIMIT_GB = 28.0  # the owner's rule: no model load with more than this committed
+LANGS = ("en", "id")
 FLOOR = 0.15  # aya's English this far below the others' mean: "smaller" may be a floor
 COMMIT_LOG = Path(__file__).resolve().parents[2] / "logs" / "commit-watchdog-evalkit-2.log"
 CTX = re.compile(r"llama_context: n_ctx\s+=\s+(\d+)")
@@ -151,6 +153,67 @@ def summarise(
         {m: {t: v for t, v in c.items() if t not in cut} for m, c in correct["lenient"].items()}
     )
     return res
+
+
+# ---------------------------------------------------------------- post hoc, after the run
+
+# Post hoc (2026-12-17, after the run; not registered): phi4-mini:3.8b ends 41 of its 120
+# Indonesian replies with "Jawapan:", the Malay word, which neither rule reads as a label.
+JAWAPAN = re.compile(r"\b(?:answer|jawaban|jawapan)[ \t*_]*:([^\n]*)", re.I)
+BOXED = re.compile(r"\\boxed\{([^{}]*)\}")
+# Post hoc: Claude's reading of the right-scored answer lines that hold several numbers (the
+# registered step 9 lists them): these state a wrong value first and pass only because the
+# reference appears later on the line. Not used by any registered test.
+WRONG_BY_READING: dict[str, list[str]] = {
+    "granite3.3:8b": ["en-trap-rate-candles-height"],  # 5/3 hours
+    "mistral:7b": [
+        "id-trap-count-stops-between",  # "9-14"
+        "id-trap-digits-sum-nine",  # "4 dan 5"
+        "id-trap-geo-cut-perimeter",  # "22 cm ... = 32 cm"
+        "id-trap-money-pens-box",  # "45.000"
+        "id-trap-rate-phone-charge",  # "60 menit"
+        "id-trap-units-tank-bottles",  # "6000 botol"
+    ],
+}
+
+
+def lenient_with_jawapan(text: str) -> str | None:
+    """The lenient rule with "Jawapan:" also read as a label (post hoc)."""
+    found = JAWAPAN.findall(text) or BOXED.findall(text)
+    return found[-1].strip(" \t*_") if found else None
+
+
+def post_hoc(suite: Suite, answers: dict[str, dict[str, str]]) -> dict[str, Any]:
+    def row(c: mt.Correct) -> dict[str, Any]:
+        keep = (
+            "en_right",
+            "id_right",
+            "en_only",
+            "id_only",
+            "gap_en_minus_id",
+            "ci95",
+            "p_mcnemar",
+        )
+        return {m: {k: r[k] for k in keep} for m, r in mt.trap_stats(c)["per_model"].items()}
+
+    read = mt.correctness(suite, answers, final_answer_lenient)
+    for m, ids in WRONG_BY_READING.items():
+        for i in ids:
+            if m in read and i[3:] in read[m] and i[:2] in read[m][i[3:]]:
+                read[m][i[3:]][i[:2]] = False
+    return {
+        "note": "post hoc: chosen after seeing the answers; not a test of the prereg",
+        "jawapan_replies": {
+            m: {
+                lg: sum("jawapan" in t.lower() for i, t in a.items() if i[:2] == lg)
+                for lg in ("en", "id")
+            }
+            for m, a in answers.items()
+        },
+        "lenient_with_jawapan": row(mt.correctness(suite, answers, lenient_with_jawapan)),
+        "wrong_by_reading": WRONG_BY_READING,
+        "lenient_without_wrong_by_reading": row(read),
+    }
 
 
 # ---------------------------------------------------------------- power, before any data
@@ -342,7 +405,9 @@ def main() -> None:
         if prompts_sha256(suite) != PROMPTS_SHA256:
             raise SystemExit("the suite on disk is not the registered one")
         cut = [f"{m}/{i}" for m in MODELS for i in meta["answers"][m]["truncated_ids"]]
-        res = summarise(suite, mt.load_answers(MODELS, OUT), cut)
+        answers = mt.load_answers(MODELS, OUT)
+        res = summarise(suite, answers, cut)
+        res["post_hoc"] = post_hoc(suite, answers)
         res["run"] = meta["s6af"] | {"failed": {m: meta["answers"][m]["failed"] for m in MODELS}}
         res["truncated_per_model"] = {
             m: {lg: sum(i.startswith(f"{m}/{lg}-") for i in cut) for lg in ("en", "id")}
