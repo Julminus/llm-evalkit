@@ -904,9 +904,9 @@ answers in [`benchmark-traps-3-models/`](docs/results/benchmark-traps-3-models/)
 - **As pre-registered: "shown in 4 of 4 new models".** Every model answered the Indonesian
   version of these traps wrong more often than the English one, and every test survives Holm,
   under both rules. aya-expanse:8b's is the narrowest: p = 0.044 passes only at Holm's last
-  step (alpha 0.05); without the 21 tasks that have a cut reply in any model (22 cut replies;
-  `id-trap-speed-late-early` was cut in two models; a registered
-  descriptive check) it is p = 0.13, so its gap is the least secure of the four. The other
+  step (alpha 0.05); without the 21 tasks that have a cut reply in any model
+  (a registered descriptive check; 22 cut replies, `id-trap-speed-late-early` cut in two
+  models) it is p = 0.13, so its gap is the least secure of the four. The other
   three hold there (mistral:7b p = 0.014, the other two p < 0.0001).
 - **The secondary: "smaller", with the floor note, so not support for the hypothesis.**
   aya-expanse:8b's gap minus the other three's mean is −0.319 (−0.431 to −0.211), but its
@@ -933,7 +933,7 @@ answers in [`benchmark-traps-3-models/`](docs/results/benchmark-traps-3-models/)
     (36 as a "Jawapan:" label, 29 of those on the last line), which neither rule reads as a
     label (77 of its Indonesian replies have no
     `Jawaban:` line of their own; the strict rule finds 18 right). Counting "Jawapan:" as a
-    label gives 46 Indonesian right instead of 34; the gap is still +0.475 (+0.375 to +0.575; was +0.575).
+    label gives 46 Indonesian right instead of 34; the gap falls to +0.475 (+0.375 to +0.575) from +0.575, still p < 0.0001.
   - granite3.3:8b's Indonesian replies are short (median 140 characters, against 973 in
     English; rounded), shorter still than llama3.1:8b's on the same bare prompts in S6x (342
     against 867); it boxes 20 English answers and no Indonesian one.
@@ -3061,7 +3061,7 @@ AI agents. The results that most need a person:
    maker lists Indonesian included. Its gap is the smallest, but its English is weak too, so by the
    floor rule fixed in advance that is not support for the hypothesis that listing
    Indonesian narrows the gap; with five of five models worse in Indonesian on this set, the
-   gap points at the Claude-written suite as much as at the models (though S6p's 40
+   gap points at the Claude-written suite as much as at the models (though on S6p's 40
    Claude-written traps two of three models showed no evidence of a gap). Next: a native speaker's check of the 120 tasks (and both
    sentences), or traps written in Indonesian first, then a second new set to see whether
    p = 0.026 holds up. S6o's post hoc
