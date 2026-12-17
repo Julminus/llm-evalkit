@@ -13,8 +13,8 @@ answers. The order was checked from git, not taken from the text: for each test,
 that added the prereg against the first commit holding the results it registers (git committer
 times, from this PC's clock), and the first GitHub Actions run whose head contains the prereg
 commit (created time, GitHub's clock), an upper bound on when it was pushed. The PC's clock ran
-about 76 to 87 s behind GitHub's on 2026-12-14/15 (measured against api.github.com, as the
-README notes per test), so gaps under 5 minutes are called **too close to call from
+about 76 to 87 s behind GitHub's on 2026-12-14/15 and about 93 s on 2026-12-17 (measured
+against api.github.com, as the README notes per test), so gaps under 5 minutes are called **too close to call from
 timestamps**, whatever their sign. A commit time is only an upper bound on when the results
 were seen: the answers were made a few minutes before they were committed. Where the README
 records when the model run started, that is quoted, by the PC's clock. The test suites, fact
@@ -49,8 +49,9 @@ Dates are the registration commit's (UTC+7). "Order" is explained in the last se
 | S6z | 2026-12-15 | [Is the strict scale more than a rewording, and does a claim check help?](../README.md#judge-strict-3) S6y's answers and labels, second use. | [prereg](prereg-judge-strict-3.md), [`7e41158`](https://github.com/Julminus/llm-evalkit/commit/7e41158) | [`2cc1b21`](https://github.com/Julminus/llm-evalkit/commit/2cc1b21) | Three primaries, faithfulness ≤ 2 on 109 flawed answers, exact McNemar with Holm: A′ vs A, C vs A′, D vs C; guard > 5 of 35 clean | A′ vs A: 13 vs 14 (1 vs 2), p = 1.0. C vs A′: 49 vs 13 (37 vs 1), p = 2.8 × 10⁻¹⁰ (Holm 8.5 × 10⁻¹⁰). D vs C: 41 vs 49 (3 vs 11), p = 0.057 (Holm 0.11); D flagged 5/35 clean | A′ vs A: "no evidence of a difference at this size" (JSON; the README table omits "at this size"; the prereg's wording: "no evidence that the rewording changes the catch rate at this size"). C vs A′: **"C catches more flawed answers than A′"**. D vs C: "no evidence of a difference at this size". Expectation partly wrong | shown |
 | S6aa | 2026-12-15 | [Are ambiguous requests noticed less often in Indonesian?](../README.md#ambiguous) 40 new EN/ID requests, three models, AI labels | [prereg](prereg-ambiguous.md), [`5e7ee2a`](https://github.com/Julminus/llm-evalkit/commit/5e7ee2a) | [`d53f7b7`](https://github.com/Julminus/llm-evalkit/commit/d53f7b7) (answers) | Pooled EN − ID "noticed" per answer, task as the unit, sign-flip test; per model McNemar with Holm | 69/120 vs 43/120, +0.217 (+0.117 to +0.317), p = 0.0003 (23 tasks vs 5); per model only llama3.1:8b rejected (25 vs 3 of 40) | **"Evidence that ambiguity was noticed more often in English"**, driven by llama3.1:8b. Expectation held in every part | shown |
 | S6ab | 2026-12-15 | [Is llama3.1:8b's missed ambiguity in Indonesian just its short replies?](../README.md#ambiguous-2) A complete-reply sentence against a neutral one, 64 new requests | [prereg](prereg-ambiguous-2.md), [`6872ef0`](https://github.com/Julminus/llm-evalkit/commit/6872ef0) | [`9033bf3`](https://github.com/Julminus/llm-evalkit/commit/9033bf3) (answers) | Indonesian noticed, complete-reply sentence vs neutral sentence, exact McNemar | 12 vs 11 of 64 (5 vs 4), +0.016 (−0.078 to +0.109), p = 1.0. Secondary: English bare 35 vs Indonesian with the sentence 12, p < 0.0001 | "No evidence of a difference from a neutral sentence at this size"; combined reading **"not shown: no evidence that asking for a complete reply helps beyond any sentence"**; secondary "a gap remains" | shown |
+| S6af | 2026-12-17 | [Does the EN/ID trap gap show up in four models never used here, one made for Indonesian (aya-expanse:8b)?](../README.md#traps-new-models) S6x's 120 bare traps, second use | [prereg](prereg-traps-3-models.md), [`f2dce2f`](https://github.com/Julminus/llm-evalkit/commit/f2dce2f) | [`3b76d75`](https://github.com/Julminus/llm-evalkit/commit/3b76d75) | Per model, traps right EN vs ID, lenient rule, exact McNemar, Holm across four; secondary: aya-expanse:8b's gap minus the others' mean, bootstrap 95%, with a floor rule | aya-expanse:8b 58 vs 44, p = 0.044; mistral:7b 36 vs 17, p = 0.005; granite3.3:8b 99 vs 30 and phi4-mini:3.8b 103 vs 34, p < 0.0001; all Holm-rejected. Secondary −0.319 (−0.431 to −0.211), aya's English 58 vs the others' mean 79.3 | **"Shown in 4 of 4 new models"**; secondary "smaller", with the registered floor note ("may be a floor, not support"). Expectation mostly wrong | shown |
 
-19 registered tests, one prereg file each. No other registered test was found in the README:
+20 registered tests, one prereg file each. No other registered test was found in the README:
 everything else it reports is either descriptive or labelled post hoc.
 
 ## Notes
@@ -134,6 +135,15 @@ show it).
   the results (`c3b89a4`, `069795f`): errata. The bootstrap seed was 11, not the 0 the prereg
   says (no verdict depends on the interval); the power note's direction was wrong; the
   labelling briefs had which-half lines added.
+- **S6af.** A fresh Claude reviewer read the prereg and script before the registration
+  commit; its fixes are in that commit. aya-expanse:8b's rejection is at Holm's last step
+  (p = 0.044) and becomes p = 0.13 without the 21 tasks with a cut reply (a registered
+  descriptive check). Post hoc (README): phi4-mini:3.8b labels 41 Indonesian answers
+  "Jawapan:" (Malay), which no rule reads (counting it: 103 vs 46); Claude's reading of the
+  several-number answer lines finds 7 right-scored lines stating a wrong value first
+  (mistral:7b Indonesian 17 to 11); no reading changes. With five of five models worse in
+  Indonesian on this suite, the Claude-written Indonesian is a live explanation (no native
+  speaker has checked it).
 
 ## How the order was checked
 
@@ -174,6 +184,7 @@ if either is negative. Times are UTC+7 for commits and UTC for CI runs.
 | S6z | `7e41158` 2026-12-15 01:12:41 | 49357634437, 18:14:13 | `2cc1b21` 01:46:41 | 49365850318, 18:54:08 | 2,040 s | 1,948 s | shown |
 | S6aa | `5e7ee2a` 2026-12-15 02:42:05 | 49376054496, 19:43:37 | `d53f7b7` 02:55:33 | 49378761179, 19:57:04 | 808 s | 716 s | shown |
 | S6ab | `6872ef0` 2026-12-15 08:52:39 | 49442210046, 01:54:10 | `9033bf3` 09:03:17 | 49443743941, 02:05:03 | 638 s | 547 s | shown |
+| S6af | `f2dce2f` 2026-12-17 08:14:31 | 49949082739, 01:16:15 | `3b76d75` 08:41:11 | 49953017676, 01:42:54 | 1,600 s | 1,496 s | shown |
 
 For S6t, S6u, S6y, S6z, S6aa and S6ab the results folder was first touched by the
 registration commit itself, which added only inputs fixed in advance (a suite variant, the

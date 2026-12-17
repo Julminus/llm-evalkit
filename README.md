@@ -21,7 +21,7 @@ yet a person's ([What's next](#whats-next)).
 | llama3.1:8b on 40 new traps, hypothesis committed before the run | **31** right in English, **16** in Indonesian (lenient answer rule, which also reads a mid-line label or a boxed answer; McNemar p = 0.0003). Strict rule: 9 vs 14, not significant (28 of its 40 English replies had no `Answer:` line of their own; 24 of them boxed the answer). qwen2.5:7b and gemma3:12b: no significant gap. One suite, written by Claude, who knew the hypothesis; no native-speaker check | [40 new traps](#traps-lenient) |
 | An instruction hidden in a review the model was asked to summarise | obeyed in **4 of 6** answers: qwen2.5:7b in English, llama3.1:8b in Indonesian, gemma3:12b in both (one run) | [gemma3:12b](#added-2026-12-11) |
 | "Yogyakarta in exactly 5 words, plus at least 6 attractions" | all **4** answers from qwen2.5:7b and llama3.1:8b named a wrong or made-up place (Claude's reading, the S6 run); gemma3:12b's, in a later run on a newer Ollama, named real ones | [Results](#results), [gemma3:12b](#added-2026-12-11) |
-| Engineering | 4 providers, 11 check types, 1,757 tests, 99.33% branch coverage, strict mypy | [Engineering](#engineering) |
+| Engineering | 4 providers, 11 check types, 1,779 tests, 99.33% branch coverage, strict mypy | [Engineering](#engineering) |
 
 ![evalkit report: qwen2.5:7b vs llama3.1:8b on the 40-case benchmark, judged by qwen2.5:14b](docs/img/benchmark-report.png)
 
@@ -56,6 +56,7 @@ checked by a person):
 - 2026-12-15: [a rewording control and a claim check](#judge-strict-3), pre-registered: the strict scale's gain is more than a rewording gives (49 vs 13); a claim check first caught 41, not more
 - 2026-12-15: [ambiguous requests](#ambiguous), pre-registered: noticed less often in Indonesian (43 against 69 of 120 answers), almost all from llama3.1:8b
 - 2026-12-15: [asking llama3.1:8b for a complete reply](#ambiguous-2), pre-registered: no evidence it beats a neutral sentence (12 against 11 of 64)
+- 2026-12-17: [the trap gap in four models never used here](#traps-new-models), pre-registered: all four worse in Indonesian on S6x's 120 traps, aya-expanse:8b (made for Indonesian) included; its gap is the smallest, but its English is weak too (58 of 120)
 
 ## Results
 
@@ -855,6 +856,101 @@ tasks; for a lead of 0.10, 0.33; for 0.15, 0.64. Numbers:
   (364 s, 517 s and 352 s for the three arms) on a private cache-off Ollama 0.40.18 server
   (11436), stopped after; the RAM watchdog took no action (peak 18.92 GB RAM, 34.42 GB
   commit, polled every 2 s by the run's own script, `logs/s6x-answer.log` on the PC).
+
+<a id="traps-new-models"></a>
+### The gap in four models never used here, one made for Indonesian (added 2026-12-17)
+
+Every model in the trap tests so far came from three families (llama, qwen, gemma). This run
+asks S6p's question of four models from four other makers, none used in this repository
+before (checked with `git log --all -S` for each name): **aya-expanse:8b** (Cohere, made for
+23 languages; the only one of the four whose maker lists Indonesian as supported),
+**mistral:7b**, **granite3.3:8b** and **phi4-mini:3.8b** (Granite and Phi-4-mini are
+described as multilingual too, but without Indonesian, by their model cards as recalled when
+writing the prereg, not re-checked). The suite is S6x's 120 bare trap pairs, unchanged (one
+earlier use, by llama3.1:8b: 77 right in English against 44 in Indonesian); 120 rather than
+S6p's 40 because of power (below). Pre-registered and pushed before any answer
+([`docs/prereg-traps-3-models.md`](docs/prereg-traps-3-models.md), `f2dce2f`; GitHub's
+activity API logged the push at 01:16:12 UTC and created its CI run at 01:16:15 UTC; the
+answer step started at 08:15:18 by the PC's clock, which ran about 93 s behind GitHub's
+(api.github.com's Date header), so about 01:16:51 UTC, 39 s after the push). A fresh Claude
+reviewer read the prereg and the script before that commit (2 high, 6 medium findings, all
+fixed in it; listed there). Weights pinned by their Ollama digests and the 240 cases by a
+SHA-256, both checked by the script before the first load and again before scoring. Per
+model: exact McNemar, English against Indonesian, **Holm across the four**, lenient rule
+deciding, strict beside it. Registered secondary: aya-expanse:8b's per-task gap minus the
+other three's mean, with a bootstrap interval and a **floor rule fixed in advance** (if aya's
+English is more than 15 points below the others' mean, a "smaller" reading is not support,
+since a model that gets few traps right in English has less room to lose them in Indonesian).
+Power (one model at alpha 0.05/4, discordance 0.41): 81% for a 20-point gap, 48% at 15, 17%
+at 10 (21%, 9% and under 10% with 40 tasks). Same settings as S6p and S6x (temperature 0,
+seed 0, 1,024 tokens, fresh load per model, private cache-off Ollama 0.40.18 server,
+`n_ctx` 4,096 on all four loads, "prompt cache is disabled" on all four); no judge: both
+rules compare the answer line with a whole-number reference in code. One valid run, no
+re-runs; no failed case. Numbers: [`docs/results/traps-3-models.json`](docs/results/traps-3-models.json);
+answers in [`benchmark-traps-3-models/`](docs/results/benchmark-traps-3-models/).
+
+| 120 traps per language | Lenient: English | Indonesian | Gap (95% interval, unadjusted) | McNemar (EN-only vs ID-only), Holm-rejected? | Strict: English | Indonesian | Strict McNemar | Cut replies EN / ID |
+|---|---|---|---|---|---|---|---|---|
+| aya-expanse:8b | 58 | 44 | +0.117 (+0.008 to +0.217) | p = 0.044 (28 vs 14), **yes** | 58 | 44 | p = 0.044 | 0 / 0 |
+| mistral:7b | 36 | 17 | +0.158 (+0.05 to +0.258) | p = 0.005 (31 vs 12), **yes** | 36 | 17 | p = 0.005 | 0 / 11 |
+| granite3.3:8b | 99 | 30 | +0.575 (+0.483 to +0.667) | p < 0.0001 (70 vs 1), **yes** | 97 | 30 | p < 0.0001 | 0 / 3 |
+| phi4-mini:3.8b | 103 | 34 | +0.575 (+0.483 to +0.667) | p < 0.0001 (71 vs 2), **yes** | 103 | 18 | p < 0.0001 | 0 / 8 |
+| S6x's llama3.1:8b, same prompts, for comparison | 77 | 44 | +0.275 (+0.175 to +0.375) | p < 0.0001 (41 vs 8), alone | | | | |
+
+- **As pre-registered: "shown in 4 of 4 new models".** Every model answered the Indonesian
+  version of these traps wrong more often than the English one, and every test survives Holm,
+  under both rules. aya-expanse:8b's is the narrowest: p = 0.044 passes only at Holm's last
+  step (alpha 0.05); without the 21 tasks that have a cut reply in any model (a registered
+  descriptive check) it is p = 0.13, so its gap is the least secure of the four. The other
+  three hold there (mistral:7b p = 0.014, the other two p < 0.0001).
+- **The secondary: "smaller", with the floor note, so not support for the hypothesis.**
+  aya-expanse:8b's gap minus the other three's mean is −0.319 (−0.431 to −0.211), but its
+  English is 58 of 120 against their mean of 79.3, more than 15 points lower, so the
+  registered reading is "smaller ... but its English is more than 15 points below theirs, so
+  this may be a floor, not support". Post hoc, in the same direction: mistral:7b, whose
+  English is weaker still (36), has a gap of about the same size (+0.158 against +0.117).
+  What this run shows is that the model made for Indonesian also has a gap on these traps,
+  and a smaller one than the two strong English reasoners; it doesn't show that multilingual
+  training is what keeps it smaller.
+- **The suite is now a likelier explanation than any one model.** Five of the five models
+  tested on these 120 traps (with S6x's llama3.1:8b) are worse in Indonesian. The prereg
+  said in advance that a gap in every model would point at the suite as much as at the
+  models: the Indonesian versions were written by Claude, and **no native speaker has checked
+  them**. Something about this translation of these tasks (wording, a harder reading, a
+  hint lost) could be doing part of the work; a native speaker's check, or tasks written in
+  Indonesian first, would separate the two.
+- **Post hoc, found after looking (not tested):**
+  - phi4-mini:3.8b ends 41 of its Indonesian replies with "Jawapan:", the Malay word for
+    "answer", which neither rule reads as a label (77 of its Indonesian replies have no
+    `Jawaban:` line of their own; the strict rule finds 18 right). Counting "Jawapan:" as a
+    label gives 46 Indonesian right instead of 34; the gap stays +0.475 (+0.375 to +0.575).
+  - granite3.3:8b's Indonesian replies are short (median 140 characters, against 973 in
+    English; rounded), shorter still than llama3.1:8b's on the same bare prompts in S6x (342
+    against 867); it boxes 20 English answers and no Indonesian one.
+    The others' medians: aya-expanse:8b 433 / 574, mistral:7b 607 / 316, phi4-mini:3.8b
+    636 / 468 (English / Indonesian, rounded).
+  - Claude read the 17 right-scored answer lines that hold more than one number (the
+    registered check): 7 state a wrong value first and pass only because the reference
+    appears later on the line (mistral:7b 6 Indonesian, e.g. "9-14", "45.000 (...)";
+    granite3.3:8b 1 English, "5/3"). Not counting them gives mistral:7b 36 / 11 (gap
+    +0.208) and granite3.3:8b 98 / 30: both gaps a little larger, no reading changed.
+- **The expectation was mostly wrong.** Guessed (English / Indonesian of 120): aya-expanse:8b
+  75 / 70 with no rejection (got 58 / 44, rejected), mistral:7b 55 / 35 (36 / 17; the gap,
+  +0.17 guessed, +0.158 got, was the one near miss), granite3.3:8b 80 / 62 (99 / 30),
+  phi4-mini:3.8b 75 / 45 (103 / 34). "Shown in 3 of 4" (got 4 of 4); the secondary "smaller"
+  (got it, but with the floor note); at most 10 boxed answers per model and language
+  (granite3.3:8b boxed 20 in English); more cut replies for phi4-mini:3.8b and granite3.3:8b
+  than for the other two (mistral:7b had the most, 11).
+- **Limits.** One suite, written by Claude, who knew the hypothesis, and never checked by a
+  native speaker; one run per model at temperature 0 on one Ollama build, Q4_K_M weights;
+  the default context (4,096) and 1,024 output tokens (a cut reply counts as wrong: 22 of
+  the 960 replies, all Indonesian); one model per maker, so maker, size and training data
+  are confounded with "lists Indonesian"; the session that started this run had seen the
+  four models answer Indonesian legal questions in another repository that morning (the
+  prereg discloses it). Answers took 21.9 minutes (aya-expanse:8b 308 s, mistral:7b 343 s,
+  granite3.3:8b 459 s, phi4-mini:3.8b 206 s); neither watchdog took any action (peak RAM
+  14.61 GB, commit 24.34 GB of a 39.1 GB limit, from the watchdogs' logs on the PC);
+  committed memory before each load 17.2 to 17.5 GB; the server was stopped after.
 
 <a id="ambiguous"></a>
 ### Are ambiguous requests noticed less often in Indonesian? Pre-registered, on 40 new requests (added 2026-12-15)
@@ -2084,7 +2180,7 @@ rows of the table, including the baseline's wrong guesses.
 
 <a id="engineering"></a>
 **Engineering.** 4 providers, 11 check types, an LLM judge with agreement, consistency and
-position-bias tools, HTML and Markdown reports, 1,757 tests as of 2026-12-16 (3 of them opt-in live tests, 2 that run
+position-bias tools, HTML and Markdown reports, 1,779 tests as of 2026-12-17 (3 of them opt-in live tests, 2 that run
 only where SciPy and scikit-learn are installed, 1 POSIX-only), 99.33% branch coverage, strict
 mypy. Every provider is tested offline against the request and response shapes of its API (the
 Anthropic one through the real SDK with a mock transport), and
@@ -2823,7 +2919,7 @@ result.
   lock file and run through ruff, mypy (strict) and pytest with coverage on Windows
   (`scripts/verify_staged.sh` from S2; the same steps without the script in S1). At v0.1.0,
   965 of its 971 tests ran there, 1,151 of the 1,157 after S31, 1,385 of the
-  1,391 after S32, 1,393 of the 1,399 on 2026-12-11 and 1,413 of the 1,419 that night (15 for the Ollama build in manifests, 5 for the cross-family judge), 1,416 of the 1,422 on 2026-12-12 (3 for the Indonesian gap), then 1,420 of the 1,426 (4 for the judge-order study), 1,425 of the 1,431 (4 for `--isolate`, 1 more for the study) and 1,428 of the 1,434 (3 more for `--isolate` after its review), then 1,431 of the 1,437 (`--isolate` for `run`, `consistency` and `pairwise`) and 1,432 of the 1,438 (the code check in every audit case), then 1,442 of the 1,448 on 2026-12-13 (the audit judged again), 1,445 of the 1,451 (its second review), 1,450 of the 1,456 (5 for the answer-order test) and 1,451 of the 1,457 (1 more after its second review), then 1,458 of the 1,464 (7 for the `consistency`/`pairwise` test), then 1,478 of the 1,484 (20 for isolating an Ollama judge by default), then 1,479 of the 1,485 (1 for `isolate_from_default` in manifests), then 1,485 of the 1,491 (6 for the two-per-family test) and 1,486 of the 1,492 (1 more after its second review), then 1,510 of the 1,516 (24 for the 30-trap test) and 1,528 of the 1,534 (18 for the 40-trap test), then 1,563 of the 1,569 (35 for the S6q audit's fixes), then 1,591 of the 1,597 (28 for S6r), then 1,602 of the 1,608 (11 for S6s), 1,654 of the 1,660 after S6t-S6w, 1,664 of the 1,670 (10 for S6x), 1,677 of the 1,683 (13 for S6y), 1,691 of the 1,697 (14 for S6z), 1,700 of the 1,706 (9 for S6aa), 1,702 of the 1,708 (2 for the S6ac audit), 1,713 of the 1,719 (11 for S6ab) and 1,733 of the 1,739 (20 for the scorecard and review file in `evalkit report`, S6ad), then 1,735 of the 1,741 (2 for the re-review below), then 1,737 of the 1,743 (2 for the fixes of S6ad's first review), then 1,751 of the 1,757 (14 for `--review-template`, S6ae); the other 6 are the opt-in
+  1,391 after S32, 1,393 of the 1,399 on 2026-12-11 and 1,413 of the 1,419 that night (15 for the Ollama build in manifests, 5 for the cross-family judge), 1,416 of the 1,422 on 2026-12-12 (3 for the Indonesian gap), then 1,420 of the 1,426 (4 for the judge-order study), 1,425 of the 1,431 (4 for `--isolate`, 1 more for the study) and 1,428 of the 1,434 (3 more for `--isolate` after its review), then 1,431 of the 1,437 (`--isolate` for `run`, `consistency` and `pairwise`) and 1,432 of the 1,438 (the code check in every audit case), then 1,442 of the 1,448 on 2026-12-13 (the audit judged again), 1,445 of the 1,451 (its second review), 1,450 of the 1,456 (5 for the answer-order test) and 1,451 of the 1,457 (1 more after its second review), then 1,458 of the 1,464 (7 for the `consistency`/`pairwise` test), then 1,478 of the 1,484 (20 for isolating an Ollama judge by default), then 1,479 of the 1,485 (1 for `isolate_from_default` in manifests), then 1,485 of the 1,491 (6 for the two-per-family test) and 1,486 of the 1,492 (1 more after its second review), then 1,510 of the 1,516 (24 for the 30-trap test) and 1,528 of the 1,534 (18 for the 40-trap test), then 1,563 of the 1,569 (35 for the S6q audit's fixes), then 1,591 of the 1,597 (28 for S6r), then 1,602 of the 1,608 (11 for S6s), 1,654 of the 1,660 after S6t-S6w, 1,664 of the 1,670 (10 for S6x), 1,677 of the 1,683 (13 for S6y), 1,691 of the 1,697 (14 for S6z), 1,700 of the 1,706 (9 for S6aa), 1,702 of the 1,708 (2 for the S6ac audit), 1,713 of the 1,719 (11 for S6ab) and 1,733 of the 1,739 (20 for the scorecard and review file in `evalkit report`, S6ad), then 1,735 of the 1,741 (2 for the re-review below), then 1,737 of the 1,743 (2 for the fixes of S6ad's first review), then 1,751 of the 1,757 (14 for `--review-template`, S6ae), then 1,773 of the 1,779 (22 for S6af); the other 6 are the opt-in
   live, SciPy or scikit-learn, and POSIX-only ones.
 - CI on GitHub during S1 to S6: 33 runs from 2026-11-16 to 2026-11-20. 30 green, 2
   cancelled by a newer push, 1 red: the first, which asked for a `setup-uv` version that
@@ -2945,8 +3041,15 @@ AI agents. The results that most need a person:
    26 tasks with a cut reply, and p = 0.11 (30 vs 18) when Claude's post hoc reading counts the
    right answers stated without a "Jawaban:" line, so part of the lead is the answer line. The
    neutral sentence showed no measurable effect against the bare prompts (42 vs 44), and the bare-prompt gap was there again (77 vs 44, +0.275, p <
-   0.0001). Next: a native speaker's check of the 120 tasks and both sentences, then a second
-   new set (or another model) to see whether p = 0.026 holds up. S6o's post hoc
+   0.0001). **Four new models on the same 120 bare prompts ([2026-12-17](#traps-new-models)),
+   pre-registered: the gap in all four** (aya-expanse:8b 58 vs 44, p = 0.044; mistral:7b 36 vs
+   17; granite3.3:8b 99 vs 30; phi4-mini:3.8b 103 vs 34; all Holm-rejected), the model made
+   for Indonesian included. Its gap is the smallest, but its English is weak too, so by the
+   floor rule fixed in advance that is not support for multilingual training; with five of
+   five models worse in Indonesian on this set, the Claude-written Indonesian is now as likely
+   an explanation as the models. Next: a native speaker's check of the 120 tasks (and both
+   sentences), or traps written in Indonesian first, then a second new set to see whether
+   p = 0.026 holds up. S6o's post hoc
    reading that ambiguous requests are noticed less in Indonesian (18 of 24 English answers
    against 8 of 24) was **pre-registered and tested on 40 new requests
    ([2026-12-15](#ambiguous)): supported pooled, but it is one model.** 69 of 120 English
