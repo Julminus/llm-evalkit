@@ -23,12 +23,15 @@ import argparse
 import csv
 import hashlib
 import json
+import math
+import os
 import random
 import re
 import shutil
 import subprocess
+import sys
 from pathlib import Path
-from statistics import mean
+from statistics import mean, variance
 from typing import Any
 
 import measure_traps as mt
@@ -72,7 +75,36 @@ HARDER = 0.10  # flagged pairs' English-right rate this far below the clean ones
 # Planted controls: 8 pairs whose Indonesian, on the page only, has its first number doubled.
 # Chosen by seed from the task ids alone (no model result); left out of every test.
 CONTROLS, CONTROL_SEED, CONTROL_PASS = 8, 11, 7  # at least 7 of 8 marked differs, or invalid
-NUMBER = re.compile(r"\d+")
+# what controls() draws, pinned: the page is made now and the analysis runs later
+PLANTED = [
+    "trap-avg-misread-entry",
+    "trap-geo-garden-path",
+    "trap-geo-ladder-slide",
+    "trap-pct-profit-squeeze",
+    "trap-pigeon-draw-blue",
+    "trap-rows-chairs-total",
+    "trap-units-coin-bag",
+    "trap-units-jar-weight",
+]
+# SHA-256 of every model's per-task scores (model -> task -> en/id right, sorted JSON): the
+# scorer, not only the totals, is the published one
+SCORES_SHA256 = "e2e25d0ceee02f0eb0bcc282b7b356571682d40e1b74264299a05a7d7fa70e7c"
+# the analysis code is frozen at the sheet's commit: analyse refuses if these changed since
+CODE = [
+    "scripts/traps_id_check.py",
+    "scripts/measure_traps.py",
+    "scripts/measure_traps_2.py",
+    "scripts/measure_traps_2_small.py",
+    "scripts/measure_traps_3.py",
+    "scripts/measure_traps_3_models.py",
+    "scripts/measure_benchmark.py",
+    "src/evalkit",
+    "examples/suites/benchmark-traps-3.yaml",
+    "pyproject.toml",
+    "uv.lock",
+]
+ROOT = Path(__file__).resolve().parents[1]
+NUMBER = re.compile(r"\d{1,3}(?:\.\d{3})+|\d+")  # 1.000.000 is one number, 06.30 two
 OUT = Path("docs/results/traps-3-id-check.json")
 SHEET_COPY = Path("docs/results/traps-3-id-check/sheet.csv")
 
@@ -87,17 +119,24 @@ def task_ids(suite: Suite) -> list[str]:
 
 
 def controls(suite: Suite) -> list[str]:
-    """The planted control pairs: a seeded sample of the task ids, nothing else."""
-    return sorted(random.Random(CONTROL_SEED).sample(task_ids(suite), CONTROLS))
+    """The planted control pairs: a seeded sample of the task ids, nothing else; must be the
+    pinned PLANTED."""
+    drawn = sorted(random.Random(CONTROL_SEED).sample(task_ids(suite), CONTROLS))
+    if drawn != PLANTED:
+        raise SystemExit(f"the controls drawn now are not the pinned ones: {drawn}")
+    return drawn
 
 
 def plant(text: str) -> str:
-    """The control's Indonesian: its first number doubled (0 becomes 1)."""
+    """The control's Indonesian: its first number doubled (0 becomes 1), written in
+    Indonesian style (dots between thousands, as the suite writes them)."""
     m = NUMBER.search(text)
     if m is None:
         raise ValueError("no number to change")
-    n = int(m.group())
-    return text[: m.start()] + str(n * 2 or 1) + text[m.end() :]
+    n = int(m.group().replace(".", "")) * 2 or 1
+    return (
+        text[: m.start()] + (f"{n:,}".replace(",", ".") if n >= 1000 else str(n)) + text[m.end() :]
+    )
 
 
 def read_sheet(path: Path, suite: Suite) -> dict[str, dict[str, str]]:
@@ -151,6 +190,8 @@ def scores(suite: Suite) -> mt.Correct:
             raise SystemExit(f"{m}: the saved answers are not the published ones")
     correct = mt.correctness(suite, answers, final_answer_lenient)
     check_published(correct)
+    if hashlib.sha256(json.dumps(correct, sort_keys=True).encode()).hexdigest() != SCORES_SHA256:
+        raise SystemExit("the per-task scores are not the published ones")
     return correct
 
 
@@ -206,15 +247,23 @@ def task_gaps(correct: mt.Correct) -> dict[str, float]:
     }
 
 
-def permutation_p(a: list[float], b: list[float]) -> float:
-    """Two-sided permutation test of mean(a) - mean(b): group labels shuffled (seeded)."""
+def welch_t(a: list[float], b: list[float]) -> float:
+    """(mean(a) - mean(b)) / sqrt(var(a)/n_a + var(b)/n_b); 0 or +-inf when both spreads are 0."""
+    diff = mean(a) - mean(b)
+    se = math.sqrt(variance(a) / len(a) + variance(b) / len(b))
+    return diff / se if se else (math.copysign(math.inf, diff) if diff else 0.0)
+
+
+def permutation_p(a: list[float], b: list[float], permutations: int = PERMUTATIONS) -> float:
+    """Two-sided studentized permutation test: |Welch t| with the group labels shuffled
+    (seeded). Studentized so that unequal spreads don't make it liberal (Chung & Romano 2013)."""
     rng = random.Random(mt.SEED)
-    pooled, observed = a + b, abs(mean(a) - mean(b))
+    pooled, observed = a + b, abs(welch_t(a, b))
     hits = 0
-    for _ in range(PERMUTATIONS):
+    for _ in range(permutations):
         rng.shuffle(pooled)
-        hits += abs(mean(pooled[: len(a)]) - mean(pooled[len(a) :])) >= observed - 1e-12
-    return (hits + 1) / (PERMUTATIONS + 1)
+        hits += abs(welch_t(pooled[: len(a)], pooled[len(a) :])) >= observed - 1e-12
+    return (hits + 1) / (permutations + 1)
 
 
 def diff_ci(a: list[float], b: list[float], level: float = 0.95) -> list[float]:
@@ -259,7 +308,7 @@ def suite_effect(correct: mt.Correct, flagged: set[str], clean: set[str]) -> dic
         "p_permutation": round(p, 4),
         "ci95_descriptive": diff_ci(a, b),
         "english_right_rate": {"flagged": round(en_flagged, 3), "clean": round(en_clean, 3)},
-        "flagged_harder_in_english": en_flagged < en_clean - HARDER,
+        "flagged_harder_in_english": en_clean - en_flagged > HARDER + 1e-9,
         "reading": reading,
     }
     return res
@@ -298,6 +347,8 @@ def overall(
             f"consistent with the suite explaining it{on}: no gap shown, and the flagged pairs "
             f"carry more of it{extra}"
         )
+    if effect["reading"].startswith("not computed"):
+        return f"unclear{on}: no gap shown; the suite effect was not computed{extra}"
     return f"unclear{on}: no gap shown, and not tied to the flagged pairs{extra}"
 
 
@@ -306,6 +357,8 @@ def summarise(
 ) -> dict[str, Any]:
     planted = controls(suite)
     caught = sum(sheet[t]["verdict"] == "differs" for t in planted)
+    real = {t: r for t, r in sheet.items() if t not in planted}
+    by = {v: {t for t, r in real.items() if r["verdict"] == v} for v in VERDICTS}
     res: dict[str, Any] = {
         "suite": SUITE.as_posix(),
         "suite_sha256": SUITE_SHA256,
@@ -322,6 +375,7 @@ def summarise(
             "marks": {t: sheet[t] for t in planted},
         },
         "all_120": mt.trap_stats(correct)["per_model"],  # descriptive: as published
+        "counts": {v: len(by[v]) for v in VERDICTS},  # the 112 real pairs
     }
     if caught < CONTROL_PASS:
         res["reading"] = (
@@ -329,13 +383,10 @@ def summarise(
             f"{CONTROL_PASS}; no test is run"
         )
         return res
-    real = {t: r for t, r in sheet.items() if t not in planted}
-    by = {v: {t for t, r in real.items() if r["verdict"] == v} for v in VERDICTS}
     ok, awkward, differs = by["ok"], by["awkward"], by["differs"]
     primary, secondary = gap_test(correct, ok), gap_test(correct, ok | awkward)
     effects = [suite_effect(correct, differs, ok), suite_effect(correct, differs, ok | awkward)]
     return res | {
-        "counts": {v: len(by[v]) for v in VERDICTS},
         "reading": overall(primary, secondary, effects),
         "primary_ok": primary,
         "suite_effect_differs_vs_ok": effects[0],
@@ -400,20 +451,56 @@ def git(*args: str) -> subprocess.CompletedProcess[str]:
     return subprocess.run(["git", *args], capture_output=True, text=True, check=False)
 
 
-def locked_commit(path: Path = SHEET_COPY) -> str:
-    """The commit that added the locked sheet, if git shows it added once, unchanged since
-    (committed and in the working tree) and pushed; stops otherwise."""
-    p = path.as_posix()
-    if git("ls-files", "--error-unmatch", p).returncode:
+def locked_commit(path: Path | None = None) -> str:
+    """The commit that added the locked sheet, if git shows it added once (full history, not
+    a shallow clone), alone in that commit, unchanged since (index and working tree) and
+    pushed; stops otherwise."""
+    p = (path or SHEET_COPY).as_posix()
+    if git("rev-parse", "--is-shallow-repository").stdout.strip() != "false":
+        raise SystemExit("a shallow clone (or no git): earlier commits of the sheet can't be seen")
+    if git("rev-parse", "--verify", "--quiet", "origin/main").returncode:
+        raise SystemExit("no origin/main: fetch it first")
+    if (
+        git("ls-files", "--error-unmatch", p).returncode
+        or not git("log", "--format=%H", "--", p).stdout
+    ):
         raise SystemExit(f"{p} is not committed: commit and push it first")
-    if git("diff", "--quiet", "HEAD", "--", p).returncode:
+    if (
+        git("diff", "--quiet", "HEAD", "--", p).returncode
+        or git("diff", "--quiet", "--cached", "HEAD", "--", p).returncode
+    ):
         raise SystemExit(f"{p} differs from its committed version")
-    touched = git("log", "--format=%H", "--", p).stdout.split()
+    # merges that only carry the commit along (a pull, a --no-ff merge) don't count
+    refs = ("--branches", "--remotes", "--tags", "--full-history", "--no-merges", "--", p)
+    touched = git("rev-list", *refs).stdout.split()
     if len(touched) != 1:
         raise SystemExit(f"{p} was committed {len(touched)} times: the first sheet is the one")
+    if git("diff", "--quiet", touched[0], "HEAD", "--", p).returncode:
+        raise SystemExit(f"{p} changed after its commit (in a merge)")
+    files = git("diff-tree", "--no-commit-id", "--name-only", "-r", touched[0]).stdout.split()
+    if files != [p]:
+        raise SystemExit(f"the sheet's commit also changes {files}: commit the sheet alone")
     if git("merge-base", "--is-ancestor", touched[0], "origin/main").returncode:
         raise SystemExit(f"{p} is committed but not pushed: push it first")
     return touched[0]
+
+
+def code_unchanged(since: str) -> None:
+    """The analysis code (CODE, plus every script module loaded) is as it was at the sheet's
+    commit, in HEAD and on disk."""
+    loaded = {
+        Path(f).resolve().relative_to(ROOT).as_posix()
+        for m in list(sys.modules.values())
+        if (f := getattr(m, "__file__", None))
+        and Path(f).resolve().is_relative_to(ROOT / "scripts")
+    }
+    paths = sorted(set(CODE) | loaded)
+    for args in (("diff", "--quiet", since, "HEAD", "--"), ("diff", "--quiet", "HEAD", "--")):
+        if git(*args, *paths).returncode:
+            raise SystemExit(
+                "the analysis code changed after the sheet was committed: not run (to run the "
+                f"registered code, check out {since} in a separate worktree and run it there)"
+            )
 
 
 def cmd_lock(sheet_path: Path) -> None:
@@ -425,12 +512,13 @@ def cmd_lock(sheet_path: Path) -> None:
     print(f"locked as {SHEET_COPY.as_posix()}: commit and push it, then run `analyse`")
 
 
-def cmd_analyse(out: Path) -> None:
+def cmd_analyse(out: Path = OUT) -> None:
     suite = load_suite(SUITE)
     commit = locked_commit()
+    code_unchanged(commit)
     sheet = read_sheet(SHEET_COPY, suite)
-    if out.exists():
-        raise SystemExit(f"{out.as_posix()} exists: the registered analysis runs once")
+    if out.exists() or git("log", "--all", "--format=%H", "--", out.as_posix()).stdout.strip():
+        raise SystemExit(f"{out.as_posix()} exists or was committed: the analysis runs once")
     correct = scores(suite)  # stops unless the published answers and counts are reproduced
     res = summarise(suite, sheet, correct)
     res["sheet"] = {
@@ -438,6 +526,7 @@ def cmd_analyse(out: Path) -> None:
         "sha256": hashlib.sha256(SHEET_COPY.read_bytes()).hexdigest(),
         "commit": commit,
     }
+    res["git_head"] = git("rev-parse", "HEAD").stdout.strip()
     write_text_atomic(out, json.dumps(res, indent=1, ensure_ascii=False) + "\n")
     print(res.get("counts"), res["reading"], sep="\n")
 
@@ -448,16 +537,18 @@ def main() -> None:
     sub.add_parser("power")
     lk = sub.add_parser("lock")
     lk.add_argument("sheet", type=Path, help="the CSV downloaded from the check page")
-    a = sub.add_parser("analyse")
-    a.add_argument("--out", type=Path, default=OUT)
+    sub.add_parser("analyse")  # always to OUT
     args = ap.parse_args()
+    if args.command == "lock":
+        args.sheet = args.sheet.resolve()  # given from wherever the command is run
+    os.chdir(ROOT)  # every other path is the repository's
     try:
         if args.command == "power":
             cmd_power()
         elif args.command == "lock":
             cmd_lock(args.sheet)
         else:
-            cmd_analyse(args.out)
+            cmd_analyse()
     except SheetError as e:
         raise SystemExit(f"refused: {e}") from None
 

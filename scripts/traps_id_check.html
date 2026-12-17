@@ -36,7 +36,7 @@
   button { font:inherit; padding:8px 14px; border-radius:6px; border:1px solid var(--line); background:var(--card); color:var(--ink); cursor:pointer; min-height:40px; display:inline-flex; align-items:center; }
   button.primary { background:var(--accent); border-color:var(--accent); color:#fff; }
   button:disabled { opacity:.5; cursor:default; }
-  :focus-visible { outline:3px solid #f0b400; outline-offset:2px; }
+  :focus-visible { outline:3px solid #1f5fbf; outline-offset:2px; box-shadow:0 0 0 5px #fff; }
   .nav { display:flex; gap:8px; flex-wrap:wrap; align-items:center; }
   .status { font-size:14px; min-height:1.5em; }
   .status.ok { color:var(--ok); } .status.warn { color:var(--dif); }
@@ -45,7 +45,7 @@
   .grid button.v-ok { background:#e3f3e8; border-color:var(--ok); }
   .grid button.v-awkward { background:#fbeed3; border-color:var(--awk); }
   .grid button.v-differs { background:#f8dedb; border-color:var(--dif); }
-  .grid button[aria-current="true"] { outline:3px solid var(--accent); outline-offset:1px; }
+  .grid button[aria-current="true"] { outline:3px dashed var(--ink); outline-offset:1px; }
   .legend { font-size:13px; color:var(--muted); margin-top:6px; }
   footer { color:var(--muted); font-size:13px; overflow-wrap:anywhere; }
 </style>
@@ -53,7 +53,7 @@
 <body>
 <header>
   <h1>Check the Indonesian traps</h1>
-  <span class="progress" id="progress" role="status" aria-live="polite"></span>
+  <span class="progress" id="progress"></span>
   <span style="flex:1"></span>
   <button id="open" type="button">Open a saved CSV</button>
   <input id="file" type="file" accept=".csv,text/csv" hidden>
@@ -86,8 +86,9 @@
   <p><strong>Keep it blind.</strong> Until you have downloaded the finished CSV, don't open the
   models' answers or per-task results (anything in <code>llm-evalkit/docs/results/</code> whose
   name starts with <code>benchmark-traps-3</code> or <code>traps-3</code>), the README's trap
-  sections, or LEARNING.md's "do this by hand" exercises on these traps. This page shows none
-  of them. Don't re-save the CSV in Excel (it may change the separators); use the downloaded
+  sections, or LEARNING.md's "do this by hand" exercises on these traps; and don't open the
+  suite file itself or the check's code and tests (they show which pairs are planted). This
+  page shows none of them. Don't re-save the CSV in Excel (it may change the separators); use the downloaded
   file as it is.</p>
   <p><strong>Keys:</strong> <kbd>1</kbd> ok, <kbd>2</kbd> awkward, <kbd>3</kbd> differs,
   <kbd>n</kbd> next, <kbd>p</kbd> previous, <kbd>u</kbd> next unchecked, <kbd>e</kbd> write a
@@ -97,7 +98,7 @@
 </details>
 
 <section aria-labelledby="pairhead">
-  <div class="meta" id="pairhead"></div>
+  <div class="meta" id="pairhead" tabindex="-1"></div>
   <div class="pair">
     <article lang="en"><h2>English</h2><div class="text" id="en"></div></article>
     <article lang="id"><h2>Bahasa Indonesia</h2><div class="text" id="idtext"></div></article>
@@ -123,7 +124,7 @@
 <section aria-labelledby="gridhead">
   <h2 id="gridhead">All 120 pairs</h2>
   <div class="grid" id="grid"></div>
-  <div class="legend">Green ok, amber awkward, red differs, white not checked yet. The outlined one is open.</div>
+  <div class="legend">Green ✓ ok, amber ~ awkward, red ✗ differs, white not checked yet. The outlined one is open.</div>
 </section>
 
 <footer id="footer"></footer>
@@ -197,6 +198,7 @@ function renderGrid() {
   TASKS.forEach((t, i) => {
     const b = grid.children[i], v = (marks[t.task_id] || {}).verdict || '';
     b.className = v ? 'v-' + v : '';
+    b.textContent = `${i + 1}${{ ok: ' ✓', awkward: ' ~', differs: ' ✗' }[v] || ''}`;
     b.setAttribute('aria-label', `Pair ${i + 1}: ${v || 'not checked'}`);
     b.setAttribute('aria-current', i === idx ? 'true' : 'false');
   });
@@ -212,7 +214,11 @@ function render() {
   $('prev').disabled = idx === 0; $('next').disabled = idx === TASKS.length - 1;
   renderProgress(); renderGrid();
 }
-function go(i) { idx = Math.max(0, Math.min(TASKS.length - 1, i)); save(); say(''); render(); window.scrollTo({ top: 0 }); }
+function go(i) {
+  idx = Math.max(0, Math.min(TASKS.length - 1, i)); save(); say(''); render();
+  // focus off the radios and buttons, so a stray arrow or space can't mark the new pair
+  $('pairhead').focus({ preventScroll: true }); window.scrollTo({ top: 0 });
+}
 function setVerdict(v) {
   const t = TASKS[idx]; marks[t.task_id] = { ...(marks[t.task_id] || {}), verdict: v }; save();
   document.querySelectorAll('input[name=verdict]').forEach(r => { r.checked = r.value === v; });
@@ -228,6 +234,10 @@ function nextTodo() {
 }
 
 document.querySelectorAll('input[name=verdict]').forEach(r => r.addEventListener('change', () => setVerdict(r.value)));
+// after a mouse click, take focus off the radio: arrow keys on a focused radio change the mark
+document.querySelectorAll('.choice').forEach(l => l.addEventListener('mouseup', () => setTimeout(() => {
+  if (document.activeElement && document.activeElement.name === 'verdict') document.activeElement.blur();
+})));
 $('note').addEventListener('input', e => {
   const t = TASKS[idx]; marks[t.task_id] = { ...(marks[t.task_id] || {}), note: e.target.value }; save();
 });
@@ -265,15 +275,16 @@ $('file').addEventListener('change', async e => {
   if (rows.length < 1 || rows[0].join(',') !== HEADER.join(',')) { say(`${f.name}: not a sheet from this page (first line must be ${HEADER.join(',')}).`, true); return; }
   const known = new Set(TASKS.map(t => t.task_id)), got = {};
   for (const r of rows.slice(1)) {
+    if (r.length !== HEADER.length || (r[1] && !VERDICTS.includes(r[1]))) { say(`${f.name}: a row with ${r.length} fields or an unknown verdict (${r[1]}); not opened.`, true); return; }
     if (r[3] !== SHA) { say(`${f.name}: made for another version of the suite (its hash differs); not opened.`, true); return; }
     if (!known.has(r[0])) { say(`${f.name}: unknown pair ${r[0]}; not opened.`, true); return; }
     got[r[0]] = { verdict: VERDICTS.includes(r[1]) ? r[1] : '', note: r[2] || '' };
   }
-  if (checked() && !confirm('Replace what this browser has saved with the file\'s marks?')) return;
+  if (Object.keys(marks).length && !confirm('Replace what this browser has saved with the file\'s marks?')) return;
   marks = got; save(); render(); say(`Opened ${f.name}: ${checked()} of ${TASKS.length} checked.`);
 });
 
-$('footer').textContent = `Generated by ${DATA.generated_by} from ${DATA.suite}, suite SHA-256 ${SHA} (every case's fields as loaded). The CSV carries this hash on every row; the analysis refuses a sheet for any other version.`;
+$('footer').textContent = `Generated by ${DATA.generated_by} from S6x's trap suite, SHA-256 ${SHA} (every case's fields as loaded). The CSV carries this hash on every row; the analysis refuses a sheet for any other version.`;
 load(); render();
 </script>
 </body>

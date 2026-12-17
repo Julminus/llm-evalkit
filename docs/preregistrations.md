@@ -50,8 +50,9 @@ Dates are the registration commit's (UTC+7). "Order" is explained in the last se
 | S6aa | 2026-12-15 | [Are ambiguous requests noticed less often in Indonesian?](../README.md#ambiguous) 40 new EN/ID requests, three models, AI labels | [prereg](prereg-ambiguous.md), [`5e7ee2a`](https://github.com/Julminus/llm-evalkit/commit/5e7ee2a) | [`d53f7b7`](https://github.com/Julminus/llm-evalkit/commit/d53f7b7) (answers) | Pooled EN − ID "noticed" per answer, task as the unit, sign-flip test; per model McNemar with Holm | 69/120 vs 43/120, +0.217 (+0.117 to +0.317), p = 0.0003 (23 tasks vs 5); per model only llama3.1:8b rejected (25 vs 3 of 40) | **"Evidence that ambiguity was noticed more often in English"**, driven by llama3.1:8b. Expectation held in every part | shown |
 | S6ab | 2026-12-15 | [Is llama3.1:8b's missed ambiguity in Indonesian just its short replies?](../README.md#ambiguous-2) A complete-reply sentence against a neutral one, 64 new requests | [prereg](prereg-ambiguous-2.md), [`6872ef0`](https://github.com/Julminus/llm-evalkit/commit/6872ef0) | [`9033bf3`](https://github.com/Julminus/llm-evalkit/commit/9033bf3) (answers) | Indonesian noticed, complete-reply sentence vs neutral sentence, exact McNemar | 12 vs 11 of 64 (5 vs 4), +0.016 (−0.078 to +0.109), p = 1.0. Secondary: English bare 35 vs Indonesian with the sentence 12, p < 0.0001 | "No evidence of a difference from a neutral sentence at this size"; combined reading **"not shown: no evidence that asking for a complete reply helps beyond any sentence"**; secondary "a gap remains" | shown |
 | S6af | 2026-12-17 | [Does the EN/ID trap gap show up in four models never used here, one whose maker lists Indonesian (aya-expanse:8b)?](../README.md#traps-new-models) S6x's 120 bare traps, second use | [prereg](prereg-traps-3-models.md), [`f2dce2f`](https://github.com/Julminus/llm-evalkit/commit/f2dce2f) | [`3b76d75`](https://github.com/Julminus/llm-evalkit/commit/3b76d75) | Per model, traps right EN vs ID, lenient rule, exact McNemar, Holm across four; secondary: aya-expanse:8b's gap minus the others' mean, bootstrap 95%, with a floor rule | aya-expanse:8b 58 vs 44, p = 0.044; mistral:7b 36 vs 17, p = 0.005; granite3.3:8b 99 vs 30 and phi4-mini:3.8b 103 vs 34, p < 0.0001; all Holm-rejected. Secondary −0.319 (−0.431 to −0.211), aya's English 58 vs the others' mean 79.3 | **"Shown in 4 of 4 new models"**; secondary "smaller", with the registered floor note ("may be a floor, not support"). Expectation mostly wrong | shown |
+| S6ag | 2026-12-17 | [Does the EN/ID trap gap persist on the pairs a native speaker marks ok?](prereg-traps-3-id-check.md) S6x's 120 traps, five models' saved answers (S6x's llama3.1:8b, S6af's four), the owner's blind check | [prereg](prereg-traps-3-id-check.md), [`6c75168`](https://github.com/Julminus/llm-evalkit/commit/6c75168) | **registered, not yet run** (waits for the owner's sheet) | Per model, traps right EN vs ID on the pairs marked `ok`, lenient rule, exact McNemar, Holm across five; at least 60 `ok` pairs, else `ok` + `awkward`; 8 planted control pairs left out, the check invalid unless 7 are marked `differs`; secondary: the gap on `differs` pairs minus on `ok` pairs, studentized permutation test | – | – (readings fixed in the prereg, section 3 step 7) | – |
 
-20 registered tests, one prereg file each. No other registered test was found in the README:
+21 registered tests, one prereg file each; 20 run, and S6ag registered but not yet run (it waits for a native speaker's marks). No other registered test was found in the README:
 everything else it reports is either descriptive or labelled post hoc.
 
 ## Notes
@@ -149,6 +150,12 @@ show it).
   93 s correction), under this page's 300 s, so the start of answering is too close to call
   from timestamps; the table
   below measures the results commit, which came about 26 minutes after the answer step began.
+
+- **S6ag.** Registered, not yet run: the data is a native speaker's marks on the 120
+  Indonesian trap versions, made on an offline page that shows no model's answers or results
+  (`scripts/make_traps_id_check.py`); the answers it re-scores already exist (S6x, S6af), so
+  what has to come after the registration is the sheet, and the check that the sheet came
+  later is its commit against this registration. Not in the order table until it runs.
 
 ## How the order was checked
 

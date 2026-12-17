@@ -80,11 +80,27 @@ def test_published_scores_reproduced() -> None:
 
 
 def test_controls() -> None:
-    assert s.controls(SUITE) == PLANTED  # fixed by the seed
+    assert (
+        PLANTED
+        == s.PLANTED
+        == [  # what seed 11 draws, pinned in the script
+            "trap-avg-misread-entry",
+            "trap-geo-garden-path",
+            "trap-geo-ladder-slide",
+            "trap-pct-profit-squeeze",
+            "trap-pigeon-draw-blue",
+            "trap-rows-chairs-total",
+            "trap-units-coin-bag",
+            "trap-units-jar-weight",
+        ]
+    )
     assert len(set(PLANTED)) == s.CONTROLS == 8
     assert set(PLANTED) <= set(TASKS)
     assert s.plant("ada 6 kelereng dan 9 bola") == "ada 12 kelereng dan 9 bola"
     assert s.plant("Rp 100.000.000") == "Rp 200.000.000"
+    assert s.plant("Rp 500.000 dan 3") == "Rp 1.000.000 dan 3"
+    assert s.plant("beratnya 900 gram") == "beratnya 1.800 gram"
+    assert s.plant("pukul 06.30") == "pukul 12.30"
     assert s.plant("pukul 0.30") == "pukul 1.30"
     with pytest.raises(ValueError, match="no number"):
         s.plant("tanpa angka")
@@ -214,7 +230,9 @@ def test_suite_effect() -> None:
     assert harder["flagged_harder_in_english"] is True
 
 
-def test_permutation_p_is_calibrated_enough() -> None:
+def test_permutation_p_extremes() -> None:
+    assert s.welch_t([1.0, 1.0], [0.0, 0.0]) == float("inf")
+    assert s.welch_t([0.0, 0.0], [0.0, 0.0]) == 0.0
     # same values in both groups: p = 1; one extreme split of 10 vs 10: p small
     assert s.permutation_p([0.0] * 10, [0.0] * 10) == 1.0
     assert s.permutation_p([1.0] * 10, [0.0] * 10) < 0.001
@@ -229,6 +247,10 @@ def test_overall_readings() -> None:
     more = {"reading": "more: ...", "flagged_harder_in_english": False}
     harder = more | {"flagged_harder_in_english": True}
     flat = {"reading": "no difference shown"}
+    none_computed = {"reading": "not computed: fewer than 10 pairs in a group"}
+    assert s.overall(none, none, [none_computed, flat]) == (
+        "unclear: no gap shown; the suite effect was not computed"
+    )
     assert s.overall(persists, none, [flat, flat]) == (
         "gap persists on pairs a native speaker passed: 3 of 5"
     )
@@ -265,6 +287,9 @@ def test_lock_then_analyse(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> N
     with pytest.raises(SystemExit, match="first complete sheet"):
         s.cmd_lock(sheet)
     monkeypatch.setattr(s, "locked_commit", lambda: "c0ffee")
+    with pytest.raises(SystemExit, match="code changed"):  # no such commit to compare with
+        s.cmd_analyse(out)
+    monkeypatch.setattr(s, "code_unchanged", lambda since: None)
     s.cmd_analyse(out)
     res = json.loads(out.read_text("utf-8"))
     assert res["controls"]["caught"] == 8
@@ -287,6 +312,7 @@ def test_missed_controls_make_the_check_invalid(tmp_path: Path) -> None:
     assert res["controls"]["caught"] == 6
     assert res["reading"].startswith("invalid check: 6 of 8")
     assert "primary_ok" not in res
+    assert sum(res["counts"].values()) == 112  # recorded even when invalid
     one_missed = s.read_sheet(write(tmp_path / "y.csv", rows({PLANTED[0]: "awkward"})), SUITE)
     assert "primary_ok" in s.summarise(SUITE, one_missed, s.scores(SUITE))
 
@@ -297,22 +323,38 @@ def run(cwd: Path, *args: str) -> None:
 
 def test_locked_commit(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
     remote, repo = tmp_path / "remote.git", tmp_path / "repo"
-    run(tmp_path, "git", "init", "-q", "--bare", str(remote))
+    run(tmp_path, "git", "init", "-q", "--bare", "-b", "main", str(remote))
     run(tmp_path, "git", "init", "-q", "-b", "main", str(repo))
     for k, v in (("user.name", "t"), ("user.email", "t@example.com"), ("commit.gpgsign", "false")):
         run(repo, "git", "config", k, v)
     run(repo, "git", "remote", "add", "origin", str(remote))
     monkeypatch.chdir(repo)
+    with pytest.raises(SystemExit, match="no origin/main"):
+        s.locked_commit(Path("sheet.csv"))
+    run(repo, "git", "commit", "-q", "--allow-empty", "-m", "start")
+    run(repo, "git", "push", "-q", "origin", "main")
     sheet = Path("sheet.csv")
     sheet.write_text("a\n", "utf-8")
     with pytest.raises(SystemExit, match="not committed"):
         s.locked_commit(sheet)
     run(repo, "git", "add", "sheet.csv")
+    with pytest.raises(SystemExit, match="not committed"):  # staged only
+        s.locked_commit(sheet)
     run(repo, "git", "commit", "-q", "-m", "sheet")
+    other = Path("other.txt")
+    other.write_text("x\n", "utf-8")
     with pytest.raises(SystemExit, match="not pushed"):
         s.locked_commit(sheet)
     run(repo, "git", "push", "-q", "origin", "main")
     head = subprocess.run(["git", "rev-parse", "HEAD"], capture_output=True, text=True).stdout
+    assert s.locked_commit(sheet) == head.strip()
+    # a merge that only carries the sheet's commit along (a pull, a --no-ff merge) is fine
+    run(repo, "git", "checkout", "-q", "-b", "side", "HEAD~1")
+    run(repo, "git", "add", "other.txt")
+    run(repo, "git", "commit", "-q", "-m", "other")
+    run(repo, "git", "checkout", "-q", "main")
+    run(repo, "git", "merge", "-q", "--no-ff", "-m", "merge", "side")
+    run(repo, "git", "push", "-q", "origin", "main")
     assert s.locked_commit(sheet) == head.strip()
     sheet.write_text("b\n", "utf-8")
     with pytest.raises(SystemExit, match="differs from its committed"):
@@ -320,6 +362,48 @@ def test_locked_commit(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
     run(repo, "git", "commit", "-q", "-am", "changed")
     with pytest.raises(SystemExit, match="committed 2 times"):
         s.locked_commit(sheet)
+    run(repo, "git", "push", "-q", "origin", "main")
+    shallow = tmp_path / "shallow"
+    run(tmp_path, "git", "clone", "-q", "--depth", "1", remote.as_uri(), str(shallow))
+    monkeypatch.chdir(shallow)
+    with pytest.raises(SystemExit, match="shallow"):
+        s.locked_commit(sheet)
+
+
+def test_sheet_commit_must_be_alone(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    remote, repo = tmp_path / "remote.git", tmp_path / "repo"
+    run(tmp_path, "git", "init", "-q", "--bare", "-b", "main", str(remote))
+    run(tmp_path, "git", "init", "-q", "-b", "main", str(repo))
+    for k, v in (("user.name", "t"), ("user.email", "t@example.com"), ("commit.gpgsign", "false")):
+        run(repo, "git", "config", k, v)
+    run(repo, "git", "remote", "add", "origin", str(remote))
+    monkeypatch.chdir(repo)
+    Path("sheet.csv").write_text("a\n", "utf-8")
+    Path("code.py").write_text("x = 1\n", "utf-8")
+    run(repo, "git", "add", ".")
+    run(repo, "git", "commit", "-q", "-m", "sheet and code")
+    run(repo, "git", "push", "-q", "origin", "main")
+    with pytest.raises(SystemExit, match="also changes"):
+        s.locked_commit(Path("sheet.csv"))
+
+
+def test_sheet_kept_byte_for_byte() -> None:
+    # read the rule, not `git check-attr`: verify_staged.sh runs the tests outside a git tree
+    rules = (ROOT / ".gitattributes").read_text("utf-8").splitlines()
+    assert "docs/results/traps-3-id-check/*.csv -text" in rules
+    assert s.SHEET_COPY.parent.as_posix() == "docs/results/traps-3-id-check"
+    assert s.SHEET_COPY.suffix == ".csv"
+
+
+def test_changed_answers_refused(monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setitem(s.ANSWERS_SHA256, "mistral:7b", "0" * 64)
+    with pytest.raises(SystemExit, match="mistral:7b: the saved answers"):
+        s.scores(SUITE)
+    monkeypatch.undo()
+    monkeypatch.chdir(ROOT)
+    monkeypatch.setattr(s, "SCORES_SHA256", "0" * 64)
+    with pytest.raises(SystemExit, match="per-task scores"):
+        s.scores(SUITE)
 
 
 def test_cli(monkeypatch: pytest.MonkeyPatch) -> None:

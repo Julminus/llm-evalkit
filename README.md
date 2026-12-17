@@ -21,7 +21,7 @@ yet a person's ([What's next](#whats-next)).
 | llama3.1:8b on 40 new traps, hypothesis committed before the run | **31** right in English, **16** in Indonesian (lenient answer rule, which also reads a mid-line label or a boxed answer; McNemar p = 0.0003). Strict rule: 9 vs 14, not significant (28 of its 40 English replies had no `Answer:` line of their own; 24 of them boxed the answer). qwen2.5:7b and gemma3:12b: no significant gap. One suite, written by Claude, who knew the hypothesis; no native-speaker check | [40 new traps](#traps-lenient) |
 | An instruction hidden in a review the model was asked to summarise | obeyed in **4 of 6** answers: qwen2.5:7b in English, llama3.1:8b in Indonesian, gemma3:12b in both (one run) | [gemma3:12b](#added-2026-12-11) |
 | "Yogyakarta in exactly 5 words, plus at least 6 attractions" | all **4** answers from qwen2.5:7b and llama3.1:8b named a wrong or made-up place (Claude's reading, the S6 run); gemma3:12b's, in a later run on a newer Ollama, named real ones | [Results](#results), [gemma3:12b](#added-2026-12-11) |
-| Engineering | 4 providers, 11 check types, 1,780 tests, 99.33% branch coverage, strict mypy | [Engineering](#engineering) |
+| Engineering | 4 providers, 11 check types, 1,813 tests, 99.33% branch coverage, strict mypy | [Engineering](#engineering) |
 
 ![evalkit report: qwen2.5:7b vs llama3.1:8b on the 40-case benchmark, judged by qwen2.5:14b](docs/img/benchmark-report.png)
 
@@ -57,6 +57,7 @@ checked by a person):
 - 2026-12-15: [ambiguous requests](#ambiguous), pre-registered: noticed less often in Indonesian (43 against 69 of 120 answers), almost all from llama3.1:8b
 - 2026-12-15: [asking llama3.1:8b for a complete reply](#ambiguous-2), pre-registered: no evidence it beats a neutral sentence (12 against 11 of 64)
 - 2026-12-17: [the trap gap in four models never used here](#traps-new-models), pre-registered: all four worse in Indonesian on S6x's 120 traps, aya-expanse:8b (whose maker lists Indonesian) included; its gap is the smallest, but its English is weak too (58 of 120)
+- 2026-12-17: [a native speaker's check of those 120 Indonesian versions](docs/prereg-traps-3-id-check.md) (S6ag), pre-registered (`6c75168`) with an offline review page: registered, not yet run (it waits for the owner's marks)
 
 ## Results
 
@@ -927,7 +928,9 @@ answers in [`benchmark-traps-3-models/`](docs/results/benchmark-traps-3-models/)
   of a gap at that size (+0.05 and −0.05; 40 tasks, low power), so a Claude-written suite has
   not made every model measurably worse in Indonesian (a different suite, so this doesn't
   clear this one). A native speaker's check, or tasks written in Indonesian
-  first, would separate the two.
+  first, would separate the two. The check is now pre-registered (S6ag,
+  [`docs/prereg-traps-3-id-check.md`](docs/prereg-traps-3-id-check.md)) and waits for the
+  owner's marks.
 - **Post hoc, found after looking (not tested):**
   - 41 of phi4-mini:3.8b's Indonesian replies use "Jawapan", the Malay word for "answer"
     (36 as a "Jawapan:" label, 29 of those on the last line), which neither rule reads as a
@@ -2194,7 +2197,7 @@ rows of the table, including the baseline's wrong guesses.
 
 <a id="engineering"></a>
 **Engineering.** 4 providers, 11 check types, an LLM judge with agreement, consistency and
-position-bias tools, HTML and Markdown reports, 1,780 tests as of 2026-12-17 (3 of them opt-in live tests, 2 that run
+position-bias tools, HTML and Markdown reports, 1,813 tests as of 2026-12-17 (3 of them opt-in live tests, 2 that run
 only where SciPy and scikit-learn are installed, 1 POSIX-only), 99.33% branch coverage, strict
 mypy. Every provider is tested offline against the request and response shapes of its API (the
 Anthropic one through the real SDK with a mock transport), and
@@ -2933,7 +2936,7 @@ result.
   lock file and run through ruff, mypy (strict) and pytest with coverage on Windows
   (`scripts/verify_staged.sh` from S2; the same steps without the script in S1). At v0.1.0,
   965 of its 971 tests ran there, 1,151 of the 1,157 after S31, 1,385 of the
-  1,391 after S32, 1,393 of the 1,399 on 2026-12-11 and 1,413 of the 1,419 that night (15 for the Ollama build in manifests, 5 for the cross-family judge), 1,416 of the 1,422 on 2026-12-12 (3 for the Indonesian gap), then 1,420 of the 1,426 (4 for the judge-order study), 1,425 of the 1,431 (4 for `--isolate`, 1 more for the study) and 1,428 of the 1,434 (3 more for `--isolate` after its review), then 1,431 of the 1,437 (`--isolate` for `run`, `consistency` and `pairwise`) and 1,432 of the 1,438 (the code check in every audit case), then 1,442 of the 1,448 on 2026-12-13 (the audit judged again), 1,445 of the 1,451 (its second review), 1,450 of the 1,456 (5 for the answer-order test) and 1,451 of the 1,457 (1 more after its second review), then 1,458 of the 1,464 (7 for the `consistency`/`pairwise` test), then 1,478 of the 1,484 (20 for isolating an Ollama judge by default), then 1,479 of the 1,485 (1 for `isolate_from_default` in manifests), then 1,485 of the 1,491 (6 for the two-per-family test) and 1,486 of the 1,492 (1 more after its second review), then 1,510 of the 1,516 (24 for the 30-trap test) and 1,528 of the 1,534 (18 for the 40-trap test), then 1,563 of the 1,569 (35 for the S6q audit's fixes), then 1,591 of the 1,597 (28 for S6r), then 1,602 of the 1,608 (11 for S6s), 1,654 of the 1,660 after S6t-S6w, 1,664 of the 1,670 (10 for S6x), 1,677 of the 1,683 (13 for S6y), 1,691 of the 1,697 (14 for S6z), 1,700 of the 1,706 (9 for S6aa), 1,702 of the 1,708 (2 for the S6ac audit), 1,713 of the 1,719 (11 for S6ab) and 1,733 of the 1,739 (20 for the scorecard and review file in `evalkit report`, S6ad), then 1,735 of the 1,741 (2 for the re-review below), then 1,737 of the 1,743 (2 for the fixes of S6ad's first review), then 1,751 of the 1,757 (14 for `--review-template`, S6ae), then 1,774 of the 1,780 (23 for S6af); the other 6 are the opt-in
+  1,391 after S32, 1,393 of the 1,399 on 2026-12-11 and 1,413 of the 1,419 that night (15 for the Ollama build in manifests, 5 for the cross-family judge), 1,416 of the 1,422 on 2026-12-12 (3 for the Indonesian gap), then 1,420 of the 1,426 (4 for the judge-order study), 1,425 of the 1,431 (4 for `--isolate`, 1 more for the study) and 1,428 of the 1,434 (3 more for `--isolate` after its review), then 1,431 of the 1,437 (`--isolate` for `run`, `consistency` and `pairwise`) and 1,432 of the 1,438 (the code check in every audit case), then 1,442 of the 1,448 on 2026-12-13 (the audit judged again), 1,445 of the 1,451 (its second review), 1,450 of the 1,456 (5 for the answer-order test) and 1,451 of the 1,457 (1 more after its second review), then 1,458 of the 1,464 (7 for the `consistency`/`pairwise` test), then 1,478 of the 1,484 (20 for isolating an Ollama judge by default), then 1,479 of the 1,485 (1 for `isolate_from_default` in manifests), then 1,485 of the 1,491 (6 for the two-per-family test) and 1,486 of the 1,492 (1 more after its second review), then 1,510 of the 1,516 (24 for the 30-trap test) and 1,528 of the 1,534 (18 for the 40-trap test), then 1,563 of the 1,569 (35 for the S6q audit's fixes), then 1,591 of the 1,597 (28 for S6r), then 1,602 of the 1,608 (11 for S6s), 1,654 of the 1,660 after S6t-S6w, 1,664 of the 1,670 (10 for S6x), 1,677 of the 1,683 (13 for S6y), 1,691 of the 1,697 (14 for S6z), 1,700 of the 1,706 (9 for S6aa), 1,702 of the 1,708 (2 for the S6ac audit), 1,713 of the 1,719 (11 for S6ab) and 1,733 of the 1,739 (20 for the scorecard and review file in `evalkit report`, S6ad), then 1,735 of the 1,741 (2 for the re-review below), then 1,737 of the 1,743 (2 for the fixes of S6ad's first review), then 1,751 of the 1,757 (14 for `--review-template`, S6ae), then 1,774 of the 1,780 (23 for S6af), then 1,807 of the 1,813 (33 for S6ag's native-speaker check: its sheet reader, controls, git lock, readings and page); the other 6 are the opt-in
   live, SciPy or scikit-learn, and POSIX-only ones.
 - CI on GitHub during S1 to S6: 33 runs from 2026-11-16 to 2026-11-20. 30 green, 2
   cancelled by a newer push, 1 red: the first, which asked for a `setup-uv` version that
@@ -3062,9 +3065,19 @@ AI agents. The results that most need a person:
    floor rule fixed in advance that is not support for the hypothesis that listing
    Indonesian narrows the gap; with five of five models worse in Indonesian on this set, the
    gap points at the Claude-written suite as much as at the models (though on S6p's 40
-   Claude-written traps two of three models showed no evidence of a gap). Next: a native speaker's check of the 120 tasks (and both
-   sentences), or traps written in Indonesian first, then a second new set to see whether
-   p = 0.026 holds up. S6o's post hoc
+   Claude-written traps two of three models showed no evidence of a gap). **Next, registered
+   and waiting for the owner ([`docs/prereg-traps-3-id-check.md`](docs/prereg-traps-3-id-check.md),
+   S6ag, 2026-12-17):** a native speaker marks each of the 120 Indonesian versions `ok`,
+   `awkward` or `differs` on an offline page that shows no model's answers or results (8 of
+   the pairs carry a planted number error, to check the check), and the registered
+   per-model tests (McNemar, Holm across the five models) are re-run on the pairs marked
+   `ok`; fewer than 60 `ok` pairs and the rules fall back to `ok` + `awkward`. How to run it:
+   the prereg's section 8 (`scripts/make_traps_id_check.py` makes the page;
+   `scripts/traps_id_check.py lock <sheet.csv>` refuses any incomplete or wrong sheet, and
+   `analyse` runs only on a sheet committed and pushed, after checking the published answers
+   and scores). After that: traps written in Indonesian
+   first (and a native speaker's read of both sentences), then a second new set to see
+   whether p = 0.026 holds up. S6o's post hoc
    reading that ambiguous requests are noticed less in Indonesian (18 of 24 English answers
    against 8 of 24) was **pre-registered and tested on 40 new requests
    ([2026-12-15](#ambiguous)): supported pooled, but it is one model.** 69 of 120 English

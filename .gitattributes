@@ -1,3 +1,5 @@
 * text=auto eol=lf
 *.png binary
 *.gif binary
+# S6ag: the check sheet is committed byte for byte, so its recorded SHA-256 matches a clone
+docs/results/traps-3-id-check/*.csv -text

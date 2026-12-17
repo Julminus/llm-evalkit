@@ -39,8 +39,9 @@ more of the gap than the `ok` ones (the suite explaining part of the gap)?
   list of the pairs any model lost; the page doesn't state the hypothesis either (a test
   checks that it names no model and no answers folder other than in a "don't open" warning).
 - **Planted controls.** In 8 pairs, chosen by a seeded draw from the task ids alone
-  (`controls()`, seed 11; no model result is used), the page shows the Indonesian with its
-  first number doubled (`plant()`), so they differ from the English. The page says that 8
+  (`controls()`, seed 11; no model result is used; the 8 ids are pinned in the script so
+  the page and the analysis can't disagree), the page shows the Indonesian with its
+  first number doubled (`plant()`, written in Indonesian style, e.g. 900 to 1.800), so they differ from the English. The page says that 8
   such pairs exist, not which. **The check is valid only if at least 7 of the 8 are marked
   `differs`**; otherwise the registered reading is "invalid check" and no test is run. The 8
   are left out of every test (their real Indonesian is not shown, so not checked): the tests
@@ -53,7 +54,8 @@ more of the gap than the `ok` ones (the suite explaining part of the gap)?
 - **Blind to the results.** He must not open the models' answers or per-task results (the
   `docs/results/benchmark-traps-3*` folders, `docs/results/traps-3*.json`), the README's trap
   sections or LEARNING.md's "do this by hand" exercises on these traps (which read model
-  replies) before the finished sheet is downloaded. He has seen, or may have seen, the
+  replies) before the finished sheet is downloaded; nor the suite file or the check's code
+  and tests, which show which pairs are planted. He has seen, or may have seen, the
   README's totals (all five models worse in Indonesian), so he knows the hypothesis; he does
   not know which pairs were lost, except that the README names one pair with a cut reply in
   two models (`speed-late-early`) and LEARNING.md points at two Indonesian replies of S6x's
@@ -63,9 +65,17 @@ more of the gap than the `ok` ones (the suite explaining part of the gap)?
   (120, the controls included), the suite's hash on every row. **The first complete sheet
   is the registered one, and it is committed and pushed before it is analysed:** `lock`
   validates it and copies it to `docs/results/traps-3-id-check/sheet.csv` (refused if that
-  file exists); it is then committed and pushed; `analyse` reads only that copy, and refuses
-  unless git shows it added in exactly one commit, unchanged since (in the index and the
-  working tree) and contained in `origin/main`. The result records that commit. A later
+  file exists; `.gitattributes` keeps its bytes as written, so its hash matches a clone); it
+  is then committed and pushed; `analyse` reads only that copy, and refuses unless git (not a
+  shallow clone, `origin/main` present) shows it in exactly one non-merge commit across
+  branches, remotes and tags with full history, a commit that changes nothing else,
+  unchanged since (in merges, the index and the working tree) and contained in
+  `origin/main`. **The analysis code is frozen at that commit:** `analyse` refuses if the
+  scripts it loads, `src/evalkit`, the suite, `pyproject.toml` or `uv.lock` differ between
+  that commit, HEAD and the working tree (to run the registered code after a later change,
+  check out the sheet's commit in a separate worktree); a code change committed between
+  `lock` and the sheet's commit is not caught by this check, but shows in git's history; it writes only `docs/results/traps-3-id-check.json` and refuses if that file
+  exists or was ever committed. The result records the sheet's commit and HEAD. A later
   change of mind is a second, post hoc sheet reported beside the first, never in its place;
   a second commit of the copy makes `analyse` refuse.
 
@@ -98,10 +108,12 @@ only saved answers are scored.
    in S6x and S6af). **Before any filtering** the script checks that each model's English
    right, Indonesian right, English-only and Indonesian-only counts on all 120 equal the
    published ones (llama3.1:8b 77, 44, 41, 8; aya-expanse:8b 58, 44, 28, 14; mistral:7b 36,
-   17, 31, 12; granite3.3:8b 99, 30, 70, 1; phi4-mini:3.8b 103, 34, 71, 2) and stops
-   otherwise.
+   17, 31, 12; granite3.3:8b 99, 30, 70, 1; phi4-mini:3.8b 103, 34, 71, 2) and that the
+   per-task scores hash to the pinned value (so the scorer is the published one, not only
+   its totals), and stops otherwise.
 3. **Controls.** If fewer than 7 of the 8 planted pairs are marked `differs`: **"invalid
-   check"**, no test (the counts are still recorded). Otherwise the 8 are dropped and
+   check"**, no test (the verdict counts on the 112 real pairs and the controls' marks are
+   still recorded). Otherwise the 8 are dropped and
    everything below uses the other 112 pairs.
 4. **Primary test, on the `ok` pairs.** For each model, S6af's per-model test
    (`measure_traps.trap_stats`): d = right in English minus right in Indonesian per task;
@@ -116,13 +128,15 @@ only saved answers are scored.
    if those are fewer than 60 too, there is no test. Why 60: section 5.
 6. **Suite effect (`differs` against `ok`).** Per task, g = the five models' mean of d. The
    mean of g on the `differs` pairs minus its mean on the `ok` pairs, tested with a
-   two-sided permutation test (group labels shuffled, 10,000 permutations, seed 11,
-   p = (hits + 1) / 10,001) at alpha 0.05; a 95% percentile bootstrap interval is reported
+   two-sided studentized permutation test (the statistic is Welch's t, |t| compared with its
+   value under shuffled group labels; 10,000 permutations, seed 11, p = (hits + 1) / 10,001)
+   at alpha 0.05; a 95% percentile bootstrap interval is reported
    beside it, descriptive only. p < 0.05 and the difference above 0: **"more: the flagged
    pairs carry more of the gap"**; below 0: "less"; otherwise "no difference shown". Only
    computed with at least 10 pairs in each group; otherwise "not computed". **Difficulty
    check:** the five models' English-right rate on the `differs` pairs and on the `ok` pairs;
-   if it is more than 0.10 lower on the `differs` pairs, they are "harder in English too".
+   if it is more than 0.10 lower on the `differs` pairs (computed with a 1e-9 margin, so
+   exactly 0.10 is not), they are "harder in English too".
 7. **The answer to the question** (`overall`), with k = the number of the five models whose
    verdict is "gap" on the `ok` pairs:
    - k ≥ 3: **"gap persists on pairs a native speaker passed: k of 5"**;
@@ -130,6 +144,8 @@ only saved answers are scored.
    - k = 0 and the suite effect is "more": **"consistent with the suite explaining it: no
      gap shown, and the flagged pairs carry more of it"** (not "explains": the pairs he flags
      may differ in other ways too);
+   - k = 0 and the suite effect "not computed": **"unclear: no gap shown; the suite effect
+     was not computed"**;
    - k = 0 otherwise: **"unclear: no gap shown, and not tied to the flagged pairs"** (read
      with the power: "no gap shown" on fewer pairs is not "no gap");
    - when k ≥ 1 and the suite effect is "more", the reading adds "; the flagged pairs carry
@@ -175,7 +191,9 @@ a broken quote, a wrong header and a suite on disk with another hash; that misse
 make the check invalid; every reading of step 7 including the fallback, the difficulty note
 and a reversal; the minimum; Holm across five; the suite effect's readings, its minimum and
 its difficulty check; `lock` (once, nothing written on a bad sheet) then `analyse` (once);
-the git check on a scratch repository (not committed, not pushed, changed, committed twice);
+the git check on scratch repositories (no origin/main, not committed, staged only, not
+pushed, a merge that only carries it along, changed, committed twice, committed with
+another file, a shallow clone); that git keeps the sheet byte for byte;
 the command line; and that the page carries the 120 pairs and the hash, changes only the 8
 controls, names no model and no answers folder and no network address, and that no text can
 close its script tag.
@@ -190,6 +208,20 @@ claimed a cause: reworded, with the English difficulty check) and 10 low (all ta
 Holm family stated; the reading from unrounded values; reversals in the answer; "the first 20
 problems"; the page's "don't open" wording; the known pairs disclosed; the replies hashed, not
 only counted; the two writes split; the power wording; an Excel note).
+
+**Edited after the first push (`6c75168`), before any sheet existed** (two more fresh Opus
+reviews, of the analysis and of the page): the raw-difference permutation test was liberal
+when the `differs` pairs are more spread out (about 13 to 16% instead of 5% in the
+reviewer's simulation), so it is now studentized (Welch's t); in a check here with equal
+means and a `differs` spread of about 0.5 against the real g values (300 runs, 400
+permutations) it rejected 4.3% at 10 pairs and 5.3% at 20. Also: the sheet counted across
+all refs with full history and shallow clones refused; the analysis code frozen at the
+sheet's commit and the output path fixed; the controls pinned; the per-task scores hashed;
+the sheet kept byte for byte by git; the counts recorded on an invalid check; the "not
+computed" wording; the 0.10 boundary; numbers in the controls written Indonesian-style
+(900 to 1.800); the page's focus handling (a stray arrow key or space on a focused radio
+could change a mark); and the "don't open" list now includes the suite file and the check's
+code and tests.
 
 ## 5. Power, computed now
 
@@ -258,7 +290,9 @@ registration.
 
 One checker, no second rater, so no agreement figure; he knows the hypothesis (not which
 pairs were lost); his marks are a judgement, and `awkward` against `ok` is the softest line.
-The controls measure attention to numbers, not to wording. The answers are reused (third use
+The controls measure attention to numbers, not to wording, and anyone who reads the
+public code (seed 11, the pinned ids) can find them, so they guard against a hasty check,
+not against a checker who looks them up. The answers are reused (third use
 of llama3.1:8b's bare answers, second of the four models'), at temperature 0 on one Ollama
 build. The check covers the Indonesian against the English, not whether the English itself
 is a good trap or whether the reference is right (two Claude reviewers recomputed the
