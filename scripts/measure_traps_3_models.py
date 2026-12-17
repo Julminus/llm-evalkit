@@ -349,7 +349,10 @@ def cmd_answer(host: str, log: Path) -> None:
     # added after the S6af run (review): the run's own start and code; the top-level "date" and
     # "digests" are measure_traps' per call (the last model's start; measure_family's models)
     started = datetime.now(UTC).isoformat(timespec="seconds")
-    head = subprocess.run(["git", "rev-parse", "HEAD"], capture_output=True, text=True).stdout
+    git = ["git", "rev-parse", "HEAD"], ["git", "status", "--porcelain"]
+    head, dirty = (
+        subprocess.run(c, capture_output=True, text=True, check=True).stdout for c in git
+    )
     for model in MODELS:
         asyncio.run(unload(host))
         gb = commit_gb()
@@ -368,6 +371,7 @@ def cmd_answer(host: str, log: Path) -> None:
         "prompts_sha256": PROMPTS_SHA256,
         "started_utc": started,
         "git_head": head.strip(),
+        "git_dirty": bool(dirty.strip()),
         **provenance(
             read_from(log, log_at),
             read_from(COMMIT_LOG, commit_at),
