@@ -154,12 +154,12 @@ def wrong_claims(rec: dict[str, Any]) -> list[str]:
 
 
 def cap_only(
-    recs: dict[str, dict[str, Any]], d_caught: dict[str, bool], bad: set[str]
+    recs: dict[str, dict[str, Any]], d_caught: dict[str, bool], bad: set[str], out: Path = OUT
 ) -> dict[str, Any]:
     """Descriptive: the answers the cap on 'wrong' caught that D's own score did not, with the
     claims D marked wrong and the labellers' wrong claims, for the reading in the prereg."""
-    key = {v: k for k, v in json.loads(KEY.read_text(encoding="utf-8")).items()}
-    notes = [json.loads(p.read_text(encoding="utf-8")) for p in LABELLERS]
+    key = {v: k for k, v in json.loads((out / KEY.name).read_text(encoding="utf-8")).items()}
+    notes = [json.loads((out / p.name).read_text(encoding="utf-8")) for p in LABELLERS]
     return {
         k: {
             "flawed": k in bad,
@@ -238,7 +238,7 @@ def summarise(out: Path = OUT) -> dict[str, Any]:
         "flawed_score_moves_c_to_d": dict(
             sorted(Counter(f"{scores['c'][k]}->{scores['d'][k]}" for k in bad).items())
         ),
-        "cap_only": cap_only(recs["d"], caught["d"], bad_set),
+        "cap_only": cap_only(recs["d"], caught["d"], bad_set, out),
         "per_answer": {
             k: {"flawed": k in bad_set, "c": scores["c"][k], "d": scores["d"][k]}
             | {n: caught[n][k] for n in CAPS}

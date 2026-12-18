@@ -13,7 +13,7 @@ answers. The order was checked from git, not taken from the text: for each test,
 that added the prereg against the first commit holding the results it registers (git committer
 times, from this PC's clock), and the first GitHub Actions run whose head contains the prereg
 commit (created time, GitHub's clock), an upper bound on when it was pushed. The PC's clock ran
-about 76 to 87 s behind GitHub's on 2026-12-14/15 and about 93 s on 2026-12-17 (measured
+about 76 to 87 s behind GitHub's on 2026-12-14/15, about 93 s on 2026-12-17 and 89-99 s on 2026-12-19 (measured
 against api.github.com, as the README notes per test), so gaps under 5 minutes are called **too close to call from
 timestamps**, whatever their sign. A commit time is only an upper bound on when the results
 were seen: the answers were made a few minutes before they were committed. Where the README
@@ -137,6 +137,14 @@ show it).
   the results (`c3b89a4`, `069795f`): errata. The bootstrap seed was 11, not the 0 the prereg
   says (no verdict depends on the interval); the power note's direction was wrong; the
   labelling briefs had which-half lines added.
+- **S6ah.** Registered in two steps, as S6y. Gap A and B in the table run to the next commit;
+  the runs themselves started later than the pushes by more than the 300 s rule: the answer
+  step about 5 min 21-31 s after step 1's push and the judge step about 5 min 26-36 s after step
+  2's (PC log times against GitHub's activity API, with a measured 89-99 s clock offset; the
+  session waited on purpose). A fresh reviewer read the prereg and script before step 1; its
+  two medium findings were fixed in that commit. The cap is computed in code from D's saved
+  replies. Post hoc (README): a reviewer's reading of the 13 answers the cap added to D's own
+  catches (10 on a labelled error, 3 on a claim that is not wrong).
 - **S6af.** A fresh Claude reviewer read the prereg and script before the registration
   commit; its fixes are in that commit. aya-expanse:8b's rejection is at Holm's last step
   (p = 0.044) and becomes p = 0.13 without the 21 tasks with a cut reply (a registered
@@ -165,7 +173,7 @@ commit contains it (run id, created time in UTC, by GitHub's clock); the first c
 the results it registers, and that commit's first run. **Gap A** = results commit minus
 registration commit, both committer times on the PC's clock. **Gap B** = results commit
 (committer time, PC clock) minus the registration's first CI run (GitHub clock); the PC's clock
-was behind, so the true gap B is about 76 to 93 s larger than shown. In every row the registration
+was behind, so the true gap B is about 76 to 99 s larger than shown. In every row the registration
 commit is an ancestor of the results commit on `main`, and every registration commit is the
 head commit of its own CI run, so it was pushed on its own, not in the same push as its
 results (whose first run is always a later one). For three of the four close cases, GitHub's events API

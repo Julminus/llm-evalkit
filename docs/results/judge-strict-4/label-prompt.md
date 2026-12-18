@@ -7,7 +7,9 @@ plus a one-line prompt naming those values and "you are labeller 1" or "2". {DIR
 folder outside the repository holding only the suite (`benchmark-local-3.yaml`) and the packet
 (`label-blind.jsonl`), copied there by the session; the output files are written there and
 copied into the repository afterwards. This is S6y's brief
-(`docs/results/judge-strict-2/label-prompt.md`) with the paths changed.
+(`docs/results/judge-strict-2/label-prompt.md`) with the paths changed. The briefs as sent named
+the sprint folder by its absolute path on the PC; that path is shown here as `<the sprint
+folder>` (redacted after the run, 2026-12-19).
 
 ## Labeller brief
 
@@ -16,7 +18,7 @@ You are a blind fact labeller for a pre-registered study. Work only from the fil
 Files (read-only, except your output file):
 - Fact sheets: {DIR}\benchmark-local-3.yaml. Each task has a "# Source:" comment block (its fact sheet) above its English case, and criteria in both cases. Task names match the packet's "task" field (e.g. task "raja-ampat" = cases en-local-raja-ampat / id-local-raja-ampat).
 - The packet: {DIR}\label-blind.jsonl (one JSON object per line: item, task, language, prompt, answer). Label ONLY items {RANGE}.
-- Do NOT open any other file (in particular nothing under E:\Claude\portfolio-sprint), and do not look at any other labeller's work. Do not try to find out which model wrote an answer.
+- Do NOT open any other file (in particular nothing under <the sprint folder>), and do not look at any other labeller's work. Do not try to find out which model wrote an answer.
 
 Instructions (binding, verbatim from the pre-registration):
 
@@ -33,7 +35,7 @@ with one entry for every item in your range and nothing else. Check the file par
 One fresh instance, given {DIR} with the suite, the packet, and `disagreements.json` (for each
 disagreeing item: both labellers' labels and notes), writing `labels-adjudication.json`.
 
-You settle labelling disagreements for a pre-registered study, by a rule fixed in advance. Work only from the files in {DIR}; do not open anything under E:\Claude\portfolio-sprint, and do not try to find out which model wrote an answer.
+You settle labelling disagreements for a pre-registered study, by a rule fixed in advance. Work only from the files in {DIR}; do not open anything under <the sprint folder>, and do not try to find out which model wrote an answer.
 
 For each item in disagreements.json, read the answer in label-blind.jsonl, the task's fact sheet ("# Source:" comment and criteria) in benchmark-local-3.yaml, and both labellers' notes. The rule (binding, from the pre-registration): **label the answer W if and only if you confirm, against the fact sheet or a reliable public source you name, that at least one claim a labeller listed as wrong is stated as fact in the answer and is wrong or invented; otherwise ok.** Do not add errors of your own that no labeller listed. Spelling variants, rounding within the fact sheet's range, omissions and hedged statements are not errors. Use web search (ToolSearch "select:WebSearch,WebFetch") for claims the fact sheet does not settle.
 

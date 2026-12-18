@@ -321,3 +321,32 @@ the briefs are in `label-prompt.md`; transcripts are not kept. No person has che
 **Achieved power, at 114 flawed answers** (section 6's simulation; alpha 0.05 / 0.025): S6z's
 capW split 0.03 / 0.01; d = 0.17, 3:1 0.53 / 0.42; d = 0.20, 3:1 0.62 / 0.51; d = 0.25, 3:1
 0.72 / 0.61; S6z's capWU split 0.95 / 0.90.
+
+## After the run (2026-12-19; the text above is unchanged)
+
+**Timing of step 2.** Step 2 (`d8485e7`) was pushed at 02:02:11 by the PC's clock; GitHub's
+activity API logs it at 19:03:52 UTC and GitHub created its CI run (50367229236) at 19:03:54
+UTC. The judge step started at 02:07:49 PC time (first judge request in the server log 02:07:56),
+about 19:09:25 UTC, 5 min 26-36 s after the push with the PC clock's measured 89-99 s lag.
+The labels section's achieved power was computed with the same simulation at n = 114
+(`measure_traps.power(114, d, gap, models=k, sims=2000)["one_model"]`, k = 1 and 2); `power.json`
+holds only the pre-registered n = 80, 100, 120.
+
+**Analysis edits after the data, none changing any number:** `cap_only()` now reads the key and
+the labellers' notes from the folder `summarise()` is given instead of the module's default
+(the committed summary is byte-identical); a test pins the guard's "more than 15%" at its
+boundary. The briefs in `label-prompt.md` named the sprint folder by its absolute path; it is
+shown redacted.
+
+**Reviews (rule 15).** Two fresh Claude (Opus) reviewers after the run, one recomputing every
+number from the raw judgments, labels and logs (all reproduced, the summary byte-identical,
+both runs started more than 300 s after their registration pushes), one reading the code and
+the write-up. No high finding. Medium, fixed: the README's "longest single D request" covered
+only judgments never re-asked (by the server log the longest prompt was 3,029 tokens, a
+re-ask, and the longest prompt plus reply 3,842, the capped first reply of hari-pahlawan; none
+truncated); the local path in the briefs. Lows fixed: wording ("not shown" → the registered
+wording; the interval no longer read as a finding; a causal phrase; the power sentence now
+names the registered scenario and the smaller observed discordance), the judge start time, the
+clock-offset range in the prereg index, an S6ah note there, the power command above, the
+`cap_only` path and the guard test. Left (low): `labelled_wrong` in `cap_only` repeats a claim
+both labellers listed; no test for `cmd_power`.

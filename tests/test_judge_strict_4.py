@@ -120,7 +120,7 @@ def write_runs(out: Path, scores: dict[str, dict[str, tuple]]) -> None:
             (run / "judgments.jsonl").write_text("\n".join(lines) + "\n", encoding="utf-8")
 
 
-def test_summary_counts_and_tests(tmp_path, monkeypatch):
+def test_summary_counts_and_tests(tmp_path):
     keys = [f"{m}/en-local-{n}" for m in mt.MODELS for n in range(10)]
     bad = keys[:20]  # 20 flawed, 10 clean
     labels: dict[str, dict[str, str]] = {m: {} for m in mt.MODELS}
@@ -138,12 +138,10 @@ def test_summary_counts_and_tests(tmp_path, monkeypatch):
     d[keys[-1]] = (5, wrong)  # and the cap flags one clean answer
     write_runs(tmp_path, {"c": c, "d": d})
     key = {f"a{n:03d}": k for n, k in enumerate(keys)}
-    monkeypatch.setattr(t, "KEY", tmp_path / "key.json")
-    t.KEY.write_text(json.dumps(key), encoding="utf-8")
+    (tmp_path / t.KEY.name).write_text(json.dumps(key), encoding="utf-8")
     notes = {"a005": {"label": "W", "wrong": [{"claim": "labelled"}]}}
-    monkeypatch.setattr(t, "LABELLERS", (tmp_path / "l1.json", tmp_path / "l2.json"))
     for p in t.LABELLERS:
-        p.write_text(json.dumps(notes), encoding="utf-8")
+        (tmp_path / p.name).write_text(json.dumps(notes), encoding="utf-8")
     res = t.summarise(tmp_path)
     assert res["caught_flawed"] == {"c": 4, "d": 1, "capw": 16, "capwu": 20}
     assert res["false_flags_clean"] == {"c": 0, "d": 0, "capw": 1, "capwu": 10}
@@ -180,3 +178,17 @@ def test_run_check():
         "failed": ["k0", "k1", "k2"],
         "ran_as_designed": False,
     }
+
+
+@pytest.mark.parametrize(("flagged", "tripped"), [(3, False), (4, True)])
+def test_guard_is_more_than_15_percent(flagged, tripped):
+    """3 of 20 clean answers flagged is 15%: held; 4 is more: tripped."""
+    flawed, clean = [f"f{i}" for i in range(20)], [f"k{i}" for i in range(20)]
+    caught = {
+        "c": dict.fromkeys(flawed + clean, False),
+        "capw": {k: k in flawed or k in clean[:flagged] for k in flawed + clean},
+        "capwu": dict.fromkeys(flawed + clean, False),
+    }
+    got = t.run_primaries(caught, flawed, clean)["capw_vs_c"]
+    assert got["holm_rejected"]
+    assert got["verdict"].endswith("but also flags correct answers") is tripped

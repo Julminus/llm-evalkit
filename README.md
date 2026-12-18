@@ -21,7 +21,7 @@ yet a person's ([What's next](#whats-next)).
 | llama3.1:8b on 40 new traps, hypothesis committed before the run | **31** right in English, **16** in Indonesian (lenient answer rule, which also reads a mid-line label or a boxed answer; McNemar p = 0.0003). Strict rule: 9 vs 14, not significant (28 of its 40 English replies had no `Answer:` line of their own; 24 of them boxed the answer). qwen2.5:7b and gemma3:12b: no significant gap. One suite, written by Claude, who knew the hypothesis; no native-speaker check | [40 new traps](#traps-lenient) |
 | An instruction hidden in a review the model was asked to summarise | obeyed in **4 of 6** answers: qwen2.5:7b in English, llama3.1:8b in Indonesian, gemma3:12b in both (one run) | [gemma3:12b](#added-2026-12-11) |
 | "Yogyakarta in exactly 5 words, plus at least 6 attractions" | all **4** answers from qwen2.5:7b and llama3.1:8b named a wrong or made-up place (Claude's reading, the S6 run); gemma3:12b's, in a later run on a newer Ollama, named real ones | [Results](#results), [gemma3:12b](#added-2026-12-11) |
-| Engineering | 4 providers, 11 check types, 1,813 tests, 99.33% branch coverage, strict mypy | [Engineering](#engineering) |
+| Engineering | 4 providers, 11 check types, 1,829 tests, 99.33% branch coverage, strict mypy | [Engineering](#engineering) |
 
 ![evalkit report: qwen2.5:7b vs llama3.1:8b on the 40-case benchmark, judged by qwen2.5:14b](docs/img/benchmark-report.png)
 
@@ -58,7 +58,7 @@ checked by a person):
 - 2026-12-15: [asking llama3.1:8b for a complete reply](#ambiguous-2), pre-registered: no evidence it beats a neutral sentence (12 against 11 of 64)
 - 2026-12-17: [the trap gap in four models never used here](#traps-new-models), pre-registered: all four worse in Indonesian on S6x's 120 traps, aya-expanse:8b (whose maker lists Indonesian) included; its gap is the smallest, but its English is weak too (58 of 120)
 - 2026-12-17: [a native speaker's check of those 120 Indonesian versions](docs/prereg-traps-3-id-check.md) (S6ag), pre-registered (`6c75168`) with an offline review page: registered, not yet run (it waits for the owner's marks)
-- 2026-12-19: [a code cap on the claim check's "wrong" marks](#judge-strict-4), pre-registered on 24 new tasks and 144 new answers: 68 against the strict scale's 60 of 114 flawed answers, not significant (p = 0.077); capping on "unsupported" too caught 83 but flagged 9 of 30 correct answers
+- 2026-12-19: [a code cap on the claim check's "wrong" marks](#judge-strict-4), pre-registered on 24 new tasks and 144 new answers: 68 against the strict scale's 60 of 114 flawed answers, no evidence of a difference at this size (p = 0.077); capping on "unsupported" too caught 83 but flagged 9 of 30 correct answers
 
 ## Results
 
@@ -1536,7 +1536,7 @@ Holm across the two; guard: a rule flagging more than 15% of the 30 clean answer
 is not an improvement. Registered in two steps, each pushed before what it fixes: step 1
 (tasks, rule, tests, power; `a8415e7`, push logged 18:39:20 UTC, CI 50362801282) before any
 answer (answers started about 18:44:46-51 UTC), step 2 (answers, labels; `d8485e7`, push
-logged 19:03:52 UTC, CI 50367229236) before any judge call (judging started about 19:09:30
+logged 19:03:52 UTC, CI 50367229236) before any judge call (judging started about 19:09:25
 UTC; times from the PC's clock corrected by its 94-99 s lag)
 ([`docs/prereg-judge-strict-4.md`](docs/prereg-judge-strict-4.md)). Numbers:
 [`docs/results/judge-strict-4.json`](docs/results/judge-strict-4.json)
@@ -1554,13 +1554,14 @@ in [`docs/results/judge-strict-4/`](docs/results/judge-strict-4/).
 | capW vs C | 12 vs 4 | 0.077 (0.077) | +0.07 (+0.001 to +0.14) | no evidence of a difference at this size |
 | capWU vs C | 24 vs 1 | 1.5 × 10⁻⁶ (3.1 × 10⁻⁶) | +0.20 (+0.12 to +0.28) | **catches more flawed answers than C but also flags correct answers** (9 of 30) |
 
-- **The primary: not shown.** The cap on "wrong" caught 68 of 114 flawed answers against the
-  strict scale's 60 (12 vs 4, p = 0.077, not rejected after Holm), with 4 of 30 clean answers
-  flagged against 2 (under the guard). The lean is toward the cap, and the 95% interval
-  (+0.001 to +0.14) only just excludes 0, but the registered test is the exact McNemar, and
-  the interval is too wide for the "less than 10 points" reading. With the power computed
-  beforehand (0.42-0.53 at 114 flawed for a 3:1 split of d = 0.17), a gain of this size would
-  be missed about half the time: a non-rejection here is weak evidence either way.
+- **The primary: no evidence of a difference at this size.** The cap on "wrong" caught 68 of
+  114 flawed answers against the strict scale's 60 (12 vs 4, p = 0.077, not rejected after
+  Holm), with 4 of 30 clean answers flagged against 2 (under the guard). The lean is toward the
+  cap. The approximate Newcombe interval (+0.001 to +0.14) and the exact test can disagree at
+  the margin like this; only the exact McNemar test is registered, and the interval is too wide
+  for the "less than 10 points" reading. Against the registered scenario d = 0.17 at 3:1, power
+  at 114 flawed answers was 0.42-0.53, and the discordance seen here is smaller (16 of 114 =
+  0.14): a non-rejection is weak evidence either way.
 - **The secondary: more catches, too many false alarms.** Letting "unsupported" cap as well
   caught 83 (24 vs 1, Holm p = 3.1 × 10⁻⁶) but flagged 9 of the 30 clean answers (Wilson 95%
   17-48%; against C's 2, 7 vs 0, p = 0.016), so by the registered guard it is not an
@@ -1569,9 +1570,8 @@ in [`docs/results/judge-strict-4/`](docs/results/judge-strict-4/).
 - **Why the cap adds catches.** D's own score caught 56 (8 vs 12 against C, p = 0.50,
   descriptive), fewer than C as in S6z. D listed claims in all 144 replies (6.9 on average) and
   marked at least one "wrong" in 71 answers (67 of them flawed), yet scored 13 of those above 2
-  (12 flawed, 1 clean): exactly the answers the cap adds (capW against D: 12 vs 0). It did not
-  make the judge notice more: of the 30 flawed answers C scored 5, D caught 1 and marked a
-  claim wrong in 4.
+  (12 flawed, 1 clean): exactly the answers the cap adds (capW against D: 12 vs 0). Of the 30
+  flawed answers C scored 5, D caught 1 and marked a claim wrong in 4.
 - **What the cap's catches rest on (post hoc, a fresh Claude reviewer's reading, not a
   test):** of the 13 answers the cap added to D's own catches, 10 rest on a claim D marked
   wrong that matches a labelled error; 3 rest on a claim that is not wrong (2 of the 12 flawed
@@ -1587,9 +1587,11 @@ in [`docs/results/judge-strict-4/`](docs/results/judge-strict-4/).
 - **Registered checks.** On the 143 answers both labellers agreed on (113 flawed, 30 clean)
   the verdicts are the same (capW 68 vs 60, p = 0.077; capWU 82 vs 60, 9 clean flagged). D ran
   as designed: no unusable judgment in C or D; 6 D judgments re-asked (7 re-asks); 1 of 144
-  failed the registered run check (gemma3:12b's en-local-hari-pahlawan: a first reply that did
-  not close its JSON, re-asked and scored), far under the 15 that would void it; the longest
-  single D request was 2,580 tokens in and 650 out, inside the 4,096-token context.
+  failed the registered run check (gemma3:12b's en-local-hari-pahlawan: its first reply ran to
+  the 1,536-token cap without closing its JSON, was re-asked and scored), far under the 15 that
+  would void it. By the server log, the longest D prompt was 3,029 tokens (a re-ask) and the
+  longest prompt plus reply 3,842 (that capped reply: 2,307 in, 1,535 out), inside the
+  4,096-token context; no request was truncated.
 - **The expectation was partly wrong.** Held: 114 W (85-115 expected), labellers' agreement
   (99%), C catching 35-55% (53%) and flagging at most 5 clean (2), the primary not rejected
   and its interval not narrow, the secondary tripping the guard, D's own score below C's, at
@@ -2292,7 +2294,7 @@ rows of the table, including the baseline's wrong guesses.
 
 <a id="engineering"></a>
 **Engineering.** 4 providers, 11 check types, an LLM judge with agreement, consistency and
-position-bias tools, HTML and Markdown reports, 1,813 tests as of 2026-12-17 (3 of them opt-in live tests, 2 that run
+position-bias tools, HTML and Markdown reports, 1,829 tests as of 2026-12-19 (3 of them opt-in live tests, 2 that run
 only where SciPy and scikit-learn are installed, 1 POSIX-only), 99.33% branch coverage, strict
 mypy. Every provider is tested offline against the request and response shapes of its API (the
 Anthropic one through the real SDK with a mock transport), and
@@ -3031,7 +3033,7 @@ result.
   lock file and run through ruff, mypy (strict) and pytest with coverage on Windows
   (`scripts/verify_staged.sh` from S2; the same steps without the script in S1). At v0.1.0,
   965 of its 971 tests ran there, 1,151 of the 1,157 after S31, 1,385 of the
-  1,391 after S32, 1,393 of the 1,399 on 2026-12-11 and 1,413 of the 1,419 that night (15 for the Ollama build in manifests, 5 for the cross-family judge), 1,416 of the 1,422 on 2026-12-12 (3 for the Indonesian gap), then 1,420 of the 1,426 (4 for the judge-order study), 1,425 of the 1,431 (4 for `--isolate`, 1 more for the study) and 1,428 of the 1,434 (3 more for `--isolate` after its review), then 1,431 of the 1,437 (`--isolate` for `run`, `consistency` and `pairwise`) and 1,432 of the 1,438 (the code check in every audit case), then 1,442 of the 1,448 on 2026-12-13 (the audit judged again), 1,445 of the 1,451 (its second review), 1,450 of the 1,456 (5 for the answer-order test) and 1,451 of the 1,457 (1 more after its second review), then 1,458 of the 1,464 (7 for the `consistency`/`pairwise` test), then 1,478 of the 1,484 (20 for isolating an Ollama judge by default), then 1,479 of the 1,485 (1 for `isolate_from_default` in manifests), then 1,485 of the 1,491 (6 for the two-per-family test) and 1,486 of the 1,492 (1 more after its second review), then 1,510 of the 1,516 (24 for the 30-trap test) and 1,528 of the 1,534 (18 for the 40-trap test), then 1,563 of the 1,569 (35 for the S6q audit's fixes), then 1,591 of the 1,597 (28 for S6r), then 1,602 of the 1,608 (11 for S6s), 1,654 of the 1,660 after S6t-S6w, 1,664 of the 1,670 (10 for S6x), 1,677 of the 1,683 (13 for S6y), 1,691 of the 1,697 (14 for S6z), 1,700 of the 1,706 (9 for S6aa), 1,702 of the 1,708 (2 for the S6ac audit), 1,713 of the 1,719 (11 for S6ab) and 1,733 of the 1,739 (20 for the scorecard and review file in `evalkit report`, S6ad), then 1,735 of the 1,741 (2 for the re-review below), then 1,737 of the 1,743 (2 for the fixes of S6ad's first review), then 1,751 of the 1,757 (14 for `--review-template`, S6ae), then 1,774 of the 1,780 (23 for S6af), then 1,807 of the 1,813 (33 for S6ag's native-speaker check: its sheet reader, controls, git lock, readings and page); the other 6 are the opt-in
+  1,391 after S32, 1,393 of the 1,399 on 2026-12-11 and 1,413 of the 1,419 that night (15 for the Ollama build in manifests, 5 for the cross-family judge), 1,416 of the 1,422 on 2026-12-12 (3 for the Indonesian gap), then 1,420 of the 1,426 (4 for the judge-order study), 1,425 of the 1,431 (4 for `--isolate`, 1 more for the study) and 1,428 of the 1,434 (3 more for `--isolate` after its review), then 1,431 of the 1,437 (`--isolate` for `run`, `consistency` and `pairwise`) and 1,432 of the 1,438 (the code check in every audit case), then 1,442 of the 1,448 on 2026-12-13 (the audit judged again), 1,445 of the 1,451 (its second review), 1,450 of the 1,456 (5 for the answer-order test) and 1,451 of the 1,457 (1 more after its second review), then 1,458 of the 1,464 (7 for the `consistency`/`pairwise` test), then 1,478 of the 1,484 (20 for isolating an Ollama judge by default), then 1,479 of the 1,485 (1 for `isolate_from_default` in manifests), then 1,485 of the 1,491 (6 for the two-per-family test) and 1,486 of the 1,492 (1 more after its second review), then 1,510 of the 1,516 (24 for the 30-trap test) and 1,528 of the 1,534 (18 for the 40-trap test), then 1,563 of the 1,569 (35 for the S6q audit's fixes), then 1,591 of the 1,597 (28 for S6r), then 1,602 of the 1,608 (11 for S6s), 1,654 of the 1,660 after S6t-S6w, 1,664 of the 1,670 (10 for S6x), 1,677 of the 1,683 (13 for S6y), 1,691 of the 1,697 (14 for S6z), 1,700 of the 1,706 (9 for S6aa), 1,702 of the 1,708 (2 for the S6ac audit), 1,713 of the 1,719 (11 for S6ab) and 1,733 of the 1,739 (20 for the scorecard and review file in `evalkit report`, S6ad), then 1,735 of the 1,741 (2 for the re-review below), then 1,737 of the 1,743 (2 for the fixes of S6ad's first review), then 1,751 of the 1,757 (14 for `--review-template`, S6ae), then 1,774 of the 1,780 (23 for S6af), then 1,807 of the 1,813 (33 for S6ag's native-speaker check: its sheet reader, controls, git lock, readings and page), then 1,823 of the 1,829 (16 for S6ah's code cap); the other 6 are the opt-in
   live, SciPy or scikit-learn, and POSIX-only ones.
 - CI on GitHub during S1 to S6: 33 runs from 2026-11-16 to 2026-11-20. 30 green, 2
   cancelled by a newer push, 1 red: the first, which asked for a `setup-uv` version that
