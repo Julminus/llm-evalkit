@@ -144,7 +144,9 @@ show it).
   session waited on purpose). A fresh reviewer read the prereg and script before step 1; its
   two medium findings were fixed in that commit. The cap is computed in code from D's saved
   replies. Post hoc (README): a reviewer's reading of the 13 answers the cap added to D's own
-  catches (10 on a labelled error, 3 on a claim that is not wrong).
+  catches (10 on a labelled error, 3 on a claim that is not wrong). Edited after the results:
+  an "After the run" section appended (`a8e3efe`, `65d303b`) with the timing of step 2, analysis
+  edits that change no number and the reviews; the text above it unchanged.
 - **S6af.** A fresh Claude reviewer read the prereg and script before the registration
   commit; its fixes are in that commit. aya-expanse:8b's rejection is at Holm's last step
   (p = 0.044) and becomes p = 0.13 without the 21 tasks with a cut reply (a registered
