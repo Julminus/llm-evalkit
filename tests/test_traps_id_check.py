@@ -378,12 +378,62 @@ def test_sheet_commit_must_be_alone(tmp_path: Path, monkeypatch: pytest.MonkeyPa
         run(repo, "git", "config", k, v)
     run(repo, "git", "remote", "add", "origin", str(remote))
     monkeypatch.chdir(repo)
+    # not the root commit: git diff-tree lists no files for a root commit without --root
+    run(repo, "git", "commit", "-q", "--allow-empty", "-m", "start")
     Path("sheet.csv").write_text("a\n", "utf-8")
     Path("code.py").write_text("x = 1\n", "utf-8")
     run(repo, "git", "add", ".")
     run(repo, "git", "commit", "-q", "-m", "sheet and code")
     run(repo, "git", "push", "-q", "origin", "main")
-    with pytest.raises(SystemExit, match="also changes"):
+    with pytest.raises(SystemExit, match=r"also changes \['code.py', 'sheet.csv'\]"):
+        s.locked_commit(Path("sheet.csv"))
+
+
+def test_analysis_code_frozen_at_the_sheets_commit(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    repo = tmp_path / "repo"
+    run(tmp_path, "git", "init", "-q", "-b", "main", str(repo))
+    for k, v in (("user.name", "t"), ("user.email", "t@example.com"), ("commit.gpgsign", "false")):
+        run(repo, "git", "config", k, v)
+    monkeypatch.chdir(repo)
+    monkeypatch.setattr(s, "CODE", ["code.py"])
+    Path("code.py").write_text("x = 1\n", "utf-8")
+    run(repo, "git", "add", "code.py")
+    run(repo, "git", "commit", "-q", "-m", "sheet")
+    since = subprocess.run(["git", "rev-parse", "HEAD"], capture_output=True, text=True).stdout
+    s.code_unchanged(since.strip())
+    Path("code.py").write_text("x = 2\n", "utf-8")
+    with pytest.raises(SystemExit, match="code changed"):  # on disk
+        s.code_unchanged(since.strip())
+    run(repo, "git", "commit", "-q", "-am", "later")
+    with pytest.raises(SystemExit, match="code changed"):  # committed after the sheet
+        s.code_unchanged(since.strip())
+
+
+def test_a_merge_that_changes_the_sheet_is_refused(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    remote, repo = tmp_path / "remote.git", tmp_path / "repo"
+    run(tmp_path, "git", "init", "-q", "--bare", "-b", "main", str(remote))
+    run(tmp_path, "git", "init", "-q", "-b", "main", str(repo))
+    for k, v in (("user.name", "t"), ("user.email", "t@example.com"), ("commit.gpgsign", "false")):
+        run(repo, "git", "config", k, v)
+    run(repo, "git", "remote", "add", "origin", str(remote))
+    monkeypatch.chdir(repo)
+    run(repo, "git", "commit", "-q", "--allow-empty", "-m", "start")
+    run(repo, "git", "checkout", "-q", "-b", "side")
+    run(repo, "git", "commit", "-q", "--allow-empty", "-m", "side")
+    run(repo, "git", "checkout", "-q", "main")
+    Path("sheet.csv").write_text("a\n", "utf-8")
+    run(repo, "git", "add", "sheet.csv")
+    run(repo, "git", "commit", "-q", "-m", "sheet")
+    # --no-merges skips the merge commit, so only the diff since the sheet's commit sees this
+    run(repo, "git", "merge", "-q", "--no-ff", "--no-commit", "side")
+    Path("sheet.csv").write_text("b\n", "utf-8")
+    run(repo, "git", "commit", "-q", "-am", "merge that edits the sheet")
+    run(repo, "git", "push", "-q", "origin", "main")
+    with pytest.raises(SystemExit, match="changed after its commit"):
         s.locked_commit(Path("sheet.csv"))
 
 

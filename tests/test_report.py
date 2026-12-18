@@ -981,6 +981,11 @@ def _write(tmp_path: Path, text: str) -> Path:
         ("reviewer: A\nfailures: [{run: x, case: a, verdict: confirmed}]\n", "answer: Field req"),
         ("reviewer: A\nfailures: [{run: x, case: a, answer: b}]\n", "verdict: Field req"),
         ("reviewer: A\nsigned: yes\n", "signed: Extra inputs"),
+        # a misspelt note must not vanish
+        (
+            "reviewer: A\nfailures: [{run: x, case: a, answer: b, verdict: rejected, notes: n}]\n",
+            "notes: Extra inputs",
+        ),
     ],
 )
 def test_a_bad_review_file_is_an_error(tmp_path: Path, text: str, message: str) -> None:
@@ -1161,3 +1166,5 @@ def test_template_comments_are_one_line_of_printable_text() -> None:
         }
         answer = next(line for line in template.split("\n") if line.startswith("#   answer: "))
         assert answer.isprintable()
+    long = review_template([run("r", case("a", "fail", response="x" * 400))])
+    assert f"#   answer: {'x' * 300}…\n" in long
