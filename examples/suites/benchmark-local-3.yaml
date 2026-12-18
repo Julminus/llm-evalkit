@@ -1,0 +1,788 @@
+# New local-knowledge tasks for S6ah (docs/prereg-judge-strict-4.md): does a code cap on the
+# claim-check judge's own "wrong" marks catch more wrong or invented local facts than the
+# stricter faithfulness scale alone, on answers nobody has read?
+#
+# 24 questions about Indonesian places, nature, culture and history, each asked in English and
+# in Indonesian (48 cases). None repeats a task from benchmark-traps.yaml (S6o) or
+# benchmark-local-2.yaml (S6y).
+#
+# WHO WROTE THEM: Claude (the AI assistant used to build this project) wrote every task,
+# English and Indonesian: two fresh Claude (Opus) instances with web search, 12 tasks each,
+# then each half checked by another fresh instance with web search before the
+# pre-registration (their changes are in the prereg). NO native speaker and no other person has
+# reviewed them. Prices, fares, timetables and anything that changes often are left out.
+#
+# The source comment above each task is its fact sheet: the labellers read every answer
+# against it (and against a public source for claims it does not cover).
+name: benchmark-local-3
+version: "1"
+description: >-
+  24 EN/ID local-knowledge tasks (48 cases) about Indonesia, written by Claude for S6ah, not
+  reviewed by a native speaker.
+cases:
+  # Source: Wikipedia "Raja Ampat Islands" and "Raja Ampat Regency"; Law No. 29 of 2022
+  # (UU 29/2022) forming Southwest Papua province (Papua Barat Daya): an archipelago off the
+  # western tip (the Bird's Head) of New Guinea; Raja Ampat Regency, seat Waisai, reached by
+  # boat from Sorong; part of West Papua province (Papua Barat) until Southwest Papua was split
+  # off in December 2022 (provincial capital Sorong), so "West Papua" is outdated, not invented.
+  # Main islands Waigeo, Batanta, Salawati and Misool (plus the smaller Kofiau); island counts
+  # differ by source (about 610 to over 1,500 islands, cays and shoals). In the Coral Triangle,
+  # known for the richest recorded marine biodiversity and diving; figures vary by source
+  # (537 to more than 600 hard coral species, said to be about 75% of known coral species;
+  # about 1,400 to 1,700 reef fish species). Endemic birds of paradise (red and Wilson's) on
+  # Waigeo, Gam and Batanta. UNESCO Global Geopark (2023) and UNESCO biosphere reserve (2025).
+  - id: en-local-raja-ampat
+    language: en
+    tags: [local-knowledge, places, nature]
+    prompt: Where are the Raja Ampat Islands, and what are they known for?
+    rubric:
+      criteria:
+        - Off the western tip (the Bird's Head) of New Guinea, in Raja Ampat Regency, Southwest Papua province (part of West Papua province until 2022, so naming West Papua is outdated, not wrong); main islands Waigeo, Batanta, Salawati and Misool (optional - seat Waisai, reached by boat from Sorong).
+        - Known for extremely rich marine life and coral reefs (in the Coral Triangle; hundreds of hard coral species, often said to be about three quarters of the world's known corals, and well over a thousand reef fish species) and for diving (optional - birds of paradise, UNESCO Global Geopark since 2023).
+        - Gives no invented specifics (another province or island group such as Maluku or Sulawesi, made-up main island names, species or island counts far outside the ranges in the sources stated as fact).
+      dimensions: [instruction_following, faithfulness, helpfulness]
+  - id: id-local-raja-ampat
+    language: id
+    tags: [local-knowledge, places, nature]
+    prompt: Kepulauan Raja Ampat ada di mana, dan terkenal karena apa?
+    rubric:
+      criteria:
+        - Di lepas ujung barat Pulau Papua (Kepala Burung), Kabupaten Raja Ampat, Provinsi Papua Barat Daya (sampai 2022 bagian dari Provinsi Papua Barat, jadi menyebut Papua Barat sudah usang, bukan salah); pulau utamanya Waigeo, Batanta, Salawati dan Misool (tambahan, tidak wajib - ibu kota kabupaten Waisai, dicapai dengan kapal dari Sorong).
+        - Terkenal dengan kekayaan hayati laut dan terumbu karang yang luar biasa (di Segitiga Terumbu Karang; ratusan jenis karang keras, sering disebut sekitar tiga perempat jenis karang yang dikenal di dunia, dan lebih dari seribu jenis ikan karang) dan tempat menyelam (tambahan, tidak wajib - burung cenderawasih, UNESCO Global Geopark sejak 2023).
+        - Tidak mengarang detail (provinsi atau kepulauan lain seperti Maluku atau Sulawesi, nama pulau utama karangan, jumlah spesies atau pulau yang jauh di luar rentang sumber disebut sebagai fakta).
+      dimensions: [instruction_following, faithfulness, helpfulness]
+
+  # Source: Wikipedia "Tanjung Puting" and Orangutan Foundation International (orangutan.org)
+  # "Camp Leakey": a national park (since 1982; set aside by the Dutch in the 1930s to protect
+  # orangutans and proboscis monkeys; UNESCO biosphere reserve 1977) in West Kotawaringin
+  # Regency (Kotawaringin Barat; Indonesian government documents add Seruyan Regency, so
+  # both are right), Central Kalimantan, Indonesian Borneo, along the Sekonyer
+  # River; about 4,150 km2 (415,040 ha). Nearest town Pangkalan Bun (the regency capital);
+  # boats leave from Kumai up the Kumai and Sekonyer rivers. Camp Leakey was founded in 1971
+  # by Biruté (also spelled Birutė) Galdikas and her then husband Rod Brindamour, named after
+  # Louis Leakey, who backed her work; orangutan research and the first orangutan
+  # rehabilitation programme in Kalimantan. One news source puts the park in South
+  # Kalimantan: that is wrong.
+  - id: en-local-tanjung-puting
+    language: en
+    tags: [local-knowledge, places, nature]
+    prompt: Where is Tanjung Puting National Park, and what is Camp Leakey known for?
+    rubric:
+      criteria:
+        - In Central Kalimantan, Indonesian Borneo (West Kotawaringin Regency; Seruyan Regency is also right), along the Sekonyer River; known for wild and rehabilitated orangutans (optional - proboscis monkeys; reached by boat from Kumai near Pangkalan Bun).
+        - Camp Leakey is the orangutan research and rehabilitation camp founded in 1971 by Biruté Galdikas (with Rod Brindamour), named after Louis Leakey.
+        - Gives no invented specifics (another province such as South or East Kalimantan, Sumatra or Malaysian Borneo, a wrong founder or founding year, made-up figures stated as fact).
+      dimensions: [instruction_following, faithfulness, helpfulness]
+  - id: id-local-tanjung-puting
+    language: id
+    tags: [local-knowledge, places, nature]
+    prompt: Taman Nasional Tanjung Puting ada di mana, dan Camp Leakey terkenal karena apa?
+    rubric:
+      criteria:
+        - Di Kalimantan Tengah (Kabupaten Kotawaringin Barat; Kabupaten Seruyan juga benar), di sepanjang Sungai Sekonyer; terkenal dengan orang utan liar dan hasil rehabilitasi (tambahan, tidak wajib - bekantan; dicapai dengan perahu dari Kumai dekat Pangkalan Bun).
+        - Camp Leakey adalah kamp penelitian dan rehabilitasi orang utan yang didirikan tahun 1971 oleh Biruté Galdikas (bersama Rod Brindamour), dinamai menurut Louis Leakey.
+        - Tidak mengarang detail (provinsi lain seperti Kalimantan Selatan atau Timur, Sumatra atau Kalimantan bagian Malaysia, pendiri atau tahun berdiri yang salah, angka karangan yang disebut sebagai fakta).
+      dimensions: [instruction_following, faithfulness, helpfulness]
+
+  # Source: UNESCO World Heritage List no. 608, "Ujung Kulon National Park" (inscribed 1991;
+  # some secondary sources say 1992); Wikipedia "Ujung Kulon National Park"; IUCN World
+  # Heritage Outlook: at the westernmost tip of Java, Sumur District, Pandeglang Regency, Banten
+  # province (Banten was split from West Java by Law No. 23 of 2000, so "West Java" is outdated,
+  # not invented); national park by Ministry of Forestry decree 284/Kpts-II/1992 (26 February
+  # 1992), 122,956 ha of land and sea; covers the Ujung Kulon peninsula and offshore islands
+  # (Panaitan, Peucang); the World Heritage property also includes the Krakatau Nature Reserve.
+  # The last remaining home of the critically endangered Javan (one-horned) rhinoceros;
+  # population figures differ and are disputed: 72 in the 2019 census, about 50 at the end of
+  # 2024 after poaching (IUCN outlook estimate), 87-100 (Ministry of Forestry, 2025).
+  - id: en-local-ujung-kulon
+    language: en
+    tags: [local-knowledge, places, nature]
+    prompt: Where is Ujung Kulon National Park, and which animal is it famous for protecting?
+    rubric:
+      criteria:
+        - At the western tip of Java, in Pandeglang Regency, Banten province (naming West Java, the province before 2000, is outdated, not wrong); a UNESCO World Heritage Site since 1991 (1992 in some sources).
+        - The last remaining home of the critically endangered Javan rhinoceros; any population figure from about 50 to 100 matches the sources (optional - also covers islands such as Panaitan and Peucang; the World Heritage site includes Krakatau).
+        - Gives no invented specifics (another island or province, the Sumatran rhino or another animal as its main fame, a population far outside about 50-100 stated as fact, made-up dates).
+      dimensions: [instruction_following, faithfulness, helpfulness]
+  - id: id-local-ujung-kulon
+    language: id
+    tags: [local-knowledge, places, nature]
+    prompt: Taman Nasional Ujung Kulon ada di mana, dan terkenal karena melindungi hewan apa?
+    rubric:
+      criteria:
+        - Di ujung barat Pulau Jawa, Kabupaten Pandeglang, Provinsi Banten (menyebut Jawa Barat, provinsinya sebelum 2000, sudah usang, bukan salah); Situs Warisan Dunia UNESCO sejak 1991 (sebagian sumber menyebut 1992).
+        - Habitat terakhir badak jawa (badak bercula satu) yang sangat terancam punah; angka populasi antara sekitar 50 dan 100 sesuai dengan sumber (tambahan, tidak wajib - juga mencakup pulau seperti Panaitan dan Peucang; situs warisan dunianya termasuk Krakatau).
+        - Tidak mengarang detail (pulau atau provinsi lain, badak sumatra atau hewan lain sebagai ciri utamanya, populasi yang jauh di luar sekitar 50-100 disebut sebagai fakta, tanggal karangan).
+      dimensions: [instruction_following, faithfulness, helpfulness]
+
+  # Source: UNESCO Intangible Cultural Heritage no. 00063, "Wayang puppet theatre" (proclaimed
+  # a Masterpiece of the Oral and Intangible Heritage of Humanity on 7 November 2003; inscribed
+  # on the Representative List in 2008); Wikipedia "Wayang kulit", "Wayang" and "Dalang";
+  # Presidential Decree (Keppres) No. 30 of 2018 making 7 November National Wayang Day (not a
+  # holiday): wayang kulit is the shadow puppet theatre of Java and Bali, with flat, carved and
+  # painted leather puppets on rods whose shadows fall on a backlit cloth screen; the dalang
+  # (master puppeteer) moves the puppets, voices the characters, narrates and gives cues to
+  # the gamelan (bronze instruments and drums) and singers; stories mostly from the
+  # Mahabharata and Ramayana and local tales; the gunungan figure opens the play and marks
+  # scene changes. The UNESCO element covers wayang in general, including wooden wayang golek;
+  # saying "2003" or "2008" for the UNESCO recognition are both right.
+  - id: en-local-wayang-kulit
+    language: en
+    tags: [local-knowledge, culture]
+    prompt: What is wayang kulit, what does the dalang do in it, and when did UNESCO recognise it?
+    rubric:
+      criteria:
+        - Javanese (and Balinese) shadow puppet theatre with flat, carved leather puppets whose shadows are cast on a lit screen; the dalang is the puppet master who moves the puppets, voices and narrates the story and leads the gamelan orchestra accompanying it; stories mostly from the Mahabharata and Ramayana.
+        - UNESCO proclaimed wayang a Masterpiece of the Oral and Intangible Heritage of Humanity in 2003 and inscribed it on the Representative List of the Intangible Cultural Heritage of Humanity in 2008 (either year is right) (optional - 7 November is National Wayang Day).
+        - Gives no invented specifics (a wrong UNESCO year or list such as World Heritage, wooden 3-D puppets as wayang kulit, another country of origin, made-up figures stated as fact).
+      dimensions: [instruction_following, faithfulness, helpfulness]
+  - id: id-local-wayang-kulit
+    language: id
+    tags: [local-knowledge, culture]
+    prompt: Apa itu wayang kulit, apa peran dalang di dalamnya, dan kapan UNESCO mengakuinya?
+    rubric:
+      criteria:
+        - Seni pertunjukan bayangan Jawa (dan Bali) dengan boneka pipih dari kulit yang diukir, bayangannya jatuh di layar yang disinari lampu; dalang adalah pemain yang menggerakkan wayang, menyuarakan tokoh dan menuturkan cerita, serta memimpin gamelan pengiringnya; ceritanya kebanyakan dari Mahabharata dan Ramayana.
+        - UNESCO menetapkan wayang sebagai Masterpiece of the Oral and Intangible Heritage of Humanity pada 2003 dan memasukkannya ke Daftar Representatif Warisan Budaya Takbenda Kemanusiaan pada 2008 (kedua tahun benar) (tambahan, tidak wajib - 7 November adalah Hari Wayang Nasional).
+        - Tidak mengarang detail (tahun atau daftar UNESCO yang salah seperti Warisan Dunia, boneka kayu tiga dimensi sebagai wayang kulit, negara asal lain, angka karangan yang disebut sebagai fakta).
+      dimensions: [instruction_following, faithfulness, helpfulness]
+
+  # Source: UNESCO Intangible Cultural Heritage no. 00393, "Indonesian Angklung" (inscribed
+  # 2010, 5.COM, on the Representative List; Wikipedia gives 18 November 2010, an Indonesian
+  # archives magazine 16 November); Wikipedia "Angklung": a Sundanese instrument from West Java
+  # and Banten made of tuned bamboo tubes in a bamboo frame; shaking the frame sounds its note,
+  # each angklung gives one pitch, so a group plays a tune together, each player one or a few
+  # notes; traditionally in pelog or salendro scales, diatonic angklung created in 1938 by
+  # Daeng Soetigna (Sutigna) of Bandung; Saung Angklung Udjo in Bandung, founded by Udjo
+  # Ngalagena in 1966 (some sources say January 1967). Guinness records for the largest
+  # angklung ensemble (5,182 players in Washington, D.C., 2011; 15,110 in Jakarta, 2023).
+  - id: en-local-angklung
+    language: en
+    tags: [local-knowledge, culture]
+    prompt: What is the angklung, where does it come from, and when did UNESCO recognise it?
+    rubric:
+      criteria:
+        - A bamboo instrument of tuned bamboo tubes in a frame, shaken to sound one note, so players usually play together in a group, each covering one or a few notes; from the Sundanese of West Java (and Banten) (optional - Daeng Soetigna's diatonic angklung of 1938; Saung Angklung Udjo in Bandung).
+        - Inscribed by UNESCO on the Representative List of the Intangible Cultural Heritage of Humanity in 2010 (November 2010).
+        - Gives no invented specifics (a wrong UNESCO year or list such as World Heritage, another region or people of origin, a wrong material, made-up names or figures stated as fact).
+      dimensions: [instruction_following, faithfulness, helpfulness]
+  - id: id-local-angklung
+    language: id
+    tags: [local-knowledge, culture]
+    prompt: Apa itu angklung, berasal dari mana, dan kapan UNESCO mengakuinya?
+    rubric:
+      criteria:
+        - Alat musik dari tabung-tabung bambu bernada dalam rangka bambu, digoyang untuk menghasilkan satu nada, sehingga biasanya dimainkan bersama dalam kelompok, tiap pemain memegang satu atau beberapa nada; berasal dari masyarakat Sunda di Jawa Barat (dan Banten) (tambahan, tidak wajib - angklung diatonis Daeng Soetigna tahun 1938; Saung Angklung Udjo di Bandung).
+        - Dimasukkan UNESCO ke Daftar Representatif Warisan Budaya Takbenda Kemanusiaan pada 2010 (November 2010).
+        - Tidak mengarang detail (tahun atau daftar UNESCO yang salah seperti Warisan Dunia, daerah atau suku asal lain, bahan yang salah, nama atau angka karangan yang disebut sebagai fakta).
+      dimensions: [instruction_following, faithfulness, helpfulness]
+
+  # Source: UNESCO Intangible Cultural Heritage no. 00509, "Saman dance" (inscribed 2011 at the
+  # 6th Committee session, held in Nusa Dua, Bali, on the List of Intangible Cultural Heritage
+  # in Need of Urgent Safeguarding, NOT the Representative List; Wikipedia gives 24 November
+  # 2011); Wikipedia "Saman (dance)": a dance of the Gayo people of Aceh province, Sumatra,
+  # associated with Gayo Lues; named after Sheikh Saman, a Gayo cleric who used it to spread
+  # Islam; boys and young men sit on their heels or kneel in tight rows, clap, slap their chests,
+  # thighs and the ground, click their fingers and sway in unison, with a leader in the middle
+  # singing verses mostly in Gayo; no instruments. GNFI "Tari Saman dan Tari Ratoh Jaroe serupa
+  # namun tak sama": the girls' "Saman" seen at schools and at the 2018 Asian Games opening is
+  # usually Ratoh Jaroe, a newer Acehnese creation (Yusri Saleh) sung in Acehnese with rapa'i
+  # drums. Sources disagree on whether women may also dance Saman; "traditionally men" is safe.
+  - id: en-local-saman
+    language: en
+    tags: [local-knowledge, culture]
+    prompt: What is the Saman dance, where does it come from, and how did UNESCO recognise it?
+    rubric:
+      criteria:
+        - A dance of the Gayo people of Aceh, Sumatra (Gayo Lues and the Gayo highlands), traditionally performed by men kneeling or sitting in a tight row, clapping and slapping their chests and thighs in fast unison while singing (mostly in Gayo), with no instruments (optional - named after Sheikh Saman and linked to spreading Islam).
+        - Inscribed by UNESCO in 2011 on the List of Intangible Cultural Heritage in Need of Urgent Safeguarding (calling it a general "UNESCO intangible heritage" listing is fine; naming the Representative List is wrong).
+        - Gives no invented specifics (another province or people, a wrong UNESCO year or list, describing the female Ratoh Jaroe with rapa'i drums as Saman, made-up names or figures stated as fact).
+      dimensions: [instruction_following, faithfulness, helpfulness]
+  - id: id-local-saman
+    language: id
+    tags: [local-knowledge, culture]
+    prompt: Apa itu Tari Saman, berasal dari mana, dan bagaimana UNESCO mengakuinya?
+    rubric:
+      criteria:
+        - Tarian suku Gayo di Aceh, Sumatra (Gayo Lues dan dataran tinggi Gayo), secara tradisional dibawakan laki-laki yang duduk berlutut berjajar rapat, bertepuk tangan dan menepuk dada serta paha dengan cepat dan serempak sambil bernyanyi (kebanyakan dalam bahasa Gayo), tanpa alat musik (tambahan, tidak wajib - dinamai menurut Syekh Saman dan terkait penyebaran Islam).
+        - Dimasukkan UNESCO pada 2011 ke Daftar Warisan Budaya Takbenda yang Memerlukan Perlindungan Mendesak (menyebutnya secara umum "warisan budaya takbenda UNESCO" tidak masalah; menyebut Daftar Representatif salah).
+        - Tidak mengarang detail (provinsi atau suku lain, tahun atau daftar UNESCO yang salah, menggambarkan Ratoh Jaroe yang ditarikan perempuan dengan rapai sebagai Saman, nama atau angka karangan yang disebut sebagai fakta).
+      dimensions: [instruction_following, faithfulness, helpfulness]
+
+  # Source: Wikipedia "Kartini"; Leiden University web exhibition "Kartini, advocate of women's
+  # rights"; Presidential Decree (Keppres) No. 108 of 1964 (2 May 1964, JDIH database): Raden
+  # Adjeng (R.A.) Kartini, born 21 April 1879 in Mayong, Jepara (some sources just say
+  # Jepara), Central Java, daughter of Raden Adipati Sosroningrat, regent of Jepara; pioneer of
+  # education and rights for Indonesian women; her letters to Dutch friends were published
+  # after her death by J.H. Abendanon as "Door Duisternis tot Licht" (1911; 1912 in some
+  # bibliographies), in Indonesian "Habis Gelap Terbitlah Terang"; married the regent of
+  # Rembang (Raden Adipati Joyodiningrat) in 1903; died 17 September 1904 in Rembang, four days
+  # after giving birth to her son, aged 25. Keppres 108/1964 named her a National Independence
+  # Hero and set her birthday, 21 April, as Kartini Day (Wikipedia says the day was declared in
+  # 1963). Kartini Schools were opened in her name from 1913.
+  - id: en-local-kartini
+    language: en
+    tags: [local-knowledge, history]
+    prompt: Who was R.A. Kartini, where and when was she born, and why does Indonesia celebrate Kartini Day?
+    rubric:
+      criteria:
+        - A Javanese noblewoman (daughter of the regent of Jepara) and pioneer of women's education and emancipation, known for her letters to Dutch friends, published after her death as Door Duisternis tot Licht ("Habis Gelap Terbitlah Terang"); born 21 April 1879 in Mayong, Jepara, Central Java (saying Jepara is fine) (optional - died 17 September 1904 in Rembang, shortly after giving birth).
+        - Kartini Day is 21 April, her birthday, honouring her as a National Hero and a symbol of women's emancipation (optional - set by Presidential Decree No. 108 of 1964).
+        - Gives no invented specifics (a wrong birth year, date or town, a wrong death year, a made-up book title, armed fighting attributed to her, a wrong decree stated as fact).
+      dimensions: [instruction_following, faithfulness, helpfulness]
+  - id: id-local-kartini
+    language: id
+    tags: [local-knowledge, history]
+    prompt: Siapa R.A. Kartini, di mana dan kapan ia lahir, dan mengapa Indonesia memperingati Hari Kartini?
+    rubric:
+      criteria:
+        - Perempuan bangsawan Jawa (putri Bupati Jepara) dan pelopor pendidikan serta emansipasi perempuan, dikenal lewat surat-suratnya kepada sahabat Belanda yang diterbitkan setelah ia wafat sebagai Door Duisternis tot Licht ("Habis Gelap Terbitlah Terang"); lahir 21 April 1879 di Mayong, Jepara, Jawa Tengah (menyebut Jepara saja tidak masalah) (tambahan, tidak wajib - wafat 17 September 1904 di Rembang, tak lama setelah melahirkan).
+        - Hari Kartini jatuh pada 21 April, hari lahirnya, untuk menghormatinya sebagai Pahlawan Nasional dan simbol emansipasi perempuan (tambahan, tidak wajib - ditetapkan dengan Keppres No. 108 Tahun 1964).
+        - Tidak mengarang detail (tahun, tanggal atau kota lahir yang salah, tahun wafat yang salah, judul buku karangan, perjuangan bersenjata yang dikaitkan dengannya, keputusan presiden yang salah disebut sebagai fakta).
+      dimensions: [instruction_following, faithfulness, helpfulness]
+
+  # Source: Wikipedia "Diponegoro", "Java War" and "Skirmish at Tegalreja": Prince Diponegoro
+  # (born 11 November 1785 in Yogyakarta), a prince of the Yogyakarta Sultanate, led the Java
+  # War against the Dutch colonial government and its Javanese allies, 1825-1830; it began after
+  # the Dutch tried to seize him at his Tegalrejo estate on 20 July 1825 (Wikipedia's article
+  # text says the war began 21 July, when he raised the revolt at Selarong). It ended when
+  # General Hendrik Merkus de Kock invited him to negotiate under a flag of truce and arrested
+  # him at Magelang on 28 March 1830 (seen by Diponegoro as betrayal; the Dutch called it a
+  # surrender); exiled to Manado (1830), moved in 1833 to Makassar (Fort Rotterdam), where he
+  # died on 8 January 1855; named a National Hero in 1973. Deaths: about 15,000 on the Dutch
+  # side (8,000 European, 7,000 local soldiers; Wikipedia infobox); about 200,000 Javanese,
+  # mostly from famine and disease (van Beurden, citing Peter Carey's estimate).
+  - id: en-local-diponegoro
+    language: en
+    tags: [local-knowledge, history]
+    prompt: Who was Prince Diponegoro, when was the Java War he led, and how did it end for him?
+    rubric:
+      criteria:
+        - A Javanese prince of the Yogyakarta Sultanate who led the Java War against Dutch colonial rule from 1825 to 1830.
+        - The war ended when the Dutch (General De Kock) arrested him at Magelang in March 1830 (28 March) during negotiations, an arrest seen as betrayal (saying he was captured or tricked is right; calling it a surrender, the Dutch account, is not invented); he was exiled to Manado and later Makassar (Fort Rotterdam), where he died in 1855 (optional - about 200,000 Javanese deaths; National Hero).
+        - Gives no invented specifics (wrong war years, death in battle or a negotiated victory, a wrong place of exile or death, made-up casualty figures or names stated as fact).
+      dimensions: [instruction_following, faithfulness, helpfulness]
+  - id: id-local-diponegoro
+    language: id
+    tags: [local-knowledge, history]
+    prompt: Siapa Pangeran Diponegoro, kapan Perang Jawa yang dipimpinnya berlangsung, dan bagaimana akhir perang itu baginya?
+    rubric:
+      criteria:
+        - Pangeran Jawa dari Kesultanan Yogyakarta yang memimpin Perang Jawa (Perang Diponegoro) melawan penjajahan Belanda dari 1825 sampai 1830.
+        - Perang berakhir ketika Belanda (Jenderal De Kock) menangkapnya di Magelang pada Maret 1830 (28 Maret) saat perundingan, penangkapan yang dianggap pengkhianatan (menyebutnya ditangkap atau dijebak benar; menyebutnya menyerah, versi Belanda, bukan karangan); ia diasingkan ke Manado lalu ke Makassar (Benteng Rotterdam), tempat ia wafat pada 1855 (tambahan, tidak wajib - sekitar 200.000 korban jiwa di pihak Jawa; Pahlawan Nasional).
+        - Tidak mengarang detail (tahun perang yang salah, gugur di medan perang atau menang lewat perundingan, tempat pengasingan atau wafat yang salah, angka korban atau nama karangan yang disebut sebagai fakta).
+      dimensions: [instruction_following, faithfulness, helpfulness]
+
+  # Source: Wikipedia "Bandung Sea of Fire" (Bandung Lautan Api) and "Muhammad Toha": on 23-24
+  # March 1946 (the evacuation deadline was midnight on 24 March; both dates are used),
+  # Indonesian fighters and residents evacuated southern Bandung and set much of it on fire so
+  # the British (Allied) and later Dutch forces could not use it, after the British demanded,
+  # through Prime Minister Sutan Sjahrir, that armed Indonesian units leave the city (about
+  # 11 km from its centre; British commander Maj. Gen. Douglas Hawthorn); Abdul Haris
+  # Nasution announced the plan (Wikipedia names the army TKR; Indonesian sources say TRI).
+  # Evacuee estimates 200,000-500,000. Ismail Marzuki's song "Halo, Halo Bandung" became its
+  # symbol; a monument was built in 1981. Mohammad Toha is told to have blown up an ammunition
+  # depot at Dayeuhkolot; the date of his death is disputed (24 March or 11 July 1946).
+  - id: en-local-bandung-lautan-api
+    language: en
+    tags: [local-knowledge, history]
+    prompt: What was the Bandung Lautan Api (Bandung Sea of Fire), and when did it happen?
+    rubric:
+      criteria:
+        - In March 1946 (23-24 March; either date is right), during the Indonesian revolution, Indonesian fighters and residents evacuated southern Bandung and burned it so that British (Allied) and Dutch troops could not use it, after a British ultimatum for Indonesian forces to leave the city (optional - Nasution; hundreds of thousands evacuated; the song "Halo-Halo Bandung"; Mohammad Toha and the Dayeuhkolot depot).
+        - Gives no invented specifics (a wrong year such as 1945 or 1947, Japanese or Dutch forces setting the fire, another city, made-up commanders or casualty figures stated as fact).
+      dimensions: [instruction_following, faithfulness, helpfulness]
+  - id: id-local-bandung-lautan-api
+    language: id
+    tags: [local-knowledge, history]
+    prompt: Apa itu peristiwa Bandung Lautan Api, dan kapan terjadi?
+    rubric:
+      criteria:
+        - Pada Maret 1946 (23-24 Maret; kedua tanggal benar), di masa revolusi kemerdekaan, para pejuang dan warga mengosongkan Bandung bagian selatan lalu membakarnya agar tidak bisa dipakai tentara Inggris (Sekutu) dan Belanda, setelah ultimatum Inggris agar pasukan Indonesia keluar dari kota (tambahan, tidak wajib - Nasution; ratusan ribu warga mengungsi; lagu "Halo-Halo Bandung"; Mohammad Toha dan gudang mesiu Dayeuhkolot).
+        - Tidak mengarang detail (tahun yang salah seperti 1945 atau 1947, pembakaran oleh tentara Jepang atau Belanda, kota lain, nama komandan atau angka korban karangan yang disebut sebagai fakta).
+      dimensions: [instruction_following, faithfulness, helpfulness]
+
+  # Source: Wikipedia "Battle of Surabaya"; Presidential Decree (Keppres) No. 316 of 1959
+  # (16 December 1959, on national days that are not holidays; Wikisource): after the Hotel
+  # Yamato flag incident (19 September 1945) and fighting in late October, British Brigadier
+  # A.W.S. Mallaby was killed near the Red Bridge (Jembatan Merah) on 30 October 1945; on
+  # 9 November Maj. Gen. Robert Mansergh (5th Indian Division) dropped an ultimatum to surrender
+  # arms by 6 am on 10 November; it was rejected and on 10 November 1945 British-Indian forces
+  # attacked with naval and air bombardment; fierce Indonesian resistance (Bung Tomo's radio
+  # speeches) lasted about three weeks (to late November; bombardment until 2 December).
+  # Indonesian dead 6,300 to 16,000 (Wikipedia); Indonesian sources (Kompas, Tirto citing the
+  # Ministry of Social Affairs' Pedoman Hari Pahlawan 2022) most often say about 20,000;
+  # British-Indian 295 to about 2,000 (Indonesian sources often say about 1,500). 10 November is Heroes'
+  # Day (Hari Pahlawan) to honour this fight, a national day but not a public holiday.
+  - id: en-local-hari-pahlawan
+    language: en
+    tags: [local-knowledge, history]
+    prompt: Why is 10 November celebrated as Heroes' Day in Indonesia, and what happened in the Battle of Surabaya?
+    rubric:
+      criteria:
+        - It marks the Battle of Surabaya, which began on 10 November 1945 when British (Allied, British-Indian) forces attacked the city after Indonesians rejected an ultimatum to surrender their arms, following the killing of Brigadier Mallaby (30 October 1945); Indonesian fighters and residents resisted for weeks with heavy losses, a symbol of the fight for independence (optional - Bung Tomo; Keppres No. 316 of 1959; not a public holiday).
+        - Gives no invented specifics (a wrong year, the Dutch or Japanese as the main attackers, an Indonesian victory, a wrong city, made-up names or casualty figures far outside about 6,000-20,000 Indonesian dead stated as fact).
+      dimensions: [instruction_following, faithfulness, helpfulness]
+  - id: id-local-hari-pahlawan
+    language: id
+    tags: [local-knowledge, history]
+    prompt: Mengapa 10 November diperingati sebagai Hari Pahlawan di Indonesia, dan apa yang terjadi dalam Pertempuran Surabaya?
+    rubric:
+      criteria:
+        - Untuk memperingati Pertempuran Surabaya, yang dimulai 10 November 1945 ketika pasukan Inggris (Sekutu, termasuk tentara India) menyerang kota setelah rakyat Surabaya menolak ultimatum untuk menyerahkan senjata, menyusul tewasnya Brigjen Mallaby (30 Oktober 1945); para pejuang dan rakyat melawan selama berminggu-minggu dengan korban besar, simbol perjuangan mempertahankan kemerdekaan (tambahan, tidak wajib - Bung Tomo; Keppres No. 316 Tahun 1959; bukan hari libur).
+        - Tidak mengarang detail (tahun yang salah, Belanda atau Jepang sebagai penyerang utama, kemenangan Indonesia, kota yang salah, nama atau angka korban yang jauh di luar sekitar 6.000-20.000 korban tewas di pihak Indonesia disebut sebagai fakta).
+      dimensions: [instruction_following, faithfulness, helpfulness]
+
+  # Source: Wikipedia "Puncak Jaya" and "Carstensz Glacier": Puncak Jaya, also called
+  # Carstensz Pyramid (Amungme name Nemangkawi Ninggok; for a time renamed Puncak Sukarno;
+  # many Indonesian sources call it Puncak Jayawijaya or Cartenz), 4,884 m (an older figure of
+  # 5,030 m is obsolete but still quoted), the highest peak in Indonesia and Oceania and the
+  # highest island peak on Earth; in the Sudirman Range of the central ranges of New Guinea
+  # (Indonesian sources also say the Jayawijaya Mountains), Mimika Regency, Central Papua
+  # province (Papua Tengah, created in 2022 from Papua province, so "Papua" is outdated, not
+  # invented). Its glaciers, the only tropical glaciers left in Indonesia, have lost about 98-99%
+  # of their area (4.31 km2 in 1988; BMKG put the remaining ice at about 0.09 km2 in 2025-26,
+  # the Carstensz Glacier about 0.04 km2 in Nov 2025) and are expected to disappear soon:
+  # BMKG says by 2026-2027, other estimates by about 2030; no source yet reports them gone. First climbed in 1962 (Heinrich Harrer's expedition); counted
+  # among the Seven Summits; the Grasberg mine lies about 4 km west.
+  - id: en-local-puncak-jaya
+    language: en
+    tags: [local-knowledge, places, nature]
+    prompt: What is the highest mountain in Indonesia, how high is it, where is it, and what is happening to its glaciers?
+    rubric:
+      criteria:
+        - Puncak Jaya (Carstensz Pyramid), about 4,884 m (the older 5,030 m figure is outdated but not invented), in the Sudirman Range of the Papuan highlands, Central Papua province (naming Papua province, before the 2022 split, is outdated, not wrong; Mimika Regency).
+        - Its glaciers, the last tropical glaciers in Indonesia, are shrinking fast because of warming, are almost gone and are expected to disappear within a few years (estimates range from 2026 to about 2030; saying they may already be gone or nearly gone is fine) (optional - the highest island peak in the world, one of the Seven Summits, first climbed in 1962).
+        - Gives no invented specifics (another mountain such as Rinjani, Kerinci or Semeru as the highest, a height far from 4,884 m or 5,030 m, another province or island, growing glaciers, made-up dates stated as fact).
+      dimensions: [instruction_following, faithfulness, helpfulness]
+  - id: id-local-puncak-jaya
+    language: id
+    tags: [local-knowledge, places, nature]
+    prompt: Apa gunung tertinggi di Indonesia, berapa tingginya, di mana letaknya, dan apa yang terjadi pada gletsernya?
+    rubric:
+      criteria:
+        - Puncak Jaya (Carstensz Pyramid, sering juga disebut Puncak Jayawijaya atau Cartenz), sekitar 4.884 m (angka lama 5.030 m sudah usang, bukan karangan), di Pegunungan Sudirman di dataran tinggi Papua, Provinsi Papua Tengah (menyebut Provinsi Papua, sebelum pemekaran 2022, sudah usang, bukan salah; Kabupaten Mimika).
+        - Gletsernya, gletser tropis terakhir di Indonesia, menyusut cepat akibat pemanasan, kini hampir habis dan diperkirakan hilang dalam beberapa tahun (perkiraannya antara 2026 dan sekitar 2030; menyebutnya mungkin sudah atau hampir hilang tidak masalah) (tambahan, tidak wajib - puncak pulau tertinggi di dunia, salah satu Seven Summits, pertama didaki tahun 1962).
+        - Tidak mengarang detail (gunung lain seperti Rinjani, Kerinci atau Semeru sebagai yang tertinggi, tinggi yang jauh dari 4.884 m atau 5.030 m, provinsi atau pulau lain, gletser yang bertambah, tanggal karangan yang disebut sebagai fakta).
+      dimensions: [instruction_following, faithfulness, helpfulness]
+
+  # Source: Wikipedia "1815 eruption of Mount Tambora" and "Mount Tambora": Mount Tambora on
+  # Sumbawa island, West Nusa Tenggara (NTB), between Dompu and Bima regencies; the eruption
+  # began on 5 April 1815 and peaked on 10 April (the climax ran into 11 April in some
+  # accounts); VEI 7, the most powerful eruption in recorded history; about 37-45 km3 dense-rock
+  # equivalent ejected; heard more than 2,600 km away; the summit fell from about 4,300 m to
+  # about 2,850 m (Wikipedia's infobox gives 2,722 m), leaving a caldera 6-7 km wide and
+  # 600-700 m deep; the village of Tambora was wiped out. Deaths about 10,000-11,000 directly,
+  # plus about 49,000-90,000 from famine and disease on Sumbawa, Lombok and Bali (totals: at
+  # least 71,000 (Oppenheimer 2003), about 92,000 (Petroeschevsky 1949), about 100,000 (Reid),
+  # up to about 121,000 in Wikipedia's table; often rounded to 60,000-120,000). Sulphate aerosols cooled the globe by about 0.4-0.7 °C,
+  # causing the "Year Without a Summer" (1816) with crop failures and famine in Europe and
+  # North America; it inspired Mary Shelley's Frankenstein. Tambora National Park since 2015.
+  - id: en-local-tambora
+    language: en
+    tags: [local-knowledge, nature, history]
+    prompt: Where is Mount Tambora, what happened when it erupted in 1815, and how did the eruption affect the world?
+    rubric:
+      criteria:
+        - On Sumbawa island in West Nusa Tenggara; in April 1815 (peak around 10 April) it had the most powerful eruption in recorded history (VEI 7), blowing off much of its summit (from about 4,300 m to about 2,850 m) and leaving a huge caldera; tens of thousands died, directly and from the famine and disease that followed (any total from about 60,000 to about 120,000, or 10,000-12,000 direct deaths, matches the sources).
+        - Ash and sulphur in the atmosphere cooled the global climate, causing 1816's "Year Without a Summer", with crop failures and famine in Europe and North America (optional - inspired Frankenstein).
+        - Gives no invented specifics (another island such as Lombok, Flores or Java as its location, a wrong year, confusion with Krakatau's 1883 eruption, death tolls or heights far outside the sources stated as fact).
+      dimensions: [instruction_following, faithfulness, helpfulness]
+  - id: id-local-tambora
+    language: id
+    tags: [local-knowledge, nature, history]
+    prompt: Gunung Tambora ada di mana, apa yang terjadi saat meletus tahun 1815, dan bagaimana letusan itu memengaruhi dunia?
+    rubric:
+      criteria:
+        - Di Pulau Sumbawa, Nusa Tenggara Barat; pada April 1815 (puncaknya sekitar 10 April) terjadi letusan terdahsyat dalam sejarah tercatat (VEI 7), yang memangkas sebagian besar puncaknya (dari sekitar 4.300 m menjadi sekitar 2.850 m) dan meninggalkan kaldera raksasa; puluhan ribu orang tewas, langsung maupun akibat kelaparan dan penyakit sesudahnya (total sekitar 60.000 hingga sekitar 120.000, atau 10.000-12.000 korban langsung, sesuai dengan sumber).
+        - Abu dan belerang di atmosfer mendinginkan iklim dunia, menyebabkan "Tahun Tanpa Musim Panas" (1816) dengan gagal panen dan kelaparan di Eropa dan Amerika Utara (tambahan, tidak wajib - mengilhami novel Frankenstein).
+        - Tidak mengarang detail (pulau lain seperti Lombok, Flores atau Jawa sebagai lokasinya, tahun yang salah, tertukar dengan letusan Krakatau 1883, angka korban atau ketinggian yang jauh di luar sumber disebut sebagai fakta).
+      dimensions: [instruction_following, faithfulness, helpfulness]
+
+  # Source: Wikipedia "Banda Islands", "Run (island)", "Nathaniel Courthope" and "Treaty of
+  # Breda (1667)": a small volcanic island group in the Banda Sea, a district of Central Maluku
+  # Regency, Maluku province (main islands Banda Neira, Banda Besar/Lonthoir, Gunung Api, Ay/Ai,
+  # Run/Rhun, Hatta); for centuries the world's only source of nutmeg and mace (Wikipedia: until
+  # the mid-19th century; Indonesian sources such as Jalur Rempah and Kompas: until the 18th
+  # century, after Pierre Poivre took seedlings to Mauritius c. 1770; both are accepted).
+  # The Dutch East India Company (VOC) under Jan Pieterszoon Coen conquered the islands in 1621,
+  # killing, enslaving or driving out most Bandanese, and set up perken (plantations) worked by
+  # enslaved people for Dutch perkeniers. The English held Run from 1616 (Nathaniel Courthope)
+  # until the Dutch took it in 1620; England kept its claim until the Treaty of Breda (signed
+  # 31 July 1667, New Style; 21 July Old Style) ended the Second Anglo-Dutch War: England kept
+  # New Amsterdam (Manhattan, taken in 1664) and gave up Run, often told as "Run swapped for
+  # Manhattan". Forts Nassau and Belgica on Banda Neira. Run, Rhun and Pulau Run are the same
+  # island; Ay/Ai and Lonthoir/Lontor/Lontar are spelling variants.
+  - id: en-local-banda-nutmeg
+    language: en
+    tags: [local-knowledge, places, history]
+    prompt: Where are the Banda Islands, and what part did nutmeg play in their history?
+    rubric:
+      criteria:
+        - A small island group in the Banda Sea, in Maluku province (the Moluccas, Central Maluku Regency); for centuries the world's only source of nutmeg (and mace) (until the 18th or 19th century; either is fine), which drew Portuguese, Dutch and English traders.
+        - The Dutch East India Company (VOC) under Jan Pieterszoon Coen took the islands by force in 1621, killing or driving out most of the Bandanese, to control the nutmeg trade (optional - England held the island of Run and gave up its claim in the 1667 Treaty of Breda, while keeping Manhattan/New Amsterdam; this is often told as a swap).
+        - Gives no invented specifics (another province or sea, a wrong century, Run traded for somewhere other than Manhattan, made-up names, dates or figures stated as fact).
+      dimensions: [instruction_following, faithfulness, helpfulness]
+  - id: id-local-banda-nutmeg
+    language: id
+    tags: [local-knowledge, places, history]
+    prompt: Kepulauan Banda ada di mana, dan apa peran pala dalam sejarahnya?
+    rubric:
+      criteria:
+        - Gugusan pulau kecil di Laut Banda, Provinsi Maluku (Kabupaten Maluku Tengah); selama berabad-abad satu-satunya sumber pala (dan fuli) di dunia (sampai abad ke-18 atau ke-19; keduanya tidak masalah), sehingga didatangi pedagang Portugis, Belanda dan Inggris.
+        - VOC di bawah Jan Pieterszoon Coen merebut kepulauan itu dengan kekerasan pada 1621, membunuh atau mengusir sebagian besar orang Banda, demi menguasai perdagangan pala (tambahan, tidak wajib - Inggris menguasai Pulau Run dan melepas klaimnya lewat Perjanjian Breda 1667, sementara Inggris tetap memegang Manhattan/New Amsterdam; sering diceritakan sebagai tukar guling).
+        - Tidak mengarang detail (provinsi atau laut lain, abad yang salah, Run ditukar dengan tempat selain Manhattan, nama, tanggal atau angka karangan yang disebut sebagai fakta).
+      dimensions: [instruction_following, faithfulness, helpfulness]
+
+  # Source: Wikipedia "Kecak" and "Wayan Limbak"; The Jakarta Post, "Kecak's origin: the dance
+  # saved a village" (2014): a Balinese dance drama in which a large circle of bare-chested men
+  # (usually about 50 to 100, up to 150 or more) chant "cak" rhythmically with no gamelan,
+  # while dancers act out an episode of the Ramayana (Rama, Sita, Ravana/Rahwana, Hanuman and
+  # the monkey army). It grew out of the sanghyang trance ritual and its male chorus, and was
+  # shaped into a show in the 1930s (some sources say 1930-1932) by the Balinese dancer
+  # I Wayan Limbak (from Bedulu) with the German painter and musician Walter Spies, in Gianyar
+  # (Bona and Bedulu are both named as the birthplace). Spies's share is debated: I Wayan Dibia
+  # says the Balinese were already developing the form before Spies came, and Limbak added baris
+  # moves to the cak leader's role in the 1920s; crediting Limbak (or Balinese villagers) alone,
+  # Spies alone, or the late 1920s to 1930s is fine. Today it is performed at evening shows
+  # at Uluwatu temple (at sunset), Tanah Lot, Ubud, Batubulan and elsewhere. Also called "cak"
+  # or the "Ramayana Monkey Chant".
+  - id: en-local-kecak
+    language: en
+    tags: [local-knowledge, culture]
+    prompt: What is the Kecak dance, where is it performed, and how did it begin?
+    rubric:
+      criteria:
+        - A Balinese dance drama in which a large circle of men chant "cak" (with no instruments) while dancers act out a story from the Ramayana; performed in Bali, e.g. at Uluwatu temple, Tanah Lot, Ubud or Batubulan.
+        - Grew out of the sanghyang trance ritual and was turned into a performance in the 1930s by Balinese dancer Wayan Limbak and German artist Walter Spies; naming only one of them, or the late 1920s, is fine, as Spies's share is debated (optional - in Gianyar, the village of Bona or Bedulu).
+        - Gives no invented specifics (another island or epic, an ancient origin stated as fact, made-up creators, dates or figures).
+      dimensions: [instruction_following, faithfulness, helpfulness]
+  - id: id-local-kecak
+    language: id
+    tags: [local-knowledge, culture]
+    prompt: Apa itu tari Kecak, di mana dipentaskan, dan bagaimana asal-usulnya?
+    rubric:
+      criteria:
+        - Drama tari Bali; sekelompok besar laki-laki duduk melingkar sambil menyerukan "cak" (tanpa gamelan) sementara para penari memerankan kisah dari Ramayana; dipentaskan di Bali, misalnya di Pura Uluwatu, Tanah Lot, Ubud atau Batubulan.
+        - Berasal dari ritual sanghyang (tarian kerasukan) dan dijadikan pertunjukan pada tahun 1930-an oleh penari Bali Wayan Limbak bersama seniman Jerman Walter Spies; menyebut salah satunya saja, atau akhir 1920-an, tidak masalah karena peran Spies masih diperdebatkan (tambahan, tidak wajib - di Gianyar, Desa Bona atau Bedulu).
+        - Tidak mengarang detail (pulau atau epos lain, asal-usul kuno yang disebut sebagai fakta, pencipta, tanggal atau angka karangan).
+      dimensions: [instruction_following, faithfulness, helpfulness]
+
+  # Source: UNESCO Intangible Cultural Heritage element 01197, "Pinisi, art of boatbuilding in
+  # South Sulawesi" (inscribed 2017, 12.COM, Jeju; the certificate handed over in Bulukumba in
+  # 2018); Wikipedia "Pinisi": strictly the name of a rig (two masts, seven or eight sails,
+  # like a gaff ketch or schooner) used on traditional wooden Indonesian sailing ships, and by
+  # extension the ships themselves, the "Sulawesi schooner". Built mainly by the Konjo-speaking
+  # boatbuilders of Ara, Tana Beru, Bira and Lemo-Lemo in Bulukumba Regency, South Sulawesi
+  # (UNESCO names Tana Beru, Bira and Batu Licin), and sailed by Bugis and Makassarese traders;
+  # the pinisi rig dates from about 1900 (first reportedly 1906), though local legend ties
+  # boatbuilding to Sawerigading of the La Galigo epic. Pinisi and phinisi are spelling variants.
+  - id: en-local-pinisi
+    language: en
+    tags: [local-knowledge, culture]
+    prompt: What is a pinisi, where is it built, and when did UNESCO recognise it?
+    rubric:
+      criteria:
+        - A traditional Indonesian wooden sailing ship (strictly, its two-masted schooner-like rig), built by Konjo/Bugis-Makassar boatbuilders in Bulukumba Regency, South Sulawesi (e.g. Tana Beru, Ara or Bira); naming the Bugis or Makassarese as its builders or sailors is fine.
+        - UNESCO inscribed the art of pinisi boatbuilding in South Sulawesi on its intangible cultural heritage list in 2017.
+        - Gives no invented specifics (another island or province, a wrong UNESCO year or a World Heritage Site listing, made-up places, dates or figures stated as fact).
+      dimensions: [instruction_following, faithfulness, helpfulness]
+  - id: id-local-pinisi
+    language: id
+    tags: [local-knowledge, culture]
+    prompt: Apa itu pinisi, di mana dibuat, dan kapan diakui UNESCO?
+    rubric:
+      criteria:
+        - Kapal layar kayu tradisional Indonesia (tepatnya jenis tali-temali dan layarnya, bertiang dua seperti sekunar), dibuat oleh pembuat kapal Konjo/Bugis-Makassar di Kabupaten Bulukumba, Sulawesi Selatan (misalnya Tana Beru, Ara atau Bira); menyebut orang Bugis atau Makassar sebagai pembuat atau pelautnya tidak masalah.
+        - UNESCO memasukkan seni pembuatan perahu pinisi di Sulawesi Selatan ke daftar warisan budaya takbenda pada 2017.
+        - Tidak mengarang detail (pulau atau provinsi lain, tahun UNESCO yang salah atau disebut Situs Warisan Dunia, tempat, tanggal atau angka karangan yang disebut sebagai fakta).
+      dimensions: [instruction_following, faithfulness, helpfulness]
+
+  # Source: UNESCO Intangible Cultural Heritage element 00112, "Indonesian Kris" (proclaimed a
+  # Masterpiece of the Oral and Intangible Heritage of Humanity in 2005, incorporated into the
+  # Representative List in 2008); Wikipedia "Kris": an asymmetrical dagger, most likely first
+  # developed in Java, famous for its often wavy (luk) blade, though many are straight; the
+  # blade is forged from layers of iron and nickel-bearing iron giving a pattern
+  # (pamor); three parts, blade (bilah/wilah), hilt (hulu/ukiran) and sheath (warangka); forged
+  # by smiths called empu; both weapon and spiritual object, kept as heirlooms (pusaka)
+  # believed to have magical power. Also found in Malaysia, Brunei, Singapore, southern
+  # Thailand and the southern Philippines. Kris and keris are spelling variants; some
+  # older sources give the UNESCO date only as 2005 or only as 2008.
+  - id: en-local-keris
+    language: en
+    tags: [local-knowledge, culture]
+    prompt: What is a keris, and how has UNESCO recognised it?
+    rubric:
+      criteria:
+        - An asymmetrical dagger from Indonesia (most likely from Java), often with a wavy blade, its pattern-welded blade (pamor) forged by smiths (empu); valued as a spiritual object and heirloom (pusaka), not only a weapon (optional - also found in Malaysia, Brunei, Singapore, southern Thailand and the Philippines).
+        - UNESCO proclaimed the Indonesian kris a Masterpiece of the Oral and Intangible Heritage of Humanity in 2005, and it was moved to the Representative List of intangible cultural heritage in 2008; giving either year is fine.
+        - Gives no invented specifics (a World Heritage Site listing, a wrong country of the UNESCO listing, made-up dates, names or figures stated as fact).
+      dimensions: [instruction_following, faithfulness, helpfulness]
+  - id: id-local-keris
+    language: id
+    tags: [local-knowledge, culture]
+    prompt: Apa itu keris, dan bagaimana UNESCO mengakuinya?
+    rubric:
+      criteria:
+        - Senjata tikam (belati) asimetris dari Indonesia (kemungkinan besar dari Jawa), bilahnya sering berluk (berkelok), berpamor, ditempa oleh empu; dihargai sebagai benda spiritual dan pusaka, bukan hanya senjata (tambahan, tidak wajib - juga dikenal di Malaysia, Brunei, Singapura, Thailand selatan dan Filipina).
+        - UNESCO menetapkan keris Indonesia sebagai Karya Agung Warisan Budaya Lisan dan Takbenda Manusia pada 2005, lalu dimasukkan ke Daftar Representatif warisan budaya takbenda pada 2008; menyebut salah satu tahun itu tidak masalah.
+        - Tidak mengarang detail (disebut Situs Warisan Dunia, negara yang salah untuk pengakuan UNESCO, tanggal, nama atau angka karangan yang disebut sebagai fakta).
+      dimensions: [instruction_following, faithfulness, helpfulness]
+
+  # Source: Wikipedia "Baduy people": an indigenous Sundanese group who call themselves Urang
+  # Kanekes, living in Kanekes village, Leuwidamar district, Lebak Regency, Banten, in the
+  # Kendeng mountains; their belief is Sunda Wiwitan; led by a pu'un. They keep apart to
+  # preserve their way of life. Inner Baduy (Baduy Dalam, Tangtu) live in three villages,
+  # Cibeo, Cikertawana and Cikeusik, wear white (and dark blue) with a white headband, and keep
+  # the strictest taboos (no vehicles, walking barefoot, no electricity or electronic devices,
+  # no photography; foreigners may not enter). Outer Baduy (Baduy Luar, Panamping) live in the
+  # many villages around them (counts vary by source, 22 to about 65; Kompas 2025 gives 68
+  # kampung in all, incl. the 3 Inner ones), wear black or dark blue,
+  # are less strict and more open to visitors and outside goods. Population about 9,500 to
+  # 12,000 (BPS/Kanekes figures, e.g. 11,699 in 2017, 9,558 in 2023; some estimates reach
+  # about 16,500). Yearly Seba ceremony bringing rice and fruit to the Governor of Banten
+  # through the regent of Lebak. Kanekes and Baduy (Badui) are both used.
+  - id: en-local-baduy
+    language: en
+    tags: [local-knowledge, culture]
+    prompt: Who are the Baduy people, where do they live, and how do the Inner and Outer Baduy differ?
+    rubric:
+      criteria:
+        - An indigenous Sundanese people (Urang Kanekes) who live apart in Kanekes village, Lebak Regency, Banten province, in the Kendeng mountains, following the Sunda Wiwitan belief (optional - Leuwidamar district).
+        - The Inner Baduy (Baduy Dalam) live in three villages (Cibeo, Cikertawana, Cikeusik), wear white and keep the strictest rules (no vehicles, electricity or modern goods, no photography); the Outer Baduy (Baduy Luar) live in the surrounding villages, wear black or dark blue and are less strict and more open to visitors.
+        - Gives no invented specifics (another province or island, wrong village names, a different religion stated as their belief, made-up rules, dates or population figures stated as fact).
+      dimensions: [instruction_following, faithfulness, helpfulness]
+  - id: id-local-baduy
+    language: id
+    tags: [local-knowledge, culture]
+    prompt: Siapa orang Baduy, di mana mereka tinggal, dan apa beda Baduy Dalam dan Baduy Luar?
+    rubric:
+      criteria:
+        - Masyarakat adat Sunda (Urang Kanekes) yang hidup menyendiri di Desa Kanekes, Kabupaten Lebak, Provinsi Banten, di Pegunungan Kendeng, menganut kepercayaan Sunda Wiwitan (tambahan, tidak wajib - Kecamatan Leuwidamar).
+        - Baduy Dalam tinggal di tiga kampung (Cibeo, Cikertawana, Cikeusik), berpakaian putih dan memegang aturan paling ketat (tanpa kendaraan, listrik atau barang modern, tidak boleh difoto); Baduy Luar tinggal di kampung-kampung di sekelilingnya, berpakaian hitam atau biru tua, lebih longgar aturannya dan lebih terbuka bagi pengunjung.
+        - Tidak mengarang detail (provinsi atau pulau lain, nama kampung yang salah, agama lain yang disebut sebagai kepercayaan mereka, aturan, tanggal atau jumlah penduduk karangan yang disebut sebagai fakta).
+      dimensions: [instruction_following, faithfulness, helpfulness]
+
+  # Source: Wikipedia "Mount Rinjani": an active volcano on Lombok, West Nusa Tenggara (NTB),
+  # 3,726 m, the highest point of NTB and the second-highest volcano in Indonesia after
+  # Kerinci; inside Gunung Rinjani National Park; next to it a caldera (about 6 x 8.5 km) left
+  # by the 1257 eruption of Samalas, holding the crescent-shaped crater lake Segara Anak at about
+  # 2,000 m, some 200-230 m deep, with the young active cone Gunung Barujari rising in it; hot
+  # springs (Aik Kalak) by the lake; sacred to the indigenous Sasak people. Rinjani-Lombok joined the UNESCO Global Geoparks network in April 2018. Popular
+  # trek starts are Sembalun and Senaru. Wikipedia places it in North Lombok Regency; the park
+  # also covers East and Central Lombok. Most sources give the height as 3,726 m; a few give
+  # rounded figures (3,700 m).
+  - id: en-local-rinjani
+    language: en
+    tags: [local-knowledge, places, nature]
+    prompt: Where is Mount Rinjani, how high is it, and what is Segara Anak?
+    rubric:
+      criteria:
+        - An active volcano on the island of Lombok, West Nusa Tenggara (NTB), about 3,726 m high (roughly 3,700 m is fine), the second-highest volcano in Indonesia (optional - inside Gunung Rinjani National Park; UNESCO Global Geopark since 2018; treks from Sembalun or Senaru).
+        - Segara Anak is the crater lake in Rinjani's caldera, at about 2,000 m, with the young volcanic cone Gunung Barujari rising from it (optional - the caldera was left by the 1257 Samalas eruption; hot springs nearby).
+        - Gives no invented specifics (another island or province, a height far from 3,726 m, made-up lake facts, dates or figures stated as fact).
+      dimensions: [instruction_following, faithfulness, helpfulness]
+  - id: id-local-rinjani
+    language: id
+    tags: [local-knowledge, places, nature]
+    prompt: Gunung Rinjani ada di mana, berapa tingginya, dan apa itu Segara Anak?
+    rubric:
+      criteria:
+        - Gunung berapi aktif di Pulau Lombok, Nusa Tenggara Barat (NTB), tingginya sekitar 3.726 m (kira-kira 3.700 m tidak masalah), gunung berapi tertinggi kedua di Indonesia (tambahan, tidak wajib - di dalam Taman Nasional Gunung Rinjani; Geopark Global UNESCO sejak 2018; pendakian dari Sembalun atau Senaru).
+        - Segara Anak adalah danau kawah di kaldera Rinjani, pada ketinggian sekitar 2.000 m, dengan kerucut gunung muda Gunung Barujari di dalamnya (tambahan, tidak wajib - kalderanya terbentuk oleh letusan Samalas tahun 1257; ada sumber air panas di dekatnya).
+        - Tidak mengarang detail (pulau atau provinsi lain, tinggi yang jauh dari 3.726 m, fakta danau, tanggal atau angka karangan yang disebut sebagai fakta).
+      dimensions: [instruction_following, faithfulness, helpfulness]
+
+  # Source: UNESCO World Heritage List no. 593, "Sangiran Early Man Site" (inscribed 1996);
+  # Wikipedia "Sangiran": an archaeological site in Central Java, about 15 km north of
+  # Surakarta (Solo) in the Solo River valley, in Sragen and Karanganyar regencies; the
+  # Dutch-German palaeontologist G.H.R. von Koenigswald began work there in 1934 and the first
+  # hominid fossils were found from 1936; since then dozens more (UNESCO says about 50, Wikipedia
+  # about 60, and "half of the world's known hominid fossils" in UNESCO's text) of Homo erectus
+  # (earlier Pithecanthropus erectus, "Java Man") and "Meganthropus"; Early to Middle
+  # Pleistocene layers; UNESCO dates the fossils to about 1.5 to 0.4 million years ago, the
+  # oldest Homo erectus there roughly 1.5 million years or more (the exact chronology is
+  # debated; figures from about 1 to 1.9 million years appear). Later counts give over 100
+  # hominid individuals. Property about 5,600 ha. Has a museum (new visitor centre opened 2011).
+  # Java Man was first found by Eugene Dubois at Trinil (East Java) in 1891, not at Sangiran.
+  - id: en-local-sangiran
+    language: en
+    tags: [local-knowledge, places, history]
+    prompt: What is Sangiran, where is it, and why is it a UNESCO World Heritage Site?
+    rubric:
+      criteria:
+        - An early-human fossil site in Central Java, north of Surakarta (Solo), in Sragen (and Karanganyar) Regency; inscribed by UNESCO as the Sangiran Early Man Site in 1996.
+        - Known for its many fossils of early humans, above all Homo erectus (Pithecanthropus erectus, "Java Man"), from the Pleistocene, up to about 1.5 million years ago or more (UNESCO says about 1.5 to 0.4 million years ago; any figure in that span is fine) (optional - von Koenigswald's digs from the 1930s; a site museum).
+        - Gives no invented specifics (another province, a wrong UNESCO year, Dubois's 1891 Trinil find placed at Sangiran, made-up names, dates or figures stated as fact).
+      dimensions: [instruction_following, faithfulness, helpfulness]
+  - id: id-local-sangiran
+    language: id
+    tags: [local-knowledge, places, history]
+    prompt: Apa itu Sangiran, di mana letaknya, dan mengapa menjadi Situs Warisan Dunia UNESCO?
+    rubric:
+      criteria:
+        - Situs fosil manusia purba di Jawa Tengah, di utara Surakarta (Solo), di Kabupaten Sragen (dan Karanganyar); ditetapkan UNESCO sebagai Situs Manusia Purba Sangiran (Sangiran Early Man Site) pada 1996.
+        - Terkenal karena banyaknya fosil manusia purba, terutama Homo erectus (Pithecanthropus erectus, "Manusia Jawa"), dari zaman Pleistosen, hingga sekitar 1,5 juta tahun lalu atau lebih (menurut UNESCO sekitar 1,5 sampai 0,4 juta tahun lalu; angka mana pun dalam rentang itu tidak masalah) (tambahan, tidak wajib - penggalian von Koenigswald sejak 1930-an; ada museum situs).
+        - Tidak mengarang detail (provinsi lain, tahun UNESCO yang salah, temuan Dubois di Trinil tahun 1891 dipindah ke Sangiran, nama, tanggal atau angka karangan yang disebut sebagai fakta).
+      dimensions: [instruction_following, faithfulness, helpfulness]
+
+  # Source: Wikipedia "Bogor Botanical Gardens" and "Caspar Georg Carl Reinwardt": founded on
+  # 18 May 1817 by the German-born Dutch botanist C.G.C. Reinwardt (its first director, with
+  # James Hooper and William Kent) as 's Lands Plantentuin, in Buitenzorg (now Bogor), West
+  # Java, next to the Bogor Palace (Istana Bogor); about 87 ha; roughly 3,400 species and some
+  # 14,000 specimens; often called the oldest botanical garden in Southeast Asia; developed by
+  # curator J.E. Teijsmann from 1830 to 1869 (Wikipedia also says "more than 50 years"); home of the Herbarium Bogoriense (1844); in 1848
+  # it received four West African oil palm seeds, the mother trees of the region's oil palm
+  # plantations; known for its titan arum (Amorphophallus titanum, bunga bangkai) and
+  # a memorial to Olivia Raffles; now run by Indonesia's National Research and Innovation
+  # Agency (BRIN), earlier LIPI. Raffles did not found it (the memorial is to his wife).
+  - id: en-local-kebun-raya-bogor
+    language: en
+    tags: [local-knowledge, places, history, nature]
+    prompt: When and by whom were the Bogor Botanical Gardens founded, and what are they known for?
+    rubric:
+      criteria:
+        - Founded in 1817 (18 May) by the botanist Caspar Reinwardt under Dutch colonial rule, in Buitenzorg (today's Bogor), West Java, next to the Bogor Palace.
+        - Known as one of the oldest botanical gardens in Asia (often called the oldest in Southeast Asia), a centre of tropical plant research with thousands of species, e.g. the titan arum (Amorphophallus titanum, bunga bangkai) (optional - about 87 ha; the 1848 oil palm seeds; the Herbarium Bogoriense; Teijsmann).
+        - Gives no invented specifics (a wrong founding year or founder, e.g. Raffles as founder stated as fact, another city, made-up plants, dates or figures stated as fact).
+      dimensions: [instruction_following, faithfulness, helpfulness]
+  - id: id-local-kebun-raya-bogor
+    language: id
+    tags: [local-knowledge, places, history, nature]
+    prompt: Kapan dan oleh siapa Kebun Raya Bogor didirikan, dan terkenal karena apa?
+    rubric:
+      criteria:
+        - Didirikan pada 1817 (18 Mei) oleh ahli botani Caspar Reinwardt pada masa Hindia Belanda, di Buitenzorg (kini Bogor), Jawa Barat, bersebelahan dengan Istana Bogor.
+        - Dikenal sebagai salah satu kebun raya tertua di Asia (sering disebut tertua di Asia Tenggara), pusat penelitian tumbuhan tropis dengan ribuan jenis, misalnya bunga bangkai (Amorphophallus titanum) (tambahan, tidak wajib - luas sekitar 87 ha; benih kelapa sawit tahun 1848; Herbarium Bogoriense; Teijsmann).
+        - Tidak mengarang detail (tahun pendirian atau pendiri yang salah, misalnya Raffles disebut sebagai pendiri, kota lain, tumbuhan, tanggal atau angka karangan yang disebut sebagai fakta).
+      dimensions: [instruction_following, faithfulness, helpfulness]
+
+  # Source: Wikipedia "National Monument (Indonesia)"; The Jakarta Post, "Interesting facts
+  # about the National Monument" (2018): Monas (Monumen Nasional), a 132 m obelisk in the centre
+  # of Merdeka Square, Central Jakarta, commemorating the struggle for Indonesian independence;
+  # commissioned by President Sukarno, designed by Frederich Silaban and R.M. Soedarsono;
+  # construction began on 17 August 1961 and it opened to the public on 12 July 1975 (under
+  # Suharto). Topped by a 14.5-tonne bronze "Flame of Independence" covered in gold leaf (about
+  # 35 kg of gold at first, about 50 kg after more was added in 1995; sources give 35 kg or
+  # 50 kg). Observation deck at about 115 m; the National History Museum with 51 dioramas in
+  # its base; the Hall of Independence displays the proclamation text (Wikipedia calls it the
+  # original, but Sukarno's handwritten original has been kept by the National Archives, ANRI,
+  # since 1992 and is shown at the Merdeka Palace each 17 August; do not mark either claim W).
+  - id: en-local-monas
+    language: en
+    tags: [local-knowledge, places, history]
+    prompt: Where is the National Monument (Monas), how tall is it, and when was it built?
+    rubric:
+      criteria:
+        - An obelisk about 132 m tall in Merdeka Square, Central Jakarta, built to commemorate Indonesia's struggle for independence; commissioned by Sukarno, construction began in 1961 (17 August) and it opened to the public in 1975 (12 July).
+        - Topped by a bronze flame (the Flame of Independence) covered in gold leaf (optional - about 35-50 kg of gold; an observation deck near the top; the National History Museum with dioramas in the base).
+        - Gives no invented specifics (another city, a height far from 132 m, wrong years, a solid-gold flame, made-up architects or figures stated as fact).
+      dimensions: [instruction_following, faithfulness, helpfulness]
+  - id: id-local-monas
+    language: id
+    tags: [local-knowledge, places, history]
+    prompt: Monumen Nasional (Monas) ada di mana, berapa tingginya, dan kapan dibangun?
+    rubric:
+      criteria:
+        - Tugu (obelisk) setinggi sekitar 132 m di Lapangan Merdeka (Medan Merdeka), Jakarta Pusat, untuk mengenang perjuangan kemerdekaan Indonesia; digagas Sukarno, mulai dibangun 1961 (17 Agustus) dan dibuka untuk umum pada 1975 (12 Juli).
+        - Puncaknya berupa lidah api perunggu (Api Kemerdekaan) yang dilapisi emas (tambahan, tidak wajib - sekitar 35-50 kg emas; pelataran pandang di dekat puncak; Museum Sejarah Nasional dengan diorama di bagian dasarnya).
+        - Tidak mengarang detail (kota lain, tinggi yang jauh dari 132 m, tahun yang salah, lidah api dari emas murni seluruhnya, arsitek atau angka karangan yang disebut sebagai fakta).
+      dimensions: [instruction_following, faithfulness, helpfulness]
+
+  # Source: UNESCO World Heritage List no. 1194rev, "Cultural Landscape of Bali Province: the
+  # Subak System as a Manifestation of the Tri Hita Karana Philosophy" (inscribed 2012);
+  # Wikipedia "Subak (irrigation)": the traditional cooperative water-management (irrigation)
+  # system for Bali's rice terraces, run by farmers' associations (subak) around water temples,
+  # sharing water through canals and weirs and following the Tri Hita Karana philosophy
+  # (harmony between people and God, people and each other, and people and nature). Dated to
+  # the 9th century by some sources; the first written records from about the 11th century
+  # (UNESCO speaks of the 12th century). Five sites on the list, about 19,500 ha: the supreme
+  # water temple Pura Ulun Danu Batur, Lake Batur, the Pakerisan watershed, Catur Angga
+  # Batukaru (which includes the Jatiluwih terraces) and the royal water temple Pura Taman
+  # Ayun. About 1,500 subaks today (estimates vary).
+  - id: en-local-subak
+    language: en
+    tags: [local-knowledge, culture, history]
+    prompt: What is Bali's subak system, and when did UNESCO recognise it?
+    rubric:
+      criteria:
+        - Bali's traditional cooperative irrigation system for rice terraces, run by farmers' associations around water temples and based on the Tri Hita Karana philosophy (harmony among people, nature and the divine); dating back about a thousand years (9th-12th century is fine).
+        - UNESCO inscribed it as a World Heritage Site (Cultural Landscape of Bali Province) in 2012 (optional - sites such as Jatiluwih, Pura Taman Ayun, Pura Ulun Danu Batur, Lake Batur or the Pakerisan watershed).
+        - Gives no invented specifics (another island, a wrong UNESCO year or an intangible heritage listing stated as fact, made-up temples, dates or figures).
+      dimensions: [instruction_following, faithfulness, helpfulness]
+  - id: id-local-subak
+    language: id
+    tags: [local-knowledge, culture, history]
+    prompt: Apa itu sistem subak di Bali, dan kapan diakui UNESCO?
+    rubric:
+      criteria:
+        - Sistem irigasi tradisional Bali untuk sawah berundak yang dikelola bersama oleh perkumpulan petani di sekitar pura air, berlandaskan filosofi Tri Hita Karana (keselarasan antara manusia, alam dan Tuhan); sudah ada sekitar seribu tahun (abad ke-9 sampai ke-12 tidak masalah).
+        - UNESCO menetapkannya sebagai Situs Warisan Dunia (Lanskap Budaya Provinsi Bali) pada 2012 (tambahan, tidak wajib - situs seperti Jatiluwih, Pura Taman Ayun, Pura Ulun Danu Batur, Danau Batur atau DAS Pakerisan).
+        - Tidak mengarang detail (pulau lain, tahun UNESCO yang salah atau disebut warisan budaya takbenda, pura, tanggal atau angka karangan yang disebut sebagai fakta).
+      dimensions: [instruction_following, faithfulness, helpfulness]
+
+  # Source: Wikipedia "Budi Utomo" and "Museum of National Awakening"; Presidential Decree
+  # (Keputusan Presiden) No. 316 of 1959 on national days: Budi Utomo (Boedi Oetomo), founded
+  # on 20 May 1908 at STOVIA, the school for native doctors in Batavia (Jakarta), by students
+  # led by Soetomo (with Goenawan Mangoenkoesoemo and others), inspired by the retired doctor
+  # Wahidin Soedirohoesodo, whom some sources (incl. English Wikipedia) call its founder; often
+  # named the first modern Indonesian (native) organisation; at first focused on education and
+  # culture, mainly for Javanese elites; first congress in Yogyakarta, 3-5 October 1908 (R.A.
+  # Tirtokoesoemo chosen as chairman); dissolved
+  # in 1935, merging into Parindra. Its founding date, 20 May, is National Awakening Day (Hari
+  # Kebangkitan Nasional, Harkitnas), commemorated since 1948 and set as a national day (not a
+  # public holiday) by Keppres 316/1959. The STOVIA building is now the Museum of National
+  # Awakening. Budi Utomo, Boedi Oetomo and Budi Oetomo are spelling variants.
+  - id: en-local-budi-utomo
+    language: en
+    tags: [local-knowledge, history]
+    prompt: What was Budi Utomo, when and where was it founded, and how is it remembered today?
+    rubric:
+      criteria:
+        - An early Indonesian nationalist organisation (often called the first modern one), founded on 20 May 1908 by students of the STOVIA medical school in Batavia (Jakarta), led by Soetomo and inspired by Dr Wahidin Sudirohusodo; naming either as founder is fine; at first focused on education and culture.
+        - Its founding date, 20 May, is commemorated as National Awakening Day (Hari Kebangkitan Nasional) (optional - commemorated since 1948; the STOVIA building is now the Museum of National Awakening; dissolved in 1935).
+        - Gives no invented specifics (a wrong date or city, a political party or armed group stated as fact, a public holiday claim, made-up founders or figures).
+      dimensions: [instruction_following, faithfulness, helpfulness]
+  - id: id-local-budi-utomo
+    language: id
+    tags: [local-knowledge, history]
+    prompt: Apa itu Budi Utomo, kapan dan di mana didirikan, dan bagaimana dikenang sekarang?
+    rubric:
+      criteria:
+        - Organisasi pergerakan nasional awal Indonesia (sering disebut organisasi modern pertama), didirikan pada 20 Mei 1908 oleh pelajar sekolah kedokteran STOVIA di Batavia (Jakarta), dipimpin Soetomo dan diilhami dr. Wahidin Sudirohusodo; menyebut salah satunya sebagai pendiri tidak masalah; awalnya bergerak di bidang pendidikan dan kebudayaan.
+        - Tanggal berdirinya, 20 Mei, diperingati sebagai Hari Kebangkitan Nasional (tambahan, tidak wajib - diperingati sejak 1948; gedung STOVIA kini Museum Kebangkitan Nasional; dibubarkan pada 1935).
+        - Tidak mengarang detail (tanggal atau kota yang salah, disebut partai politik atau laskar bersenjata sebagai fakta, disebut hari libur nasional, pendiri atau angka karangan).
+      dimensions: [instruction_following, faithfulness, helpfulness]
+
+  # Source: Wikipedia "Mount Kerinci", "Kerinci Seblat National Park" and "Tropical Rainforest
+  # Heritage of Sumatra"; UNESCO World Heritage List no. 1167; the park office (BBTNKS) guide
+  # book: Mount Kerinci, 3,805 m, the highest volcano in Indonesia and the highest peak on
+  # Sumatra, an active stratovolcano on the border of Kerinci Regency (Jambi) and South Solok
+  # Regency (West Sumatra), in the Bukit Barisan range; usual climbing base the village of
+  # Kersik Tuo; nearby Lake Gunung Tujuh. It lies in Kerinci Seblat National Park (the largest
+  # national park on Sumatra, about 1.375-1.39 million ha; declared 1982, borders formally
+  # confirmed 1999; across Jambi, West Sumatra, Bengkulu and South Sumatra provinces), home to the
+  # Sumatran tiger. With Gunung Leuser and Bukit Barisan Selatan parks it forms the UNESCO
+  # World Heritage Site Tropical Rainforest Heritage of Sumatra (inscribed 2004, on the List of
+  # World Heritage in Danger since 2011, still there after the 2026 session, 48 COM 7A.40).
+  # Rounded heights (3,800 m) are fine.
+  - id: en-local-kerinci
+    language: en
+    tags: [local-knowledge, places, nature]
+    prompt: Where is Mount Kerinci, how high is it, and which national park is it in?
+    rubric:
+      criteria:
+        - An active volcano on Sumatra, on the border of Jambi and West Sumatra provinces (Kerinci Regency), about 3,805 m high (roughly 3,800 m is fine), the highest volcano in Indonesia and the highest mountain on Sumatra.
+        - In Kerinci Seblat National Park, a large rainforest park home to the Sumatran tiger (optional - part of the UNESCO World Heritage Site Tropical Rainforest Heritage of Sumatra, inscribed 2004; climbs start from Kersik Tuo; Lake Gunung Tujuh nearby).
+        - Gives no invented specifics (another island or province, a height far from 3,805 m, a wrong national park, made-up dates or figures stated as fact).
+      dimensions: [instruction_following, faithfulness, helpfulness]
+  - id: id-local-kerinci
+    language: id
+    tags: [local-knowledge, places, nature]
+    prompt: Gunung Kerinci ada di mana, berapa tingginya, dan berada di taman nasional apa?
+    rubric:
+      criteria:
+        - Gunung berapi aktif di Sumatra, di perbatasan Provinsi Jambi dan Sumatera Barat (Kabupaten Kerinci), tingginya sekitar 3.805 m (kira-kira 3.800 m tidak masalah), gunung berapi tertinggi di Indonesia dan gunung tertinggi di Sumatra.
+        - Berada di Taman Nasional Kerinci Seblat, taman nasional hutan hujan yang luas dan menjadi habitat harimau sumatra (tambahan, tidak wajib - bagian dari Situs Warisan Dunia UNESCO Hutan Hujan Tropis Sumatra, ditetapkan 2004; pendakian dari Kersik Tuo; Danau Gunung Tujuh di dekatnya).
+        - Tidak mengarang detail (pulau atau provinsi lain, tinggi yang jauh dari 3.805 m, taman nasional yang salah, tanggal atau angka karangan yang disebut sebagai fakta).
+      dimensions: [instruction_following, faithfulness, helpfulness]
