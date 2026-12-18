@@ -327,7 +327,9 @@ capW split 0.03 / 0.01; d = 0.17, 3:1 0.53 / 0.42; d = 0.20, 3:1 0.62 / 0.51; d 
 **Timing of step 2.** Step 2 (`d8485e7`) was pushed at 02:02:11 by the PC's clock; GitHub's
 activity API logs it at 19:03:52 UTC and GitHub created its CI run (50367229236) at 19:03:54
 UTC. The judge step started at 02:07:49 PC time (first judge request in the server log 02:07:56),
-about 19:09:25 UTC, 5 min 26-36 s after the push with the PC clock's measured 89-99 s lag.
+about 19:09:25 UTC, 5 min 26-36 s after the push with the PC clock 89-99 s behind GitHub's
+(api.github.com Date-header readings on 2026-12-19: 99 s and 94 s by the session before the
+answers, 96 s at 02:40 PC time, 89 s by a reviewer at about 02:30).
 The labels section's achieved power was computed with the same simulation at n = 114
 (`measure_traps.power(114, d, gap, models=k, sims=2000)["one_model"]`, k = 1 and 2); `power.json`
 holds only the pre-registered n = 80, 100, 120.

@@ -1537,7 +1537,7 @@ is not an improvement. Registered in two steps, each pushed before what it fixes
 (tasks, rule, tests, power; `a8415e7`, push logged 18:39:20 UTC, CI 50362801282) before any
 answer (answers started about 18:44:46-51 UTC), step 2 (answers, labels; `d8485e7`, push
 logged 19:03:52 UTC, CI 50367229236) before any judge call (judging started about 19:09:25
-UTC; times from the PC's clock corrected by its 94-99 s lag)
+UTC; times from the PC's clock corrected by its 89-99 s lag, four readings)
 ([`docs/prereg-judge-strict-4.md`](docs/prereg-judge-strict-4.md)). Numbers:
 [`docs/results/judge-strict-4.json`](docs/results/judge-strict-4.json)
 (`scripts/measure_judge_strict_4.py summary`, no model needed); runs, answers, labels and a
@@ -1590,7 +1590,7 @@ in [`docs/results/judge-strict-4/`](docs/results/judge-strict-4/).
   failed the registered run check (gemma3:12b's en-local-hari-pahlawan: its first reply ran to
   the 1,536-token cap without closing its JSON, was re-asked and scored), far under the 15 that
   would void it. By the server log, the longest D prompt was 3,029 tokens (a re-ask) and the
-  longest prompt plus reply 3,842 (that capped reply: 2,307 in, 1,535 out), inside the
+  longest prompt plus reply 3,842 (that capped reply: 2,307 in, 1,536 generated), inside the
   4,096-token context; no request was truncated.
 - **The expectation was partly wrong.** Held: 114 W (85-115 expected), labellers' agreement
   (99%), C catching 35-55% (53%) and flagging at most 5 clean (2), the primary not rejected
