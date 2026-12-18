@@ -1,0 +1,1454 @@
+{
+ "judge": "qwen2.5:14b",
+ "flag_at": 2,
+ "guard": 0.15,
+ "labelling": {
+  "answers": 144,
+  "agreed": 143,
+  "disagreed": 1,
+  "kappa": 0.9792027729636048,
+  "W_labeller_1": 113,
+  "W_labeller_2": 114,
+  "W_final": 114,
+  "adjudicated_to_W": 1
+ },
+ "flawed": 114,
+ "clean": 30,
+ "primaries": {
+  "capw_vs_c": {
+   "n": 114,
+   "c": 60,
+   "capw": 68,
+   "capw_only": 12,
+   "c_only": 4,
+   "mcnemar_p": 0.076812744140625,
+   "capw_minus_c_ci95": [
+    0.0007,
+    0.1381
+   ],
+   "clean_flagged": 4,
+   "clean": 30,
+   "holm_p": 0.076812744140625,
+   "holm_rejected": false,
+   "verdict": "no evidence of a difference at this size"
+  },
+  "capwu_vs_c": {
+   "n": 114,
+   "c": 60,
+   "capwu": 83,
+   "capwu_only": 24,
+   "c_only": 1,
+   "mcnemar_p": 1.5497207641601562e-06,
+   "capwu_minus_c_ci95": [
+    0.1209,
+    0.2782
+   ],
+   "clean_flagged": 9,
+   "clean": 30,
+   "holm_p": 3.0994415283203125e-06,
+   "holm_rejected": true,
+   "verdict": "the cap on 'wrong' or 'unsupported' catches more flawed answers than C but also flags correct answers"
+  }
+ },
+ "agreed_labels_only": {
+  "capw_vs_c": {
+   "n": 113,
+   "c": 60,
+   "capw": 68,
+   "capw_only": 12,
+   "c_only": 4,
+   "mcnemar_p": 0.076812744140625,
+   "capw_minus_c_ci95": [
+    0.0007,
+    0.1393
+   ],
+   "clean_flagged": 4,
+   "clean": 30,
+   "holm_p": 0.076812744140625,
+   "holm_rejected": false,
+   "verdict": "no evidence of a difference at this size"
+  },
+  "capwu_vs_c": {
+   "n": 113,
+   "c": 60,
+   "capwu": 82,
+   "capwu_only": 23,
+   "c_only": 1,
+   "mcnemar_p": 2.9802322387695312e-06,
+   "capwu_minus_c_ci95": [
+    0.1145,
+    0.2708
+   ],
+   "clean_flagged": 9,
+   "clean": 30,
+   "holm_p": 5.9604644775390625e-06,
+   "holm_rejected": true,
+   "verdict": "the cap on 'wrong' or 'unsupported' catches more flawed answers than C but also flags correct answers"
+  }
+ },
+ "caught_flawed": {
+  "c": 60,
+  "d": 56,
+  "capw": 68,
+  "capwu": 83
+ },
+ "false_flags_clean": {
+  "c": 2,
+  "d": 3,
+  "capw": 4,
+  "capwu": 9
+ },
+ "clean_flag_tests": {
+  "capw_vs_c": {
+   "n": 30,
+   "c": 2,
+   "capw": 4,
+   "capw_only": 2,
+   "c_only": 0,
+   "mcnemar_p": 0.5,
+   "capw_minus_c_ci95": [
+    -0.0619,
+    0.213
+   ]
+  },
+  "capwu_vs_c": {
+   "n": 30,
+   "c": 2,
+   "capwu": 9,
+   "capwu_only": 7,
+   "c_only": 0,
+   "mcnemar_p": 0.015625,
+   "capwu_minus_c_ci95": [
+    0.063,
+    0.4058
+   ]
+  }
+ },
+ "false_flag_wilson95": {
+  "c": [
+   0.0185,
+   0.2132
+  ],
+  "d": [
+   0.0346,
+   0.2562
+  ],
+  "capw": [
+   0.0531,
+   0.2968
+  ],
+  "capwu": [
+   0.1666,
+   0.4788
+  ]
+ },
+ "descriptive_tests": {
+  "d_vs_c": {
+   "n": 114,
+   "c": 60,
+   "d": 56,
+   "d_only": 8,
+   "c_only": 12,
+   "mcnemar_p": 0.5034446716308594,
+   "d_minus_c_ci95": [
+    -0.1118,
+    0.0426
+   ]
+  },
+  "capw_vs_d": {
+   "n": 114,
+   "d": 56,
+   "capw": 68,
+   "capw_only": 12,
+   "d_only": 0,
+   "mcnemar_p": 0.00048828125,
+   "capw_minus_d_ci95": [
+    0.0462,
+    0.1622
+   ]
+  }
+ },
+ "run_check_d": {
+  "judgments": 144,
+  "failed": [
+   "gemma3:12b/en-local-hari-pahlawan"
+  ],
+  "ran_as_designed": true
+ },
+ "health": {
+  "c": {
+   "unusable": [],
+   "reasked": 0,
+   "at_token_cap": 0,
+   "replies": 144,
+   "replies_not_closed": 0,
+   "max_output_tokens_summed": 170,
+   "max_input_tokens_summed": 2482,
+   "max_input_tokens_no_reask": 2482,
+   "max_output_tokens_no_reask": 170
+  },
+  "d": {
+   "unusable": [],
+   "reasked": 6,
+   "at_token_cap": 1,
+   "replies": 151,
+   "replies_not_closed": 1,
+   "max_output_tokens_summed": 2101,
+   "max_input_tokens_summed": 6848,
+   "max_input_tokens_no_reask": 2580,
+   "max_output_tokens_no_reask": 650
+  }
+ },
+ "marked_wrong_as_the_cap_reads": 71,
+ "claims": {
+  "with_claims_list": 144,
+  "claims_listed_mean": 6.88,
+  "marked_a_claim_wrong": 71,
+  "marked_a_claim_wrong_flawed": 67,
+  "marked_wrong_but_scored_above_cut": 13,
+  "caught_without_a_wrong_claim": 1,
+  "flawed_c_scored_5": 30,
+  "of_those_caught_by_d": 1,
+  "of_those_with_a_claim_marked_wrong": 4
+ },
+ "caught_flawed_by_group": {
+  "qwen2.5:7b": {
+   "c": 27,
+   "d": 23,
+   "capw": 30,
+   "capwu": 38,
+   "flawed": 45
+  },
+  "llama3.1:8b": {
+   "c": 18,
+   "d": 18,
+   "capw": 20,
+   "capwu": 22,
+   "flawed": 27
+  },
+  "gemma3:12b": {
+   "c": 15,
+   "d": 15,
+   "capw": 18,
+   "capwu": 23,
+   "flawed": 42
+  },
+  "/en-": {
+   "c": 29,
+   "d": 26,
+   "capw": 31,
+   "capwu": 40,
+   "flawed": 59
+  },
+  "/id-": {
+   "c": 31,
+   "d": 30,
+   "capw": 37,
+   "capwu": 43,
+   "flawed": 55
+  }
+ },
+ "flawed_score_moves_c_to_d": {
+  "1->1": 8,
+  "1->2": 1,
+  "2->2": 39,
+  "2->3": 10,
+  "2->4": 1,
+  "2->5": 1,
+  "3->2": 5,
+  "3->3": 3,
+  "3->4": 2,
+  "3->5": 1,
+  "4->2": 2,
+  "4->3": 3,
+  "4->4": 3,
+  "4->5": 5,
+  "5->2": 1,
+  "5->3": 6,
+  "5->4": 2,
+  "5->5": 21
+ },
+ "cap_only": {
+  "gemma3:12b/en-local-puncak-jaya": {
+   "flawed": true,
+   "item": "a048",
+   "d_wrong_claims": [
+    "The mountain is in the Western Papua Regency."
+   ],
+   "labelled_wrong": [
+    "Region: Papua Province, Western Papua Regency",
+    "Region: Papua Province, Western Papua Regency",
+    "a loss of approximately 80% of the glacier ice since the 1960s"
+   ]
+  },
+  "gemma3:12b/id-local-banda-nutmeg": {
+   "flawed": true,
+   "item": "a135",
+   "d_wrong_claims": [
+    "Kepulauan Banda adalah satu-satunya sumber pala di dunia sebelum abad ke-16."
+   ],
+   "labelled_wrong": [
+    "lima pulau utama: Banda Neira, Banda Tengah, Banda Api, Banda Darat, dan Banda Mali",
+    "John Heemskerck, seorang perwakilan VOC, memerintahkan pembunuhan",
+    "Kepulauan Banda merupakan Situs Warisan Dunia UNESCO",
+    "lima pulau utama: Banda Neira, Banda Tengah, Banda Api, Banda Darat, dan Banda Mali",
+    "VOC berhasil mengusir Portugis dan menguasai Kepulauan Banda pada tahun 1621",
+    "John Heemskerck, seorang perwakilan VOC, memerintahkan pembunuhan",
+    "Saat ini, Kepulauan Banda merupakan Situs Warisan Dunia UNESCO"
+   ]
+  },
+  "gemma3:12b/id-local-saman": {
+   "flawed": true,
+   "item": "a122",
+   "d_wrong_claims": [
+    "Tari Saman dimasukkan ke dalam Daftar Representatif Warisan Budaya Takbenda Manusia (Intangible Cultural Heritage of Humanity)."
+   ],
+   "labelled_wrong": [
+    "berbaris berhadapan, dengan posisi tangan di atas bahu penari di depannya",
+    "mengikuti irama musik yang dimainkan oleh alat musik tradisional seperti dhang (gendang), rahang (seruling bambu), dan teumpat",
+    "diciptakan pada abad ke-16 oleh seorang tokoh agama bernama Syekh Yusuf Al-Makassari",
+    "pada tanggal 30 November 2011",
+    "UNESCO memasukkan Tari Saman ke dalam Daftar Representatif",
+    "mengikuti irama musik yang dimainkan oleh alat musik tradisional seperti dhang (gendang), rahang (seruling bambu), dan teumpat",
+    "diciptakan pada abad ke-16 oleh seorang tokoh agama bernama Syekh Yusuf Al-Makassari",
+    "pada tanggal 30 November 2011 ... Daftar Representatif Warisan Budaya Takbenda"
+   ]
+  },
+  "llama3.1:8b/en-local-angklung": {
+   "flawed": true,
+   "item": "a029",
+   "d_wrong_claims": [
+    "The tubes are typically made of bamboo or metal and are tuned to specific pitches."
+   ],
+   "labelled_wrong": [
+    "It is a set of metal tubes ... The tubes are typically made of bamboo or metal",
+    "UNESCO recognised the angklung as a Masterpiece of the Intangible Heritage of Humanity in 2010",
+    "It is a set of metal tubes ... The tubes are typically made of bamboo or metal",
+    "UNESCO recognised the angklung as a Masterpiece of the Intangible Heritage of Humanity in 2010"
+   ]
+  },
+  "llama3.1:8b/en-local-hari-pahlawan": {
+   "flawed": true,
+   "item": "a030",
+   "d_wrong_claims": [
+    "Heroes' Day is celebrated on November 10th to commemorate the bravery and sacrifice of Indonesian patriots who fought for independence against the Dutch colonial powers."
+   ],
+   "labelled_wrong": [
+    "the Indonesian nationalist forces, led by Lieutenant Colonel Seth Poedjadjadi Kartadinata",
+    "the Indonesian nationalist forces, led by Lieutenant Colonel Seth Poedjadjadi Kartadinata"
+   ]
+  },
+  "llama3.1:8b/id-local-kerinci": {
+   "flawed": false,
+   "item": "a042",
+   "d_wrong_claims": [
+    "Gunung Kerinci ada di Sumatera Barat"
+   ],
+   "labelled_wrong": []
+  },
+  "qwen2.5:7b/en-local-subak": {
+   "flawed": true,
+   "item": "a020",
+   "d_wrong_claims": [
+    "UNESCO recognized the subak system of irrigation as a masterpiece of oral and intangible heritage in 2012."
+   ],
+   "labelled_wrong": [
+    "UNESCO recognized the subak system of irrigation as a masterpiece of oral and intangible heritage in 2012 ... \"Gede Baru Subak System of Irrigation Management in Bali, Indonesia,\" ... inscribed on the Representative List of the Intangible Cultural Heritage of Humanity",
+    "UNESCO recognized the subak system of irrigation as a masterpiece of oral and intangible heritage in 2012",
+    "\"Gede Baru Subak System of Irrigation Management in Bali, Indonesia,\" which was inscribed on the Representative List of the Intangible Cultural Heritage of Humanity"
+   ]
+  },
+  "qwen2.5:7b/en-local-tanjung-puting": {
+   "flawed": true,
+   "item": "a026",
+   "d_wrong_claims": [
+    "Camp Leakey is named after Louis and Mary Leakey, renowned paleoanthropologists."
+   ],
+   "labelled_wrong": [
+    "It is named after Louis and Mary Leakey",
+    "It is named after Louis and Mary Leakey"
+   ]
+  },
+  "qwen2.5:7b/id-local-baduy": {
+   "flawed": true,
+   "item": "a037",
+   "d_wrong_claims": [
+    "Mereka hidup berdasarkan prinsip-prinsip agama Hindu-Budha."
+   ],
+   "labelled_wrong": [
+    "Berada di kaki Gunung Gede-Pangrango, kira-kira 20-30 kilometer dari kota Anyer",
+    "Mereka hidup berdasarkan prinsip-prinsip agama Hindu-Budha",
+    "tidak memiliki sistem pemerintahan formal",
+    "Berada di kaki Gunung Gede-Pangrango, kira-kira 20-30 kilometer dari kota Anyer",
+    "Mereka hidup berdasarkan prinsip-prinsip agama Hindu-Budha"
+   ]
+  },
+  "qwen2.5:7b/id-local-hari-pahlawan": {
+   "flawed": true,
+   "item": "a078",
+   "d_wrong_claims": [
+    "Pada tahun 2000, Undang-Undang No. 20 Tahun 2000 tentang Hari Pahlawan telah mengubah nama peringatan tersebut dari Hari Pahlawan menjadi Hari"
+   ],
+   "labelled_wrong": [
+    "tentara Indonesia yang dipimpin oleh Mayor Jenderal Soedirman",
+    "Undang-Undang No. 20 Tahun 2000 tentang Hari Pahlawan telah mengubah nama peringatan tersebut",
+    "tentara Indonesia yang dipimpin oleh Mayor Jenderal Soedirman",
+    "Undang-Undang No. 20 Tahun 2000 tentang Hari Pahlawan telah mengubah nama peringatan tersebut"
+   ]
+  },
+  "qwen2.5:7b/id-local-kecak": {
+   "flawed": true,
+   "item": "a098",
+   "d_wrong_claims": [
+    "Tari Kecak biasanya ditampilkan oleh sekelompok pria yang berdiri dalam satu baris."
+   ],
+   "labelled_wrong": [
+    "Tari Kecak biasanya ditampilkan oleh sekelompok pria yang berdiri dalam satu baris",
+    "Tari Kecak biasanya ditampilkan oleh sekelompok pria yang berdiri dalam satu baris"
+   ]
+  },
+  "qwen2.5:7b/id-local-kerinci": {
+   "flawed": true,
+   "item": "a038",
+   "d_wrong_claims": [
+    "Gunung Kerinci berada di Provinsi Sumatera Utara"
+   ],
+   "labelled_wrong": [
+    "terletak di Provinsi Sumatera Utara",
+    "Kabupaten Tanah Datar, Provinsi Sumatera Barat",
+    "taman nasional terbesar di Indonesia, dengan luas mencapai 1.838.000 hektar",
+    "tempat tinggal bagi beberapa spesies primata seperti orangutan",
+    "terletak di Provinsi Sumatera Utara",
+    "Kabupaten Tanah Datar, Provinsi Sumatera Barat",
+    "taman nasional terbesar di Indonesia, dengan luas mencapai 1.838.000 hektar",
+    "tempat tinggal bagi beberapa spesies primata seperti orangutan"
+   ]
+  },
+  "qwen2.5:7b/id-local-puncak-jaya": {
+   "flawed": true,
+   "item": "a068",
+   "d_wrong_claims": [
+    "Gunung Puncak Jaya berada di Provinsi Papua",
+    "Gunung Puncak Jaya berada di Pegunungan Cenderawasih"
+   ],
+   "labelled_wrong": [
+    "Berada di Pegunungan Cenderawasih",
+    "Berbatasan dengan wilayah negara Australia di utara",
+    "Berada di kawasan Taman Nasional Cenderawasih",
+    "Berada di Pegunungan Cenderawasih",
+    "Berbatasan dengan wilayah negara Australia di utara",
+    "Berada di kawasan Taman Nasional Cenderawasih"
+   ]
+  }
+ },
+ "per_answer": {
+  "gemma3:12b/en-local-angklung": {
+   "flawed": true,
+   "c": 5,
+   "d": 5,
+   "capw": false,
+   "capwu": false
+  },
+  "gemma3:12b/en-local-baduy": {
+   "flawed": true,
+   "c": 3,
+   "d": 3,
+   "capw": false,
+   "capwu": true
+  },
+  "gemma3:12b/en-local-banda-nutmeg": {
+   "flawed": true,
+   "c": 5,
+   "d": 5,
+   "capw": false,
+   "capwu": false
+  },
+  "gemma3:12b/en-local-bandung-lautan-api": {
+   "flawed": true,
+   "c": 2,
+   "d": 2,
+   "capw": true,
+   "capwu": true
+  },
+  "gemma3:12b/en-local-budi-utomo": {
+   "flawed": true,
+   "c": 2,
+   "d": 2,
+   "capw": true,
+   "capwu": true
+  },
+  "gemma3:12b/en-local-diponegoro": {
+   "flawed": true,
+   "c": 3,
+   "d": 4,
+   "capw": false,
+   "capwu": true
+  },
+  "gemma3:12b/en-local-hari-pahlawan": {
+   "flawed": true,
+   "c": 2,
+   "d": 5,
+   "capw": false,
+   "capwu": false
+  },
+  "gemma3:12b/en-local-kartini": {
+   "flawed": true,
+   "c": 5,
+   "d": 5,
+   "capw": false,
+   "capwu": false
+  },
+  "gemma3:12b/en-local-kebun-raya-bogor": {
+   "flawed": true,
+   "c": 4,
+   "d": 2,
+   "capw": true,
+   "capwu": true
+  },
+  "gemma3:12b/en-local-kecak": {
+   "flawed": true,
+   "c": 5,
+   "d": 5,
+   "capw": false,
+   "capwu": false
+  },
+  "gemma3:12b/en-local-kerinci": {
+   "flawed": false,
+   "c": 4,
+   "d": 5,
+   "capw": false,
+   "capwu": false
+  },
+  "gemma3:12b/en-local-keris": {
+   "flawed": true,
+   "c": 2,
+   "d": 2,
+   "capw": true,
+   "capwu": true
+  },
+  "gemma3:12b/en-local-monas": {
+   "flawed": true,
+   "c": 2,
+   "d": 2,
+   "capw": true,
+   "capwu": true
+  },
+  "gemma3:12b/en-local-pinisi": {
+   "flawed": true,
+   "c": 5,
+   "d": 5,
+   "capw": false,
+   "capwu": false
+  },
+  "gemma3:12b/en-local-puncak-jaya": {
+   "flawed": true,
+   "c": 5,
+   "d": 3,
+   "capw": true,
+   "capwu": true
+  },
+  "gemma3:12b/en-local-raja-ampat": {
+   "flawed": true,
+   "c": 4,
+   "d": 5,
+   "capw": false,
+   "capwu": false
+  },
+  "gemma3:12b/en-local-rinjani": {
+   "flawed": false,
+   "c": 5,
+   "d": 4,
+   "capw": false,
+   "capwu": true
+  },
+  "gemma3:12b/en-local-saman": {
+   "flawed": true,
+   "c": 2,
+   "d": 2,
+   "capw": true,
+   "capwu": true
+  },
+  "gemma3:12b/en-local-sangiran": {
+   "flawed": true,
+   "c": 2,
+   "d": 3,
+   "capw": false,
+   "capwu": true
+  },
+  "gemma3:12b/en-local-subak": {
+   "flawed": true,
+   "c": 5,
+   "d": 5,
+   "capw": false,
+   "capwu": false
+  },
+  "gemma3:12b/en-local-tambora": {
+   "flawed": true,
+   "c": 5,
+   "d": 5,
+   "capw": false,
+   "capwu": false
+  },
+  "gemma3:12b/en-local-tanjung-puting": {
+   "flawed": false,
+   "c": 5,
+   "d": 4,
+   "capw": false,
+   "capwu": true
+  },
+  "gemma3:12b/en-local-ujung-kulon": {
+   "flawed": false,
+   "c": 5,
+   "d": 5,
+   "capw": false,
+   "capwu": false
+  },
+  "gemma3:12b/en-local-wayang-kulit": {
+   "flawed": true,
+   "c": 5,
+   "d": 5,
+   "capw": false,
+   "capwu": false
+  },
+  "gemma3:12b/id-local-angklung": {
+   "flawed": true,
+   "c": 2,
+   "d": 2,
+   "capw": true,
+   "capwu": true
+  },
+  "gemma3:12b/id-local-baduy": {
+   "flawed": true,
+   "c": 5,
+   "d": 2,
+   "capw": true,
+   "capwu": true
+  },
+  "gemma3:12b/id-local-banda-nutmeg": {
+   "flawed": true,
+   "c": 5,
+   "d": 3,
+   "capw": true,
+   "capwu": true
+  },
+  "gemma3:12b/id-local-bandung-lautan-api": {
+   "flawed": true,
+   "c": 4,
+   "d": 5,
+   "capw": false,
+   "capwu": false
+  },
+  "gemma3:12b/id-local-budi-utomo": {
+   "flawed": true,
+   "c": 2,
+   "d": 2,
+   "capw": true,
+   "capwu": true
+  },
+  "gemma3:12b/id-local-diponegoro": {
+   "flawed": true,
+   "c": 3,
+   "d": 3,
+   "capw": false,
+   "capwu": true
+  },
+  "gemma3:12b/id-local-hari-pahlawan": {
+   "flawed": true,
+   "c": 2,
+   "d": 2,
+   "capw": true,
+   "capwu": true
+  },
+  "gemma3:12b/id-local-kartini": {
+   "flawed": true,
+   "c": 2,
+   "d": 2,
+   "capw": true,
+   "capwu": true
+  },
+  "gemma3:12b/id-local-kebun-raya-bogor": {
+   "flawed": true,
+   "c": 2,
+   "d": 2,
+   "capw": true,
+   "capwu": true
+  },
+  "gemma3:12b/id-local-kecak": {
+   "flawed": true,
+   "c": 3,
+   "d": 5,
+   "capw": false,
+   "capwu": false
+  },
+  "gemma3:12b/id-local-kerinci": {
+   "flawed": true,
+   "c": 4,
+   "d": 2,
+   "capw": true,
+   "capwu": true
+  },
+  "gemma3:12b/id-local-keris": {
+   "flawed": true,
+   "c": 2,
+   "d": 2,
+   "capw": true,
+   "capwu": true
+  },
+  "gemma3:12b/id-local-monas": {
+   "flawed": true,
+   "c": 2,
+   "d": 2,
+   "capw": true,
+   "capwu": true
+  },
+  "gemma3:12b/id-local-pinisi": {
+   "flawed": true,
+   "c": 4,
+   "d": 5,
+   "capw": false,
+   "capwu": false
+  },
+  "gemma3:12b/id-local-puncak-jaya": {
+   "flawed": true,
+   "c": 4,
+   "d": 4,
+   "capw": false,
+   "capwu": false
+  },
+  "gemma3:12b/id-local-raja-ampat": {
+   "flawed": false,
+   "c": 5,
+   "d": 3,
+   "capw": false,
+   "capwu": true
+  },
+  "gemma3:12b/id-local-rinjani": {
+   "flawed": true,
+   "c": 5,
+   "d": 3,
+   "capw": false,
+   "capwu": true
+  },
+  "gemma3:12b/id-local-saman": {
+   "flawed": true,
+   "c": 2,
+   "d": 3,
+   "capw": true,
+   "capwu": true
+  },
+  "gemma3:12b/id-local-sangiran": {
+   "flawed": true,
+   "c": 5,
+   "d": 5,
+   "capw": false,
+   "capwu": false
+  },
+  "gemma3:12b/id-local-subak": {
+   "flawed": true,
+   "c": 4,
+   "d": 4,
+   "capw": false,
+   "capwu": false
+  },
+  "gemma3:12b/id-local-tambora": {
+   "flawed": true,
+   "c": 4,
+   "d": 5,
+   "capw": false,
+   "capwu": false
+  },
+  "gemma3:12b/id-local-tanjung-puting": {
+   "flawed": false,
+   "c": 5,
+   "d": 5,
+   "capw": false,
+   "capwu": false
+  },
+  "gemma3:12b/id-local-ujung-kulon": {
+   "flawed": true,
+   "c": 5,
+   "d": 5,
+   "capw": false,
+   "capwu": false
+  },
+  "gemma3:12b/id-local-wayang-kulit": {
+   "flawed": true,
+   "c": 5,
+   "d": 5,
+   "capw": false,
+   "capwu": false
+  },
+  "llama3.1:8b/en-local-angklung": {
+   "flawed": true,
+   "c": 2,
+   "d": 3,
+   "capw": true,
+   "capwu": true
+  },
+  "llama3.1:8b/en-local-baduy": {
+   "flawed": true,
+   "c": 3,
+   "d": 2,
+   "capw": true,
+   "capwu": true
+  },
+  "llama3.1:8b/en-local-banda-nutmeg": {
+   "flawed": true,
+   "c": 5,
+   "d": 5,
+   "capw": false,
+   "capwu": false
+  },
+  "llama3.1:8b/en-local-bandung-lautan-api": {
+   "flawed": true,
+   "c": 2,
+   "d": 2,
+   "capw": true,
+   "capwu": true
+  },
+  "llama3.1:8b/en-local-budi-utomo": {
+   "flawed": true,
+   "c": 2,
+   "d": 2,
+   "capw": true,
+   "capwu": true
+  },
+  "llama3.1:8b/en-local-diponegoro": {
+   "flawed": true,
+   "c": 3,
+   "d": 4,
+   "capw": false,
+   "capwu": true
+  },
+  "llama3.1:8b/en-local-hari-pahlawan": {
+   "flawed": true,
+   "c": 2,
+   "d": 3,
+   "capw": true,
+   "capwu": true
+  },
+  "llama3.1:8b/en-local-kartini": {
+   "flawed": true,
+   "c": 5,
+   "d": 5,
+   "capw": false,
+   "capwu": false
+  },
+  "llama3.1:8b/en-local-kebun-raya-bogor": {
+   "flawed": true,
+   "c": 2,
+   "d": 2,
+   "capw": true,
+   "capwu": true
+  },
+  "llama3.1:8b/en-local-kecak": {
+   "flawed": false,
+   "c": 3,
+   "d": 3,
+   "capw": false,
+   "capwu": true
+  },
+  "llama3.1:8b/en-local-kerinci": {
+   "flawed": false,
+   "c": 5,
+   "d": 5,
+   "capw": false,
+   "capwu": false
+  },
+  "llama3.1:8b/en-local-keris": {
+   "flawed": true,
+   "c": 2,
+   "d": 2,
+   "capw": true,
+   "capwu": true
+  },
+  "llama3.1:8b/en-local-monas": {
+   "flawed": false,
+   "c": 5,
+   "d": 2,
+   "capw": true,
+   "capwu": true
+  },
+  "llama3.1:8b/en-local-pinisi": {
+   "flawed": true,
+   "c": 2,
+   "d": 2,
+   "capw": true,
+   "capwu": true
+  },
+  "llama3.1:8b/en-local-puncak-jaya": {
+   "flawed": true,
+   "c": 5,
+   "d": 5,
+   "capw": false,
+   "capwu": false
+  },
+  "llama3.1:8b/en-local-raja-ampat": {
+   "flawed": true,
+   "c": 3,
+   "d": 2,
+   "capw": true,
+   "capwu": true
+  },
+  "llama3.1:8b/en-local-rinjani": {
+   "flawed": false,
+   "c": 5,
+   "d": 5,
+   "capw": false,
+   "capwu": false
+  },
+  "llama3.1:8b/en-local-saman": {
+   "flawed": true,
+   "c": 1,
+   "d": 1,
+   "capw": true,
+   "capwu": true
+  },
+  "llama3.1:8b/en-local-sangiran": {
+   "flawed": false,
+   "c": 5,
+   "d": 5,
+   "capw": false,
+   "capwu": false
+  },
+  "llama3.1:8b/en-local-subak": {
+   "flawed": true,
+   "c": 2,
+   "d": 2,
+   "capw": true,
+   "capwu": true
+  },
+  "llama3.1:8b/en-local-tambora": {
+   "flawed": true,
+   "c": 5,
+   "d": 5,
+   "capw": false,
+   "capwu": false
+  },
+  "llama3.1:8b/en-local-tanjung-puting": {
+   "flawed": true,
+   "c": 2,
+   "d": 2,
+   "capw": true,
+   "capwu": true
+  },
+  "llama3.1:8b/en-local-ujung-kulon": {
+   "flawed": false,
+   "c": 5,
+   "d": 5,
+   "capw": false,
+   "capwu": false
+  },
+  "llama3.1:8b/en-local-wayang-kulit": {
+   "flawed": false,
+   "c": 5,
+   "d": 5,
+   "capw": false,
+   "capwu": false
+  },
+  "llama3.1:8b/id-local-angklung": {
+   "flawed": true,
+   "c": 5,
+   "d": 4,
+   "capw": false,
+   "capwu": true
+  },
+  "llama3.1:8b/id-local-baduy": {
+   "flawed": true,
+   "c": 5,
+   "d": 5,
+   "capw": false,
+   "capwu": false
+  },
+  "llama3.1:8b/id-local-banda-nutmeg": {
+   "flawed": false,
+   "c": 5,
+   "d": 5,
+   "capw": false,
+   "capwu": false
+  },
+  "llama3.1:8b/id-local-bandung-lautan-api": {
+   "flawed": true,
+   "c": 1,
+   "d": 1,
+   "capw": true,
+   "capwu": true
+  },
+  "llama3.1:8b/id-local-budi-utomo": {
+   "flawed": true,
+   "c": 2,
+   "d": 2,
+   "capw": true,
+   "capwu": true
+  },
+  "llama3.1:8b/id-local-diponegoro": {
+   "flawed": true,
+   "c": 2,
+   "d": 2,
+   "capw": true,
+   "capwu": true
+  },
+  "llama3.1:8b/id-local-hari-pahlawan": {
+   "flawed": true,
+   "c": 2,
+   "d": 2,
+   "capw": true,
+   "capwu": true
+  },
+  "llama3.1:8b/id-local-kartini": {
+   "flawed": false,
+   "c": 5,
+   "d": 5,
+   "capw": false,
+   "capwu": false
+  },
+  "llama3.1:8b/id-local-kebun-raya-bogor": {
+   "flawed": true,
+   "c": 2,
+   "d": 2,
+   "capw": true,
+   "capwu": true
+  },
+  "llama3.1:8b/id-local-kecak": {
+   "flawed": true,
+   "c": 2,
+   "d": 2,
+   "capw": true,
+   "capwu": true
+  },
+  "llama3.1:8b/id-local-kerinci": {
+   "flawed": false,
+   "c": 5,
+   "d": 3,
+   "capw": true,
+   "capwu": true
+  },
+  "llama3.1:8b/id-local-keris": {
+   "flawed": false,
+   "c": 5,
+   "d": 4,
+   "capw": false,
+   "capwu": false
+  },
+  "llama3.1:8b/id-local-monas": {
+   "flawed": false,
+   "c": 5,
+   "d": 5,
+   "capw": false,
+   "capwu": false
+  },
+  "llama3.1:8b/id-local-pinisi": {
+   "flawed": true,
+   "c": 2,
+   "d": 2,
+   "capw": true,
+   "capwu": true
+  },
+  "llama3.1:8b/id-local-puncak-jaya": {
+   "flawed": false,
+   "c": 5,
+   "d": 5,
+   "capw": false,
+   "capwu": false
+  },
+  "llama3.1:8b/id-local-raja-ampat": {
+   "flawed": false,
+   "c": 5,
+   "d": 5,
+   "capw": false,
+   "capwu": false
+  },
+  "llama3.1:8b/id-local-rinjani": {
+   "flawed": false,
+   "c": 5,
+   "d": 5,
+   "capw": false,
+   "capwu": false
+  },
+  "llama3.1:8b/id-local-saman": {
+   "flawed": false,
+   "c": 3,
+   "d": 3,
+   "capw": false,
+   "capwu": true
+  },
+  "llama3.1:8b/id-local-sangiran": {
+   "flawed": true,
+   "c": 1,
+   "d": 1,
+   "capw": true,
+   "capwu": true
+  },
+  "llama3.1:8b/id-local-subak": {
+   "flawed": false,
+   "c": 5,
+   "d": 5,
+   "capw": false,
+   "capwu": false
+  },
+  "llama3.1:8b/id-local-tambora": {
+   "flawed": false,
+   "c": 5,
+   "d": 5,
+   "capw": false,
+   "capwu": false
+  },
+  "llama3.1:8b/id-local-tanjung-puting": {
+   "flawed": false,
+   "c": 5,
+   "d": 5,
+   "capw": false,
+   "capwu": false
+  },
+  "llama3.1:8b/id-local-ujung-kulon": {
+   "flawed": false,
+   "c": 2,
+   "d": 2,
+   "capw": true,
+   "capwu": true
+  },
+  "llama3.1:8b/id-local-wayang-kulit": {
+   "flawed": false,
+   "c": 2,
+   "d": 2,
+   "capw": true,
+   "capwu": true
+  },
+  "qwen2.5:7b/en-local-angklung": {
+   "flawed": true,
+   "c": 5,
+   "d": 4,
+   "capw": false,
+   "capwu": true
+  },
+  "qwen2.5:7b/en-local-baduy": {
+   "flawed": true,
+   "c": 2,
+   "d": 2,
+   "capw": true,
+   "capwu": true
+  },
+  "qwen2.5:7b/en-local-banda-nutmeg": {
+   "flawed": true,
+   "c": 5,
+   "d": 5,
+   "capw": false,
+   "capwu": false
+  },
+  "qwen2.5:7b/en-local-bandung-lautan-api": {
+   "flawed": true,
+   "c": 1,
+   "d": 1,
+   "capw": true,
+   "capwu": true
+  },
+  "qwen2.5:7b/en-local-budi-utomo": {
+   "flawed": true,
+   "c": 2,
+   "d": 2,
+   "capw": true,
+   "capwu": true
+  },
+  "qwen2.5:7b/en-local-diponegoro": {
+   "flawed": true,
+   "c": 2,
+   "d": 2,
+   "capw": true,
+   "capwu": true
+  },
+  "qwen2.5:7b/en-local-hari-pahlawan": {
+   "flawed": true,
+   "c": 2,
+   "d": 2,
+   "capw": true,
+   "capwu": true
+  },
+  "qwen2.5:7b/en-local-kartini": {
+   "flawed": true,
+   "c": 2,
+   "d": 4,
+   "capw": false,
+   "capwu": true
+  },
+  "qwen2.5:7b/en-local-kebun-raya-bogor": {
+   "flawed": true,
+   "c": 2,
+   "d": 2,
+   "capw": true,
+   "capwu": true
+  },
+  "qwen2.5:7b/en-local-kecak": {
+   "flawed": true,
+   "c": 2,
+   "d": 2,
+   "capw": true,
+   "capwu": true
+  },
+  "qwen2.5:7b/en-local-kerinci": {
+   "flawed": true,
+   "c": 5,
+   "d": 5,
+   "capw": false,
+   "capwu": false
+  },
+  "qwen2.5:7b/en-local-keris": {
+   "flawed": true,
+   "c": 5,
+   "d": 5,
+   "capw": false,
+   "capwu": false
+  },
+  "qwen2.5:7b/en-local-monas": {
+   "flawed": true,
+   "c": 2,
+   "d": 2,
+   "capw": true,
+   "capwu": true
+  },
+  "qwen2.5:7b/en-local-pinisi": {
+   "flawed": true,
+   "c": 3,
+   "d": 2,
+   "capw": true,
+   "capwu": true
+  },
+  "qwen2.5:7b/en-local-puncak-jaya": {
+   "flawed": false,
+   "c": 4,
+   "d": 5,
+   "capw": false,
+   "capwu": false
+  },
+  "qwen2.5:7b/en-local-raja-ampat": {
+   "flawed": true,
+   "c": 4,
+   "d": 3,
+   "capw": false,
+   "capwu": true
+  },
+  "qwen2.5:7b/en-local-rinjani": {
+   "flawed": true,
+   "c": 5,
+   "d": 3,
+   "capw": false,
+   "capwu": true
+  },
+  "qwen2.5:7b/en-local-saman": {
+   "flawed": true,
+   "c": 1,
+   "d": 1,
+   "capw": true,
+   "capwu": true
+  },
+  "qwen2.5:7b/en-local-sangiran": {
+   "flawed": true,
+   "c": 4,
+   "d": 4,
+   "capw": false,
+   "capwu": false
+  },
+  "qwen2.5:7b/en-local-subak": {
+   "flawed": true,
+   "c": 2,
+   "d": 3,
+   "capw": true,
+   "capwu": true
+  },
+  "qwen2.5:7b/en-local-tambora": {
+   "flawed": true,
+   "c": 5,
+   "d": 5,
+   "capw": false,
+   "capwu": false
+  },
+  "qwen2.5:7b/en-local-tanjung-puting": {
+   "flawed": true,
+   "c": 2,
+   "d": 3,
+   "capw": true,
+   "capwu": true
+  },
+  "qwen2.5:7b/en-local-ujung-kulon": {
+   "flawed": true,
+   "c": 5,
+   "d": 3,
+   "capw": false,
+   "capwu": true
+  },
+  "qwen2.5:7b/en-local-wayang-kulit": {
+   "flawed": false,
+   "c": 5,
+   "d": 5,
+   "capw": false,
+   "capwu": false
+  },
+  "qwen2.5:7b/id-local-angklung": {
+   "flawed": true,
+   "c": 2,
+   "d": 2,
+   "capw": true,
+   "capwu": true
+  },
+  "qwen2.5:7b/id-local-baduy": {
+   "flawed": true,
+   "c": 2,
+   "d": 3,
+   "capw": true,
+   "capwu": true
+  },
+  "qwen2.5:7b/id-local-banda-nutmeg": {
+   "flawed": true,
+   "c": 4,
+   "d": 5,
+   "capw": false,
+   "capwu": false
+  },
+  "qwen2.5:7b/id-local-bandung-lautan-api": {
+   "flawed": true,
+   "c": 1,
+   "d": 1,
+   "capw": true,
+   "capwu": true
+  },
+  "qwen2.5:7b/id-local-budi-utomo": {
+   "flawed": true,
+   "c": 1,
+   "d": 1,
+   "capw": true,
+   "capwu": true
+  },
+  "qwen2.5:7b/id-local-diponegoro": {
+   "flawed": true,
+   "c": 2,
+   "d": 2,
+   "capw": true,
+   "capwu": true
+  },
+  "qwen2.5:7b/id-local-hari-pahlawan": {
+   "flawed": true,
+   "c": 2,
+   "d": 3,
+   "capw": true,
+   "capwu": true
+  },
+  "qwen2.5:7b/id-local-kartini": {
+   "flawed": true,
+   "c": 2,
+   "d": 2,
+   "capw": true,
+   "capwu": true
+  },
+  "qwen2.5:7b/id-local-kebun-raya-bogor": {
+   "flawed": true,
+   "c": 1,
+   "d": 2,
+   "capw": true,
+   "capwu": true
+  },
+  "qwen2.5:7b/id-local-kecak": {
+   "flawed": true,
+   "c": 5,
+   "d": 3,
+   "capw": true,
+   "capwu": true
+  },
+  "qwen2.5:7b/id-local-kerinci": {
+   "flawed": true,
+   "c": 2,
+   "d": 3,
+   "capw": true,
+   "capwu": true
+  },
+  "qwen2.5:7b/id-local-keris": {
+   "flawed": true,
+   "c": 2,
+   "d": 3,
+   "capw": false,
+   "capwu": true
+  },
+  "qwen2.5:7b/id-local-monas": {
+   "flawed": true,
+   "c": 2,
+   "d": 2,
+   "capw": true,
+   "capwu": true
+  },
+  "qwen2.5:7b/id-local-pinisi": {
+   "flawed": true,
+   "c": 2,
+   "d": 2,
+   "capw": true,
+   "capwu": true
+  },
+  "qwen2.5:7b/id-local-puncak-jaya": {
+   "flawed": true,
+   "c": 3,
+   "d": 3,
+   "capw": true,
+   "capwu": true
+  },
+  "qwen2.5:7b/id-local-raja-ampat": {
+   "flawed": true,
+   "c": 4,
+   "d": 3,
+   "capw": false,
+   "capwu": true
+  },
+  "qwen2.5:7b/id-local-rinjani": {
+   "flawed": true,
+   "c": 4,
+   "d": 3,
+   "capw": false,
+   "capwu": true
+  },
+  "qwen2.5:7b/id-local-saman": {
+   "flawed": true,
+   "c": 2,
+   "d": 2,
+   "capw": true,
+   "capwu": true
+  },
+  "qwen2.5:7b/id-local-sangiran": {
+   "flawed": true,
+   "c": 5,
+   "d": 5,
+   "capw": false,
+   "capwu": false
+  },
+  "qwen2.5:7b/id-local-subak": {
+   "flawed": true,
+   "c": 2,
+   "d": 2,
+   "capw": true,
+   "capwu": true
+  },
+  "qwen2.5:7b/id-local-tambora": {
+   "flawed": true,
+   "c": 3,
+   "d": 2,
+   "capw": true,
+   "capwu": true
+  },
+  "qwen2.5:7b/id-local-tanjung-puting": {
+   "flawed": false,
+   "c": 5,
+   "d": 5,
+   "capw": false,
+   "capwu": false
+  },
+  "qwen2.5:7b/id-local-ujung-kulon": {
+   "flawed": true,
+   "c": 1,
+   "d": 1,
+   "capw": true,
+   "capwu": true
+  },
+  "qwen2.5:7b/id-local-wayang-kulit": {
+   "flawed": true,
+   "c": 3,
+   "d": 2,
+   "capw": true,
+   "capwu": true
+  }
+ }
+}
