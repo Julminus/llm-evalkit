@@ -1,0 +1,25 @@
+{
+ "a088": {
+  "labeller_1": {
+   "label": "ok",
+   "wrong": [],
+   "unverified": [
+    "angklung comes from the Sundanese word 'angkung' meaning to swing or vibrate",
+    "origins can be traced back to the 18th century"
+   ]
+  },
+  "labeller_2": {
+   "label": "W",
+   "wrong": [
+    {
+     "claim": "The origins of the angklung can be traced back to the 18th century",
+     "fact": "the oldest surviving angklung (Angklung Gubrag, Jasinga) is about 400 years old (17th century) and the instrument is attested in the Sunda Kingdom era (Kidung Sunda/Bubat)",
+     "source": "https://en.wikipedia.org/wiki/Angklung"
+    }
+   ],
+   "unverified": [
+    "name from the Sundanese word 'angkung' meaning 'to swing'"
+   ]
+  }
+ }
+}

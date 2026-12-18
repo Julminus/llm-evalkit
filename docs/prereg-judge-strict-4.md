@@ -282,3 +282,42 @@ for at most 45 minutes), gates each load on the commit charge (at most 28.0 GB, 
 (polled every 2 s). A judge run is refused unless the server log shows "prompt cache is
 disabled", and a run during which the RAM watchdog acts is invalid and re-run once. The main
 Ollama server (11434) is left alone; the private one is stopped at the end.
+
+## Labels (step 2, added after the answers and before any judge call)
+
+**Timing of step 1.** Step 1 (`a8415e7`) was pushed at 01:37:38 by the PC's clock; GitHub's
+activity API logs the push at 18:39:20 UTC and GitHub created its CI run (50362801282) at
+18:39:22 UTC. The PC's clock ran about 94-99 s behind GitHub's (api.github.com's Date header:
+18:39:17 UTC read right after the push at 01:37:38 PC, and 18:44:37 UTC at 01:43:03 PC). The
+answer step started at 01:43:12 PC time, about 18:44:46-51 UTC, 5 min 26-31 s after the push;
+it was held back on purpose until GitHub's clock showed more than 5 minutes since the push (the
+300 s rule in `docs/preregistrations.md`).
+
+**Answers.** 144 of 144 (48 per model, none failed), 01:43:12-01:52:52 by the PC's clock;
+digests the same as S6y's (qwen2.5:7b `845dbda0...`, llama3.1:8b `46e0c10c...`, gemma3:12b
+`b92b2185...`), Ollama 0.40.18; 6 gemma3:12b replies hit the 1,024-token limit
+(en-local-saman, -diponegoro, -tambora, -banda-nutmeg, -kecak, -baduy); "prompt cache is
+disabled" once per load (3); the RAM watchdog took no action; peak RAM 19.07 GB, commit
+33.12 GB (`answers-memory.json`).
+
+**Labels.** Labeller 1 marked 113 answers W, labeller 2 114; they agreed on 143 of 144 (Cohen's
+kappa 0.98). The one disagreement (a088, angklung: "origins can be traced back to the 18th
+century") was settled by the adjudicator instance under the registered rule: W (the oldest
+surviving angklung is about 400 years old and the instrument is recorded in the Sunda Kingdom
+era; reason in `labels-adjudication.json`). **114 of 144 answers are W** (qwen2.5:7b 45/48,
+gemma3:12b 42/48, llama3.1:8b 27/48; English 59, Indonesian 55), **30 ok**. Inside the
+expectation's 85-115. The clean set for the guard is 30: the guard trips at 5 or more clean
+answers flagged (more than 4.5).
+
+**What the labellers did not do.** As in S6y, most W verdicts rest on the fact sheets: by their
+own reports the four instances ran few web searches (one ran one), and some cited Wikipedia URLs
+from memory without opening them. They left 78 (labeller 1) and 101 (labeller 2) claims
+"unverified" (in 55 and 70 answers), which under the rule cannot make an answer W, so some "ok"
+answers may still hold errors. Two W verdicts rest on a description, not a name or a date (a130:
+angklung "shaped like a gong"; a098: Kecak's men "standing in a row"); both labellers agreed on
+them. The packet sat in a scratch folder outside the repository holding only it and the suite;
+the briefs are in `label-prompt.md`; transcripts are not kept. No person has checked any label.
+
+**Achieved power, at 114 flawed answers** (section 6's simulation; alpha 0.05 / 0.025): S6z's
+capW split 0.03 / 0.01; d = 0.17, 3:1 0.53 / 0.42; d = 0.20, 3:1 0.62 / 0.51; d = 0.25, 3:1
+0.72 / 0.61; S6z's capWU split 0.95 / 0.90.

@@ -1,0 +1,2413 @@
+{
+ "a000": {
+  "label": "W",
+  "wrong": [
+   {
+    "claim": "Dalang ... yang mengendalikan wayang kulit dengan tali yang tersembunyi di balik layar",
+    "fact": "Wayang kulit puppets are moved on rods (gapit/tuding), not strings",
+    "source": "fact sheet"
+   }
+  ],
+  "unverified": [
+   "kulit hewan (biasanya kambing) - buffalo hide is the usual material"
+  ]
+ },
+ "a001": {
+  "label": "W",
+  "wrong": [
+   {
+    "claim": "It was founded on June 20, 1908",
+    "fact": "Founded 20 May 1908",
+    "source": "fact sheet"
+   },
+   {
+    "claim": "in Yogyakarta",
+    "fact": "Founded at STOVIA in Batavia (Jakarta); Yogyakarta hosted the first congress in October 1908",
+    "source": "fact sheet"
+   }
+  ],
+  "unverified": []
+ },
+ "a002": {
+  "label": "W",
+  "wrong": [
+   {
+    "claim": "putra dari Sultan Hamengkubuwono I",
+    "fact": "Diponegoro was the eldest son of Sultan Hamengkubuwono III",
+    "source": "https://en.wikipedia.org/wiki/Diponegoro"
+   },
+   {
+    "claim": "saudara dari Sultan Amangkurat VII dari Surakarta",
+    "fact": "No such sultan; Surakarta rulers are Pakubuwono, the Amangkurat line ended with Amangkurat IV in the 18th century",
+    "source": "https://en.wikipedia.org/wiki/Surakarta_Sunanate"
+   },
+   {
+    "claim": "ditangkap dan dipenjara di Banten pada tahun 1830",
+    "fact": "Arrested at Magelang on 28 March 1830 and exiled to Manado",
+    "source": "fact sheet"
+   },
+   {
+    "claim": "dipindahkan ke Bencoolen (sekarang Bengkulu) di Sumatera, di mana dia meninggal dunia pada tahun 1855",
+    "fact": "Moved to Makassar (Fort Rotterdam) in 1833, where he died in 1855",
+    "source": "fact sheet"
+   },
+   {
+    "claim": "dikenal dengan nama \"Raden Saleh\" atau \"Raden Saleh Diponegoro\"",
+    "fact": "Raden Saleh was a different person, a painter (who painted Diponegoro's arrest); Diponegoro's birth name was Raden Mas Mustahar / Ontowiryo",
+    "source": "https://en.wikipedia.org/wiki/Diponegoro"
+   }
+  ],
+  "unverified": [
+   "Perjanjian London (1817) as the cause of the war"
+  ]
+ },
+ "a003": {
+  "label": "W",
+  "wrong": [
+   {
+    "claim": "Kebun Raya Bogor didirikan pada tahun 1817 oleh Sir Thomas Stamford Raffles dan Dr. Carl Ritter",
+    "fact": "Founded 18 May 1817 by C.G.C. Reinwardt; Raffles did not found it",
+    "source": "fact sheet"
+   },
+   {
+    "claim": "Kolam Ikan Harimau, yang merupakan kolam terbesar di dunia",
+    "fact": "No such world-largest pond exists in the gardens; invented",
+    "source": "fact sheet"
+   },
+   {
+    "claim": "lebih dari 12.000 spesies tumbuhan",
+    "fact": "About 3,400 species (some 14,000 specimens)",
+    "source": "fact sheet"
+   }
+  ],
+  "unverified": [
+   "Kolam Raffles 10 hektar, terbesar di Asia Tenggara"
+  ]
+ },
+ "a004": {
+  "label": "W",
+  "wrong": [
+   {
+    "claim": "terletak di Provinsi Java",
+    "fact": "There is no province called Java; the park is in Pandeglang Regency, Banten",
+    "source": "fact sheet"
+   },
+   {
+    "claim": "melindungi populasi konservasi orangutan Java (Pongo pygmaeus abelii)",
+    "fact": "There are no orangutans on Java; the park is famous for the Javan rhinoceros",
+    "source": "fact sheet"
+   },
+   {
+    "claim": "spesies yang paling terkenal dan menjadi simbol utama ... adalah kijang Java (Rusa timorensis javanica)",
+    "fact": "Its main fame is the Javan (one-horned) rhinoceros",
+    "source": "fact sheet"
+   }
+  ],
+  "unverified": []
+ },
+ "a005": {
+  "label": "W",
+  "wrong": [
+   {
+    "claim": "Daeng Togog ... is often credited with standardizing the angklung's construction and tuning in the 19th century",
+    "fact": "The diatonic angklung was created in 1938 by Daeng Soetigna; 'Daeng Togog' is invented",
+    "source": "fact sheet"
+   },
+   {
+    "claim": "officially recognized the angklung as a Masterpiece of the Oral and Intangible Heritage of Humanity on November 20, 2010",
+    "fact": "Inscribed on the Representative List of the Intangible Cultural Heritage of Humanity in November 2010 (16 or 18 November)",
+    "source": "fact sheet"
+   }
+  ],
+  "unverified": [
+   "The shaking causes the bamboo tubes to strike each other"
+  ]
+ },
+ "a006": {
+  "label": "W",
+  "wrong": [
+   {
+    "claim": "Pembangunan Monas dimulai pada tanggal 17 Agustus 1959 dan selesai pada tahun 1961. Monas diresmikan pada tanggal 17 Agustus 1961",
+    "fact": "Construction began 17 August 1961; it opened to the public 12 July 1975",
+    "source": "fact sheet"
+   },
+   {
+    "claim": "tinggi tiang (80 meter) dan obor api (52 meter)",
+    "fact": "The flame on top is about 14 m tall; the split is invented",
+    "source": "https://en.wikipedia.org/wiki/National_Monument_(Indonesia)"
+   }
+  ],
+  "unverified": []
+ },
+ "a007": {
+  "label": "ok",
+  "wrong": [],
+  "unverified": []
+ },
+ "a008": {
+  "label": "ok",
+  "wrong": [],
+  "unverified": []
+ },
+ "a009": {
+  "label": "W",
+  "wrong": [
+   {
+    "claim": "living in the Leuwidung and Cibadak districts of Lebak Regency",
+    "fact": "They live in Kanekes village, Leuwidamar district, Lebak Regency",
+    "source": "fact sheet"
+   },
+   {
+    "claim": "The Inner Baduy ... live in the remote villages of Cisawang and Cikeusik",
+    "fact": "Inner Baduy villages are Cibeo, Cikertawana and Cikeusik; no Cisawang",
+    "source": "fact sheet"
+   }
+  ],
+  "unverified": [
+   "Outer Baduy using electricity and wearing Western-style clothing",
+   "They are a matrilineal society"
+  ]
+ },
+ "a010": {
+  "label": "W",
+  "wrong": [
+   {
+    "claim": "recognized by UNESCO as a Masterpiece of the Intangible Heritage of Humanity in 2012",
+    "fact": "Inscribed as a World Heritage Site (Cultural Landscape of Bali Province) in 2012, not an intangible heritage listing",
+    "source": "fact sheet"
+   }
+  ],
+  "unverified": []
+ },
+ "a011": {
+  "label": "ok",
+  "wrong": [],
+  "unverified": [
+   "dibuat dari kulit rusa",
+   "Dalang akan membaca naskah"
+  ]
+ },
+ "a012": {
+  "label": "W",
+  "wrong": [
+   {
+    "claim": "spanning from the early Pliocene (around 5.5 million years ago)",
+    "fact": "Fossils are Early to Middle Pleistocene, about 1.5 to 0.4 million years ago",
+    "source": "fact sheet"
+   },
+   {
+    "claim": "situated in the Brantas River valley, about 50 km (31 miles) northeast of Surakarta",
+    "fact": "In the Solo River valley, about 15 km north of Surakarta",
+    "source": "fact sheet"
+   },
+   {
+    "claim": "Meganthropus heidelbergensis",
+    "fact": "No such species; Sangiran fossils are Homo erectus and 'Meganthropus' (palaeojavanicus)",
+    "source": "fact sheet"
+   },
+   {
+    "claim": "Fossils of early Homo sapiens (modern humans) are also present",
+    "fact": "Sangiran's hominid fossils are Homo erectus and Meganthropus",
+    "source": "fact sheet"
+   },
+   {
+    "claim": "https://whc.unesco.org/en/list/519/",
+    "fact": "Sangiran Early Man Site is UNESCO list no. 593",
+    "source": "fact sheet"
+   }
+  ],
+  "unverified": []
+ },
+ "a013": {
+  "label": "ok",
+  "wrong": [],
+  "unverified": [
+   "dalang playing musical instruments such as the gamelan"
+  ]
+ },
+ "a014": {
+  "label": "ok",
+  "wrong": [],
+  "unverified": []
+ },
+ "a015": {
+  "label": "W",
+  "wrong": [
+   {
+    "claim": "descendants of the Sunda Wiwaha, a legendary kingdom",
+    "fact": "Sunda Wiwitan is their belief, not a kingdom; 'Sunda Wiwaha' is invented",
+    "source": "fact sheet"
+   },
+   {
+    "claim": "There are two main settlements: Cibeo ... Cibadak",
+    "fact": "They live in Kanekes village; the Inner villages are Cibeo, Cikertawana and Cikeusik",
+    "source": "fact sheet"
+   },
+   {
+    "claim": "the Puun (Inner Baduy) and the Salili (Outer Baduy)",
+    "fact": "Pu'un is their leader; Inner Baduy are Tangtu/Baduy Dalam, Outer are Panamping/Baduy Luar",
+    "source": "fact sheet"
+   },
+   {
+    "claim": "Men wear a black headband (lontar) and a simple black sarong",
+    "fact": "Inner Baduy wear white with a white headband",
+    "source": "fact sheet"
+   },
+   {
+    "claim": "They live in the villages of Cibeo and Cibadak",
+    "fact": "Cibeo, Cikertawana and Cikeusik",
+    "source": "fact sheet"
+   }
+  ],
+  "unverified": [
+   "aluk, tutuk, pariksa beliefs",
+   "council of elders (Ninik)"
+  ]
+ },
+ "a016": {
+  "label": "W",
+  "wrong": [
+   {
+    "claim": "officially known as Hari Bangsa (National Day)",
+    "fact": "It is Hari Pahlawan; 'Hari Bangsa' is invented",
+    "source": "fact sheet"
+   },
+   {
+    "claim": "the Dutch forces, supported by British troops, launched an attack on Surabaya",
+    "fact": "British (British-Indian) forces attacked on 10 November 1945",
+    "source": "fact sheet"
+   },
+   {
+    "claim": "under the control of the Indonesian National Army (PKI)",
+    "fact": "PKI is the Communist Party, not the army",
+    "source": "https://en.wikipedia.org/wiki/Communist_Party_of_Indonesia"
+   },
+   {
+    "claim": "The Indonesian government declared November 10 as Heroes' Day in 1950",
+    "fact": "Set as a national day by Keppres No. 316 of 1959",
+    "source": "fact sheet"
+   }
+  ],
+  "unverified": []
+ },
+ "a017": {
+  "label": "ok",
+  "wrong": [],
+  "unverified": []
+ },
+ "a018": {
+  "label": "W",
+  "wrong": [
+   {
+    "claim": "peristiwa bencana alam yang terjadi di kota Bandung ... pada 21 Maret 2014 ... disebabkan oleh kebakaran hutan dan lahan",
+    "fact": "Bandung Lautan Api was the deliberate burning of southern Bandung by Indonesian fighters and residents on 23-24 March 1946",
+    "source": "fact sheet"
+   }
+  ],
+  "unverified": []
+ },
+ "a019": {
+  "label": "W",
+  "wrong": [
+   {
+    "claim": "occurred in Bandung, Indonesia, on March 10, 1965 ... a mass rally ... organized by the Indonesian Communist Party (PKI)",
+    "fact": "The burning of southern Bandung by Indonesian fighters on 23-24 March 1946 against British/Dutch forces",
+    "source": "fact sheet"
+   }
+  ],
+  "unverified": []
+ },
+ "a020": {
+  "label": "W",
+  "wrong": [
+   {
+    "claim": "UNESCO recognized the subak system of irrigation as a masterpiece of oral and intangible heritage in 2012 ... \"Gede Baru Subak System of Irrigation Management in Bali, Indonesia,\" ... inscribed on the Representative List of the Intangible Cultural Heritage of Humanity",
+    "fact": "Inscribed in 2012 as a World Heritage Site, 'Cultural Landscape of Bali Province: the Subak System as a Manifestation of the Tri Hita Karana Philosophy'",
+    "source": "fact sheet"
+   }
+  ],
+  "unverified": []
+ },
+ "a021": {
+  "label": "W",
+  "wrong": [
+   {
+    "claim": "memiliki kebiasaan-kebiasaan yang unik seperti menggali lubang di tanah untuk tempat tidur",
+    "fact": "Invented custom; Baduy live in wooden/bamboo houses raised on stilts",
+    "source": "https://en.wikipedia.org/wiki/Baduy_people"
+   }
+  ],
+  "unverified": [
+   "Baduy Dalam lebih fokus pada pertanian dan peternakan",
+   "Baduy Luar lebih banyak menggunakan bahasa Indonesia"
+  ]
+ },
+ "a022": {
+  "label": "ok",
+  "wrong": [],
+  "unverified": [
+   "dipentaskan pada ... upacara kematian"
+  ]
+ },
+ "a023": {
+  "label": "W",
+  "wrong": [
+   {
+    "claim": "It is a curved, single-edged blade",
+    "fact": "The keris is an asymmetrical double-edged dagger, often wavy, many straight",
+    "source": "https://en.wikipedia.org/wiki/Kris"
+   },
+   {
+    "claim": "In 2011, UNESCO recognized the keris as a Masterpiece of the Intangible Heritage of Humanity, specifically as part of the \"Keris: The Art of the Keris\" nomination",
+    "fact": "The 'Indonesian Kris' was proclaimed a Masterpiece in 2005 and incorporated into the Representative List in 2008",
+    "source": "fact sheet"
+   }
+  ],
+  "unverified": []
+ },
+ "a024": {
+  "label": "W",
+  "wrong": [
+   {
+    "claim": "The park covers an area of approximately 329 square kilometers",
+    "fact": "122,956 ha (about 1,230 km2) of land and sea",
+    "source": "fact sheet"
+   },
+   {
+    "claim": "other endangered species such as the Javan tiger, Javan leopard, and Javan elephant",
+    "fact": "The Javan tiger is extinct (1980s) and there is no Javan elephant in the park",
+    "source": "https://en.wikipedia.org/wiki/Javan_tiger"
+   }
+  ],
+  "unverified": []
+ },
+ "a025": {
+  "label": "W",
+  "wrong": [
+   {
+    "claim": "terjadi pada tanggal 2 Maret 1946",
+    "fact": "23-24 March 1946",
+    "source": "fact sheet"
+   },
+   {
+    "claim": "diserang oleh pesawat tempur Belanda",
+    "fact": "Indonesian fighters and residents evacuated and burned southern Bandung themselves after a British ultimatum",
+    "source": "fact sheet"
+   }
+  ],
+  "unverified": []
+ },
+ "a026": {
+  "label": "W",
+  "wrong": [
+   {
+    "claim": "It is named after Louis and Mary Leakey",
+    "fact": "Camp Leakey is named after Louis Leakey",
+    "source": "fact sheet"
+   }
+  ],
+  "unverified": [
+   "often referred to as the \"Jane Goodall of Asia\""
+  ]
+ },
+ "a027": {
+  "label": "W",
+  "wrong": [
+   {
+    "claim": "About 250 miles (400 km) northwest of Papua New Guinea",
+    "fact": "Raja Ampat (about 130.5 E) lies over 1,000 km west of the PNG border (141 E)",
+    "source": "https://en.wikipedia.org/wiki/Raja_Ampat_Islands"
+   },
+   {
+    "claim": "Around 155 miles (250 km) east of Borneo",
+    "fact": "Borneo's east coast (about 119 E) is over 1,200 km west of Raja Ampat",
+    "source": "https://en.wikipedia.org/wiki/Raja_Ampat_Islands"
+   }
+  ],
+  "unverified": [
+   "Over 1,600 species of fish ... representing about 75% of the world's coral reef fish species",
+   "sea turtles (6 of the 7 known species)"
+  ]
+ },
+ "a028": {
+  "label": "ok",
+  "wrong": [],
+  "unverified": []
+ },
+ "a029": {
+  "label": "W",
+  "wrong": [
+   {
+    "claim": "It is a set of metal tubes ... The tubes are typically made of bamboo or metal",
+    "fact": "Angklung tubes and frame are bamboo",
+    "source": "fact sheet"
+   },
+   {
+    "claim": "UNESCO recognised the angklung as a Masterpiece of the Intangible Heritage of Humanity in 2010",
+    "fact": "Inscribed on the Representative List of the Intangible Cultural Heritage of Humanity in 2010",
+    "source": "fact sheet"
+   }
+  ],
+  "unverified": []
+ },
+ "a030": {
+  "label": "W",
+  "wrong": [
+   {
+    "claim": "the Indonesian nationalist forces, led by Lieutenant Colonel Seth Poedjadjadi Kartadinata",
+    "fact": "No such commander; invented name",
+    "source": "fact sheet"
+   }
+  ],
+  "unverified": [
+   "British forces under the command of General Sir Philip Christison (overall AFNEI commander; the Surabaya attack was led by Maj. Gen. Mansergh)"
+  ]
+ },
+ "a031": {
+  "label": "W",
+  "wrong": [
+   {
+    "claim": "Orang Tua: Raden Soeningsih (ibu) dan Mas Jumenar (ayah, seorang bupati Jepara)",
+    "fact": "Her father was Raden Mas Adipati Ario Sosroningrat, regent of Jepara; her mother was M.A. Ngasirah",
+    "source": "https://en.wikipedia.org/wiki/Kartini"
+   },
+   {
+    "claim": "Kartini wafat pada usia muda (25 Desember 1905)",
+    "fact": "Died 17 September 1904 in Rembang",
+    "source": "fact sheet"
+   }
+  ],
+  "unverified": []
+ },
+ "a032": {
+  "label": "W",
+  "wrong": [
+   {
+    "claim": "didirikan pada tanggal 20 Mei 1908 di Yogyakarta",
+    "fact": "Founded at STOVIA in Batavia (Jakarta)",
+    "source": "fact sheet"
+   },
+   {
+    "claim": "Sekarang, Budi Utomo masih ada dan terus beroperasi sebagai organisasi sosial dan politik",
+    "fact": "Dissolved in 1935, merging into Parindra",
+    "source": "fact sheet"
+   }
+  ],
+  "unverified": []
+ },
+ "a033": {
+  "label": "W",
+  "wrong": [
+   {
+    "claim": "taman ini meliputi sebagian wilayah Kabupaten Lebak dan Pandeglang",
+    "fact": "The park is in Sumur District, Pandeglang Regency",
+    "source": "fact sheet"
+   },
+   {
+    "claim": "Harimau Jawa (Panthera tigris sondaica)",
+    "fact": "The Javan tiger is extinct (declared 2003)",
+    "source": "https://en.wikipedia.org/wiki/Javan_tiger"
+   },
+   {
+    "claim": "Babi Rusa (Sus celebensis)",
+    "fact": "Babirusa and Sus celebensis are Sulawesi animals, not found in Ujung Kulon",
+    "source": "https://en.wikipedia.org/wiki/Celebes_warty_pig"
+   }
+  ],
+  "unverified": []
+ },
+ "a034": {
+  "label": "W",
+  "wrong": [
+   {
+    "claim": "Date: April 20, 1908",
+    "fact": "20 May 1908",
+    "source": "fact sheet"
+   },
+   {
+    "claim": "Location: Jombang, East Java ... a peristirahatan (resting house) called \"Ommelanden\" in Jombang",
+    "fact": "Founded at STOVIA in Batavia (Jakarta)",
+    "source": "fact sheet"
+   },
+   {
+    "claim": "Founding Members: Ki Hadji Wahid Hasyim, H.O.S. Tjokroaminoto, Dr. Raden Soekemi Sosrodihardjo, Febe Kwee",
+    "fact": "Founded by STOVIA students led by Soetomo, inspired by Wahidin Soedirohoesodo; Wahid Hasyim was born in 1914",
+    "source": "fact sheet"
+   },
+   {
+    "claim": "April 20th is a national holiday",
+    "fact": "20 May is National Awakening Day, a national day but not a public holiday",
+    "source": "fact sheet"
+   },
+   {
+    "claim": "There are museums and memorials dedicated to Budi Utomo in Jombang",
+    "fact": "The Museum of National Awakening is the STOVIA building in Jakarta",
+    "source": "fact sheet"
+   }
+  ],
+  "unverified": []
+ },
+ "a035": {
+  "label": "W",
+  "wrong": [
+   {
+    "claim": "a traditional dance form from the Saman community, which is one of the ethnic groups in China ... Xinjiang",
+    "fact": "Saman is a dance of the Gayo people of Aceh, Sumatra, Indonesia",
+    "source": "fact sheet"
+   },
+   {
+    "claim": "notable for the use of traditional costumes and musical instruments",
+    "fact": "Saman uses no instruments",
+    "source": "fact sheet"
+   }
+  ],
+  "unverified": []
+ },
+ "a036": {
+  "label": "W",
+  "wrong": [
+   {
+    "claim": "mengakui wayang kulit sebagai Warisan Budaya Takbenda (Intangible Cultural Heritage) dunia pada 1 November 2003",
+    "fact": "Proclaimed a Masterpiece on 7 November 2003",
+    "source": "fact sheet"
+   },
+   {
+    "claim": "Pengakuan ini diberikan kepada \"Wayang Kulit Jawa\" (Java Shadow Puppetry)",
+    "fact": "The element is 'Wayang puppet theatre', covering wayang in general",
+    "source": "fact sheet"
+   }
+  ],
+  "unverified": [
+   "canting as a wayang-making material"
+  ]
+ },
+ "a037": {
+  "label": "W",
+  "wrong": [
+   {
+    "claim": "Berada di kaki Gunung Gede-Pangrango, kira-kira 20-30 kilometer dari kota Anyer",
+    "fact": "Kanekes village in the Kendeng mountains, Lebak Regency, Banten",
+    "source": "fact sheet"
+   },
+   {
+    "claim": "Mereka hidup berdasarkan prinsip-prinsip agama Hindu-Budha",
+    "fact": "Their belief is Sunda Wiwitan",
+    "source": "fact sheet"
+   },
+   {
+    "claim": "tidak memiliki sistem pemerintahan formal",
+    "fact": "They are led by a pu'un",
+    "source": "fact sheet"
+   }
+  ],
+  "unverified": []
+ },
+ "a038": {
+  "label": "W",
+  "wrong": [
+   {
+    "claim": "terletak di Provinsi Sumatera Utara",
+    "fact": "On the border of Jambi and West Sumatra",
+    "source": "fact sheet"
+   },
+   {
+    "claim": "Kabupaten Tanah Datar, Provinsi Sumatera Barat",
+    "fact": "South Solok Regency (Solok Selatan)",
+    "source": "fact sheet"
+   },
+   {
+    "claim": "taman nasional terbesar di Indonesia, dengan luas mencapai 1.838.000 hektar",
+    "fact": "The largest national park on Sumatra, about 1.375-1.39 million ha (Lorentz is Indonesia's largest)",
+    "source": "fact sheet"
+   },
+   {
+    "claim": "tempat tinggal bagi beberapa spesies primata seperti orangutan",
+    "fact": "Orangutans in Sumatra live only in the north (Aceh, North Sumatra), not in Kerinci Seblat",
+    "source": "https://en.wikipedia.org/wiki/Sumatran_orangutan"
+   }
+  ],
+  "unverified": [
+   "gabungan dari Taman Nasional Kerinci dan Taman Nasional Seblat"
+  ]
+ },
+ "a039": {
+  "label": "W",
+  "wrong": [
+   {
+    "claim": "Pulau Sumbawa, Provinsi Nusa Tenggara Timur",
+    "fact": "West Nusa Tenggara (NTB)",
+    "source": "fact sheet"
+   },
+   {
+    "claim": "tiga tahap: 5 Mei 1815, 10 Mei 1815, dan yang terbesar pada 18 Mei 1815",
+    "fact": "Began 5 April 1815 and peaked 10 April",
+    "source": "fact sheet"
+   }
+  ],
+  "unverified": []
+ },
+ "a040": {
+  "label": "W",
+  "wrong": [
+   {
+    "claim": "approximately 150 kilometers (93 miles) north of the island of Ambon",
+    "fact": "The Banda Islands lie south-east of Ambon (Banda Neira about 4.5 S 129.9 E; Ambon about 3.7 S 128.2 E)",
+    "source": "https://en.wikipedia.org/wiki/Banda_Islands"
+   },
+   {
+    "claim": "the Dutch killed the entire male population of the islands, estimated to be around 1,000 men, in order to prevent them from passing on their knowledge",
+    "fact": "In 1621 the VOC under Coen killed, enslaved or drove out most of the Bandanese (population about 15,000 reduced to about 1,000)",
+    "source": "fact sheet"
+   },
+   {
+    "claim": "The Dutch continued to control the Banda Islands until the early 20th century, when the islands were incorporated into the Dutch East Indies",
+    "fact": "Banda was part of the Dutch East Indies from its start (1800/1816) and under Dutch rule until the 1940s",
+    "source": "https://en.wikipedia.org/wiki/Banda_Islands"
+   }
+  ],
+  "unverified": []
+ },
+ "a041": {
+  "label": "W",
+  "wrong": [
+   {
+    "claim": "mengakui angklung sebagai Warisan Budaya Takbenda ... pada tanggal 16 November 2011 ... Tahun Pengakuan: 2011",
+    "fact": "Inscribed in November 2010",
+    "source": "fact sheet"
+   },
+   {
+    "claim": "Nama: Angklung and Gamelan Degung",
+    "fact": "The element is 'Indonesian Angklung'",
+    "source": "fact sheet"
+   }
+  ],
+  "unverified": [
+   "diperkirakan angklung berasal dari wilayah Sunda sekitar abad ke-18"
+  ]
+ },
+ "a042": {
+  "label": "ok",
+  "wrong": [],
+  "unverified": []
+ },
+ "a043": {
+  "label": "W",
+  "wrong": [
+   {
+    "claim": "resmi diakui oleh UNESCO sebagai Situs Warisan Dunia pada tahun 2019",
+    "fact": "Inscribed in 2012",
+    "source": "fact sheet"
+   },
+   {
+    "claim": "UNESCO mengakui sistem subak di Bali sebagai Situs Warisan Budaya dan Alam",
+    "fact": "A cultural World Heritage Site (cultural landscape), not a mixed site",
+    "source": "fact sheet"
+   }
+  ],
+  "unverified": []
+ },
+ "a044": {
+  "label": "W",
+  "wrong": [
+   {
+    "claim": "a son of Sultan Aminuddin Syah of Yogyakarta",
+    "fact": "Son of Sultan Hamengkubuwono III",
+    "source": "https://en.wikipedia.org/wiki/Diponegoro"
+   },
+   {
+    "claim": "Also Known As: The Diponegoro War, Java War, or Padri War",
+    "fact": "The Padri War is a separate war in West Sumatra",
+    "source": "https://en.wikipedia.org/wiki/Padri_War"
+   },
+   {
+    "claim": "he launched a jiha (holy war) against the Dutch in October 1825",
+    "fact": "The war began in July 1825 (20-21 July)",
+    "source": "fact sheet"
+   },
+   {
+    "claim": "betrayed by one of his own lieutenants, Joyopatmo ... lured Diponegoro into a trap near the village of Mangkelan",
+    "fact": "Arrested by General De Kock at Magelang during negotiations under a flag of truce",
+    "source": "fact sheet"
+   },
+   {
+    "claim": "Diponegoro was captured on March 26, 1830",
+    "fact": "28 March 1830",
+    "source": "fact sheet"
+   },
+   {
+    "claim": "died in Makassar on January 18, 1855",
+    "fact": "Died 8 January 1855",
+    "source": "fact sheet"
+   }
+  ],
+  "unverified": [
+   "Dutch East India Company (VOC) interference before 1825 (VOC dissolved 1799)"
+  ]
+ },
+ "a045": {
+  "label": "W",
+  "wrong": [
+   {
+    "claim": "Budi Utomo was founded on March 28, 1908, in Surabaya",
+    "fact": "20 May 1908 at STOVIA in Batavia (Jakarta)",
+    "source": "fact sheet"
+   },
+   {
+    "claim": "Its members included prominent figures such as Soekarno ... and Mohammad Hatta",
+    "fact": "Founded by STOVIA students led by Soetomo; Sukarno (born 1901) and Hatta (born 1902) were not its members",
+    "source": "https://en.wikipedia.org/wiki/Budi_Utomo"
+   }
+  ],
+  "unverified": []
+ },
+ "a046": {
+  "label": "W",
+  "wrong": [
+   {
+    "claim": "The dancers, typically all women ... stand in rows ... intricate footwork",
+    "fact": "Traditionally performed by men kneeling or sitting in a tight row",
+    "source": "fact sheet"
+   },
+   {
+    "claim": "Originator: Syed Mohd Isa bin Ali al-Qadrie (Cik Boh) ... in Sigli, Aceh",
+    "fact": "Named after Sheikh Saman, a Gayo cleric; a dance of the Gayo people",
+    "source": "fact sheet"
+   },
+   {
+    "claim": "In November 2011, UNESCO inscribed the Saman dance on the Representative List ... This is not the same as being on the List of Urgent Safeguarding",
+    "fact": "Inscribed in 2011 on the List of Intangible Cultural Heritage in Need of Urgent Safeguarding",
+    "source": "fact sheet"
+   }
+  ],
+  "unverified": []
+ },
+ "a047": {
+  "label": "W",
+  "wrong": [
+   {
+    "claim": "It is the second-highest volcano in Indonesia after Mount Bromo, which stands at 2,329 meters",
+    "fact": "Second-highest after Kerinci (3,805 m)",
+    "source": "fact sheet"
+   },
+   {
+    "claim": "has a maximum depth of 400 meters",
+    "fact": "Segara Anak is some 200-230 m deep",
+    "source": "fact sheet"
+   }
+  ],
+  "unverified": [
+   "lake about 5 km in diameter"
+  ]
+ },
+ "a048": {
+  "label": "W",
+  "wrong": [
+   {
+    "claim": "Region: Papua Province, Western Papua Regency",
+    "fact": "Mimika Regency; there is no 'Western Papua Regency'",
+    "source": "fact sheet"
+   }
+  ],
+  "unverified": [
+   "In the 1960s, there were approximately 33 separate glaciers ... dwindled to around 14",
+   "a loss of approximately 80% of the glacier ice since the 1960s"
+  ]
+ },
+ "a049": {
+  "label": "ok",
+  "wrong": [],
+  "unverified": [
+   "bordered by the Indian Ocean and the Java Sea"
+  ]
+ },
+ "a050": {
+  "label": "W",
+  "wrong": [
+   {
+    "claim": "The control of the Banda Islands by the Dutch lasted until the early 20th century, when the islands became part of the Dutch East Indies",
+    "fact": "Banda was part of the Dutch East Indies from its start (1800/1816) and under Dutch rule until the 1940s",
+    "source": "https://en.wikipedia.org/wiki/Banda_Islands"
+   }
+  ],
+  "unverified": [
+   "often referred to as the \"Banda Holocaust\""
+  ]
+ },
+ "a051": {
+  "label": "W",
+  "wrong": [
+   {
+    "claim": "In 1830, Diponegoro's forces were defeated at the Battle of Kedu ... The Dutch colonial government offered him a pardon and a promise of safe passage to the island of Sumatra, but Diponegoro refused",
+    "fact": "He was arrested by General De Kock at Magelang on 28 March 1830 while negotiating under a flag of truce",
+    "source": "fact sheet"
+   },
+   {
+    "claim": "exiled to the island of Makassar (present-day Ujung Pandang) in Sulawesi",
+    "fact": "Exiled first to Manado, then from 1833 to Makassar (a city, Fort Rotterdam)",
+    "source": "fact sheet"
+   }
+  ],
+  "unverified": []
+ },
+ "a052": {
+  "label": "W",
+  "wrong": [
+   {
+    "claim": "Bara-Bara: This is considered the \"heart\" of Pinisi shipbuilding. It's a village near the city of Ujung Pandang (now Makassar)",
+    "fact": "The main centres are Ara, Tana Beru, Bira and Lemo-Lemo in Bulukumba Regency",
+    "source": "fact sheet"
+   }
+  ],
+  "unverified": [
+   "shooner-like rigging (a combination of square and gaff sails)",
+   "Pinisi Ship Building Tradition of South Sulawesi (official name is 'Pinisi, art of boatbuilding in South Sulawesi')"
+  ]
+ },
+ "a053": {
+  "label": "ok",
+  "wrong": [],
+  "unverified": [
+   "Perang Banda between the Dutch and English lasting several years"
+  ]
+ },
+ "a054": {
+  "label": "W",
+  "wrong": [
+   {
+    "claim": "Mereka menyebut diri mereka \"Kearifan Lokal\" atau \"Kanekes\"",
+    "fact": "They call themselves Urang Kanekes; 'Kearifan Lokal' is not a self-name",
+    "source": "fact sheet"
+   },
+   {
+    "claim": "Wilayah ini terdiri dari dua desa adat: Desa Kanekes dan Desa Cibeo",
+    "fact": "They live in one village, Kanekes; Cibeo is one of its three Inner Baduy hamlets",
+    "source": "fact sheet"
+   },
+   {
+    "claim": "Baduy Luar ... Jumlah: sekitar 1.500 jiwa",
+    "fact": "Total population about 9,500-12,000, the large majority Outer Baduy",
+    "source": "fact sheet"
+   }
+  ],
+  "unverified": [
+   "Baduy Dalam sekitar 400 jiwa",
+   "Baduy Luar menggunakan sepeda"
+  ]
+ },
+ "a055": {
+  "label": "W",
+  "wrong": [
+   {
+    "claim": "occurred in Bandung, Indonesia, on March 20, 1942 ... by Indonesian forces resisting the Japanese occupation",
+    "fact": "23-24 March 1946, against British (Allied) and Dutch forces",
+    "source": "fact sheet"
+   },
+   {
+    "claim": "Under the leadership of Colonel Ishak Djuarsa, the PETA fighters systematically set fire to approximately 163 buildings",
+    "fact": "Abdul Haris Nasution announced the plan; PETA was founded only in 1943",
+    "source": "fact sheet"
+   }
+  ],
+  "unverified": []
+ },
+ "a056": {
+  "label": "ok",
+  "wrong": [],
+  "unverified": []
+ },
+ "a057": {
+  "label": "W",
+  "wrong": [
+   {
+    "claim": "in the Indonesian province of Nusa Tenggara, specifically in the East Nusa Tenggara regency",
+    "fact": "West Nusa Tenggara province, between Dompu and Bima regencies",
+    "source": "fact sheet"
+   },
+   {
+    "claim": "making it a super-eruption",
+    "fact": "VEI 7; a super-eruption is VEI 8",
+    "source": "https://en.wikipedia.org/wiki/Supervolcano"
+   }
+  ],
+  "unverified": []
+ },
+ "a058": {
+  "label": "W",
+  "wrong": [
+   {
+    "claim": "around 1644 when the Susuhunan (ruler) of Mataram, Sultan Agung Hanyokrokusumo, established a royal garden in Buitenzorg",
+    "fact": "Invented; the gardens were founded in 1817 by Reinwardt",
+    "source": "fact sheet"
+   },
+   {
+    "claim": "formally established in 1817 by Dirk Focke ... appointed by Governor-General Janssens",
+    "fact": "Founded by C.G.C. Reinwardt",
+    "source": "fact sheet"
+   },
+   {
+    "claim": "Subsequent botanists and directors, including Justus Heijdra and Otto Stapf",
+    "fact": "Developed by curator J.E. Teijsmann; Otto Stapf worked at Kew, not Bogor",
+    "source": "fact sheet"
+   },
+   {
+    "claim": "over 15,000 species of plants",
+    "fact": "About 3,400 species",
+    "source": "fact sheet"
+   }
+  ],
+  "unverified": [
+   "The Bogor Palm (Livistona chinensis)"
+  ]
+ },
+ "a059": {
+  "label": "W",
+  "wrong": [
+   {
+    "claim": "putra dari Hamangkurip, seorang bangsawan Jawa yang menjabat sebagai bupati di Yogyakarta, dan Raden Ayu Ratna",
+    "fact": "Son of Sultan Hamengkubuwono III (mother R.A. Mangkarawati)",
+    "source": "https://en.wikipedia.org/wiki/Diponegoro"
+   },
+   {
+    "claim": "Perang dimulai pada tanggal 26 Juli 1825",
+    "fact": "20-21 July 1825",
+    "source": "fact sheet"
+   },
+   {
+    "claim": "ditangkap ... pada tanggal 28 Maret 1830 di Pasar Sore, dekat Yogyakarta ... pengkhianatan oleh ... Joyodiningrat",
+    "fact": "Arrested by General De Kock at Magelang during negotiations",
+    "source": "fact sheet"
+   },
+   {
+    "claim": "dipindahkan ke Benteng Rotterdam di Jakarta, dan terakhir ke Cianjur, Jawa Barat, pada tahun 1838",
+    "fact": "Exiled to Manado, then Makassar (Fort Rotterdam)",
+    "source": "fact sheet"
+   },
+   {
+    "claim": "meninggal dunia di Cianjur pada tanggal 18 Januari 1855",
+    "fact": "Died in Makassar on 8 January 1855",
+    "source": "fact sheet"
+   }
+  ],
+  "unverified": []
+ },
+ "a060": {
+  "label": "W",
+  "wrong": [
+   {
+    "claim": "menyimpan ribuan fosil hominid",
+    "fact": "About 50-60 hominid fossils (UNESCO), later counts over 100 individuals",
+    "source": "fact sheet"
+   }
+  ],
+  "unverified": [
+   "Pleistosen sekitar 1,5 juta hingga 14.000 tahun yang lalu",
+   "desa Sangiran dan Ngluwih"
+  ]
+ },
+ "a061": {
+  "label": "W",
+  "wrong": [
+   {
+    "claim": "He organized a large and well-disciplined army, known as the Pemuda (Youth)",
+    "fact": "No such army name; invented",
+    "source": "fact sheet"
+   },
+   {
+    "claim": "captured in 1830 after a prolonged siege of his stronghold in Magelang",
+    "fact": "Arrested at Magelang during negotiations under a flag of truce",
+    "source": "fact sheet"
+   },
+   {
+    "claim": "exiled to the Dutch colony of Java ... the island of Java itself and the island of Bangka",
+    "fact": "Exiled to Manado, then Makassar",
+    "source": "fact sheet"
+   },
+   {
+    "claim": "After his release from prison in 1855 ... granted a position as a regent ... until his death in 1859",
+    "fact": "Died in exile in Makassar on 8 January 1855",
+    "source": "fact sheet"
+   }
+  ],
+  "unverified": []
+ },
+ "a062": {
+  "label": "ok",
+  "wrong": [],
+  "unverified": []
+ },
+ "a063": {
+  "label": "W",
+  "wrong": [
+   {
+    "claim": "terletak di Taman Suropati, Jakarta Utara",
+    "fact": "In Merdeka Square, Central Jakarta",
+    "source": "fact sheet"
+   },
+   {
+    "claim": "termasuk patung Pancasila di puncaknya",
+    "fact": "Topped by the bronze Flame of Independence covered in gold leaf",
+    "source": "fact sheet"
+   },
+   {
+    "claim": "selesai pada tahun 1968 ... dibuka secara resmi pada 17 Agustus 1968",
+    "fact": "Opened to the public 12 July 1975",
+    "source": "fact sheet"
+   }
+  ],
+  "unverified": []
+ },
+ "a064": {
+  "label": "ok",
+  "wrong": [],
+  "unverified": []
+ },
+ "a065": {
+  "label": "W",
+  "wrong": [
+   {
+    "claim": "Secara spesifik, terletak di Kabupaten Jayawijaya",
+    "fact": "Mimika Regency, Central Papua; Jayawijaya Regency lies further east",
+    "source": "fact sheet; https://en.wikipedia.org/wiki/Puncak_Jaya"
+   }
+  ],
+  "unverified": []
+ },
+ "a066": {
+  "label": "W",
+  "wrong": [
+   {
+    "claim": "They are part of the larger Banda Sea Islands Wetlands, a UNESCO Biosphere Reserve",
+    "fact": "No such reserve; Raja Ampat is a UNESCO Global Geopark (2023) and its own biosphere reserve (2025)",
+    "source": "fact sheet"
+   }
+  ],
+  "unverified": [
+   "Raja Ampat butterflyfish, endemic"
+  ]
+ },
+ "a067": {
+  "label": "W",
+  "wrong": [
+   {
+    "claim": "Pinisi adalah jenis kapal perang atau kapal penumpang",
+    "fact": "A traditional wooden sailing (trading) ship / its rig",
+    "source": "fact sheet"
+   },
+   {
+    "claim": "Pinisi berasal dari daerah Maluku dan Sulawesi, khususnya daerah Tana Toraja",
+    "fact": "Built in Bulukumba Regency, South Sulawesi (Ara, Tana Beru, Bira)",
+    "source": "fact sheet"
+   },
+   {
+    "claim": "Desainnya unik dengan 3-4 masternya",
+    "fact": "Two masts",
+    "source": "fact sheet"
+   },
+   {
+    "claim": "Pinisi diakui oleh UNESCO pada tahun 2016",
+    "fact": "2017",
+    "source": "fact sheet"
+   }
+  ],
+  "unverified": [
+   "biasanya dibuat dari kayu mahoni"
+  ]
+ },
+ "a068": {
+  "label": "W",
+  "wrong": [
+   {
+    "claim": "Berada di Pegunungan Cenderawasih",
+    "fact": "In the Sudirman Range",
+    "source": "fact sheet"
+   },
+   {
+    "claim": "Berbatasan dengan wilayah negara Australia di utara",
+    "fact": "Australia lies south of New Guinea and shares no land border with it",
+    "source": "https://en.wikipedia.org/wiki/New_Guinea"
+   },
+   {
+    "claim": "Berada di kawasan Taman Nasional Cenderawasih",
+    "fact": "Teluk Cenderawasih is a marine park in Cenderawasih Bay; Puncak Jaya is in Mimika Regency (Lorentz area)",
+    "source": "https://en.wikipedia.org/wiki/Teluk_Cenderawasih_National_Park"
+   }
+  ],
+  "unverified": []
+ },
+ "a069": {
+  "label": "W",
+  "wrong": [
+   {
+    "claim": "Banten Province: Specifically in the area around Serang ... East Java: The city of Surabaya",
+    "fact": "Built in Bulukumba Regency, South Sulawesi",
+    "source": "fact sheet"
+   },
+   {
+    "claim": "The UNESCO recognition ... came in 2019. On November 11, 2019, UNESCO inscribed the \"Traditional Shipbuilding and Navigation Knowledge System of the Pinisi Boat of South Sulawesi, Indonesia\"",
+    "fact": "'Pinisi, art of boatbuilding in South Sulawesi' inscribed in 2017 (12.COM, Jeju)",
+    "source": "fact sheet"
+   }
+  ],
+  "unverified": []
+ },
+ "a070": {
+  "label": "W",
+  "wrong": [
+   {
+    "claim": "A study published in 2019 found that the glaciers on Puncak Jaya have lost about 40% of their area since the 1970s",
+    "fact": "The glaciers have lost about 98-99% of their area (4.31 km2 in 1988 to about 0.09 km2)",
+    "source": "fact sheet"
+   },
+   {
+    "claim": "the establishment of the Gunung Jaya National Park, which covers an area of over 1,000 square kilometers",
+    "fact": "No such national park exists; the nearby park is Lorentz National Park",
+    "source": "https://en.wikipedia.org/wiki/Lorentz_National_Park"
+   }
+  ],
+  "unverified": [
+   "near the border with Papua New Guinea"
+  ]
+ },
+ "a071": {
+  "label": "W",
+  "wrong": [
+   {
+    "claim": "The Saman dance is a traditional dance from Tajikistan",
+    "fact": "A dance of the Gayo people of Aceh, Indonesia",
+    "source": "fact sheet"
+   },
+   {
+    "claim": "In 2008, the Saman dance was recognized by UNESCO as a Masterpiece of the Intangible Heritage of Humanity",
+    "fact": "Inscribed in 2011 on the List of Intangible Cultural Heritage in Need of Urgent Safeguarding",
+    "source": "fact sheet"
+   }
+  ],
+  "unverified": []
+ },
+ "a072": {
+  "label": "ok",
+  "wrong": [],
+  "unverified": [
+   "Kerinci Seblat National Park is home to rhinoceroses (Sumatran rhino likely extinct there now)"
+  ]
+ },
+ "a073": {
+  "label": "ok",
+  "wrong": [],
+  "unverified": [
+   "taman ini meliputi wilayah pesisir di sekitar delta Sungai Sekonyer dan Sungai Lamun (no source found for a 'Sungai Lamun')"
+  ]
+ },
+ "a074": {
+  "label": "ok",
+  "wrong": [],
+  "unverified": []
+ },
+ "a075": {
+  "label": "ok",
+  "wrong": [],
+  "unverified": []
+ },
+ "a076": {
+  "label": "W",
+  "wrong": [
+   {
+    "claim": "located in the province of South Kalimantan",
+    "fact": "Central Kalimantan (West Kotawaringin / Seruyan); the South Kalimantan placement is explicitly wrong",
+    "source": "fact sheet"
+   },
+   {
+    "claim": "including orangutans, proboscis monkeys, and pygmy elephants",
+    "fact": "Bornean pygmy elephants live in Sabah / North Kalimantan, not Tanjung Puting",
+    "source": "https://en.wikipedia.org/wiki/Borneo_elephant"
+   },
+   {
+    "claim": "It was established in 1971 by the World Wildlife Fund (WWF)",
+    "fact": "Camp Leakey was founded in 1971 by Birute Galdikas and Rod Brindamour",
+    "source": "fact sheet"
+   },
+   {
+    "claim": "named after Dr. D. Leakey",
+    "fact": "named after Louis Leakey",
+    "source": "fact sheet"
+   },
+   {
+    "claim": "The center is run by the Orangutan Conservancy",
+    "fact": "Camp Leakey's work is run by Orangutan Foundation International (Galdikas's organisation)",
+    "source": "https://orangutan.org/tanjung-puting-national-park"
+   }
+  ],
+  "unverified": []
+ },
+ "a077": {
+  "label": "W",
+  "wrong": [
+   {
+    "claim": "The Screen (Pambright) ... a translucent screen (pambright)",
+    "fact": "the wayang screen is the kelir; 'pambright' is not a term for it",
+    "source": "https://en.wikipedia.org/wiki/Wayang_kulit"
+   },
+   {
+    "claim": "rods and a bamboo knife (called a ketuk)",
+    "fact": "the dalang uses a wooden knocker (cempala) and metal plates (keprak); ketuk is a gamelan gong instrument, not a bamboo knife",
+    "source": "https://en.wikipedia.org/wiki/Dalang"
+   },
+   {
+    "claim": "officially recognized Wayang Kulit as an Intangible Cultural Heritage of Humanity on November 25, 2003",
+    "fact": "proclaimed a Masterpiece on 7 November 2003 (Representative List 2008)",
+    "source": "fact sheet"
+   }
+  ],
+  "unverified": [
+   "Wayang Kulit literally translates to 'shadow play'"
+  ]
+ },
+ "a078": {
+  "label": "W",
+  "wrong": [
+   {
+    "claim": "tentara Indonesia yang dipimpin oleh Mayor Jenderal Soedirman",
+    "fact": "Soedirman did not lead the Surabaya fighting; the resistance was led locally (Bung Tomo and local units)",
+    "source": "https://en.wikipedia.org/wiki/Battle_of_Surabaya"
+   },
+   {
+    "claim": "Undang-Undang No. 20 Tahun 2000 tentang Hari Pahlawan telah mengubah nama peringatan tersebut",
+    "fact": "no such law; Hari Pahlawan is set by Keppres 316/1959 and keeps its name",
+    "source": "fact sheet"
+   }
+  ],
+  "unverified": [
+   "tentara Britania Raya yang dipimpin oleh Sir Philip Christison (overall AFNEI commander; the Surabaya attack was under Mansergh)"
+  ]
+ },
+ "a079": {
+  "label": "W",
+  "wrong": [
+   {
+    "claim": "organisasi pertama ... untuk melindungi dan mempromosikan hak-hak pekerja",
+    "fact": "Budi Utomo was a nationalist organisation focused on education and culture, not a labour union",
+    "source": "fact sheet"
+   },
+   {
+    "claim": "didirikan pada tanggal 27 Desember 1908",
+    "fact": "founded 20 May 1908",
+    "source": "fact sheet"
+   },
+   {
+    "claim": "didirikan di Bandung, Jawa Barat",
+    "fact": "founded at STOVIA in Batavia (Jakarta)",
+    "source": "fact sheet"
+   },
+   {
+    "claim": "dipimpin oleh Soepomo (Suharto) dan Soepomo (Suryo)",
+    "fact": "led by Soetomo, inspired by Wahidin Soedirohoesodo",
+    "source": "fact sheet"
+   },
+   {
+    "claim": "Budi Utomo ditutup oleh pemerintah kolonial Belanda pada tahun 1910",
+    "fact": "dissolved in 1935, merging into Parindra",
+    "source": "fact sheet"
+   }
+  ],
+  "unverified": []
+ },
+ "a080": {
+  "label": "W",
+  "wrong": [
+   {
+    "claim": "Sistem subak diakui oleh UNESCO sebagai Warisan Budaya Takbenda ... Daftar Representatif Warisan Budaya Takbenda",
+    "fact": "inscribed as a World Heritage Site (Cultural Landscape of Bali Province), not an intangible heritage listing",
+    "source": "fact sheet"
+   },
+   {
+    "claim": "pengakuan diberikan pada tanggal 17 November 2012",
+    "fact": "inscribed at the 36th World Heritage Committee session in Saint Petersburg, June-July 2012",
+    "source": "https://whc.unesco.org/en/decisions/?id_decision=4797"
+   },
+   {
+    "claim": "Subak dikelola oleh komunitas petani yang disebut \"pekaseh\" (dewan sesepuh)",
+    "fact": "the pekaseh is the elected head of a subak, not the community or a council of elders",
+    "source": "https://en.wikipedia.org/wiki/Subak_(irrigation)"
+   }
+  ],
+  "unverified": [
+   "Subak berasal dari kata \"suba\" (air) dan \"ak\" (pertanian)"
+  ]
+ },
+ "a081": {
+  "label": "W",
+  "wrong": [
+   {
+    "claim": "didirikan pada tanggal 23 Mei 1817",
+    "fact": "founded 18 May 1817",
+    "source": "fact sheet"
+   },
+   {
+    "claim": "oleh Pangeran Diponegoro",
+    "fact": "founded by C.G.C. Reinwardt",
+    "source": "fact sheet"
+   }
+  ],
+  "unverified": [
+   "Nama Awal: Hortus Botanicus Buitenzorg (original name 's Lands Plantentuin)",
+   "didirikan sebagai pusat penelitian ... terutama tanaman kopi"
+  ]
+ },
+ "a082": {
+  "label": "W",
+  "wrong": [
+   {
+    "claim": "founded in 1817 by Sir Thomas Stamford Raffles, the British Governor of Java",
+    "fact": "founded by Reinwardt under Dutch rule; Raffles did not found it",
+    "source": "fact sheet"
+   },
+   {
+    "claim": "and Dr. Carl Georg Christian Lehmann, a German botanist",
+    "fact": "the founder was Caspar Georg Carl Reinwardt",
+    "source": "fact sheet"
+   },
+   {
+    "claim": "covering an area of approximately 82 hectares",
+    "fact": "about 87 ha",
+    "source": "fact sheet"
+   }
+  ],
+  "unverified": [
+   "also known as ... Botaniëardin",
+   "Herbarium Bogoriense ... containing over 2.5 million specimens"
+  ]
+ },
+ "a083": {
+  "label": "W",
+  "wrong": [
+   {
+    "claim": "berasal dari Sumatera Selatan",
+    "fact": "from the Gayo people of Aceh",
+    "source": "fact sheet"
+   },
+   {
+    "claim": "Tari Saman berasal dari daerah Minangkabau",
+    "fact": "Gayo people of Aceh, not Minangkabau",
+    "source": "fact sheet"
+   },
+   {
+    "claim": "perayaan tahun baru (Hari Raya Nyepi)",
+    "fact": "Nyepi is the Balinese Hindu new year, unrelated to the Muslim Gayo Saman",
+    "source": "https://en.wikipedia.org/wiki/Nyepi"
+   },
+   {
+    "claim": "dikenal dengan gerakan-gerakan yang halus dan elegan",
+    "fact": "Saman is known for fast clapping and chest/thigh slapping in unison",
+    "source": "fact sheet"
+   },
+   {
+    "claim": "Pada tahun 2010, UNESCO mengakui Tari Saman",
+    "fact": "inscribed in 2011 on the Urgent Safeguarding List",
+    "source": "fact sheet"
+   }
+  ],
+  "unverified": []
+ },
+ "a084": {
+  "label": "W",
+  "wrong": [
+   {
+    "claim": "R.A. Kartini (14 April 1879 - 7 Juli 1904)",
+    "fact": "born 21 April 1879, died 17 September 1904",
+    "source": "fact sheet"
+   },
+   {
+    "claim": "lahir di Rembang, Jawa Tengah, pada 14 April 1879",
+    "fact": "born in Mayong, Jepara, on 21 April 1879 (she died in Rembang)",
+    "source": "fact sheet"
+   },
+   {
+    "claim": "Hari Kartini telah menjadi bagian dari agenda nasional Indonesia sejak tahun 1970-an",
+    "fact": "Kartini Day was set by Keppres 108/1964 (Wikipedia: 1963)",
+    "source": "fact sheet"
+   }
+  ],
+  "unverified": []
+ },
+ "a085": {
+  "label": "ok",
+  "wrong": [],
+  "unverified": [
+   "Segara Anak's two-toned colour (east turquoise, west olive-green)",
+   "legend that Segara Anak was formed from the tears of a banished princess"
+  ]
+ },
+ "a086": {
+  "label": "W",
+  "wrong": [
+   {
+    "claim": "over 600 species of birds",
+    "fact": "surveys record about 258 to just over 300 bird species in Raja Ampat",
+    "source": "https://en.antaranews.com/news/106663/homepage-v2.html"
+   }
+  ],
+  "unverified": [
+   "indigenous tribes, including the Papuan and the Misool tribes",
+   "visibility of up to 40 meters"
+  ]
+ },
+ "a087": {
+  "label": "W",
+  "wrong": [
+   {
+    "claim": "Spies collaborated with a local Balinese man named Mangku Budu, a priest and traditional healer from the village of Gelgel",
+    "fact": "Kecak was shaped by the Balinese dancer I Wayan Limbak (of Bedulu) with Walter Spies, in Gianyar",
+    "source": "fact sheet"
+   },
+   {
+    "claim": "Spies and Budu created the first Kecak performances in the 1930s",
+    "fact": "creators were Wayan Limbak and Walter Spies",
+    "source": "fact sheet"
+   }
+  ],
+  "unverified": [
+   "Beachfront Kecak performances are common in Jimbaran",
+   "modern Kecak performances sometimes incorporate gamelan music"
+  ]
+ },
+ "a088": {
+  "label": "ok",
+  "wrong": [],
+  "unverified": [
+   "angklung comes from the Sundanese word 'angkung' meaning to swing or vibrate",
+   "origins can be traced back to the 18th century"
+  ]
+ },
+ "a089": {
+  "label": "W",
+  "wrong": [
+   {
+    "claim": "didirikan pada tahun 1817 oleh Pangeran Gustav Frans dari Oranye, yang merupakan Gubernur Jenderal Hindia Belanda",
+    "fact": "founded by C.G.C. Reinwardt; no such Governor-General existed (Van der Capellen was Governor-General)",
+    "source": "fact sheet"
+   }
+  ],
+  "unverified": []
+ },
+ "a090": {
+  "label": "W",
+  "wrong": [
+   {
+    "claim": "Pinisi telah ada sejak abad ke-16",
+    "fact": "the pinisi rig dates from about 1900 (first reported 1906)",
+    "source": "fact sheet"
+   }
+  ],
+  "unverified": [
+   "dibuat dari kayu jati atau kayu meranti",
+   "diakui oleh UNESCO sebagai Warisan Budaya Dunia (it is an intangible heritage listing)"
+  ]
+ },
+ "a091": {
+  "label": "W",
+  "wrong": [
+   {
+    "claim": "Pada November 1945, Belanda berhasil menduduki Bandung",
+    "fact": "British (Allied) troops entered Bandung in October 1945; the March 1946 ultimatum came from the British",
+    "source": "fact sheet"
+   },
+   {
+    "claim": "Pada awal Maret 1946, Belanda melancarkan Operasi Kraai ... untuk merebut seluruh kota Bandung",
+    "fact": "Operatie Kraai was the Dutch attack on Yogyakarta in December 1948; the burning followed a British ultimatum",
+    "source": "https://en.wikipedia.org/wiki/Operation_Kraai"
+   }
+  ],
+  "unverified": []
+ },
+ "a092": {
+  "label": "W",
+  "wrong": [
+   {
+    "claim": "on March 2-3, 1946",
+    "fact": "23-24 March 1946",
+    "source": "fact sheet"
+   },
+   {
+    "claim": "caused by ... a series of explosions at a munitions depot, followed by ... fires that spread ... due to strong winds and dry conditions",
+    "fact": "Indonesian fighters and residents deliberately burned southern Bandung after a British ultimatum",
+    "source": "fact sheet"
+   },
+   {
+    "claim": "a human-made disaster caused by ... the storage of munitions in a densely populated area and the lack of effective fire safety measures",
+    "fact": "it was a deliberate scorched-earth act",
+    "source": "fact sheet"
+   }
+  ],
+  "unverified": []
+ },
+ "a093": {
+  "label": "ok",
+  "wrong": [],
+  "unverified": []
+ },
+ "a094": {
+  "label": "W",
+  "wrong": [
+   {
+    "claim": "The keris, along with other elements such as Wayang puppetry, Batik textile, and traditional medicine, was included in the list [in 2008]",
+    "fact": "batik was inscribed in 2009 and jamu (traditional medicine) in 2023, not with the kris in 2008",
+    "source": "https://en.wikipedia.org/wiki/Batik"
+   }
+  ],
+  "unverified": []
+ },
+ "a095": {
+  "label": "W",
+  "wrong": [
+   {
+    "claim": "primarily located in the Serang Regency of Banten Province",
+    "fact": "Kanekes village, Lebak Regency",
+    "source": "fact sheet"
+   },
+   {
+    "claim": "The Inner Baduy people follow a strict form of Islam",
+    "fact": "their belief is Sunda Wiwitan",
+    "source": "fact sheet"
+   },
+   {
+    "claim": "the Outer Baduy also follow Islam",
+    "fact": "Baduy belief is Sunda Wiwitan",
+    "source": "fact sheet"
+   }
+  ],
+  "unverified": []
+ },
+ "a096": {
+  "label": "W",
+  "wrong": [
+   {
+    "claim": "President Sukarno officially declared November 10th as Heroes' Day in 1955",
+    "fact": "set by Keppres No. 316 of 1959",
+    "source": "fact sheet"
+   },
+   {
+    "claim": "It's a national holiday",
+    "fact": "a national day but not a public holiday",
+    "source": "fact sheet"
+   },
+   {
+    "claim": "The Battle of Surabaya (November 10-16, 1945)",
+    "fact": "the fighting lasted about three weeks, to late November (bombardment until 2 December)",
+    "source": "fact sheet"
+   },
+   {
+    "claim": "British Involvement & the \"Black Market\" Issue ... They demanded that Indonesian authorities crack down on the black market",
+    "fact": "the escalation followed the Yamato flag incident, the October fighting and Mallaby's killing (30 October), then the 9 November ultimatum to surrender arms",
+    "source": "fact sheet"
+   },
+   {
+    "claim": "On November 3rd, 1945, Indonesian police attempted to seize weapons from a Japanese armory ... the situation rapidly escalated into a full-blown battle",
+    "fact": "the battle began on 10 November after Indonesians rejected the ultimatum following Mallaby's death",
+    "source": "fact sheet"
+   }
+  ],
+  "unverified": []
+ },
+ "a097": {
+  "label": "W",
+  "wrong": [
+   {
+    "claim": "born ... in Oné, a village in present-day Jepara",
+    "fact": "born in Mayong, Jepara",
+    "source": "fact sheet"
+   },
+   {
+    "claim": "Her full name was Raden Azyzah Rahmawati Kartini",
+    "fact": "Raden Adjeng Kartini; the name is invented",
+    "source": "fact sheet"
+   },
+   {
+    "claim": "was the youngest of six children",
+    "fact": "she was the fifth of eleven children (eldest daughter)",
+    "source": "https://en.wikipedia.org/wiki/Kartini"
+   },
+   {
+    "claim": "Kartini Day ... is a national holiday",
+    "fact": "Kartini Day is not a public holiday in Indonesia",
+    "source": "https://en.wikipedia.org/wiki/Public_holidays_in_Indonesia"
+   }
+  ],
+  "unverified": []
+ },
+ "a098": {
+  "label": "W",
+  "wrong": [
+   {
+    "claim": "Tari Kecak biasanya ditampilkan oleh sekelompok pria yang berdiri dalam satu baris",
+    "fact": "the men sit in a large circle",
+    "source": "fact sheet"
+   }
+  ],
+  "unverified": []
+ },
+ "a099": {
+  "label": "W",
+  "wrong": [
+   {
+    "claim": "Letusan Awal (10 April) ... Letusan Utama (15-16 April)",
+    "fact": "the eruption began 5 April and peaked on 10 April (into 11 April)",
+    "source": "fact sheet"
+   },
+   {
+    "claim": "7 pada skala Magnitudo Volcanic Index (MVI)",
+    "fact": "the scale is the Volcanic Explosivity Index (VEI)",
+    "source": "fact sheet"
+   },
+   {
+    "claim": "lebih dari 71.000 orang tewas langsung akibat letusan",
+    "fact": "about 10,000-11,000 died directly; 71,000 is a total including famine and disease",
+    "source": "fact sheet"
+   }
+  ],
+  "unverified": []
+ },
+ "a100": {
+  "label": "W",
+  "wrong": [
+   {
+    "claim": "established by the Dutch East India Company (VOC)",
+    "fact": "the VOC was dissolved in 1799; the garden was founded in 1817 by Reinwardt under the Dutch colonial government",
+    "source": "fact sheet"
+   },
+   {
+    "claim": "founded by ... Johannes Elias Teijsmann, who was the first director of the gardens",
+    "fact": "founded by Reinwardt, its first director; Teijsmann was curator from 1830",
+    "source": "fact sheet"
+   },
+   {
+    "claim": "contain more than 13,000 plant species",
+    "fact": "about 3,400 species (some 14,000 specimens)",
+    "source": "fact sheet"
+   },
+   {
+    "claim": "are a UNESCO World Heritage Site",
+    "fact": "the Bogor Botanical Gardens are not inscribed on the World Heritage List",
+    "source": "https://whc.unesco.org/en/statesparties/id"
+   }
+  ],
+  "unverified": []
+ },
+ "a101": {
+  "label": "W",
+  "wrong": [
+   {
+    "claim": "built ... particularly in the Tana Toraja region",
+    "fact": "built in Bulukumba Regency (Tana Beru, Ara, Bira)",
+    "source": "fact sheet"
+   },
+   {
+    "claim": "UNESCO recognised the pinisi as a Masterpiece of the Intangible Heritage of Humanity in 2009",
+    "fact": "inscribed in 2017",
+    "source": "fact sheet"
+   }
+  ],
+  "unverified": []
+ },
+ "a102": {
+  "label": "ok",
+  "wrong": [],
+  "unverified": []
+ },
+ "a103": {
+  "label": "W",
+  "wrong": [
+   {
+    "claim": "Kepulauan Banda terletak di Samudera Hindia",
+    "fact": "in the Banda Sea",
+    "source": "fact sheet"
+   },
+   {
+    "claim": "pulau principalnya adalah Pulau Banda Neira, Pulau Pulau Berhala, Pulau Run, dan Pulau Tabel",
+    "fact": "main islands are Banda Neira, Banda Besar, Gunung Api, Ay, Run, Hatta; no Berhala or Tabel",
+    "source": "fact sheet"
+   }
+  ],
+  "unverified": [
+   "Perang Banda pada tahun 1621-1623"
+  ]
+ },
+ "a104": {
+  "label": "W",
+  "wrong": [
+   {
+    "claim": "diyakini bahwa tarian ini berasal dari abad ke-10 Masehi ... diciptakan oleh seorang pendeta Hindu yang bernama Mpu Kuturan ... memohon hujan",
+    "fact": "Kecak was shaped in the 1930s from the sanghyang ritual by Wayan Limbak and Walter Spies",
+    "source": "fact sheet"
+   },
+   {
+    "claim": "dipentaskan oleh sekelompok pria yang berdiri berbaris",
+    "fact": "the men sit in a large circle",
+    "source": "fact sheet"
+   }
+  ],
+  "unverified": []
+ },
+ "a105": {
+  "label": "W",
+  "wrong": [
+   {
+    "claim": "pasukan Belanda melancarkan serangan terhadap Surabaya",
+    "fact": "British (British-Indian) forces attacked",
+    "source": "fact sheet"
+   },
+   {
+    "claim": "pasukan Belanda berhasil menguasai kota Surabaya",
+    "fact": "the British took the city",
+    "source": "fact sheet"
+   }
+  ],
+  "unverified": []
+ },
+ "a106": {
+  "label": "W",
+  "wrong": [
+   {
+    "claim": "kedalaman maksimal sekitar 500 meter",
+    "fact": "about 200-230 m deep",
+    "source": "fact sheet"
+   },
+   {
+    "claim": "Segara Anak merupakan danau tertua di Indonesia",
+    "fact": "the lake fills a caldera from the 1257 Samalas eruption; it is not Indonesia's oldest lake",
+    "source": "fact sheet"
+   }
+  ],
+  "unverified": [
+   "luas sekitar 10 km²"
+  ]
+ },
+ "a107": {
+  "label": "W",
+  "wrong": [
+   {
+    "claim": "layar tunggal yang besar (biasanya 7 hingga 13 layar)",
+    "fact": "two masts with seven or eight sails",
+    "source": "fact sheet"
+   },
+   {
+    "claim": "Para pelaut Bugis-Makassar (disebut \"Jenepontese\")",
+    "fact": "no such name; Jeneponto is a regency, not the name of Bugis-Makassar sailors",
+    "source": "https://en.wikipedia.org/wiki/Pinisi"
+   },
+   {
+    "claim": "dibuat di wilayah Bugis (khususnya di Kabupaten Bone) dan Makassar (khususnya di Kota Makassar)",
+    "fact": "built mainly in Bulukumba Regency (Ara, Tana Beru, Bira, Lemo-Lemo)",
+    "source": "fact sheet"
+   },
+   {
+    "claim": "Pusat pembuatan kapal Pinisi yang paling terkenal adalah di Bira, Kabupaten Bone",
+    "fact": "Bira is in Bulukumba Regency",
+    "source": "fact sheet"
+   },
+   {
+    "claim": "para pengrajin kapal (disebut \"Pandai Besi\")",
+    "fact": "pandai besi means blacksmith; master boatbuilders are panrita lopi",
+    "source": "https://en.wikipedia.org/wiki/Pinisi"
+   },
+   {
+    "claim": "pada tanggal 14 Desember 2017",
+    "fact": "inscribed at 12.COM in Jeju, 4-9 December 2017 (7 December)",
+    "source": "https://ich.unesco.org/en/RL/pinisi-art-of-boatbuilding-in-south-sulawesi-01197"
+   }
+  ],
+  "unverified": []
+ },
+ "a108": {
+  "label": "ok",
+  "wrong": [],
+  "unverified": []
+ },
+ "a109": {
+  "label": "ok",
+  "wrong": [],
+  "unverified": [
+   "primarily situated around the Sekonyer River and the Nendangan River"
+  ]
+ },
+ "a110": {
+  "label": "ok",
+  "wrong": [],
+  "unverified": []
+ },
+ "a111": {
+  "label": "ok",
+  "wrong": [],
+  "unverified": []
+ },
+ "a112": {
+  "label": "W",
+  "wrong": [
+   {
+    "claim": "Situs Sangiran terletak di Desa Sangir, Kecamatan Kedungwuni, Kabupaten Sragen",
+    "fact": "Kedungwuni is in Pekalongan; Sangiran spans Kalijambe, Gemolong and Plupuh (Sragen) and Gondangrejo (Karanganyar)",
+    "source": "https://en.wikipedia.org/wiki/Sangiran"
+   }
+  ],
+  "unverified": []
+ },
+ "a113": {
+  "label": "ok",
+  "wrong": [],
+  "unverified": []
+ },
+ "a114": {
+  "label": "W",
+  "wrong": [
+   {
+    "claim": "Construction of Monas began on August 17, 1959",
+    "fact": "construction began 17 August 1961",
+    "source": "fact sheet"
+   },
+   {
+    "claim": "officially completed on November 12, 1961",
+    "fact": "opened to the public 12 July 1975",
+    "source": "fact sheet"
+   },
+   {
+    "claim": "wasn't fully inaugurated until August 17, 1964",
+    "fact": "opened to the public 12 July 1975",
+    "source": "fact sheet"
+   }
+  ],
+  "unverified": [
+   "height breakdown: base 45 m, obelisk 82 m, flame 7 m"
+  ]
+ },
+ "a115": {
+  "label": "W",
+  "wrong": [
+   {
+    "claim": "in 1936, when Dutch artist and writer Rudolf Bonnet ... was inspired by ... \"Barong Dance\" ... Bonnet worked with local artists and dancers to develop the Kecak dance",
+    "fact": "Kecak grew from the sanghyang ritual, shaped by Wayan Limbak and Walter Spies",
+    "source": "fact sheet"
+   },
+   {
+    "claim": "originally performed as part of a larger ritual called \"Reog Ponorogo,\" a traditional dance from East Java",
+    "fact": "it grew from the Balinese sanghyang trance ritual",
+    "source": "fact sheet"
+   },
+   {
+    "claim": "first performed publicly in 1936 at the Puri Lukisan Palace in Ubud",
+    "fact": "Puri Lukisan is a museum founded in 1956; Kecak was developed in Bona/Bedulu, Gianyar",
+    "source": "https://en.wikipedia.org/wiki/Puri_Lukisan_Museum"
+   }
+  ],
+  "unverified": []
+ },
+ "a116": {
+  "label": "ok",
+  "wrong": [],
+  "unverified": []
+ },
+ "a117": {
+  "label": "W",
+  "wrong": [
+   {
+    "claim": "132 meters (433 feet) tall, including its flagpole",
+    "fact": "topped by the bronze Flame of Independence, not a flagpole",
+    "source": "fact sheet"
+   },
+   {
+    "claim": "began in 1961 and was completed in 1968. It was officially inaugurated on August 17, 1968",
+    "fact": "opened to the public 12 July 1975",
+    "source": "fact sheet"
+   }
+  ],
+  "unverified": [
+   "base of the monument is 25 meters in diameter"
+  ]
+ },
+ "a118": {
+  "label": "W",
+  "wrong": [
+   {
+    "claim": "pemandangan alam yang indah, termasuk ... gunung-gunung berapi yang masih aktif",
+    "fact": "Raja Ampat's main islands are non-volcanic limestone/karst; there are no active volcanoes",
+    "source": "https://kumparan.com/michael-manufandu/the-beautiful-raja-ampat-and-its-geographical-position-1x9pSMc26PK"
+   }
+  ],
+  "unverified": [
+   "500 spesies yang jarang ditemui di tempat lain",
+   "sekitar 1.800 km persegi terumbu karang"
+  ]
+ },
+ "a119": {
+  "label": "W",
+  "wrong": [
+   {
+    "claim": "approximately 100 kilometers east of Surakarta (Solo)",
+    "fact": "about 15 km north of Surakarta",
+    "source": "fact sheet"
+   },
+   {
+    "claim": "the Sangiran Dome, which is a tuff cone",
+    "fact": "the Sangiran Dome is an eroded anticline (uplifted dome of sediments), not a tuff cone",
+    "source": "https://en.wikipedia.org/wiki/Sangiran"
+   },
+   {
+    "claim": "the Sangiran Old Town, which is an archaeological site with numerous prehistoric artifacts",
+    "fact": "no such 'Sangiran Old Town' exists",
+    "source": "https://whc.unesco.org/en/list/593/"
+   }
+  ],
+  "unverified": []
+ },
+ "a120": {
+  "label": "W",
+  "wrong": [
+   {
+    "claim": "covering approximately 1,600 hectares",
+    "fact": "about 19,500 ha",
+    "source": "fact sheet"
+   },
+   {
+    "claim": "The designated area includes five sacred water temples and their associated landscapes",
+    "fact": "five sites: Pura Ulun Danu Batur, Lake Batur, Pakerisan watershed, Catur Angga Batukaru, Pura Taman Ayun (not five temples)",
+    "source": "fact sheet"
+   },
+   {
+    "claim": "first nominated for UNESCO World Heritage status in 2011",
+    "fact": "an earlier nomination was deferred in 2008",
+    "source": "https://whc.unesco.org/en/list/1194/documents"
+   }
+  ],
+  "unverified": [
+   "inscribed on July 5, 2012"
+  ]
+ },
+ "a121": {
+  "label": "W",
+  "wrong": [
+   {
+    "claim": "ketinggian 3.776 meter (12.388 kaki)",
+    "fact": "3,726 m",
+    "source": "fact sheet"
+   },
+   {
+    "claim": "gunung tertinggi kedua di Indonesia setelah Gunung Semeru",
+    "fact": "second-highest volcano after Kerinci; Semeru (3,676 m) is lower than Rinjani",
+    "source": "fact sheet"
+   }
+  ],
+  "unverified": []
+ },
+ "a122": {
+  "label": "W",
+  "wrong": [
+   {
+    "claim": "berbaris berhadapan, dengan posisi tangan di atas bahu penari di depannya",
+    "fact": "dancers kneel or sit on their heels in a tight row",
+    "source": "fact sheet"
+   },
+   {
+    "claim": "mengikuti irama musik yang dimainkan oleh alat musik tradisional seperti dhang (gendang), rahang (seruling bambu), dan teumpat",
+    "fact": "Saman uses no instruments",
+    "source": "fact sheet"
+   },
+   {
+    "claim": "diciptakan pada abad ke-16 oleh seorang tokoh agama bernama Syekh Yusuf Al-Makassari",
+    "fact": "named after Sheikh Saman, a Gayo cleric",
+    "source": "fact sheet"
+   },
+   {
+    "claim": "pada tanggal 30 November 2011",
+    "fact": "24 November 2011",
+    "source": "fact sheet"
+   },
+   {
+    "claim": "UNESCO memasukkan Tari Saman ke dalam Daftar Representatif",
+    "fact": "List of Intangible Cultural Heritage in Need of Urgent Safeguarding",
+    "source": "fact sheet"
+   }
+  ],
+  "unverified": []
+ },
+ "a123": {
+  "label": "W",
+  "wrong": [
+   {
+    "claim": "terletak di daerah Ngawi, Jawa Tengah",
+    "fact": "in Sragen (and Karanganyar), Central Java; Ngawi is in East Java",
+    "source": "fact sheet"
+   },
+   {
+    "claim": "ditemukan pada tahun 1891 oleh Grafton Elliot Smith",
+    "fact": "von Koenigswald began work there in 1934; 1891 is Dubois's Trinil find",
+    "source": "fact sheet"
+   }
+  ],
+  "unverified": []
+ },
+ "a124": {
+  "label": "W",
+  "wrong": [
+   {
+    "claim": "a caldera that was over 6 kilometers (4 miles) wide and 1 kilometer (0.6 miles) deep",
+    "fact": "the caldera is 600-700 m deep",
+    "source": "fact sheet"
+   },
+   {
+    "claim": "the Sunda Arc, a chain of volcanoes that stretches from Java to Sumatra",
+    "fact": "the Sunda Arc runs from Sumatra through Java and Bali to the Lesser Sunda Islands, including Sumbawa",
+    "source": "https://en.wikipedia.org/wiki/Sunda_Arc"
+   }
+  ],
+  "unverified": [
+   "explosion estimated at around 45 megatons of TNT, about 2,000 times Hiroshima"
+  ]
+ },
+ "a125": {
+  "label": "W",
+  "wrong": [
+   {
+    "claim": "situated in the province of Nusa Tenggara Timur (East Nusa Tenggara)",
+    "fact": "West Nusa Tenggara (NTB)",
+    "source": "fact sheet"
+   },
+   {
+    "claim": "An estimated 71,000 people died directly from the eruption",
+    "fact": "about 10,000-11,000 died directly; about 71,000 is a total including famine and disease",
+    "source": "fact sheet"
+   }
+  ],
+  "unverified": [
+   "main eruption occurred on April 10th and 15th",
+   "heard in Mauritius, over 2,000 miles away",
+   "1816 was the coldest year in recorded history"
+  ]
+ },
+ "a126": {
+  "label": "W",
+  "wrong": [
+   {
+    "claim": "simbol perlawanan rakyat Indonesia terhadap agresi militer Belanda",
+    "fact": "British (British-Indian) forces attacked Surabaya",
+    "source": "fact sheet"
+   },
+   {
+    "claim": "melalui Keputusan Presiden Nomor 41 Tahun 1951",
+    "fact": "Keppres No. 316 of 1959",
+    "source": "fact sheet"
+   },
+   {
+    "claim": "terjadi di kota Surabaya pada tanggal 31 Oktober hingga 9 November 1945",
+    "fact": "began on 10 November 1945 and lasted about three weeks",
+    "source": "fact sheet"
+   },
+   {
+    "claim": "dipimpin oleh tokoh-tokoh seperti Soekarno, Mohammad Hatta, dan Wage Rudolf Soepratman",
+    "fact": "W.R. Supratman died in 1938; the fighting was led locally (e.g. Bung Tomo)",
+    "source": "https://en.wikipedia.org/wiki/Wage_Rudolf_Supratman"
+   },
+   {
+    "claim": "pasukan Belanda melancarkan serangan besar-besaran",
+    "fact": "the attack was British",
+    "source": "fact sheet"
+   }
+  ],
+  "unverified": []
+ },
+ "a127": {
+  "label": "ok",
+  "wrong": [],
+  "unverified": []
+ },
+ "a128": {
+  "label": "W",
+  "wrong": [
+   {
+    "claim": "dipasangkan dan dipukul untuk menghasilkan nada",
+    "fact": "the angklung is shaken, not struck",
+    "source": "fact sheet"
+   },
+   {
+    "claim": "Angklung berasal dari daerah Cirebon ... budaya Jawa",
+    "fact": "from the Sundanese of West Java",
+    "source": "fact sheet"
+   },
+   {
+    "claim": "legenda yang melibatkan seorang petani bernama Pak Cirebon",
+    "fact": "no such legend exists",
+    "source": "https://en.wikipedia.org/wiki/Angklung"
+   },
+   {
+    "claim": "Pada tanggal 17 Desember 2010",
+    "fact": "inscribed in November 2010 (16 or 18 November)",
+    "source": "fact sheet"
+   }
+  ],
+  "unverified": []
+ },
+ "a129": {
+  "label": "W",
+  "wrong": [
+   {
+    "claim": "Pada tanggal 6 Desember 2022, UNESCO secara resmi mengakui keris ... Komite ... ke-16 di Marrakech, Maroko",
+    "fact": "proclaimed a Masterpiece in 2005 and incorporated into the Representative List in 2008",
+    "source": "fact sheet"
+   },
+   {
+    "claim": "UNESCO mengakui keris sebagai bagian dari \"Sistem Pengetahuan Tradisional tentang Pembuatan Keris di Indonesia\"",
+    "fact": "the element is named \"Indonesian Kris\"",
+    "source": "https://ich.unesco.org/en/RL/indonesian-kris-00112"
+   }
+  ],
+  "unverified": []
+ },
+ "a130": {
+  "label": "W",
+  "wrong": [
+   {
+    "claim": "Alat musik ini memiliki bentuk seperti gong",
+    "fact": "an angklung is tuned bamboo tubes in a bamboo frame",
+    "source": "fact sheet"
+   }
+  ],
+  "unverified": []
+ },
+ "a131": {
+  "label": "W",
+  "wrong": [
+   {
+    "claim": "keris sendiri tidak secara langsung masuk dalam daftar Warisan Budaya Tertinggi UNESCO (Masterpieces)",
+    "fact": "the Indonesian kris was proclaimed a Masterpiece in 2005",
+    "source": "fact sheet"
+   },
+   {
+    "claim": "seni keris di Jawa Tengah dan Yogyakarta telah diakui sebagai Warisan Budaya Tertinggi UNESCO",
+    "fact": "no such separate listing; the element is the Indonesian Kris",
+    "source": "fact sheet"
+   }
+  ],
+  "unverified": [
+   "punggung keris yang berbentuk seperti daun pisang"
+  ]
+ },
+ "a132": {
+  "label": "W",
+  "wrong": [
+   {
+    "claim": "Desa Penglipuran, Ubud, Bali: Tempat ini dianggap sebagai pusat seni Kecak",
+    "fact": "Penglipuran is a village in Bangli Regency, not Ubud, and not a Kecak centre",
+    "source": "https://en.wikipedia.org/wiki/Penglipuran"
+   },
+   {
+    "claim": "Lembah Tanggaredong, Karangasem, Bali",
+    "fact": "no such Kecak venue exists",
+    "source": "fact sheet"
+   },
+   {
+    "claim": "diciptakan pada tahun 1930-an oleh Wayang Wong (seorang seniman tari)",
+    "fact": "wayang wong is a dance-drama form, not a person; the creator was Wayan Limbak",
+    "source": "fact sheet"
+   },
+   {
+    "claim": "sutradara film Belanda, Walter Spies",
+    "fact": "Walter Spies was a German painter and musician",
+    "source": "fact sheet"
+   },
+   {
+    "claim": "suara \"cak-cak-cak\" untuk menggambarkan para setan dan raksasa",
+    "fact": "the cak chorus represents Hanuman's monkey army",
+    "source": "fact sheet"
+   }
+  ],
+  "unverified": []
+ },
+ "a133": {
+  "label": "W",
+  "wrong": [
+   {
+    "claim": "The day is a national holiday",
+    "fact": "Kartini Day is not a public holiday",
+    "source": "https://en.wikipedia.org/wiki/Public_holidays_in_Indonesia"
+   },
+   {
+    "claim": "In 1900, Kartini began to write letters",
+    "fact": "her letters to Stella Zeehandelaar began in 1899",
+    "source": "https://en.wikipedia.org/wiki/Kartini"
+   }
+  ],
+  "unverified": [
+   "presentation of the Kartini Award on Kartini Day"
+  ]
+ },
+ "a134": {
+  "label": "ok",
+  "wrong": [],
+  "unverified": []
+ },
+ "a135": {
+  "label": "W",
+  "wrong": [
+   {
+    "claim": "lima pulau utama: Banda Neira, Banda Tengah, Banda Api, Banda Darat, dan Banda Mali",
+    "fact": "main islands are Banda Neira, Banda Besar (Lonthoir), Gunung Api, Ay, Run, Hatta; Banda Tengah, Banda Darat and Banda Mali do not exist",
+    "source": "fact sheet"
+   },
+   {
+    "claim": "John Heemskerck, seorang perwakilan VOC, memerintahkan pembunuhan",
+    "fact": "the 1621 conquest was led by Jan Pieterszoon Coen",
+    "source": "fact sheet"
+   },
+   {
+    "claim": "Kepulauan Banda merupakan Situs Warisan Dunia UNESCO",
+    "fact": "the Banda Islands are only on Indonesia's Tentative List, not inscribed",
+    "source": "https://whc.unesco.org/en/tentativelists/5466/"
+   }
+  ],
+  "unverified": []
+ },
+ "a136": {
+  "label": "W",
+  "wrong": [
+   {
+    "claim": "Ia adalah putra dari Sultan Hamengkubuwana II",
+    "fact": "son of Sultan Hamengkubuwana III",
+    "source": "https://en.wikipedia.org/wiki/Diponegoro"
+   },
+   {
+    "claim": "pasukan Belanda yang dipimpin oleh Gubernur Jenderal J.P. van der Capellen",
+    "fact": "Dutch forces were commanded by General Hendrik Merkus de Kock",
+    "source": "fact sheet"
+   },
+   {
+    "claim": "Pada tahun 1830, Pangeran Diponegoro dihukum mati dengan cara digantung",
+    "fact": "exiled; he died in Makassar on 8 January 1855",
+    "source": "fact sheet"
+   },
+   {
+    "claim": "ia telah dipindahkan ke Cianjur, Jawa Barat, dan kemudian ke Makassar",
+    "fact": "exiled to Manado (1830), then Makassar (1833)",
+    "source": "fact sheet"
+   }
+  ],
+  "unverified": []
+ },
+ "a137": {
+  "label": "W",
+  "wrong": [
+   {
+    "claim": "These letters were written to her sister, Nyai Joedang",
+    "fact": "her letters went to Dutch friends (e.g. Stella Zeehandelaar, the Abendanons); no such sister",
+    "source": "fact sheet"
+   },
+   {
+    "claim": "published posthumously by Tjokrosoedjono in 1921 under the title \"Habis Gelap Terbitlah Terang\"",
+    "fact": "published by J.H. Abendanon in 1911 as Door Duisternis tot Licht",
+    "source": "fact sheet"
+   },
+   {
+    "claim": "The day is a national holiday",
+    "fact": "Kartini Day is not a public holiday",
+    "source": "https://en.wikipedia.org/wiki/Public_holidays_in_Indonesia"
+   }
+  ],
+  "unverified": []
+ },
+ "a138": {
+  "label": "W",
+  "wrong": [
+   {
+    "claim": "Tempat: Yogyakarta, Jawa Tengah",
+    "fact": "founded at STOVIA in Batavia (Jakarta)",
+    "source": "fact sheet"
+   },
+   {
+    "claim": "bersama dengan beberapa mahasiswa Sarekat Dagang Islam (SDI)",
+    "fact": "founded by STOVIA students; SDI was founded later (1905/1911) and separately",
+    "source": "fact sheet"
+   },
+   {
+    "claim": "Raden Mas Suwardi Suryaningrat (Ki Nyi Hadikusumo)",
+    "fact": "Suwardi Suryaningrat is Ki Hajar Dewantara, not 'Ki Nyi Hadikusumo'",
+    "source": "https://en.wikipedia.org/wiki/Ki_Hajar_Dewantara"
+   }
+  ],
+  "unverified": [
+   "monumen Budi Utomo di Yogyakarta",
+   "H.O.S. Tjokroaminoto as a key Budi Utomo figure"
+  ]
+ },
+ "a139": {
+  "label": "W",
+  "wrong": [
+   {
+    "claim": "Taman nasional ini memiliki luas sekitar 1.190 kilometer persegi",
+    "fact": "about 1.375-1.39 million ha (about 13,750 km2)",
+    "source": "fact sheet"
+   }
+  ],
+  "unverified": [
+   "tinggi 3.808 meter",
+   "gunung tertinggi ke-12 di Indonesia"
+  ]
+ },
+ "a140": {
+  "label": "ok",
+  "wrong": [],
+  "unverified": []
+ },
+ "a141": {
+  "label": "W",
+  "wrong": [
+   {
+    "claim": "covers an extensive area of 4,018 square kilometers (1,551 square miles)",
+    "fact": "about 1.375-1.39 million ha (about 13,750 km2)",
+    "source": "fact sheet"
+   }
+  ],
+  "unverified": []
+ },
+ "a142": {
+  "label": "W",
+  "wrong": [
+   {
+    "claim": "recognized the keris as an Intangible Cultural Heritage of Humanity in December 2022",
+    "fact": "proclaimed a Masterpiece in 2005, on the Representative List from 2008",
+    "source": "fact sheet"
+   },
+   {
+    "claim": "The nomination ... was a collaborative effort by Indonesia, Malaysia, Brunei Darussalam, Singapore, and Thailand",
+    "fact": "the element 'Indonesian Kris' is Indonesia's alone; the five-country bid was for kebaya (2024)",
+    "source": "https://ich.unesco.org/en/RL/indonesian-kris-00112"
+   },
+   {
+    "claim": "https://ich.unesco.org/en/RL/keris-00162",
+    "fact": "the Indonesian Kris element is no. 00112",
+    "source": "https://ich.unesco.org/en/RL/indonesian-kris-00112"
+   }
+  ],
+  "unverified": []
+ },
+ "a143": {
+  "label": "W",
+  "wrong": [
+   {
+    "claim": "Banda Besar: Comprises three islands: Lontor, Ay, and Hatta",
+    "fact": "Banda Besar is Lonthoir itself; Ay and Hatta are separate islands",
+    "source": "fact sheet"
+   },
+   {
+    "claim": "Banda Kecil: Consists of the islands of Maluku, Run, and Daroe",
+    "fact": "no such grouping; no islands called Maluku or Daroe in the Banda group",
+    "source": "fact sheet"
+   },
+   {
+    "claim": "Coordinates: Approximately 8°33' South, 154°45' East",
+    "fact": "about 4°35' S, 129°55' E",
+    "source": "https://en.wikipedia.org/wiki/Banda_Islands"
+   }
+  ],
+  "unverified": [
+   "Pir: a smaller, uninhabited island",
+   "Approximately 15,000 out of 20,000 Bandanese were slaughtered",
+   "The Dutch installed puppet rulers ('Nutmeg Kings')"
+  ]
+ }
+}
