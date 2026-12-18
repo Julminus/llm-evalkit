@@ -58,6 +58,7 @@ checked by a person):
 - 2026-12-15: [asking llama3.1:8b for a complete reply](#ambiguous-2), pre-registered: no evidence it beats a neutral sentence (12 against 11 of 64)
 - 2026-12-17: [the trap gap in four models never used here](#traps-new-models), pre-registered: all four worse in Indonesian on S6x's 120 traps, aya-expanse:8b (whose maker lists Indonesian) included; its gap is the smallest, but its English is weak too (58 of 120)
 - 2026-12-17: [a native speaker's check of those 120 Indonesian versions](docs/prereg-traps-3-id-check.md) (S6ag), pre-registered (`6c75168`) with an offline review page: registered, not yet run (it waits for the owner's marks)
+- 2026-12-19: [a code cap on the claim check's "wrong" marks](#judge-strict-4), pre-registered on 24 new tasks and 144 new answers: 68 against the strict scale's 60 of 114 flawed answers, not significant (p = 0.077); capping on "unsupported" too caught 83 but flagged 9 of 30 correct answers
 
 ## Results
 
@@ -1513,6 +1514,100 @@ reading of D's claims lists ([`review-notes.md`](docs/results/judge-strict-3/rev
   s) on a private cache-off server (11436; "prompt cache is disabled" on every load), stopped
   after; the RAM watchdog took no action; peaks (polled every 2 s): 18.60 GB RAM, 38.32 GB
   commit.
+
+<a id="judge-strict-4"></a>
+### Does a code cap on the claim check's "wrong" marks beat the strict scale? Pre-registered, on new answers (added 2026-12-19)
+
+S6z left a post hoc idea: the claim check (D) often marked a claim "wrong" and still scored
+faithfulness above 2, so let code cap the score at 2 whenever the judge's own list marks a
+claim wrong. On S6y's answers that would have caught 50 of 109 flawed answers against the
+strict scale's 49. Tested here on **new** material: 24 new local-knowledge tasks
+(`examples/suites/benchmark-local-3.yaml`, 48 EN/ID cases, none of S6o's or S6y's; written by
+two Claude instances with web search, each half fact-checked by a fresh one; no person or
+native speaker checked them), 144 new answers from S6y's three answer models (same digests),
+and labels fixed before any judge call (two blind Claude labellers, each role two instances on
+halves, the packet in a folder outside the repo; the one disagreement settled by a fresh
+instance under a rule written in the prereg; **114 W, 30 ok**, agreed 143/144, kappa 0.98; no
+person checked them). Judge qwen2.5:14b, S6y's settings: **C** (strict scale) and **D** (C plus
+`rubric.claim_check`), and the cap computed in code from D's saved replies (`capped()` in
+`scripts/measure_judge_strict_4.py`; not in the package): **capW** caps on a "wrong" mark
+(primary), **capWU** also on "unsupported" (secondary). Exact McNemar on the flawed answers,
+Holm across the two; guard: a rule flagging more than 15% of the 30 clean answers (5 or more)
+is not an improvement. Registered in two steps, each pushed before what it fixes: step 1
+(tasks, rule, tests, power; `a8415e7`, push logged 18:39:20 UTC, CI 50362801282) before any
+answer (answers started about 18:44:46-51 UTC), step 2 (answers, labels; `d8485e7`, push
+logged 19:03:52 UTC, CI 50367229236) before any judge call (judging started about 19:09:30
+UTC; times from the PC's clock corrected by its 94-99 s lag)
+([`docs/prereg-judge-strict-4.md`](docs/prereg-judge-strict-4.md)). Numbers:
+[`docs/results/judge-strict-4.json`](docs/results/judge-strict-4.json)
+(`scripts/measure_judge_strict_4.py summary`, no model needed); runs, answers, labels and a
+post hoc reading of the cap's catches ([`cap-reading.md`](docs/results/judge-strict-4/cap-reading.md))
+in [`docs/results/judge-strict-4/`](docs/results/judge-strict-4/).
+
+| qwen2.5:14b | C (strict) | D (its own score) | capW (primary) | capWU (secondary) |
+|---|---|---|---|---|
+| Flawed caught (of 114) | 60 | 56 | 68 | 83 |
+| Clean flagged (of 30) | 2 | 3 | 4 | 9 |
+
+| Registered test | Only the rule vs only C | Exact McNemar p (Holm-adjusted) | Difference (95% interval) | Verdict |
+|---|---|---|---|---|
+| capW vs C | 12 vs 4 | 0.077 (0.077) | +0.07 (+0.001 to +0.14) | no evidence of a difference at this size |
+| capWU vs C | 24 vs 1 | 1.5 × 10⁻⁶ (3.1 × 10⁻⁶) | +0.20 (+0.12 to +0.28) | **catches more flawed answers than C but also flags correct answers** (9 of 30) |
+
+- **The primary: not shown.** The cap on "wrong" caught 68 of 114 flawed answers against the
+  strict scale's 60 (12 vs 4, p = 0.077, not rejected after Holm), with 4 of 30 clean answers
+  flagged against 2 (under the guard). The lean is toward the cap, and the 95% interval
+  (+0.001 to +0.14) only just excludes 0, but the registered test is the exact McNemar, and
+  the interval is too wide for the "less than 10 points" reading. With the power computed
+  beforehand (0.42-0.53 at 114 flawed for a 3:1 split of d = 0.17), a gain of this size would
+  be missed about half the time: a non-rejection here is weak evidence either way.
+- **The secondary: more catches, too many false alarms.** Letting "unsupported" cap as well
+  caught 83 (24 vs 1, Holm p = 3.1 × 10⁻⁶) but flagged 9 of the 30 clean answers (Wilson 95%
+  17-48%; against C's 2, 7 vs 0, p = 0.016), so by the registered guard it is not an
+  improvement: as on S6y's answers post hoc (17 of 35), the judge's "unsupported" marks are
+  often true claims it could not confirm.
+- **Why the cap adds catches.** D's own score caught 56 (8 vs 12 against C, p = 0.50,
+  descriptive), fewer than C as in S6z. D listed claims in all 144 replies (6.9 on average) and
+  marked at least one "wrong" in 71 answers (67 of them flawed), yet scored 13 of those above 2
+  (12 flawed, 1 clean): exactly the answers the cap adds (capW against D: 12 vs 0). It did not
+  make the judge notice more: of the 30 flawed answers C scored 5, D caught 1 and marked a
+  claim wrong in 4.
+- **What the cap's catches rest on (post hoc, a fresh Claude reviewer's reading, not a
+  test):** of the 13 answers the cap added to D's own catches, 10 rest on a claim D marked
+  wrong that matches a labelled error; 3 rest on a claim that is not wrong (2 of the 12 flawed
+  ones: Banda as "the only source of nutmeg before the 16th century", true; a Surabaya answer
+  "fought for independence against the Dutch", a general framing; and the 1 clean answer,
+  Kerinci "in West Sumatra", incomplete rather than wrong, as it sits on the Jambi-West Sumatra
+  border). For a like-for-like check, the 4 flawed answers C caught and the cap missed all have
+  a labelled error named in C's rationale. So 2 of the cap's 12 added flawed catches are right
+  flags for a wrong reason (S6z's post hoc reading on S6y's answers: 4 of the 9 it added).
+  Matching was by eye against the labellers' notes and the fact sheets
+  ([`cap-reading.md`](docs/results/judge-strict-4/cap-reading.md)); two of the calls are
+  judgement calls.
+- **Registered checks.** On the 143 answers both labellers agreed on (113 flawed, 30 clean)
+  the verdicts are the same (capW 68 vs 60, p = 0.077; capWU 82 vs 60, 9 clean flagged). D ran
+  as designed: no unusable judgment in C or D; 6 D judgments re-asked (7 re-asks); 1 of 144
+  failed the registered run check (gemma3:12b's en-local-hari-pahlawan: a first reply that did
+  not close its JSON, re-asked and scored), far under the 15 that would void it; the longest
+  single D request was 2,580 tokens in and 650 out, inside the 4,096-token context.
+- **The expectation was partly wrong.** Held: 114 W (85-115 expected), labellers' agreement
+  (99%), C catching 35-55% (53%) and flagging at most 5 clean (2), the primary not rejected
+  and its interval not narrow, the secondary tripping the guard, D's own score below C's, at
+  most 5 D judgments unusable or capped (0 unusable, 1 failed the run check). Wrong: capW
+  within 5 catches of C (8 more) with an even discordant split (12 vs 4), and at least a third
+  of the cap's added flawed catches resting on an unlabelled claim (2 of 12, by the reading).
+- **Per group (descriptive).** C / D / capW / capWU caught: qwen2.5:7b 27 / 23 / 30 / 38 of 45,
+  llama3.1:8b 18 / 18 / 20 / 22 of 27, gemma3:12b 15 / 15 / 18 / 23 of 42; English 29 / 26 /
+  31 / 40 of 59, Indonesian 31 / 30 / 37 / 43 of 55 (`caught_flawed_by_group`).
+- **Limits.** One judge, one claim-check wording, one domain; the cap is computed from D's
+  replies, so it measures the claim check plus a rule, not a rule on C's replies; ground truth
+  is two AI labellers who ran few web searches (they left 78 and 101 claims "unverified", which
+  can't make an answer W, so some "ok" answers may hold errors), not a person; 30 clean answers
+  make the guard coarse (one answer is 3.3 points). Answers 01:43:12-01:52:52 and judging
+  02:07:49-02:24:39 by the PC's clock, on a private cache-off server (11435, Ollama 0.40.18,
+  `LLAMA_ARG_CACHE_RAM=0`, "prompt cache is disabled" on all 9 loads), stopped after; GPU lock
+  held per phase; the RAM watchdog took no action; peaks (polled every 2 s): answers 19.07 GB
+  RAM / 33.12 GB commit, judge 7.68 GB / 20.19 GB.
 
 <a id="sailor2"></a>
 ### Does Southeast-Asian pretraining close the Indonesian gap? (added 2026-12-12)
@@ -3135,7 +3230,14 @@ AI agents. The results that most need a person:
    person's labels for a sample of these answers, and a stronger (hosted) judge for the errors
    the local one endorses. Letting code cap the score when the judge marks a claim wrong would
    have caught 50 here with 5 clean flags, but about 6 of those for a claim that is not a
-   labelled error (post hoc, untested).
+   labelled error (post hoc, untested). **Tested on new answers ([2026-12-19](#judge-strict-4)),
+   pre-registered:** on 24 new tasks, 144 new answers and labels fixed before judging (114
+   flawed, 30 clean), the cap on "wrong" caught 68 against the strict scale's 60 (12 vs 4,
+   p = 0.077: no evidence of a difference at this size), flagging 4 clean answers against 2;
+   capping on "unsupported" too caught 83 but flagged 9 of 30 clean answers (not an
+   improvement). So the strict scale alone stays the recommendation and the cap stays out of
+   the package; testing a lean of this size (+0.07) with useful power would need a larger set.
+   Next as before: a person's labels and a stronger judge.
 4. **More model families, and a judge from another one.** Since 2026-12-11 the benchmark has a
    third family ([gemma3:12b](#added-2026-12-11)), so the qwen judge isn't grading one qwen model
    against one other; it scored gemma3:12b about as high as qwen2.5:7b. What that can't show is
