@@ -60,12 +60,12 @@ def answers() -> dict[str, dict[str, str]]:
 def test_blind_items_hide_the_arm_and_round_trip():
     items, key = c.blind_items(SUITE, answers())
     assert len(items) == len(key) == 256
-    bare = {x.prompt for x in SUITE.cases}
+    bare = {x.id: x.prompt for x in SUITE.cases}
     for it in items:
         assert set(it) == {"item", "language", "prompt", "readings", "answer"}
         _, arm, case = key[it["item"]].split("/")
         assert it["answer"] == f"{arm} says {case}"
-        assert it["prompt"] in bare  # no added sentence: the arm is not shown
+        assert it["prompt"] == bare[case]  # its own bare prompt: the arm is not shown
     assert c.blind_items(SUITE, answers())[1] == key  # fixed seed
     assert sum(i["language"] == "id" for i in items) == 128
 
@@ -96,6 +96,9 @@ def test_reading_rules():
     assert (st["gap_change"]["narrowed"], st["gap_change"]["widened"]) == (25, 20)
     st = c.tests(labels(counts(60, 6, 40, 5)))
     assert st["reading"].startswith("the gap remains when asked and asking did not help")
+    st = c.tests(labels(counts(60, 0, 40, 25)))  # test 2 rejected the other way
+    assert st["family"]["id_ask_vs_id_neutral"]["holm_rejected"]
+    assert st["reading"].startswith("the gap remains when asked and asking did not help")
     st = c.tests(labels(counts(40, 40, 30, 5)))
     assert st["family"]["primary_en_ask_vs_id_ask"]["difference"] == 0
     assert st["reading"].startswith("closed when asked")
@@ -107,6 +110,17 @@ def test_reading_rules():
     assert st["reading"].startswith("not shown either way")
     st = c.tests(labels(counts(10, 40, 10, 5)))
     assert st["reading"].startswith("reversed")
+
+
+def test_the_margin_is_strict_and_a_missing_interval_is_not_closed():
+    helped = {"primary_en_ask_vs_id_ask": False, "id_ask_vs_id_neutral": True}
+    up = {"first_only": 9, "second_only": 0}
+    row = {"first_only": 1, "second_only": 1, "ci95": [-0.1, c.CLOSED_MARGIN]}
+    assert c.reading(row, helped, up).startswith("not shown either way")
+    row["ci95"] = [-0.1, c.CLOSED_MARGIN - 0.001]
+    assert c.reading(row, helped, up).startswith("closed when asked")
+    row["ci95"] = None
+    assert c.reading(row, helped, up).endswith("up to 1.0 not ruled out")
 
 
 def test_holm_is_over_the_three_and_uses_the_unrounded_p(monkeypatch):
@@ -172,17 +186,25 @@ def test_summary_end_to_end(tmp_path):
     assert sum(res["sensitivity"]["agreed only"]["answers"].values()) == 255
     assert res["reply_shape"]["id-ask"]["replies"] == 64
     assert res["sentences"]["id-neutral"] == b.NEUTRAL
+    sens = res["sensitivity"]  # b000's disagreement counted as yes, then as no
+    assert sum(sens["yes"]["noticed"].values()) == sum(sens["no"]["noticed"].values()) + 1
+    assert sum(res["by_group"][g]["tasks"] for g in res["by_group"]) == 64
+    assert sum(r["id-ask"] for r in res["by_group"].values()) == 30
+    assert "p = 1.9e-09" in res["reading"]  # never a rounded "p = 0.0"
+    assert c.p_text(0, 0) == "1"
+    assert res["registered"]["family"]["primary_en_ask_vs_id_ask"]["p_exact"] == 1.86e-09
 
 
 def test_power_grid(monkeypatch):
     calls = []
     monkeypatch.setattr(
-        c.mt, "power", lambda *x, **k: calls.append(k["models"]) or {"one_model": 0.1}
+        c.mt, "power", lambda *x, **k: calls.append(x) or {"one_model": k["models"]}
     )
     grid = c.cmd_power(sims=10)
     assert len(grid) == 2 * len(c.TASKS_GRID)
-    assert all(v == {"alpha_over_3": 0.1, "alpha": 0.1} for v in grid.values())
-    assert sorted(set(calls)) == [1, 3]
+    # 0.05 / 3 is one model's McNemar at ALPHA / models with models=3
+    assert all(v == {"alpha_over_3": 3, "alpha": 1} for v in grid.values())
+    assert {x[0] for x in calls} == set(c.TASKS_GRID)
 
 
 def test_leaning_tasks_exist_and_are_dropped_from_the_fair_primary():

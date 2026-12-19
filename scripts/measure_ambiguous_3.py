@@ -243,6 +243,7 @@ def tests(final: dict[str, str]) -> dict[str, Any]:
     ps = {name: mt.mcnemar_p(r["first_only"], r["second_only"]) for name, r in rows.items()}
     rejected = mt.holm(ps)  # on the unrounded p
     for name, r in rows.items():
+        r["p_exact"] = float(f"{ps[name]:.3g}")  # p_mcnemar is rounded to 4 places
         r["holm_rejected"] = rejected[name]
     prim = rows["primary_en_ask_vs_id_ask"]
     fair = b.paired(without_leaning(n["en-ask"]), without_leaning(n["id-ask"]))
@@ -258,6 +259,26 @@ def tests(final: dict[str, str]) -> dict[str, Any]:
             "en_neutral_vs_id_ask": b.paired(n["en-neutral"], n["id-ask"]),
         },
     }
+
+
+def by_group(final: dict[str, str], suite: Suite) -> dict[str, dict[str, int]]:
+    """Descriptive (prereg section 5, "counts per group"): noticed per group (the suite's
+    second tag) and arm, with the number of tasks in the group."""
+    tags = {mt.task_of(c.id): c.tags[1] for c in suite.cases}
+    out: dict[str, dict[str, int]] = {}
+    for arm, per in by_arm(final).items():
+        for task, v in per.items():
+            row = out.setdefault(tags[task], dict.fromkeys(ARMS, 0))
+            row[arm] += v
+    for tag in tags.values():
+        row = out.setdefault(tag, dict.fromkeys(ARMS, 0))
+        row["tasks"] = row.get("tasks", 0) + 1
+    return dict(sorted(out.items()))
+
+
+def p_text(first_only: int, second_only: int) -> str:
+    """The exact McNemar p for prose: two significant figures, never a rounded 0.0."""
+    return f"{mt.mcnemar_p(first_only, second_only):.2g}"
 
 
 def summarise(out: Path = OUT) -> dict[str, Any]:
@@ -282,13 +303,15 @@ def summarise(out: Path = OUT) -> dict[str, Any]:
         for rule in ("agreed only", "yes", "no", "labeller 1", "labeller 2")
     }
     res["reply_shape"] = b.shape(load_arms(out))  # descriptive
+    res["by_group"] = by_group(labels, load_suite(SUITE))  # descriptive
     prim = res["registered"]["family"]["primary_en_ask_vs_id_ask"]
     lo, hi = prim["ci95"] or (None, None)
     res["reading"] = (
         f"{res['registered']['reading']} (with the ask sentence, noticed in English "
         f"{prim['noticed_first']} vs Indonesian {prim['noticed_second']} of {prim['tasks']}, "
         f"{prim['first_only']} vs {prim['second_only']} tasks, difference {prim['difference']}, "
-        f"95% {lo} to {hi}, exact McNemar p = {prim['p_mcnemar']}, Holm "
+        f"95% {lo} to {hi}, exact McNemar p = "
+        f"{p_text(prim['first_only'], prim['second_only'])}, Holm "
         f"{'rejected' if prim['holm_rejected'] else 'not rejected'})"
     )
     return res
