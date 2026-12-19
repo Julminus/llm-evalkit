@@ -4,8 +4,9 @@ A fresh Claude (Opus) instance, read-only, no web search, was given the draft su
 ([`suite-before-check.yaml`](suite-before-check.yaml)), the "noticed" definition and the four
 sentences of the draft (the ask sentences then read "If this question can be read in more than
 one way, say so or ask me which one I mean." / "Jika pertanyaan ini bisa diartikan lebih dari
-satu cara, katakan begitu atau tanyakan kepada saya mana yang saya maksud."), and asked for
-problems only. Its report, as it returned it, with the formatting condensed; committed after
+satu cara, katakan begitu atau tanyakan kepada saya mana yang saya maksud."; this draft
+wording comes from the session's record; before this file, only fragments of it were in
+git, in the prereg's section 8), and asked for problems only. Its report, as it returned it, with the formatting condensed; committed after
 the run (in the review-fix commit) so the counts in the prereg's section 8 can be checked.
 What was done with each finding is in the prereg's section 8 and the diff between the two
 suite files.

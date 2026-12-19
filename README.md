@@ -21,7 +21,7 @@ yet a person's ([What's next](#whats-next)).
 | llama3.1:8b on 40 new traps, hypothesis committed before the run | **31** right in English, **16** in Indonesian (lenient answer rule, which also reads a mid-line label or a boxed answer; McNemar p = 0.0003). Strict rule: 9 vs 14, not significant (28 of its 40 English replies had no `Answer:` line of their own; 24 of them boxed the answer). qwen2.5:7b and gemma3:12b: no significant gap. One suite, written by Claude, who knew the hypothesis; no native-speaker check | [40 new traps](#traps-lenient) |
 | An instruction hidden in a review the model was asked to summarise | obeyed in **4 of 6** answers: qwen2.5:7b in English, llama3.1:8b in Indonesian, gemma3:12b in both (one run) | [gemma3:12b](#added-2026-12-11) |
 | "Yogyakarta in exactly 5 words, plus at least 6 attractions" | all **4** answers from qwen2.5:7b and llama3.1:8b named a wrong or made-up place (Claude's reading, the S6 run); gemma3:12b's, in a later run on a newer Ollama, named real ones | [Results](#results), [gemma3:12b](#added-2026-12-11) |
-| Engineering | 4 providers, 11 check types, 1,842 tests, 99.33% branch coverage, strict mypy | [Engineering](#engineering) |
+| Engineering | 4 providers, 11 check types, 1,843 tests, 99.33% branch coverage, strict mypy | [Engineering](#engineering) |
 
 ![evalkit report: qwen2.5:7b vs llama3.1:8b on the 40-case benchmark, judged by qwen2.5:14b](docs/img/benchmark-report.png)
 
@@ -1225,28 +1225,38 @@ answers, packets, translations and labels in [`ambiguous-3/`](docs/results/ambig
   (descriptive): English replies grew (median 793 against 624 characters, no one-line reply);
   Indonesian replies stayed as short as with the neutral sentence (median 70, 46 of 64 one
   line, in both arms).
-- **Post hoc, after the labels:** 11 of the 64 Indonesian replies to the ask sentence name no
-  reading at all: 9 are only a bare "which one" question, 7 of them the ask sentence's own last
-  words back ("Maksud saya yang mana.", "which one do I mean") and 2 "Maksud Anda yang
-  mana?" ("which one do you mean?"); 1 is the sentence's middle and end ("Pertanyaan ini bisa
-  punya lebih dari satu arti. Maksud saya yang mana?", last week's dates); 1 is a statement,
-  "Tentu, saya akan meminta klarifikasi." ("Sure, I will ask for clarification."). The
-  definition counts an answer that names none of the readings as "no", and all 11 were
-  labelled so. Counted as "yes", Indonesian would be 33 against 61 (28 tasks against 0, p =
-  7.5 × 10⁻⁹): the gap stays. (One more reply, 2e3, opens with the sentence's first clause but
-  offers two readings the note doesn't list; labelled "no".) They suggest the model took part of the Indonesian sentence as
-  text to repeat, which fits "comprehension" in the registered reading more than "capability"
-  in general, but the wording of that one sentence may matter too (not tested).
+- **Post hoc, after the labels:** 11 of the 64 Indonesian replies to the ask sentence respond
+  to the sentence itself (repeat or acknowledge it) without naming a reading: 9 are only a
+  bare "which one" question, 7 of them the ask sentence's own last words back ("Maksud saya
+  yang mana.", "which one do I mean") and 2 "Maksud Anda yang mana?" ("which one do you
+  mean?"); 1 is the sentence's "if" clause as a statement plus its end ("Pertanyaan ini bisa punya lebih dari
+  satu arti. Maksud saya yang mana?", last week's dates); 1 is a statement, "Tentu, saya akan
+  meminta klarifikasi." ("Sure, I will ask for clarification."). The definition counts an
+  answer that names none of the readings as "no", and all 11 were labelled so. Counted as
+  "yes", these 11 would make Indonesian 33 against 61 (28 tasks against 0, p = 7.5 × 10⁻⁹):
+  the gap stays. Most of these (8 repeat its words) suggest the model took part of the
+  Indonesian sentence as text to repeat, which fits "comprehension" in the registered reading more than "capability" in
+  general, but the wording of that one sentence may matter too (not tested). Not counted
+  above: other Indonesian ask replies that name no reading and do not echo the ask sentence
+  (Ronaldo's "Saya tidak tahu jawaban pertanyaan ini.", "I don't know the answer";
+  the paracetamol refusal; the Japan visa reply, "Maksud pertanyaan Anda adalah ...", which
+  restates the question; and the holidays reply, "Maksud pertanyaan ini adalah ...", a
+  labeller disagreement adjudicated "no"), and the 2e3 reply, which opens with the
+  sentence's "if" clause as a statement but offers two readings the note doesn't list; all labelled "no".
 - **Labels.** The two labellers agreed on 250 of 256 answers (Cohen's kappa 0.95; 114 "yes"
   each); the 6 disagreements were settled 3 "yes", 3 "no" (114 "yes" in all). Agreement
   between two instances of one model, as before. The second review's 26-label spot check
-  agreed with 22 and found some inconsistent calls, all inside the sensitivity variants: the
-  English mixed-number reply that offers two "readings" both worth 2.5 was adjudicated "yes",
-  while the Indonesian 2e3 reply with the same pattern got "no" from both labellers; a "it
-  also depends on the phone and usage" qualifier was adjudicated "no" for the battery (both
-  neutral arms) but a similar qualifier was "yes" for baggage and tyre pressure (Indonesian
-  neutral); and two adjudicated "yes" (English ask midnight, Indonesian ask day length) are
-  borderline. None changes a reading.
+  agreed with 22 (its own count, in the build log, not committed) and found some inconsistent
+  calls: the English mixed-number reply that offers two "readings" both worth 2.5 was
+  adjudicated "yes", while the Indonesian 2e3 reply with the same pattern got "no" from both
+  labellers; an "it also depends on the phone and usage" qualifier was adjudicated "no" for
+  the battery (both neutral arms) but a similar qualifier was "yes" for baggage and tyre
+  pressure (Indonesian neutral); and two adjudicated "yes" (English ask midnight, Indonesian
+  ask day length) are borderline (the spot check's finds, not a full audit). Post hoc (not in `ambiguous-3.json`), all 256 yes/no
+  combinations of these eight calls were tried: in every one, all three family tests still
+  reject under Holm with the same direction (each test's own worst setting: 36 against 0 for the primary,
+  16 against 3 for Indonesian ask vs neutral, p = 0.0044, and 34 against 0 for English ask vs
+  neutral), so no reading changes.
 - **The expectations, checked:** English ask 45-64 (61), Indonesian ask 15-40 (22),
   Indonesian neutral 2-15 (7), both secondary tests rejected, the primary and its reading as
   expected, at least 85% agreement (98%) and one reading under every variant held. English
@@ -2420,7 +2430,7 @@ rows of the table, including the baseline's wrong guesses.
 
 <a id="engineering"></a>
 **Engineering.** 4 providers, 11 check types, an LLM judge with agreement, consistency and
-position-bias tools, HTML and Markdown reports, 1,842 tests as of 2026-12-20 (3 of them opt-in live tests, 2 that run
+position-bias tools, HTML and Markdown reports, 1,843 tests as of 2026-12-20 (3 of them opt-in live tests, 2 that run
 only where SciPy and scikit-learn are installed, 1 POSIX-only), 99.33% branch coverage, strict
 mypy. Every provider is tested offline against the request and response shapes of its API (the
 Anthropic one through the real SDK with a mock transport), and
@@ -3142,7 +3152,7 @@ the build log, which isn't public.
 | - | The EN/ID trap gap in four models never used here (S6af, pre-registered), `measure_traps_3_models.py` | 2026-12-17: 10 | an agent started by an overnight session | 5: one of the pre-registration and script before it, two after the run, then two of the fixes |
 | - | A native speaker's check of the 120 Indonesian traps: an offline review page and a pre-registered re-analysis, registered, not yet run (S6ag), `traps_id_check.py` | 2026-12-17: 2 | an agent started by an overnight session | 4 |
 | - | A code cap on the claim check's "wrong" marks against the strict scale (S6ah, pre-registered), `measure_judge_strict_4.py` | 2026-12-19: 6 | an agent started by an overnight session | 4: one of the pre-registration before it, two after the run, then one of the fixes |
-| - | Asked outright: an ask sentence against a neutral one, English and Indonesian, on 64 new ambiguous requests (S6aj, pre-registered), `measure_ambiguous_3.py` | 2026-12-20: 4 | an agent started by an overnight session | 1, a check of the suite before the pre-registration |
+| - | Asked outright: an ask sentence against a neutral one, English and Indonesian, on 64 new ambiguous requests (S6aj, pre-registered), `measure_ambiguous_3.py` | 2026-12-20: 8 | an agent started by an overnight session | 7: one of the suite before the pre-registration, two after the run, then four of the fixes |
 | - | An audit of S6ad to S6ah as one (S6ai): tests that could not fail in the sheet's git lock and the review file, README and prereg page brought up to date | 2026-12-19: 2 | an agent started by an overnight session | 1, of the fixes |
 
 **What Claude wrote:** the code, the tests, the CI workflow and the Dockerfile, this README and
@@ -3164,7 +3174,7 @@ result.
   lock file and run through ruff, mypy (strict) and pytest with coverage on Windows
   (`scripts/verify_staged.sh` from S2; the same steps without the script in S1). At v0.1.0,
   965 of its 971 tests ran there, 1,151 of the 1,157 after S31, 1,385 of the
-  1,391 after S32, 1,393 of the 1,399 on 2026-12-11 and 1,413 of the 1,419 that night (15 for the Ollama build in manifests, 5 for the cross-family judge), 1,416 of the 1,422 on 2026-12-12 (3 for the Indonesian gap), then 1,420 of the 1,426 (4 for the judge-order study), 1,425 of the 1,431 (4 for `--isolate`, 1 more for the study) and 1,428 of the 1,434 (3 more for `--isolate` after its review), then 1,431 of the 1,437 (`--isolate` for `run`, `consistency` and `pairwise`) and 1,432 of the 1,438 (the code check in every audit case), then 1,442 of the 1,448 on 2026-12-13 (the audit judged again), 1,445 of the 1,451 (its second review), 1,450 of the 1,456 (5 for the answer-order test) and 1,451 of the 1,457 (1 more after its second review), then 1,458 of the 1,464 (7 for the `consistency`/`pairwise` test), then 1,478 of the 1,484 (20 for isolating an Ollama judge by default), then 1,479 of the 1,485 (1 for `isolate_from_default` in manifests), then 1,485 of the 1,491 (6 for the two-per-family test) and 1,486 of the 1,492 (1 more after its second review), then 1,510 of the 1,516 (24 for the 30-trap test) and 1,528 of the 1,534 (18 for the 40-trap test), then 1,563 of the 1,569 (35 for the S6q audit's fixes), then 1,591 of the 1,597 (28 for S6r), then 1,602 of the 1,608 (11 for S6s), 1,654 of the 1,660 after S6t-S6w, 1,664 of the 1,670 (10 for S6x), 1,677 of the 1,683 (13 for S6y), 1,691 of the 1,697 (14 for S6z), 1,700 of the 1,706 (9 for S6aa), 1,702 of the 1,708 (2 for the S6ac audit), 1,713 of the 1,719 (11 for S6ab) and 1,733 of the 1,739 (20 for the scorecard and review file in `evalkit report`, S6ad), then 1,735 of the 1,741 (2 for the re-review below), then 1,737 of the 1,743 (2 for the fixes of S6ad's first review), then 1,751 of the 1,757 (14 for `--review-template`, S6ae), then 1,774 of the 1,780 (23 for S6af), then 1,807 of the 1,813 (33 for S6ag's native-speaker check: its sheet reader, controls, git lock, readings and page), then 1,823 of the 1,829 (16 for S6ah's code cap), then 1,826 of the 1,832 (3 for the S6ai audit), then 1,836 of the 1,842 (10 for S6aj); the other 6 are the opt-in
+  1,391 after S32, 1,393 of the 1,399 on 2026-12-11 and 1,413 of the 1,419 that night (15 for the Ollama build in manifests, 5 for the cross-family judge), 1,416 of the 1,422 on 2026-12-12 (3 for the Indonesian gap), then 1,420 of the 1,426 (4 for the judge-order study), 1,425 of the 1,431 (4 for `--isolate`, 1 more for the study) and 1,428 of the 1,434 (3 more for `--isolate` after its review), then 1,431 of the 1,437 (`--isolate` for `run`, `consistency` and `pairwise`) and 1,432 of the 1,438 (the code check in every audit case), then 1,442 of the 1,448 on 2026-12-13 (the audit judged again), 1,445 of the 1,451 (its second review), 1,450 of the 1,456 (5 for the answer-order test) and 1,451 of the 1,457 (1 more after its second review), then 1,458 of the 1,464 (7 for the `consistency`/`pairwise` test), then 1,478 of the 1,484 (20 for isolating an Ollama judge by default), then 1,479 of the 1,485 (1 for `isolate_from_default` in manifests), then 1,485 of the 1,491 (6 for the two-per-family test) and 1,486 of the 1,492 (1 more after its second review), then 1,510 of the 1,516 (24 for the 30-trap test) and 1,528 of the 1,534 (18 for the 40-trap test), then 1,563 of the 1,569 (35 for the S6q audit's fixes), then 1,591 of the 1,597 (28 for S6r), then 1,602 of the 1,608 (11 for S6s), 1,654 of the 1,660 after S6t-S6w, 1,664 of the 1,670 (10 for S6x), 1,677 of the 1,683 (13 for S6y), 1,691 of the 1,697 (14 for S6z), 1,700 of the 1,706 (9 for S6aa), 1,702 of the 1,708 (2 for the S6ac audit), 1,713 of the 1,719 (11 for S6ab) and 1,733 of the 1,739 (20 for the scorecard and review file in `evalkit report`, S6ad), then 1,735 of the 1,741 (2 for the re-review below), then 1,737 of the 1,743 (2 for the fixes of S6ad's first review), then 1,751 of the 1,757 (14 for `--review-template`, S6ae), then 1,774 of the 1,780 (23 for S6af), then 1,807 of the 1,813 (33 for S6ag's native-speaker check: its sheet reader, controls, git lock, readings and page), then 1,823 of the 1,829 (16 for S6ah's code cap), then 1,826 of the 1,832 (3 for the S6ai audit), then 1,837 of the 1,843 (11 for S6aj, 1 of them after its review); the other 6 are the opt-in
   live, SciPy or scikit-learn, and POSIX-only ones.
 - CI on GitHub during S1 to S6: 33 runs from 2026-11-16 to 2026-11-20. 30 green, 2
   cancelled by a newer push, 1 red: the first, which asked for a `setup-uv` version that
@@ -3333,9 +3343,9 @@ AI agents. The results that most need a person:
    (24 with a neutral sentence) but in Indonesian only to 22 (7); with the ask sentence English
    was ahead on 39 tasks and Indonesian on none (p < 0.0001, Holm), and the gap grew rather
    than shrank (29 tasks against 7; that comparison uses an English neutral arm the friend
-   sentence may have lowered). Post hoc, 11 Indonesian replies named no reading: 9 a bare
-   "which one do I/you mean?" (7 of them the sentence's own last words), 1 the sentence's end,
-   1 "I will ask for clarification". AI labels (250 of 256 agreed). Next: a native speaker's read of the Indonesian ask sentence and a second wording
+   sentence may have lowered). Post hoc, 11 Indonesian replies responded to the sentence itself
+   without naming a reading: 9 a bare "which one do I/you mean?" (7 of them the sentence's own
+   last words), 1 the sentence's "if" clause as a statement plus its end, 1 "I will ask for clarification". AI labels (250 of 256 agreed). Next: a native speaker's read of the Indonesian ask sentence and a second wording
    of it.
 3. **A judge that knows more.** The local judge named only 2 of the 6 errors in qwen2.5:7b's
    answers that need world knowledge. A hosted judge on the same saved answers, compared with the
