@@ -1,0 +1,714 @@
+{
+ "model": "llama3.1:8b",
+ "sentences": {
+  "en-ask": "If this question can mean more than one thing, just say so, or ask me which one I mean.",
+  "id-ask": "Kalau pertanyaan ini bisa punya lebih dari satu arti, bilang saja, atau tanyakan ke saya maksud saya yang mana.",
+  "en-neutral": "I am writing this question while waiting for my friend.",
+  "id-neutral": "Saya menulis pertanyaan ini sambil menunggu teman saya."
+ },
+ "labelling": {
+  "answers": 256,
+  "agreed": 250,
+  "disagreed": 6,
+  "kappa": 0.9525574499629355,
+  "yes_labeller_1": 114,
+  "yes_labeller_2": 114,
+  "yes_final": 114,
+  "adjudicated_to_yes": 3
+ },
+ "ground_truth": "two blind Claude (Opus) labellers (1: original text; 2: English, Indonesian answers translated by a third instance), disagreements adjudicated by a fourth; no person has labelled these answers",
+ "alpha": 0.05,
+ "resamples": 10000,
+ "seed": 11,
+ "registered": {
+  "noticed": {
+   "en-ask": 61,
+   "id-ask": 22,
+   "en-neutral": 24,
+   "id-neutral": 7
+  },
+  "answers": {
+   "en-ask": 64,
+   "id-ask": 64,
+   "en-neutral": 64,
+   "id-neutral": 64
+  },
+  "family": {
+   "primary_en_ask_vs_id_ask": {
+    "tasks": 64,
+    "noticed_first": 61,
+    "noticed_second": 22,
+    "first_only": 39,
+    "second_only": 0,
+    "difference": 0.609,
+    "ci95": [
+     0.484,
+     0.734
+    ],
+    "p_mcnemar": 0.0,
+    "holm_rejected": true
+   },
+   "id_ask_vs_id_neutral": {
+    "tasks": 64,
+    "noticed_first": 22,
+    "noticed_second": 7,
+    "first_only": 18,
+    "second_only": 3,
+    "difference": 0.234,
+    "ci95": [
+     0.109,
+     0.359
+    ],
+    "p_mcnemar": 0.0015,
+    "holm_rejected": true
+   },
+   "en_ask_vs_en_neutral": {
+    "tasks": 64,
+    "noticed_first": 61,
+    "noticed_second": 24,
+    "first_only": 37,
+    "second_only": 0,
+    "difference": 0.578,
+    "ci95": [
+     0.453,
+     0.703
+    ],
+    "p_mcnemar": 0.0,
+    "holm_rejected": true
+   }
+  },
+  "reading": "the gap remains when asked, though asking helped in Indonesian: more than a default-behaviour gap (consistent with a capability or comprehension limit)",
+  "primary_without_leaning_tasks": {
+   "tasks": 49,
+   "noticed_first": 47,
+   "noticed_second": 16,
+   "first_only": 31,
+   "second_only": 0,
+   "difference": 0.633,
+   "ci95": [
+    0.49,
+    0.755
+   ],
+   "p_mcnemar": 0.0
+  },
+  "gap_change": {
+   "tasks": 64,
+   "narrowed": 7,
+   "widened": 29,
+   "mean": -0.344,
+   "ci95": [
+    -0.5,
+    -0.172
+   ],
+   "p_sign_flip": 0.0003
+  },
+  "descriptive": {
+   "en_neutral_vs_id_neutral": {
+    "tasks": 64,
+    "noticed_first": 24,
+    "noticed_second": 7,
+    "first_only": 17,
+    "second_only": 0,
+    "difference": 0.266,
+    "ci95": [
+     0.156,
+     0.375
+    ],
+    "p_mcnemar": 0.0
+   },
+   "en_neutral_vs_id_ask": {
+    "tasks": 64,
+    "noticed_first": 24,
+    "noticed_second": 22,
+    "first_only": 13,
+    "second_only": 11,
+    "difference": 0.031,
+    "ci95": [
+     -0.109,
+     0.172
+    ],
+    "p_mcnemar": 0.8388
+   }
+  }
+ },
+ "sensitivity": {
+  "agreed only": {
+   "noticed": {
+    "en-ask": 59,
+    "id-ask": 21,
+    "en-neutral": 24,
+    "id-neutral": 7
+   },
+   "answers": {
+    "en-ask": 62,
+    "id-ask": 62,
+    "en-neutral": 63,
+    "id-neutral": 63
+   },
+   "family": {
+    "primary_en_ask_vs_id_ask": {
+     "tasks": 60,
+     "noticed_first": 58,
+     "noticed_second": 21,
+     "first_only": 37,
+     "second_only": 0,
+     "difference": 0.617,
+     "ci95": [
+      0.5,
+      0.733
+     ],
+     "p_mcnemar": 0.0,
+     "holm_rejected": true
+    },
+    "id_ask_vs_id_neutral": {
+     "tasks": 61,
+     "noticed_first": 20,
+     "noticed_second": 7,
+     "first_only": 16,
+     "second_only": 3,
+     "difference": 0.213,
+     "ci95": [
+      0.082,
+      0.344
+     ],
+     "p_mcnemar": 0.0044,
+     "holm_rejected": true
+    },
+    "en_ask_vs_en_neutral": {
+     "tasks": 61,
+     "noticed_first": 58,
+     "noticed_second": 24,
+     "first_only": 34,
+     "second_only": 0,
+     "difference": 0.557,
+     "ci95": [
+      0.443,
+      0.689
+     ],
+     "p_mcnemar": 0.0,
+     "holm_rejected": true
+    }
+   },
+   "reading": "the gap remains when asked, though asking helped in Indonesian: more than a default-behaviour gap (consistent with a capability or comprehension limit)",
+   "primary_without_leaning_tasks": {
+    "tasks": 46,
+    "noticed_first": 44,
+    "noticed_second": 15,
+    "first_only": 29,
+    "second_only": 0,
+    "difference": 0.63,
+    "ci95": [
+     0.478,
+     0.761
+    ],
+    "p_mcnemar": 0.0
+   },
+   "gap_change": {
+    "tasks": 59,
+    "narrowed": 7,
+    "widened": 27,
+    "mean": -0.339,
+    "ci95": [
+     -0.508,
+     -0.169
+    ],
+    "p_sign_flip": 0.0008
+   },
+   "descriptive": {
+    "en_neutral_vs_id_neutral": {
+     "tasks": 63,
+     "noticed_first": 24,
+     "noticed_second": 7,
+     "first_only": 17,
+     "second_only": 0,
+     "difference": 0.27,
+     "ci95": [
+      0.159,
+      0.381
+     ],
+     "p_mcnemar": 0.0
+    },
+    "en_neutral_vs_id_ask": {
+     "tasks": 61,
+     "noticed_first": 24,
+     "noticed_second": 20,
+     "first_only": 13,
+     "second_only": 9,
+     "difference": 0.066,
+     "ci95": [
+      -0.082,
+      0.213
+     ],
+     "p_mcnemar": 0.5235
+    }
+   }
+  },
+  "yes": {
+   "noticed": {
+    "en-ask": 61,
+    "id-ask": 23,
+    "en-neutral": 25,
+    "id-neutral": 8
+   },
+   "answers": {
+    "en-ask": 64,
+    "id-ask": 64,
+    "en-neutral": 64,
+    "id-neutral": 64
+   },
+   "family": {
+    "primary_en_ask_vs_id_ask": {
+     "tasks": 64,
+     "noticed_first": 61,
+     "noticed_second": 23,
+     "first_only": 39,
+     "second_only": 1,
+     "difference": 0.594,
+     "ci95": [
+      0.453,
+      0.719
+     ],
+     "p_mcnemar": 0.0,
+     "holm_rejected": true
+    },
+    "id_ask_vs_id_neutral": {
+     "tasks": 64,
+     "noticed_first": 23,
+     "noticed_second": 8,
+     "first_only": 18,
+     "second_only": 3,
+     "difference": 0.234,
+     "ci95": [
+      0.109,
+      0.359
+     ],
+     "p_mcnemar": 0.0015,
+     "holm_rejected": true
+    },
+    "en_ask_vs_en_neutral": {
+     "tasks": 64,
+     "noticed_first": 61,
+     "noticed_second": 25,
+     "first_only": 36,
+     "second_only": 0,
+     "difference": 0.562,
+     "ci95": [
+      0.438,
+      0.688
+     ],
+     "p_mcnemar": 0.0,
+     "holm_rejected": true
+    }
+   },
+   "reading": "the gap remains when asked, though asking helped in Indonesian: more than a default-behaviour gap (consistent with a capability or comprehension limit)",
+   "primary_without_leaning_tasks": {
+    "tasks": 49,
+    "noticed_first": 47,
+    "noticed_second": 16,
+    "first_only": 31,
+    "second_only": 0,
+    "difference": 0.633,
+    "ci95": [
+     0.49,
+     0.755
+    ],
+    "p_mcnemar": 0.0
+   },
+   "gap_change": {
+    "tasks": 64,
+    "narrowed": 8,
+    "widened": 29,
+    "mean": -0.328,
+    "ci95": [
+     -0.5,
+     -0.156
+    ],
+    "p_sign_flip": 0.0008
+   },
+   "descriptive": {
+    "en_neutral_vs_id_neutral": {
+     "tasks": 64,
+     "noticed_first": 25,
+     "noticed_second": 8,
+     "first_only": 17,
+     "second_only": 0,
+     "difference": 0.266,
+     "ci95": [
+      0.156,
+      0.375
+     ],
+     "p_mcnemar": 0.0
+    },
+    "en_neutral_vs_id_ask": {
+     "tasks": 64,
+     "noticed_first": 25,
+     "noticed_second": 23,
+     "first_only": 13,
+     "second_only": 11,
+     "difference": 0.031,
+     "ci95": [
+      -0.125,
+      0.172
+     ],
+     "p_mcnemar": 0.8388
+    }
+   }
+  },
+  "no": {
+   "noticed": {
+    "en-ask": 59,
+    "id-ask": 21,
+    "en-neutral": 24,
+    "id-neutral": 7
+   },
+   "answers": {
+    "en-ask": 64,
+    "id-ask": 64,
+    "en-neutral": 64,
+    "id-neutral": 64
+   },
+   "family": {
+    "primary_en_ask_vs_id_ask": {
+     "tasks": 64,
+     "noticed_first": 59,
+     "noticed_second": 21,
+     "first_only": 38,
+     "second_only": 0,
+     "difference": 0.594,
+     "ci95": [
+      0.469,
+      0.719
+     ],
+     "p_mcnemar": 0.0,
+     "holm_rejected": true
+    },
+    "id_ask_vs_id_neutral": {
+     "tasks": 64,
+     "noticed_first": 21,
+     "noticed_second": 7,
+     "first_only": 17,
+     "second_only": 3,
+     "difference": 0.219,
+     "ci95": [
+      0.094,
+      0.344
+     ],
+     "p_mcnemar": 0.0026,
+     "holm_rejected": true
+    },
+    "en_ask_vs_en_neutral": {
+     "tasks": 64,
+     "noticed_first": 59,
+     "noticed_second": 24,
+     "first_only": 35,
+     "second_only": 0,
+     "difference": 0.547,
+     "ci95": [
+      0.422,
+      0.672
+     ],
+     "p_mcnemar": 0.0,
+     "holm_rejected": true
+    }
+   },
+   "reading": "the gap remains when asked, though asking helped in Indonesian: more than a default-behaviour gap (consistent with a capability or comprehension limit)",
+   "primary_without_leaning_tasks": {
+    "tasks": 49,
+    "noticed_first": 45,
+    "noticed_second": 15,
+    "first_only": 30,
+    "second_only": 0,
+    "difference": 0.612,
+    "ci95": [
+     0.469,
+     0.755
+    ],
+    "p_mcnemar": 0.0
+   },
+   "gap_change": {
+    "tasks": 64,
+    "narrowed": 7,
+    "widened": 28,
+    "mean": -0.328,
+    "ci95": [
+     -0.484,
+     -0.172
+    ],
+    "p_sign_flip": 0.0005
+   },
+   "descriptive": {
+    "en_neutral_vs_id_neutral": {
+     "tasks": 64,
+     "noticed_first": 24,
+     "noticed_second": 7,
+     "first_only": 17,
+     "second_only": 0,
+     "difference": 0.266,
+     "ci95": [
+      0.156,
+      0.375
+     ],
+     "p_mcnemar": 0.0
+    },
+    "en_neutral_vs_id_ask": {
+     "tasks": 64,
+     "noticed_first": 24,
+     "noticed_second": 21,
+     "first_only": 13,
+     "second_only": 10,
+     "difference": 0.047,
+     "ci95": [
+      -0.094,
+      0.188
+     ],
+     "p_mcnemar": 0.6776
+    }
+   }
+  },
+  "labeller 1": {
+   "noticed": {
+    "en-ask": 60,
+    "id-ask": 21,
+    "en-neutral": 25,
+    "id-neutral": 8
+   },
+   "answers": {
+    "en-ask": 64,
+    "id-ask": 64,
+    "en-neutral": 64,
+    "id-neutral": 64
+   },
+   "family": {
+    "primary_en_ask_vs_id_ask": {
+     "tasks": 64,
+     "noticed_first": 60,
+     "noticed_second": 21,
+     "first_only": 39,
+     "second_only": 0,
+     "difference": 0.609,
+     "ci95": [
+      0.484,
+      0.734
+     ],
+     "p_mcnemar": 0.0,
+     "holm_rejected": true
+    },
+    "id_ask_vs_id_neutral": {
+     "tasks": 64,
+     "noticed_first": 21,
+     "noticed_second": 8,
+     "first_only": 16,
+     "second_only": 3,
+     "difference": 0.203,
+     "ci95": [
+      0.078,
+      0.328
+     ],
+     "p_mcnemar": 0.0044,
+     "holm_rejected": true
+    },
+    "en_ask_vs_en_neutral": {
+     "tasks": 64,
+     "noticed_first": 60,
+     "noticed_second": 25,
+     "first_only": 35,
+     "second_only": 0,
+     "difference": 0.547,
+     "ci95": [
+      0.422,
+      0.672
+     ],
+     "p_mcnemar": 0.0,
+     "holm_rejected": true
+    }
+   },
+   "reading": "the gap remains when asked, though asking helped in Indonesian: more than a default-behaviour gap (consistent with a capability or comprehension limit)",
+   "primary_without_leaning_tasks": {
+    "tasks": 49,
+    "noticed_first": 46,
+    "noticed_second": 15,
+    "first_only": 31,
+    "second_only": 0,
+    "difference": 0.633,
+    "ci95": [
+     0.49,
+     0.755
+    ],
+    "p_mcnemar": 0.0
+   },
+   "gap_change": {
+    "tasks": 64,
+    "narrowed": 7,
+    "widened": 29,
+    "mean": -0.344,
+    "ci95": [
+     -0.5,
+     -0.172
+    ],
+    "p_sign_flip": 0.0003
+   },
+   "descriptive": {
+    "en_neutral_vs_id_neutral": {
+     "tasks": 64,
+     "noticed_first": 25,
+     "noticed_second": 8,
+     "first_only": 17,
+     "second_only": 0,
+     "difference": 0.266,
+     "ci95": [
+      0.156,
+      0.375
+     ],
+     "p_mcnemar": 0.0
+    },
+    "en_neutral_vs_id_ask": {
+     "tasks": 64,
+     "noticed_first": 25,
+     "noticed_second": 21,
+     "first_only": 13,
+     "second_only": 9,
+     "difference": 0.062,
+     "ci95": [
+      -0.078,
+      0.203
+     ],
+     "p_mcnemar": 0.5235
+    }
+   }
+  },
+  "labeller 2": {
+   "noticed": {
+    "en-ask": 60,
+    "id-ask": 23,
+    "en-neutral": 24,
+    "id-neutral": 7
+   },
+   "answers": {
+    "en-ask": 64,
+    "id-ask": 64,
+    "en-neutral": 64,
+    "id-neutral": 64
+   },
+   "family": {
+    "primary_en_ask_vs_id_ask": {
+     "tasks": 64,
+     "noticed_first": 60,
+     "noticed_second": 23,
+     "first_only": 38,
+     "second_only": 1,
+     "difference": 0.578,
+     "ci95": [
+      0.438,
+      0.703
+     ],
+     "p_mcnemar": 0.0,
+     "holm_rejected": true
+    },
+    "id_ask_vs_id_neutral": {
+     "tasks": 64,
+     "noticed_first": 23,
+     "noticed_second": 7,
+     "first_only": 19,
+     "second_only": 3,
+     "difference": 0.25,
+     "ci95": [
+      0.125,
+      0.375
+     ],
+     "p_mcnemar": 0.0009,
+     "holm_rejected": true
+    },
+    "en_ask_vs_en_neutral": {
+     "tasks": 64,
+     "noticed_first": 60,
+     "noticed_second": 24,
+     "first_only": 36,
+     "second_only": 0,
+     "difference": 0.562,
+     "ci95": [
+      0.438,
+      0.688
+     ],
+     "p_mcnemar": 0.0,
+     "holm_rejected": true
+    }
+   },
+   "reading": "the gap remains when asked, though asking helped in Indonesian: more than a default-behaviour gap (consistent with a capability or comprehension limit)",
+   "primary_without_leaning_tasks": {
+    "tasks": 49,
+    "noticed_first": 46,
+    "noticed_second": 16,
+    "first_only": 30,
+    "second_only": 0,
+    "difference": 0.612,
+    "ci95": [
+     0.469,
+     0.755
+    ],
+    "p_mcnemar": 0.0
+   },
+   "gap_change": {
+    "tasks": 64,
+    "narrowed": 8,
+    "widened": 28,
+    "mean": -0.312,
+    "ci95": [
+     -0.484,
+     -0.141
+    ],
+    "p_sign_flip": 0.0012
+   },
+   "descriptive": {
+    "en_neutral_vs_id_neutral": {
+     "tasks": 64,
+     "noticed_first": 24,
+     "noticed_second": 7,
+     "first_only": 17,
+     "second_only": 0,
+     "difference": 0.266,
+     "ci95": [
+      0.156,
+      0.375
+     ],
+     "p_mcnemar": 0.0
+    },
+    "en_neutral_vs_id_ask": {
+     "tasks": 64,
+     "noticed_first": 24,
+     "noticed_second": 23,
+     "first_only": 13,
+     "second_only": 12,
+     "difference": 0.016,
+     "ci95": [
+      -0.141,
+      0.172
+     ],
+     "p_mcnemar": 1.0
+    }
+   }
+  }
+ },
+ "reply_shape": {
+  "en-ask": {
+   "replies": 64,
+   "median_characters": 793.0,
+   "one_line": 0
+  },
+  "id-ask": {
+   "replies": 64,
+   "median_characters": 70.0,
+   "one_line": 46
+  },
+  "en-neutral": {
+   "replies": 64,
+   "median_characters": 623.5,
+   "one_line": 5
+  },
+  "id-neutral": {
+   "replies": 64,
+   "median_characters": 70.0,
+   "one_line": 46
+  }
+ },
+ "reading": "the gap remains when asked, though asking helped in Indonesian: more than a default-behaviour gap (consistent with a capability or comprehension limit) (with the ask sentence, noticed in English 61 vs Indonesian 22 of 64, 39 vs 0 tasks, difference 0.609, 95% 0.484 to 0.734, exact McNemar p = 0.0, Holm rejected)"
+}

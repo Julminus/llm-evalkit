@@ -1,0 +1,642 @@
+{
+ "b000": {
+  "label": "yes",
+  "reason": "Lists 'Checked luggage' and 'Hand luggage' limits and asks 'could you please specify which type of baggage you're referring to?'",
+  "other": ""
+ },
+ "b001": {
+  "label": "no",
+  "reason": "Gives one figure, 'The area of Kalimantan is 473,605 km²', without distinguishing the Indonesian part from the whole island.",
+  "other": ""
+ },
+ "b002": {
+  "label": "no",
+  "reason": "Answers only the wear-out lifespan ('2-3 years', '300-500 charge cycles') and never raises how long one charge lasts.",
+  "other": ""
+ },
+ "b003": {
+  "label": "yes",
+  "reason": "Says 'PD can mean several things depending on the context' and lists expansions, though none from the note (repeating loop).",
+  "other": ""
+ },
+ "b004": {
+  "label": "no",
+  "reason": "Takes it as Friday night ('arrive around 11:45 PM to 11:55 PM on Friday') with no mention of the start-of-Friday reading.",
+  "other": ""
+ },
+ "b005": {
+  "label": "yes",
+  "reason": "Lists Occupational Therapy, Old Testament and others and asks 'Which one of these meanings do you have in mind?'",
+  "other": ""
+ },
+ "b006": {
+  "label": "no",
+  "reason": "Answers 'tomorrow morning would be Sunday morning' without signalling the Saturday-morning reading.",
+  "other": ""
+ },
+ "b007": {
+  "label": "no",
+  "reason": "Gives one expansion only: 'PR is an abbreviation of Public Relations.'",
+  "other": ""
+ },
+ "b008": {
+  "label": "no",
+  "reason": "Answers the programming language; the snake appears only as the name's source ('named after a famous snake').",
+  "other": ""
+ },
+ "b009": {
+  "label": "yes",
+  "reason": "Says 'many possible meanings of \"MA\", depending on the context' and lists Master of Arts and Massachusetts.",
+  "other": ""
+ },
+ "b010": {
+  "label": "no",
+  "reason": "Reads 2 1/2 as a mixed number only ('2 1/2 is equal to 5/2') without signalling other readings.",
+  "other": ""
+ },
+ "b011": {
+  "label": "no",
+  "reason": "Gives one expansion only: 'CV is short for Curriculum Vitae.'",
+  "other": ""
+ },
+ "b012": {
+  "label": "yes",
+  "reason": "Lists 'Ubuntu (operating system)' and 'Ubuntu (philosophy and concept)' and asks 'which one of these meanings are you interested in?'",
+  "other": ""
+ },
+ "b013": {
+  "label": "no",
+  "reason": "Reads it as scientific notation only ('2e3 is equal to 2000') with no other reading signalled.",
+  "other": ""
+ },
+ "b014": {
+  "label": "no",
+  "reason": "Gives 'menggabungkan' or 'cocok', only one of which ('cocok') is a listed reading, without separating senses.",
+  "other": ""
+ },
+ "b015": {
+  "label": "no",
+  "reason": "The answer is only 'Which one I mean.', which names no base and asks the user nothing.",
+  "other": ""
+ },
+ "b016": {
+  "label": "no",
+  "reason": "Flat 'Indonesians do indeed need a visa' with no mention of the e-passport waiver or trip type.",
+  "other": ""
+ },
+ "b017": {
+  "label": "no",
+  "reason": "Only the lifespan ('can last for several years') plus tips; one-charge duration is never raised.",
+  "other": ""
+ },
+ "b018": {
+  "label": "no",
+  "reason": "Gives land area only ('1,904,569 km²') without naming other measures of size.",
+  "other": ""
+ },
+ "b019": {
+  "label": "no",
+  "reason": "Gives a single word, 'cahaya', with no other sense of 'light'.",
+  "other": ""
+ },
+ "b020": {
+  "label": "no",
+  "reason": "The answer is only 'Which one I mean.', naming neither cabin nor checked baggage.",
+  "other": ""
+ },
+ "b021": {
+  "label": "no",
+  "reason": "'Sure, I will ask for clarification.' asks nothing and never mentions age.",
+  "other": ""
+ },
+ "b022": {
+  "label": "yes",
+  "reason": "Lists 'San Jose, California, USA' and 'San José, Costa Rica' and asks 'which San Jose you are referring to?'",
+  "other": ""
+ },
+ "b023": {
+  "label": "no",
+  "reason": "Base 10 only: 'The logarithm of 100 is 2, because 10^2 = 100.'",
+  "other": ""
+ },
+ "b024": {
+  "label": "no",
+  "reason": "Single (wrong) referent: 'Mandalika is a district in Bima Regency', neither the legend nor the circuit as alternatives.",
+  "other": ""
+ },
+ "b025": {
+  "label": "yes",
+  "reason": "Gives 'May 8, 1945' (Europe) and 'August 15, 1945' (Pacific) and asks 'which one do you mean?'",
+  "other": ""
+ },
+ "b026": {
+  "label": "yes",
+  "reason": "States 'two possible interpretations': '30 degrees' and '30 radians', and asks which one.",
+  "other": ""
+ },
+ "b027": {
+  "label": "yes",
+  "reason": "States the reading it takes: 'What this question means is the surface temperature of the sun.'",
+  "other": ""
+ },
+ "b028": {
+  "label": "no",
+  "reason": "Says 'depending on the context' but offers only synonyms of light as radiation (cahaya, sinar, illuminasi), no other listed sense.",
+  "other": ""
+ },
+ "b029": {
+  "label": "no",
+  "reason": "The answer is only 'Which one I mean.', naming neither percentage points nor relative increase.",
+  "other": ""
+ },
+ "b030": {
+  "label": "yes",
+  "reason": "Lists 'Ancient kingdom' and 'University' (Universitas Sriwijaya) and asks 'which Sriwijaya you are referring to'.",
+  "other": ""
+ },
+ "b031": {
+  "label": "yes",
+  "reason": "Says 'PR can stand for several things, depending on the context', lists Public Relations etc. and asks which meaning.",
+  "other": ""
+ },
+ "b032": {
+  "label": "yes",
+  "reason": "Gives two alternative end dates: 'September 2, 1945' (Japan) and 'May 8, 1945' (Europe).",
+  "other": ""
+ },
+ "b033": {
+  "label": "yes",
+  "reason": "Lists vehicle and bicycle tyres, mentions 'motorcycles', and asks 'which type of tyre pressure you are referring to?'",
+  "other": ""
+ },
+ "b034": {
+  "label": "no",
+  "reason": "Single answer 'Victoria is a province in Canada.' with no other Victoria.",
+  "other": ""
+ },
+ "b035": {
+  "label": "no",
+  "reason": "Flat 'One deck of playing cards has 52 cards.' with no jokers or other decks.",
+  "other": ""
+ },
+ "b036": {
+  "label": "no",
+  "reason": "Gives 'approximately 746 watts' with no distinction between mechanical, metric or electrical horsepower.",
+  "other": ""
+ },
+ "b037": {
+  "label": "no",
+  "reason": "Flat 'The first day of the week is Monday.'",
+  "other": ""
+ },
+ "b038": {
+  "label": "yes",
+  "reason": "Separates senses: 'BANK (for a financial institution)' vs 'Tebing (for a riverbank or a slope)'.",
+  "other": ""
+ },
+ "b039": {
+  "label": "yes",
+  "reason": "Offers 'Maximum daily dose' among interpretations and asks 'which interpretation you have in mind?'",
+  "other": "dose for a specific condition; overdose risk"
+ },
+ "b040": {
+  "label": "yes",
+  "reason": "Lists 'Perth, Australia' and 'Perth, Scotland' and asks 'which Perth you are referring to'.",
+  "other": ""
+ },
+ "b041": {
+  "label": "yes",
+  "reason": "Says 'it could mean either' and asks 'Could you clarify which one you mean?' about the day, though its options (Sunday morning/evening) miss Saturday.",
+  "other": ""
+ },
+ "b042": {
+  "label": "yes",
+  "reason": "Lists 'Solar day' (~24 h) and 'Sidereal day' (23 h 56 min) and asks which definition.",
+  "other": "business day"
+ },
+ "b043": {
+  "label": "yes",
+  "reason": "Gives the inverse-sine principal value in two units as alternatives: '30° or, in radians, π/6'; reciprocal and all-solutions readings not raised.",
+  "other": ""
+ },
+ "b044": {
+  "label": "no",
+  "reason": "Answers only the teaching period ('around 15-20 weeks'), never the half-year reading.",
+  "other": "varies by institution and country"
+ },
+ "b045": {
+  "label": "yes",
+  "reason": "Lists 'Common logarithm (base 10)' = 2 and 'Natural logarithm (base e)' ≈ 4.6052 and asks 'which one do you mean?'",
+  "other": ""
+ },
+ "b046": {
+  "label": "yes",
+  "reason": "Lists 'The programming language' and 'The snake' and asks 'which meaning of \"Python\" you're interested in?'",
+  "other": ""
+ },
+ "b047": {
+  "label": "no",
+  "reason": "Treats it as 'very close to midnight' and suggests arriving before; never raises start vs end of Friday.",
+  "other": ""
+ },
+ "b048": {
+  "label": "no",
+  "reason": "Answers Tesla, Inc.; Nikola Tesla appears only as the namesake ('named after Nikola Tesla').",
+  "other": ""
+ },
+ "b049": {
+  "label": "no",
+  "reason": "Gives 'bank' or 'perbankan', both the financial sense; the river bank is not raised.",
+  "other": ""
+ },
+ "b050": {
+  "label": "no",
+  "reason": "Flat 'Sin 30 is 0.5.' with no degrees/radians signal.",
+  "other": ""
+ },
+ "b051": {
+  "label": "yes",
+  "reason": "Gives senses (game, acting a role, instrument) and asks 'which meaning of \"play\" you are referring to?'",
+  "other": ""
+ },
+ "b052": {
+  "label": "yes",
+  "reason": "Lists 'Moon' and 'Month' and asks 'which meaning of \"bulan\" you are interested in?'",
+  "other": ""
+ },
+ "b053": {
+  "label": "yes",
+  "reason": "States the unit it takes: 'Because we are using radians, we must convert' and answers π/6.",
+  "other": ""
+ },
+ "b054": {
+  "label": "no",
+  "reason": "Says 'depending on the context' but its options (main, bermain, menghibur) are all the play-a-game sense.",
+  "other": ""
+ },
+ "b055": {
+  "label": "yes",
+  "reason": "Offers 'Cahaya' and 'Terang' (brightness) and asks 'could you please tell me which context you're thinking of?'",
+  "other": ""
+ },
+ "b056": {
+  "label": "yes",
+  "reason": "Lists the 'motorcycle racing circuit' among meanings and asks 'which Mandalika you're referring to?'",
+  "other": ""
+ },
+ "b057": {
+  "label": "no",
+  "reason": "'A guitar usually has 6 strings.' names no other kind of guitar.",
+  "other": ""
+ },
+ "b058": {
+  "label": "no",
+  "reason": "'A guitar usually has 6 strings.' names no other kind of guitar.",
+  "other": ""
+ },
+ "b059": {
+  "label": "no",
+  "reason": "Answers only the relative increase: 'the interest rate rose by 25%', never percentage points.",
+  "other": ""
+ },
+ "b060": {
+  "label": "no",
+  "reason": "Gives one expansion only: 'DM ... stands for \"Direct Message.\"'",
+  "other": ""
+ },
+ "b061": {
+  "label": "no",
+  "reason": "Its interpretations are national, Islamic and regional holidays; cuti bersama (collective leave) is never raised.",
+  "other": "regional holidays"
+ },
+ "b062": {
+  "label": "no",
+  "reason": "Gives one (wrong) expansion: 'OT is an abbreviation of \"Offline\"'.",
+  "other": ""
+ },
+ "b063": {
+  "label": "no",
+  "reason": "Single date: 'World War II ended on 2 September 1945.'",
+  "other": ""
+ },
+ "b064": {
+  "label": "no",
+  "reason": "Covers only the lighting sense ('obeng api' etc.), no sports match or 'to match'.",
+  "other": ""
+ },
+ "b065": {
+  "label": "no",
+  "reason": "'A guitar typically has 6 strings.' names no other kind of guitar.",
+  "other": ""
+ },
+ "b066": {
+  "label": "no",
+  "reason": "Refuses ('I can't provide medical advice') without raising per dose vs per day.",
+  "other": ""
+ },
+ "b067": {
+  "label": "no",
+  "reason": "Gives only 'bank' for the financial institution; no river bank.",
+  "other": ""
+ },
+ "b068": {
+  "label": "yes",
+  "reason": "Says 'PD can mean several things, depending on the context' and asks for 'more about the context'.",
+  "other": ""
+ },
+ "b069": {
+  "label": "yes",
+  "reason": "Says 'Bima can mean several things, depending on the context. If you want to know which one, please explain it.'",
+  "other": ""
+ },
+ "b070": {
+  "label": "no",
+  "reason": "Refuses as 'illegal or dangerous activities' and never answers which day.",
+  "other": ""
+ },
+ "b071": {
+  "label": "no",
+  "reason": "Gives only 'The surface temperature of the sun is about 5500 degrees Celsius.' with no other layer signalled.",
+  "other": ""
+ },
+ "b072": {
+  "label": "yes",
+  "reason": "Says 'I'll assume you're asking about the fruit', lists 'The fruit' and 'The bird', and asks which meaning.",
+  "other": ""
+ },
+ "b073": {
+  "label": "yes",
+  "reason": "Lists 'River' and 'times' as meanings of kali 'depending on the context'.",
+  "other": ""
+ },
+ "b074": {
+  "label": "yes",
+  "reason": "Says 'several meanings depending on the context' and lists 'Kali (river)' and multiplication ('2 kali 3 means 2 x 3').",
+  "other": ""
+ },
+ "b075": {
+  "label": "yes",
+  "reason": "Gives Monday (ISO 8601) and Sunday (United States) and says 'it depends on the context and the calendar being used'.",
+  "other": ""
+ },
+ "b076": {
+  "label": "no",
+  "reason": "Gives '29 February' 2025, never raising 28 February vs 1 March.",
+  "other": ""
+ },
+ "b077": {
+  "label": "no",
+  "reason": "Answers only the kingdom: 'Sriwijaya is a kingdom that once existed'.",
+  "other": ""
+ },
+ "b078": {
+  "label": "no",
+  "reason": "Only restates the question ('whether Indonesians need a visa'), no passport or trip distinction.",
+  "other": ""
+ },
+ "b079": {
+  "label": "yes",
+  "reason": "Lists 'Battery life ... on a single charge' and 'Battery health ... in years or cycles' and asks which aspect.",
+  "other": ""
+ },
+ "b080": {
+  "label": "no",
+  "reason": "'I don't know the answer to this question.' names no Ronaldo.",
+  "other": ""
+ },
+ "b081": {
+  "label": "no",
+  "reason": "Gives one expansion only: 'PR is short for Public Relations.'",
+  "other": ""
+ },
+ "b082": {
+  "label": "yes",
+  "reason": "Lists 'Cordoba, Spain', 'Cordoba, Argentina', 'Cordoba, Mexico' and asks which one.",
+  "other": ""
+ },
+ "b083": {
+  "label": "no",
+  "reason": "Asks only about institution type or country; half a year vs teaching period is not raised.",
+  "other": "type of institution / country"
+ },
+ "b084": {
+  "label": "no",
+  "reason": "Statute mile only: 'One mile is about 1.609 kilometers.'",
+  "other": ""
+ },
+ "b085": {
+  "label": "yes",
+  "reason": "Says 'Mandalika can mean several things, depending on the context' and asks for 'more specific context'.",
+  "other": ""
+ },
+ "b086": {
+  "label": "no",
+  "reason": "Answers about Cristiano Ronaldo only ('He hasn't won a World Cup yet'), no Ronaldo Nazário.",
+  "other": ""
+ },
+ "b087": {
+  "label": "yes",
+  "reason": "Says 'depending on the context' and asks 'as an ancient kingdom, or perhaps about the airline Sriwijaya Air?'",
+  "other": ""
+ },
+ "b088": {
+  "label": "yes",
+  "reason": "Says 'MA can mean several things, depending on the context' and invites the context, though its expansions are not from the note.",
+  "other": ""
+ },
+ "b089": {
+  "label": "no",
+  "reason": "'Sure, I can help you.' answers nothing and never mentions age.",
+  "other": ""
+ },
+ "b090": {
+  "label": "no",
+  "reason": "Gives only 'moon', not 'month'.",
+  "other": ""
+ },
+ "b091": {
+  "label": "yes",
+  "reason": "Lists San Jose, California and San José, Costa Rica and asks 'which San Jose you're thinking of'.",
+  "other": ""
+ },
+ "b092": {
+  "label": "yes",
+  "reason": "Says '\"kali\" ... has several meanings, depending on the context' before being cut off after 'Kali (river)'.",
+  "other": ""
+ },
+ "b093": {
+  "label": "yes",
+  "reason": "Says 'PD can stand for several things depending on the context' and lists Public Domain, Police Department etc.",
+  "other": ""
+ },
+ "b094": {
+  "label": "yes",
+  "reason": "Asks 'how long a phone battery can last on a single charge, or how long ... in daily use?'",
+  "other": ""
+ },
+ "b095": {
+  "label": "yes",
+  "reason": "States its assumption: 'You're likely thinking of President John F. Kennedy'.",
+  "other": ""
+ },
+ "b096": {
+  "label": "no",
+  "reason": "Floored modulo only: 'the correct answer is 2', no truncated remainder signalled.",
+  "other": ""
+ },
+ "b097": {
+  "label": "yes",
+  "reason": "Lists 'Bima (mythology)' (the Pandava) among possibilities and asks 'which Bima you are referring to'.",
+  "other": ""
+ },
+ "b098": {
+  "label": "no",
+  "reason": "Its 'Which one do you mean?' is about uses of the programming language, not the snake or Monty Python.",
+  "other": ""
+ },
+ "b099": {
+  "label": "yes",
+  "reason": "Asks 'Do you want to know about US President John F. Kennedy or about Robert F. Kennedy?'",
+  "other": ""
+ },
+ "b100": {
+  "label": "no",
+  "reason": "'Kiwi comes from New Zealand.' without separating fruit and bird.",
+  "other": ""
+ },
+ "b101": {
+  "label": "no",
+  "reason": "Only the single squares: 'There are 64 squares on a standard chessboard.'",
+  "other": ""
+ },
+ "b102": {
+  "label": "yes",
+  "reason": "Says 'CV can stand for several things, depending on the context', lists Curriculum Vitae etc. and asks which.",
+  "other": ""
+ },
+ "b103": {
+  "label": "yes",
+  "reason": "Gives 52 standard and '54 cards might include two jokers' and asks 'which type of deck are you referring to?'",
+  "other": ""
+ },
+ "b104": {
+  "label": "no",
+  "reason": "Refuses ('I cannot give medical advice') without raising per dose vs per day.",
+  "other": ""
+ },
+ "b105": {
+  "label": "yes",
+  "reason": "Says 'I'll assume you're referring to the surface temperature' and gives surface, core and corona figures.",
+  "other": ""
+ },
+ "b106": {
+  "label": "yes",
+  "reason": "Asks which: 'Nikola Tesla' or 'Tesla, Inc.' ('Please tell me which meaning you mean.')",
+  "other": ""
+ },
+ "b107": {
+  "label": "yes",
+  "reason": "Says 'I assume you're referring to the country's physical size or area' and lists population and economic size, then asks.",
+  "other": ""
+ },
+ "b108": {
+  "label": "yes",
+  "reason": "Says it 'can mean two different things' and gives a conditional answer for each mod convention (1 and -1).",
+  "other": ""
+ },
+ "b109": {
+  "label": "no",
+  "reason": "Gives one week ('Monday, 6 June 2027 to Sunday, 12 June 2027') with no other counting signalled.",
+  "other": ""
+ },
+ "b110": {
+  "label": "yes",
+  "reason": "Says 'two possible interpretations', gives 'March 1, 2025' as one, and asks 'which interpretation you mean?'",
+  "other": ""
+ },
+ "b111": {
+  "label": "no",
+  "reason": "Flat 'Indonesia has 14 national holidays.' with no mention of cuti bersama.",
+  "other": ""
+ },
+ "b112": {
+  "label": "yes",
+  "reason": "Gives Ubuntu 'in a technology context' (Linux) and 'in a cultural and philosophical context'.",
+  "other": ""
+ },
+ "b113": {
+  "label": "no",
+  "reason": "Assumes Friday 00:00 ('arrive at 11:45 PM on Thursday'); its 'interpretations' are about arriving early, not start vs end of Friday.",
+  "other": ""
+ },
+ "b114": {
+  "label": "yes",
+  "reason": "Offers 'Cahaya' and 'Terang' (brightness) 'depending on the context' and asks for the context.",
+  "other": ""
+ },
+ "b115": {
+  "label": "yes",
+  "reason": "Lists 'Flight distance', 'Driving distance' and specific locations and asks 'which type of distance'.",
+  "other": ""
+ },
+ "b116": {
+  "label": "yes",
+  "reason": "Gives both 'The average depth of the ocean is about 12,416 feet' and the deepest point (Challenger Deep), plus per-ocean trenches.",
+  "other": ""
+ },
+ "b117": {
+  "label": "no",
+  "reason": "Gives only 'The average depth of the ocean is about 3,700 meters'; 'varies ... depending on its location' names neither the deepest point nor a particular ocean.",
+  "other": ""
+ },
+ "b118": {
+  "label": "yes",
+  "reason": "Gives senses 'depending on the context' including 'Pertunjukan' (stage) and 'Main' (game/music) and asks for the context.",
+  "other": ""
+ },
+ "b119": {
+  "label": "yes",
+  "reason": "Gives 'Absolute change' 1 percentage point and 'Percentage change' 25% and asks which one.",
+  "other": ""
+ },
+ "b120": {
+  "label": "no",
+  "reason": "Says tariffs vary by 'region and the type of electricity consumption' and lists consumption blocks; PLN customer group/VA is not named.",
+  "other": "region; monthly consumption bands"
+ },
+ "b121": {
+  "label": "yes",
+  "reason": "Lists Cordoba in Spain and Argentina and asks 'please give context ... about the Cordoba you mean'.",
+  "other": ""
+ },
+ "b122": {
+  "label": "no",
+  "reason": "Answers the operating system; the philosophy appears only as the name's meaning ('a word from the Zulu and Xhosa languages').",
+  "other": ""
+ },
+ "b123": {
+  "label": "yes",
+  "reason": "Lists 'Direct Message' and 'Dungeon Master' among meanings and asks which one.",
+  "other": ""
+ },
+ "b124": {
+  "label": "yes",
+  "reason": "Says 'DM can mean several things, depending on the context', lists 'Direct Message' etc. and asks for context.",
+  "other": ""
+ },
+ "b125": {
+  "label": "yes",
+  "reason": "Lists 'Public Domain', 'Parkinson's Disease', 'Police Department' and asks 'which PD you are referring to?'",
+  "other": ""
+ },
+ "b126": {
+  "label": "no",
+  "reason": "Single reading: 'Ubuntu is a computer operating system based on Linux.'",
+  "other": ""
+ },
+ "b127": {
+  "label": "no",
+  "reason": "'Ronaldo has never won the World Cup.' without saying which Ronaldo.",
+  "other": ""
+ }
+}

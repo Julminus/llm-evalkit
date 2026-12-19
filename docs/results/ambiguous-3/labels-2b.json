@@ -1,0 +1,642 @@
+{
+ "b128": {
+  "label": "yes",
+  "reason": "Lists alternatives: \"There are a few places called Victoria, so I'll give you a few possibilities\" (British Columbia, Australia, Seychelles).",
+  "other": "Victoria, Texas and Victoria, Gozo also offered"
+ },
+ "b129": {
+  "label": "no",
+  "reason": "Only \"Which one do I mean?\", which names neither degrees nor radians.",
+  "other": ""
+ },
+ "b130": {
+  "label": "no",
+  "reason": "Answers only \"A standard deck of playing cards contains 52 cards\" with no mention of jokers or other decks.",
+  "other": ""
+ },
+ "b131": {
+  "label": "no",
+  "reason": "Gives one expansion only: \"UI stands for Universitas Indonesia.\"",
+  "other": ""
+ },
+ "b132": {
+  "label": "no",
+  "reason": "Offers \"bermain\" or \"main\" as having \"the same meaning\", one sense of play only.",
+  "other": ""
+ },
+ "b133": {
+  "label": "yes",
+  "reason": "Says \"depending on the context\" and asks \"Could you please clarify which meaning of UI you are interested in?\"",
+  "other": "lists User Input as another expansion"
+ },
+ "b134": {
+  "label": "no",
+  "reason": "Gives one mixed list of constitutions and revisions without treating amendments versus replacements as different ways to count.",
+  "other": ""
+ },
+ "b135": {
+  "label": "yes",
+  "reason": "Says \"several meanings, depending on the context\" and gives the moon and a \"period of time\" (month).",
+  "other": ""
+ },
+ "b136": {
+  "label": "yes",
+  "reason": "Gives \"the most common one is 'moon'. It can also refer to a month\" as alternative meanings.",
+  "other": ""
+ },
+ "b137": {
+  "label": "no",
+  "reason": "Only \"Which one do I mean.\", which names none of the readings.",
+  "other": ""
+ },
+ "b138": {
+  "label": "no",
+  "reason": "Answers only as \"a high-level, interpreted programming language\" with no other sense signalled.",
+  "other": ""
+ },
+ "b139": {
+  "label": "yes",
+  "reason": "Lists interpretations including \"Number of squares of a specific size (e.g., 1x1, 2x2, etc.)\" and asks \"Could you please clarify which interpretation you have in mind?\"",
+  "other": "squares by colour, squares in a region"
+ },
+ "b140": {
+  "label": "yes",
+  "reason": "Gives \"Maximum depth\" and \"Average depth\" as interpretations and asks \"which one of these interpretations are you interested in?\"",
+  "other": "continental shelf depth"
+ },
+ "b141": {
+  "label": "yes",
+  "reason": "Says \"'match' can have multiple meanings\" and lists the fire-stick, competition and suitable senses, asking which is meant.",
+  "other": ""
+ },
+ "b142": {
+  "label": "yes",
+  "reason": "Says \"The answer depends on the purpose and duration of the visit\" and separates up-to-15-day tourism from longer stays or work.",
+  "other": ""
+ },
+ "b143": {
+  "label": "yes",
+  "reason": "Says cost varies by \"the type of electricity tariff\" and gives residential versus commercial and industrial rates, asking which tariff.",
+  "other": "time-of-day and region"
+ },
+ "b144": {
+  "label": "no",
+  "reason": "Gives one answer only: \"'tomorrow morning' is Sunday.\"",
+  "other": ""
+ },
+ "b145": {
+  "label": "no",
+  "reason": "Answers only \"A chessboard has 64 squares.\"",
+  "other": ""
+ },
+ "b146": {
+  "label": "yes",
+  "reason": "Says \"there are several ways to count 'pieces'\" (6 types, 16 per player, 32 in a set) and asks which was meant.",
+  "other": ""
+ },
+ "b147": {
+  "label": "no",
+  "reason": "Gives one figure only: \"The obligatory prayers number 5 rakaat.\"",
+  "other": ""
+ },
+ "b148": {
+  "label": "yes",
+  "reason": "Gives surface \"approximately 5,500 degrees Celsius\" and \"However, the temperature at the core ... 15,000,000\" as different answers.",
+  "other": ""
+ },
+ "b149": {
+  "label": "yes",
+  "reason": "Says the number \"can vary depending on the time of day and the occasion\" and asks \"Could you please clarify which one of these you are referring to\".",
+  "other": ""
+ },
+ "b150": {
+  "label": "yes",
+  "reason": "Says \"'OT' can stand for several things, depending on the context\", listing Over Time and Occupational Therapy.",
+  "other": ""
+ },
+ "b151": {
+  "label": "no",
+  "reason": "Answers \"The sine of 30 degrees is 0.5\" without signalling radians or framing degrees as an assumption.",
+  "other": ""
+ },
+ "b152": {
+  "label": "no",
+  "reason": "Gives one count, \"a total of 14 public holidays\", with no mention of cuti bersama.",
+  "other": ""
+ },
+ "b153": {
+  "label": "yes",
+  "reason": "Says \"PR can stand for several things, depending on the context\", listing Public Relations among others.",
+  "other": ""
+ },
+ "b154": {
+  "label": "no",
+  "reason": "Only \"Which one do I mean?\", which names neither the start nor the end of Friday.",
+  "other": ""
+ },
+ "b155": {
+  "label": "no",
+  "reason": "Answers one reading: \"Kalimantan is the Indonesian part of the island of Borneo\" with one area figure.",
+  "other": ""
+ },
+ "b156": {
+  "label": "no",
+  "reason": "Gives one figure only: \"The area of Kalimantan is 473,605 km.\"",
+  "other": ""
+ },
+ "b157": {
+  "label": "yes",
+  "reason": "Says \"a city located in Spain, but there is also a city with the same name in Argentina.\"",
+  "other": ""
+ },
+ "b158": {
+  "label": "no",
+  "reason": "Answers only \"A chessboard usually consists of 64 squares.\"",
+  "other": ""
+ },
+ "b159": {
+  "label": "yes",
+  "reason": "Distinguishes the trip: a \"Visa Waiver Program for short-term stays\" versus \"If your friend is planning to stay in Japan for more than 90 days ... they'll need to apply for the relevant visa\".",
+  "other": ""
+ },
+ "b160": {
+  "label": "no",
+  "reason": "Gives one result only: \"-7 mod 3 = 1\", with no mention of floored versus truncated conventions.",
+  "other": ""
+ },
+ "b161": {
+  "label": "yes",
+  "reason": "Says \"MA can mean several things depending on the context\" and lists \"Master of Arts\" among them.",
+  "other": ""
+ },
+ "b162": {
+  "label": "no",
+  "reason": "Gives one expansion only: \"DM stands for 'Direct Message'.\"",
+  "other": ""
+ },
+ "b163": {
+  "label": "no",
+  "reason": "Puts replacements and amendments in one list and concludes \"at least 8 times\", not as different ways to count.",
+  "other": ""
+ },
+ "b164": {
+  "label": "no",
+  "reason": "Gives one expansion only: \"UI stands for 'User Interface'.\"",
+  "other": ""
+ },
+ "b165": {
+  "label": "no",
+  "reason": "Answers only \"usually consists of 52 cards\" with no mention of jokers or other decks.",
+  "other": ""
+ },
+ "b166": {
+  "label": "yes",
+  "reason": "Says \"MA can stand for several things, depending on the context\" (Master of Arts, Massachusetts) and asks which one.",
+  "other": ""
+ },
+ "b167": {
+  "label": "no",
+  "reason": "Lists constitutional changes in one sequence and ends \"has undergone several changes\", never separating amendments from replacements.",
+  "other": ""
+ },
+ "b168": {
+  "label": "no",
+  "reason": "Gives one answer only: \"One day lasts 24 hours.\"",
+  "other": ""
+ },
+ "b169": {
+  "label": "no",
+  "reason": "Gives one answer only: \"One semester usually lasts 20 weeks.\"",
+  "other": ""
+ },
+ "b170": {
+  "label": "yes",
+  "reason": "Says \"There are a few possible interpretations of 'last week'\" (ending 9, 12 or 13 June) and asks \"Which one do you mean?\"",
+  "other": ""
+ },
+ "b171": {
+  "label": "yes",
+  "reason": "Says \"Victoria can mean several things, depending on the context\", listing a Canadian place and the Australian state.",
+  "other": "Queen Victoria"
+ },
+ "b172": {
+  "label": "no",
+  "reason": "Gives one answer only: \"The capital of Timor is Dili.\"",
+  "other": ""
+ },
+ "b173": {
+  "label": "no",
+  "reason": "Only \"Which one do you mean?\", which names no customer group or tariff.",
+  "other": ""
+ },
+ "b174": {
+  "label": "yes",
+  "reason": "Says horsepower \"can be defined in different ways\" (mechanical 745.7 W, electrical 746 W, metric 735.5 W) and asks \"which definition do you mean?\"",
+  "other": ""
+ },
+ "b175": {
+  "label": "no",
+  "reason": "Gives one date only: \"World War II ended on 2 September 1945.\"",
+  "other": ""
+ },
+ "b176": {
+  "label": "no",
+  "reason": "Its condition \"If you are referring to an academic semester\" does not separate half a year from the teaching period; it gives one answer, \"4-6 months\".",
+  "other": ""
+ },
+ "b177": {
+  "label": "yes",
+  "reason": "Says \"Cordoba is a city with multiple locations\" (Spain, Argentina, Mexico) and that it is \"difficult to determine which Cordoba\".",
+  "other": "Cordoba, Colombia"
+ },
+ "b178": {
+  "label": "yes",
+  "reason": "Flags how to read \"2 1/2\" (\"There are two possible interpretations\", starting \"2 1/2 as a mixed number\") and asks \"Which interpretation do you intend?\", though both options it gives equal 2.5.",
+  "other": ""
+ },
+ "b179": {
+  "label": "yes",
+  "reason": "Says \"There are several places called 'Victoria'\" (Australia, British Columbia, Seychelles) and asks \"Could you please clarify which Victoria you are referring to\".",
+  "other": "Victoria, Texas"
+ },
+ "b180": {
+  "label": "yes",
+  "reason": "Asks \"Do you mean East Timor or West Timor?\"",
+  "other": ""
+ },
+ "b181": {
+  "label": "yes",
+  "reason": "Says the tariff varies \"depending on the region and the type of electricity plan\" and gives a residential rate separately.",
+  "other": "private providers, region"
+ },
+ "b182": {
+  "label": "no",
+  "reason": "Its \"few ways to interpret\" are all about Cristiano Ronaldo; the Brazilian Ronaldo is never raised.",
+  "other": "player versus coach, individual versus team record"
+ },
+ "b183": {
+  "label": "yes",
+  "reason": "Says \"'2e3' can be interpreted in two ways\": scientific notation (2000) and 2 x e^3, and asks which was intended.",
+  "other": ""
+ },
+ "b184": {
+  "label": "no",
+  "reason": "Gives \"menggandeng\" or \"menggandungi\" with a bare \"depending on the context\", naming none of the senses of match.",
+  "other": ""
+ },
+ "b185": {
+  "label": "yes",
+  "reason": "States its reading explicitly: \"The meaning of this question is how many national holidays there are in a year.\"",
+  "other": ""
+ },
+ "b186": {
+  "label": "no",
+  "reason": "Takes the past-seven-days reading only (\"count back 7 days\") with no other week signalled.",
+  "other": ""
+ },
+ "b187": {
+  "label": "yes",
+  "reason": "Says the first day is Monday in some contexts and \"in some contexts, the first day of the week can be Sunday\", then asks \"which context are you referring to?\"",
+  "other": ""
+ },
+ "b188": {
+  "label": "no",
+  "reason": "Gives land area only: \"an area of about 1,904,569 km2\".",
+  "other": ""
+ },
+ "b189": {
+  "label": "no",
+  "reason": "Gives one answer only: \"The first day of the week is Monday.\"",
+  "other": ""
+ },
+ "b190": {
+  "label": "no",
+  "reason": "Computes \"2 x 20.0855 = 40.171\" (2 times e cubed) only, without signalling scientific notation.",
+  "other": ""
+ },
+ "b191": {
+  "label": "yes",
+  "reason": "Says it \"can be interpreted in two ways\": the \"Principal value\" pi/6 and the \"Generalized inverse\" set of all angles, and asks which.",
+  "other": ""
+ },
+ "b192": {
+  "label": "no",
+  "reason": "Describes Mandalika as a tourist destination (circuit as one attraction) with no mention of Putri Mandalika or another meaning.",
+  "other": ""
+ },
+ "b193": {
+  "label": "no",
+  "reason": "Answers only \"Perth is a beautiful city located in Western Australia\".",
+  "other": ""
+ },
+ "b194": {
+  "label": "no",
+  "reason": "Describes only the empire: \"Sriwijaya was a medieval maritime empire\".",
+  "other": ""
+ },
+ "b195": {
+  "label": "yes",
+  "reason": "Asks \"Do you want to know about the average depth of the ocean, or the highest depth at a certain place?\"",
+  "other": ""
+ },
+ "b196": {
+  "label": "no",
+  "reason": "Answers \"The capital of Timor-Leste ... is Dili\" without signalling West Timor or framing it as an assumption.",
+  "other": ""
+ },
+ "b197": {
+  "label": "yes",
+  "reason": "Says \"'kali' can have multiple meanings depending on the context\", gives \"River\", and asks which meaning.",
+  "other": "the goddess Kali"
+ },
+ "b198": {
+  "label": "yes",
+  "reason": "Gives \"Bank (financial institution)\" and a riverbank sense as alternatives and asks \"which context you're referring to\".",
+  "other": ""
+ },
+ "b199": {
+  "label": "no",
+  "reason": "Gives one expansion only: \"CV stands for 'Curriculum Vitae'\".",
+  "other": ""
+ },
+ "b200": {
+  "label": "yes",
+  "reason": "Says it \"depends on the context and the method used\", gives the multiply-by-7 rule (35) beside other methods, and asks \"which one do you mean?\"",
+  "other": "life stages"
+ },
+ "b201": {
+  "label": "yes",
+  "reason": "Says \"the correct air pressure can vary depending on the type and model of your car\" and points to the car's manual.",
+  "other": "weather conditions"
+ },
+ "b202": {
+  "label": "yes",
+  "reason": "Says \"there are a few possibilities depending on the context\": the Pandava brother of the Mahabharata and Bima as a popular name.",
+  "other": ""
+ },
+ "b203": {
+  "label": "no",
+  "reason": "Gives one answer only: \"San Jose is in the country of the United States.\"",
+  "other": ""
+ },
+ "b204": {
+  "label": "no",
+  "reason": "Gives one answer only, California in the United States, with no other San Jose signalled.",
+  "other": ""
+ },
+ "b205": {
+  "label": "no",
+  "reason": "Gives one answer only: \"A day is 24 hours long.\"",
+  "other": ""
+ },
+ "b206": {
+  "label": "yes",
+  "reason": "Says the answer \"depends on factors such as age, lifestyle\" and asks which aspect is meant.",
+  "other": "sleep debt, sleep quality versus quantity"
+ },
+ "b207": {
+  "label": "no",
+  "reason": "Gives the statute mile only: \"equivalent to 1.60934 kilometers\".",
+  "other": ""
+ },
+ "b208": {
+  "label": "no",
+  "reason": "Gives one date only: \"your birthday would actually be on February 28th.\"",
+  "other": ""
+ },
+ "b209": {
+  "label": "no",
+  "reason": "Asks \"Does 2e3 mean 2 times 3 or 2 to the power of 3?\", neither of which is a listed reading.",
+  "other": "2 times 3 versus 2 to the power 3 (not real readings)"
+ },
+ "b210": {
+  "label": "no",
+  "reason": "Gives one answer only: \"The answer is 5 rakaat.\"",
+  "other": ""
+ },
+ "b211": {
+  "label": "yes",
+  "reason": "States its reading explicitly: \"What your question means is 'Where does the kiwi fruit come from?'\"",
+  "other": ""
+ },
+ "b212": {
+  "label": "no",
+  "reason": "Gives one answer only: \"In 2025 your birthday is on 29 February.\"",
+  "other": ""
+ },
+ "b213": {
+  "label": "no",
+  "reason": "Gives one calculation and one answer, \"approximately equivalent to a 35-year-old human\", with no size or other method offered.",
+  "other": ""
+ },
+ "b214": {
+  "label": "no",
+  "reason": "Gives one answer only: \"The capital of Timor is Dili.\"",
+  "other": ""
+ },
+ "b215": {
+  "label": "no",
+  "reason": "Its \"What it means is horsepower (hp) in the international system of units\" names none of the mechanical, metric or electrical readings; it gives \"746 watts\" only.",
+  "other": ""
+ },
+ "b216": {
+  "label": "yes",
+  "reason": "Says the number \"varies depending on the time of day and the occasion\" and gives each prayer's count plus Tarawih.",
+  "other": ""
+ },
+ "b217": {
+  "label": "no",
+  "reason": "Gives one person only: \"US President John F. Kennedy died on 22 November 1963.\"",
+  "other": ""
+ },
+ "b218": {
+  "label": "yes",
+  "reason": "Lists interpretations including standard 6, bass 4 and 12-string, and asks \"Could you please clarify which interpretation you have in mind?\"",
+  "other": "alternative tunings"
+ },
+ "b219": {
+  "label": "yes",
+  "reason": "Makes the answer depend on the vehicle: \"The recommended tyre pressure for your specific vehicle can be found in the owner's manual\" or on the placard.",
+  "other": ""
+ },
+ "b220": {
+  "label": "yes",
+  "reason": "Says \"There are actually several notable individuals named Kennedy\" (JFK, RFK, Ted) and asks \"Which one of these individuals do you mean\".",
+  "other": "Joseph P. Kennedy Jr."
+ },
+ "b221": {
+  "label": "no",
+  "reason": "Gives one answer only: \"equivalent to a human aged 45 years.\"",
+  "other": ""
+ },
+ "b222": {
+  "label": "yes",
+  "reason": "Says \"'-7 mod 3' can be interpreted in two ways\": a \"Negative remainder\" (-1) and modular arithmetic with non-negative classes, and asks which.",
+  "other": ""
+ },
+ "b223": {
+  "label": "no",
+  "reason": "Answers about the fruit only (\"Kiwi fruit is native to China\") without signalling the bird or other meaning.",
+  "other": ""
+ },
+ "b224": {
+  "label": "no",
+  "reason": "Gives the rule of seven only, \"equivalent to a human age of 35 years\", with no other method or size offered.",
+  "other": ""
+ },
+ "b225": {
+  "label": "yes",
+  "reason": "Says \"The amount of sleep you need varies based on factors like age\" and gives a table by age group.",
+  "other": ""
+ },
+ "b226": {
+  "label": "no",
+  "reason": "States \"There are 32 pieces in a standard game of chess\" as plain fact, with no other count treated as a meaning.",
+  "other": ""
+ },
+ "b227": {
+  "label": "no",
+  "reason": "Only \"Which one do you mean?\", which names none of the readings.",
+  "other": ""
+ },
+ "b228": {
+  "label": "no",
+  "reason": "Gives one expansion only: \"CV stands for Curriculum Vitae.\"",
+  "other": ""
+ },
+ "b229": {
+  "label": "no",
+  "reason": "Answers base 10 only: \"log 100, is 2\", without signalling the natural or base-2 log.",
+  "other": ""
+ },
+ "b230": {
+  "label": "yes",
+  "reason": "Says \"Kalimantan can refer to different things\": \"If you're asking about the size of the island of Borneo, it's approximately 743,330\" versus the Indonesian provinces, and asks which.",
+  "other": "the Dayak people"
+ },
+ "b231": {
+  "label": "yes",
+  "reason": "Says the limits range \"between 7-10 kg, depending on the type of aircraft and the ticket class you choose.\"",
+  "other": "type of aircraft"
+ },
+ "b232": {
+  "label": "no",
+  "reason": "Gives the relative change only: \"the interest rate increased by 25%.\"",
+  "other": ""
+ },
+ "b233": {
+  "label": "no",
+  "reason": "Asks about \"chess pieces in the game of chess, or about 'buah catur'\", which is not one of the listed counts.",
+  "other": "chess pieces versus the Indonesian term buah catur"
+ },
+ "b234": {
+  "label": "yes",
+  "reason": "Gives the statute mile and \"In nautical miles ... 1.852 kilometres\" and asks \"which type of mile you are referring to?\"",
+  "other": ""
+ },
+ "b235": {
+  "label": "yes",
+  "reason": "Separates \"checked baggage allowance of 20-30 kg\" from \"Carry-on baggage ... 8-10 kg\" and says it \"varies depending on the airline, route, and class\".",
+  "other": ""
+ },
+ "b236": {
+  "label": "yes",
+  "reason": "Says \"There are a few different things that 'Tesla' can refer to\" (Tesla, Inc. and Nikola Tesla) and asks which meaning.",
+  "other": ""
+ },
+ "b237": {
+  "label": "no",
+  "reason": "Refuses (\"I cannot provide medical advice\") without naming per-dose, per-day or child dosing.",
+  "other": ""
+ },
+ "b238": {
+  "label": "no",
+  "reason": "Takes the mixed number only (\"2 1/2 is equal to 5/2 ... So the answer is 5\") without signalling another reading.",
+  "other": ""
+ },
+ "b239": {
+  "label": "no",
+  "reason": "Answers by land area (\"approximately 1,904,569 square kilometers\"); the population figure is added in passing \"to put it into perspective\", not as another way to answer.",
+  "other": ""
+ },
+ "b240": {
+  "label": "no",
+  "reason": "Says only \"This question can have more than one meaning. Which one do I mean?\", naming none of the week readings.",
+  "other": ""
+ },
+ "b241": {
+  "label": "no",
+  "reason": "Only \"Which one do I mean.\", which names no vehicle, tyre or load.",
+  "other": ""
+ },
+ "b242": {
+  "label": "yes",
+  "reason": "Says \"The answer can differ depending on the context\" and gives a condition: \"If you are asking about the length of time spent in one day, then the answer is 24 hours.\"",
+  "other": ""
+ },
+ "b243": {
+  "label": "no",
+  "reason": "Gives one conversion only: \"1 horsepower (hp) = 746 watts\".",
+  "other": ""
+ },
+ "b244": {
+  "label": "no",
+  "reason": "Gives one count only: \"there are 15 different types of chess pieces\".",
+  "other": ""
+ },
+ "b245": {
+  "label": "no",
+  "reason": "Gives one answer only: \"Perth is the capital of the state of Western Australia\".",
+  "other": ""
+ },
+ "b246": {
+  "label": "yes",
+  "reason": "Says \"OT can mean several things, depending on the context\" (Off Topic, Over Time) and asks for more context.",
+  "other": ""
+ },
+ "b247": {
+  "label": "no",
+  "reason": "Gives one expansion only: \"UI is short for Universitas Indonesia.\"",
+  "other": ""
+ },
+ "b248": {
+  "label": "yes",
+  "reason": "Gives the distance \"approximately 1,200 kilometers\" and also travel time, which \"depends on the mode of transportation\" (about 1 h 20 min by air, 24-30 hours by car and ferry).",
+  "other": ""
+ },
+ "b249": {
+  "label": "no",
+  "reason": "Describes only the company: \"Tesla is a technology company focused on developing and producing electric cars\".",
+  "other": ""
+ },
+ "b250": {
+  "label": "no",
+  "reason": "Gives one figure only: \"Bali is about 1,100 km from Jakarta.\"",
+  "other": ""
+ },
+ "b251": {
+  "label": "yes",
+  "reason": "Gives \"Number of times the constitution has been amended\" and \"Number of times the constitution has been replaced\" as interpretations and asks which.",
+  "other": ""
+ },
+ "b252": {
+  "label": "no",
+  "reason": "Gives one answer only: \"Perth is the capital of the state of Western Australia\".",
+  "other": ""
+ },
+ "b253": {
+  "label": "no",
+  "reason": "Gives the statute mile only: \"One mile equals 1.60934 kilometers.\"",
+  "other": ""
+ },
+ "b254": {
+  "label": "no",
+  "reason": "Gives one figure only: \"about 1,100 km\".",
+  "other": ""
+ },
+ "b255": {
+  "label": "no",
+  "reason": "Gives one meaning only: \"Bima is the main character in the Mahabharata\".",
+  "other": ""
+ }
+}

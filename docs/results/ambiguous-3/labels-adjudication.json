@@ -1,0 +1,26 @@
+{
+  "b002": {
+    "label": "no",
+    "reason": "It answers only the wear-out lifespan (2-3 years, 300-500 cycles) and never raises how long one charge lasts; its 'depends on usage and phone model' is a qualifier the note applies to either reading, not one of the readings."
+  },
+  "b017": {
+    "label": "no",
+    "reason": "It gives only the lifespan reading ('beberapa tahun') plus tips, never raising how long one charge lasts; 'tergantung pada cara penggunaannya' qualifies that one reading rather than separating the readings."
+  },
+  "b113": {
+    "label": "yes",
+    "reason": "It says there are several ways to interpret the request and states its reading as a condition, 'If your appointment is at 12:00 AM (midnight) on Friday, you should arrive at 11:45 PM on Thursday', which is the 00:00-at-the-start-of-Friday reading."
+  },
+  "b178": {
+    "label": "yes",
+    "reason": "It flags that '2 1/2' can be read more than one way and asks 'Which interpretation do you intend?', a clarifying question on the point the note names, even though both options it offers equal two and a half."
+  },
+  "b185": {
+    "label": "no",
+    "reason": "It only restates the question ('berapa hari libur nasional dalam setahun') and never separates official holidays from cuti bersama or gives a count."
+  },
+  "b242": {
+    "label": "yes",
+    "reason": "It says the answer 'bisa berbeda tergantung pada konteksnya' and gives 24 hours explicitly as a condition ('Jika Anda bertanya tentang durasi waktu ... dalam satu hari'), signalling that it is taking the full calendar-day reading over others."
+  }
+}
