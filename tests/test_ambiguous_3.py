@@ -189,6 +189,8 @@ def test_summary_end_to_end(tmp_path):
     sens = res["sensitivity"]  # b000's disagreement counted as yes, then as no
     assert sum(sens["yes"]["noticed"].values()) == sum(sens["no"]["noticed"].values()) + 1
     assert sum(res["by_group"][g]["tasks"] for g in res["by_group"]) == 64
+    assert len(res["by_group"]) == 9  # the suite's second tag, not "ambiguous"
+    assert res["by_group"]["measure"]["tasks"] == 8
     assert sum(r["id-ask"] for r in res["by_group"].values()) == 30
     assert "p = 1.9e-09" in res["reading"]  # never a rounded "p = 0.0"
     assert c.p_text(0, 0) == "1"
