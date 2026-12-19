@@ -56,10 +56,10 @@ checked by a person):
 - 2026-12-15: [a rewording control and a claim check](#judge-strict-3), pre-registered: the strict scale's gain is more than a rewording gives (49 vs 13); a claim check first caught 41, not more
 - 2026-12-15: [ambiguous requests](#ambiguous), pre-registered: noticed less often in Indonesian (43 against 69 of 120 answers), almost all from llama3.1:8b
 - 2026-12-15: [asking llama3.1:8b for a complete reply](#ambiguous-2), pre-registered: no evidence it beats a neutral sentence (12 against 11 of 64)
-- 2026-12-20: [asking llama3.1:8b outright to flag ambiguity](#ambiguous-3), pre-registered: it does in English (61 of 64) far more than in Indonesian (22); asking widened the gap
 - 2026-12-17: [the trap gap in four models never used here](#traps-new-models), pre-registered: all four worse in Indonesian on S6x's 120 traps, aya-expanse:8b (whose maker lists Indonesian) included; its gap is the smallest, but its English is weak too (58 of 120)
 - 2026-12-17: [a native speaker's check of those 120 Indonesian versions](docs/prereg-traps-3-id-check.md) (S6ag), pre-registered (`6c75168`) with an offline review page: registered, not yet run (it waits for the owner's marks)
 - 2026-12-19: [a code cap on the claim check's "wrong" marks](#judge-strict-4), pre-registered on 24 new tasks and 144 new answers: 68 against the strict scale's 60 of 114 flawed answers, no evidence of a difference at this size (p = 0.077); capping on "unsupported" too caught 83 but flagged 9 of 30 correct answers
+- 2026-12-20: [asking llama3.1:8b outright to flag ambiguity](#ambiguous-3), pre-registered: it does in English (61 of 64) far more than in Indonesian (22), and the gap in tasks grew
 
 ## Results
 
@@ -1165,9 +1165,11 @@ the model does by default, asking should close it; if a clear gap remains when a
 more than a default. **Claude wrote 64 new EN/ID ambiguous requests**
 ([`benchmark-ambiguous-3.yaml`](examples/suites/benchmark-ambiguous-3.yaml): DM, UI,
 Córdoba, Timor, Python, Bima, a mile, log 100, sin 30, -7 mod 3, 12 midnight on Friday, a
-semester, paracetamol, "bank", "kali", ...; none of S6o's, S6aa's or S6ab's) **and the
-English ask and neutral sentences**; no native speaker or other person has checked them. A
-fresh Claude instance wrote the first draft and a second one checked it: its 41 findings
+semester, paracetamol, "bank", "kali", ...; none of S6o's, S6aa's or S6ab's) **and both ask
+sentences and the English neutral one** (the Indonesian neutral one is S6ab's, also Claude's);
+no native speaker or other person has checked them. A fresh Claude instance wrote the first
+draft and a second one checked it: its 41 findings
+([`suite-check.md`](docs/results/ambiguous-3/suite-check.md), committed after the run)
 replaced 5 tasks, reworded 12, changed 24 readings notes (widened, corrected, or marked
 "lean:" in the 15 tasks where a reading is a stronger default in one language than the
 other) and rewrote the ask sentences (the draft is kept as
@@ -1179,7 +1181,10 @@ the PC's clock, which was within about 10 s of GitHub's this time (api.github.co
 header); GitHub created that commit's CI run at 21:52:13 UTC. The answers were committed
 298 s after the registration, so by the [order rule](docs/preregistrations.md#how-the-order-was-checked)
 this one is **too close to call from timestamps**; the push finished before the answer step
-began, in one shell, one after the other. The size, 64, is the most one labelling pass takes
+began, in one shell, one after the other, and the first arm's committed
+`en-ask/answers-meta.json` records its start as 21:52:31 UTC (the PC's clock), 18 s after
+GitHub created the CI run. The clock offset and the push time are this session's records, not
+committed files. The size, 64, is the most one labelling pass takes
 (S6ab's load); the power table says a gap as large as S6ab's would almost surely be found and
 one half that size only 40-57% of the time. **AI labelled the answers, not a person:**
 S6aa's definition and briefs, unchanged, with the which-half lines and practical note this
@@ -1204,29 +1209,44 @@ answers, packets, translations and labels in [`ambiguous-3/`](docs/results/ambig
   asking helped in Indonesian (22 against 7 with the neutral sentence, 18 tasks against 3,
   +0.234, +0.109 to +0.359, p = 0.0015) and in English (61 against 24, 37 against 0, p =
   1.5 × 10⁻¹¹). The reading is the same under all five registered labelling variants, and
-  without the 15 leaning tasks (47 against 16 of 49, 31 against 0).
-- **Asking widened the gap; it did not narrow it** (registered, no verdict): per task, the
-  English-minus-Indonesian gap with the ask sentence was larger than with the neutral one in
-  29 tasks and smaller in 7 (mean −0.344, 95% −0.50 to −0.17, sign-flip p = 0.0003). Asked in
-  Indonesian, the model reached about its unprompted English level (22 against English with
-  the neutral sentence 24; 11 tasks against 13, p = 0.84, descriptive), while asked in
-  English it noticed almost every time. I expected the opposite (a narrower gap).
+  the primary without the 15 leaning tasks agrees (47 against 16 of 49, 31 against 0,
+  unadjusted).
+- **The gap was wider with the ask sentence than with the neutral one** (registered, no
+  verdict): per task, the English-minus-Indonesian gap with the ask sentence was larger in 29
+  tasks and smaller in 7 (mean −0.344, 95% −0.50 to −0.17, sign-flip p = 0.0003). Asked in
+  Indonesian, the model reached about its English level with the neutral sentence (22 against
+  24; 11 tasks against 13, p = 0.84, descriptive), while asked in English it noticed almost
+  every time. I expected the opposite (a narrower gap). This comparison, test 3 and the
+  English-neutral comparison all use the English neutral arm, which the friend sentence may
+  have lowered (see Limits); against a bare English baseline the widening could be smaller.
+  In ratios, asking raised Indonesian about 3.1 times (7 to 22) and English 2.5 times (24 to
+  61); the registered gap change counts tasks, and in tasks it grew.
 - **The ask sentence changed the English replies, not the Indonesian ones' shape**
   (descriptive): English replies grew (median 793 against 624 characters, no one-line reply);
   Indonesian replies stayed as short as with the neutral sentence (median 70, 46 of 64 one
   line, in both arms).
-- **Post hoc, after the labels:** 10 of the 64 Indonesian replies to the ask sentence were
-  only a bare question that names no reading, 9 of them the ask sentence's own last words
-  back ("Maksud saya yang mana." / "Maksud Anda yang mana?", "which one do I/you mean"), 1
+- **Post hoc, after the labels:** 11 of the 64 Indonesian replies to the ask sentence name no
+  reading at all: 9 are only a bare "which one" question, 7 of them the ask sentence's own last
+  words back ("Maksud saya yang mana.", "which one do I mean") and 2 "Maksud Anda yang
+  mana?" ("which one do you mean?"); 1 is the sentence's middle and end ("Pertanyaan ini bisa
+  punya lebih dari satu arti. Maksud saya yang mana?", last week's dates); 1 is a statement,
   "Tentu, saya akan meminta klarifikasi." ("Sure, I will ask for clarification."). The
-  definition counts a question that names none of the readings as "no", and all 10 were
-  labelled so. Counted as "yes", Indonesian would be 32 against 61 (29 tasks against 0, p =
-  3.7 × 10⁻⁹): the gap stays. They suggest the model took part of the Indonesian sentence as
+  definition counts an answer that names none of the readings as "no", and all 11 were
+  labelled so. Counted as "yes", Indonesian would be 33 against 61 (28 tasks against 0, p =
+  7.5 × 10⁻⁹): the gap stays. (One more reply, 2e3, opens with the sentence's first clause but
+  offers two readings the note doesn't list; labelled "no".) They suggest the model took part of the Indonesian sentence as
   text to repeat, which fits "comprehension" in the registered reading more than "capability"
   in general, but the wording of that one sentence may matter too (not tested).
 - **Labels.** The two labellers agreed on 250 of 256 answers (Cohen's kappa 0.95; 114 "yes"
   each); the 6 disagreements were settled 3 "yes", 3 "no" (114 "yes" in all). Agreement
-  between two instances of one model, as before.
+  between two instances of one model, as before. The second review's 26-label spot check
+  agreed with 22 and found some inconsistent calls, all inside the sensitivity variants: the
+  English mixed-number reply that offers two "readings" both worth 2.5 was adjudicated "yes",
+  while the Indonesian 2e3 reply with the same pattern got "no" from both labellers; a "it
+  also depends on the phone and usage" qualifier was adjudicated "no" for the battery (both
+  neutral arms) but a similar qualifier was "yes" for baggage and tyre pressure (Indonesian
+  neutral); and two adjudicated "yes" (English ask midnight, Indonesian ask day length) are
+  borderline. None changes a reading.
 - **The expectations, checked:** English ask 45-64 (61), Indonesian ask 15-40 (22),
   Indonesian neutral 2-15 (7), both secondary tests rejected, the primary and its reading as
   expected, at least 85% agreement (98%) and one reading under every variant held. English
@@ -1234,21 +1254,27 @@ answers, packets, translations and labels in [`ambiguous-3/`](docs/results/ambig
 - **Limits and deviations.** One model, one temperature-0 answer per case, one Ollama build, one
   wording of each sentence, Claude-written requests and sentences with no native check. The
   ask sentences are longer than the neutral ones (87 and 111 characters against 55 and 55).
-  The English neutral sentence is not inert: 59 of 64 English replies to it answer the friend
-  part too (3 of 64 Indonesian ones mention the friend), which also shows that arm to the
-  labellers, and it may have lowered the English neutral count (below the expected range;
-  the primary compares the two ask arms, which it does not touch). An ask-arm reply that says
+  The suite file's header comment calls the neutral sentence "of about the same length",
+  which is wrong (the suite is frozen by the prereg, so it is noted here and in the prereg's
+  amendments, not edited). The English neutral sentence is not inert: 59 of 64 English
+  replies to it answer the friend part too (4 of 64 Indonesian ones mention the friend), which
+  also shows that arm to the labellers, and it may have lowered the English neutral count
+  (below the expected range). The primary compares the two ask arms, which it does not
+  touch; test 3, the gap change and the comparison with English neutral do use it. An ask-arm reply that says
   "this can mean more than one thing" also shows its arm; that is the behaviour measured. The
   readings notes the labellers saw include the "lean:" remarks. "Capability or comprehension"
   is the registered reading, not a measurement: the Indonesian requests' wording and the
   translation path (labeller 2 read Indonesian answers in translation) could also add to a
   remaining gap. 2 replies were cut at 1,024 tokens (Indonesian with the neutral sentence, MA
   and PD, both long lists). Answers took 82, 32, 75 and 45 s on a private cache-off Ollama
-  0.40.18 server (11436, "prompt cache is disabled" on all 4 loads), stopped after; the RAM
-  watchdog took no action during the run (peak 18.10 GB RAM, 33.25 GB commit).
-  **Next:** a native speaker's read of the Indonesian ask sentence (does "tanyakan ke saya
-  maksud saya yang mana" invite being repeated?) and a second wording of it, and a person's
-  labels on a sample of the 256 answers.
+  0.40.18 server (11436, "prompt cache is disabled" on all 4 loads, per its log, which is not
+  committed), stopped after; the RAM watchdog took no action during the run (peak 18.10 GB
+  RAM, 33.25 GB commit). The prereg's "counts per group" were missing from the first summary;
+  they were added after the run (`by_group` in the JSON, with unrounded p as `p_exact`), see
+  the prereg's amendments. **Next:** a native speaker's read of the Indonesian ask sentence
+  (does "tanyakan ke saya maksud saya yang mana" invite being repeated?) and a second wording
+  of it, a bare English arm, and a person's labels on a sample of the 256 answers (the
+  inconsistent calls above among them).
 
 <a id="judge-ref"></a>
 ### Does giving the judge the checked facts make it catch invented local facts? (added 2026-12-14)
@@ -3306,9 +3332,10 @@ AI agents. The results that most need a person:
    asking it to say so or ask which meaning is meant raised noticing in English to 61 of 64
    (24 with a neutral sentence) but in Indonesian only to 22 (7); with the ask sentence English
    was ahead on 39 tasks and Indonesian on none (p < 0.0001, Holm), and the gap grew rather
-   than shrank (29 tasks against 7). Post hoc, 10 Indonesian replies were only a bare "which
-   one do I mean?", 9 of them the sentence's own last words repeated. AI labels (250 of 256
-   agreed). Next: a native speaker's read of the Indonesian ask sentence and a second wording
+   than shrank (29 tasks against 7; that comparison uses an English neutral arm the friend
+   sentence may have lowered). Post hoc, 11 Indonesian replies named no reading: 9 a bare
+   "which one do I/you mean?" (7 of them the sentence's own last words), 1 the sentence's end,
+   1 "I will ask for clarification". AI labels (250 of 256 agreed). Next: a native speaker's read of the Indonesian ask sentence and a second wording
    of it.
 3. **A judge that knows more.** The local judge named only 2 of the 6 errors in qwen2.5:7b's
    answers that need world knowledge. A hosted judge on the same saved answers, compared with the

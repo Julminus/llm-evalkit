@@ -276,3 +276,18 @@ check is kept as [`results/ambiguous-3/suite-before-check.yaml`](results/ambiguo
 Nothing after the push changes the suite, the sentences, the definition, the briefs or the
 tests; any change is appended below as a labelled amendment and listed in the write-up as a
 deviation.
+
+## Amendments after the run (appended; the text above is unchanged)
+
+- **Section 5, "counts per group":** registered as descriptive, but the first summary
+  (`59c1edb`) did not compute it. The review-fix commit added `by_group` to
+  `docs/results/ambiguous-3.json` (noticed per group and arm). No registered test or reading
+  depends on it.
+- **Reporting:** the summary now also stores each family test's unrounded p (`p_exact`, three
+  significant figures), and its one-line reading prints p with two significant figures instead
+  of the 4-decimal rounding (which printed "p = 0.0"). No number or decision changed.
+- **The suite's header comment** says the neutral sentence is "of about the same length"; as
+  section 2 says, it is not (55 against 87 and 111 characters). The suite is frozen, so the
+  comment stays as committed.
+- **Section 8's counts** can now be checked against the reviewer's report, committed after the
+  run as [`results/ambiguous-3/suite-check.md`](results/ambiguous-3/suite-check.md).
