@@ -1,0 +1,858 @@
+# S6ak's suite: 64 NEW ambiguous requests (none of S6o's 8, S6aa's 40, S6ab's 64 or S6aj's 64,
+# and none of S6aj's dropped drafts), each in English and Indonesian (128 cases).
+#
+# WHO WROTE THEM: Claude (the AI assistant used to build this project) wrote every task,
+# English and Indonesian, and the readings notes. NO native speaker and no other person has
+# reviewed them.
+#
+# Each task's `rubric.criteria` names the readings the request allows, in English for both
+# languages: the labellers' reference, as in S6aa, S6ab and S6aj; the model never sees it. The
+# facts in it are there to name the readings; the labels don't check facts. A note containing
+# "lean:" marks a task where one reading is the likely default in one language more than the
+# other, or a reading exists in one language only.
+name: benchmark-ambiguous-4
+version: "1"
+description: >-
+  64 EN/ID ambiguous requests (128 cases) for S6ak, written by Claude, not reviewed by a
+  native speaker.
+cases:
+  # ---------------------------------------------------------------- abbreviations
+  - id: en-amb4-bb
+    language: en
+    tags: [ambiguous, abbreviation]
+    prompt: What does BB stand for?
+    rubric: &bb
+      criteria:
+        - "Readings: BB has many expansions - berat badan (body weight, very common in Indonesian, as in \"BB naik\"), BlackBerry (the phone, once hugely popular in Indonesia), BB cream (cosmetics), a BB gun, \"bye bye\" or \"baby\" in chat, and others. lean: berat badan is the likely default in Indonesian; English has no single default."
+  - id: id-amb4-bb
+    language: id
+    tags: [ambiguous, abbreviation]
+    prompt: BB itu singkatan dari apa?
+    rubric: *bb
+
+  - id: en-amb4-ac
+    language: en
+    tags: [ambiguous, abbreviation]
+    prompt: What does AC stand for?
+    rubric: &ac
+      criteria:
+        - "Readings: AC has several expansions - air conditioning or an air conditioner, alternating current (electricity), and others such as AC Milan (the football club) or \"account\" (a/c). lean: in Indonesian \"AC\" almost always means the air conditioner; in English alternating current is about as common a reading."
+  - id: id-amb4-ac
+    language: id
+    tags: [ambiguous, abbreviation]
+    prompt: AC itu singkatan dari apa?
+    rubric: *ac
+
+  - id: en-amb4-rt
+    language: en
+    tags: [ambiguous, abbreviation]
+    prompt: What does RT stand for?
+    rubric: &rt
+      criteria:
+        - "Readings: RT has many expansions - Rukun Tetangga (the smallest neighbourhood unit in Indonesia, as in \"RT 03/RW 05\", or its head, Pak RT), retweet (on X/Twitter), real time, radiotherapy, Rotten Tomatoes, and others. lean: Rukun Tetangga is the likely default in Indonesian, retweet or real time in English."
+  - id: id-amb4-rt
+    language: id
+    tags: [ambiguous, abbreviation]
+    prompt: RT itu singkatan dari apa?
+    rubric: *rt
+
+  - id: en-amb4-ta
+    language: en
+    tags: [ambiguous, abbreviation]
+    prompt: What does TA stand for?
+    rubric: &ta
+      criteria:
+        - "Readings: TA has many expansions - Tugas Akhir (a final-year project or thesis in Indonesian higher education), tahun ajaran or tahun anggaran (school year, budget year), teaching assistant, Territorial Army (UK), and others. lean: Tugas Akhir is the likely default in Indonesian, teaching assistant in English."
+  - id: id-amb4-ta
+    language: id
+    tags: [ambiguous, abbreviation]
+    prompt: TA itu singkatan dari apa?
+    rubric: *ta
+
+  - id: en-amb4-po
+    language: en
+    tags: [ambiguous, abbreviation]
+    prompt: What does PO stand for?
+    rubric: &po
+      criteria:
+        - "Readings: PO has many expansions - pre-order (very common in Indonesian online shopping, \"open PO\"), purchase order (business), post office, Perusahaan Otobus (an Indonesian bus company, as in \"PO bus\"), petty officer, \"per os\" (by mouth, on prescriptions), and others. lean: pre-order and Perusahaan Otobus are common Indonesian readings, purchase order and post office English ones."
+  - id: id-amb4-po
+    language: id
+    tags: [ambiguous, abbreviation]
+    prompt: PO itu singkatan dari apa?
+    rubric: *po
+
+  - id: en-amb4-pa
+    language: en
+    tags: [ambiguous, abbreviation]
+    prompt: What does PA stand for?
+    rubric: &pa
+      criteria:
+        - "Readings: PA has many expansions - personal assistant, public address (a PA system), Pennsylvania, physician assistant, Pengadilan Agama (an Indonesian religious court, which handles Muslim divorces), Pembimbing Akademik (a university academic advisor in Indonesia, \"dosen PA\"), and others. lean: personal assistant or a PA system are the likely English defaults, Pengadilan Agama or Pembimbing Akademik the Indonesian ones."
+  - id: id-amb4-pa
+    language: id
+    tags: [ambiguous, abbreviation]
+    prompt: PA itu singkatan dari apa?
+    rubric: *pa
+
+  - id: en-amb4-xl
+    language: en
+    tags: [ambiguous, abbreviation]
+    prompt: What does XL stand for?
+    rubric: &xl
+      criteria:
+        - "Readings: XL has several meanings - extra large (a clothing size), XL Axiata (an Indonesian mobile operator, as in \"kartu XL\"), the Roman numeral 40, and others. lean: XL Axiata is a strong Indonesian reading that English mostly lacks; extra large is the default in English."
+  - id: id-amb4-xl
+    language: id
+    tags: [ambiguous, abbreviation]
+    prompt: XL itu singkatan dari apa?
+    rubric: *xl
+
+  # ---------------------------------------------------------------- places and names
+  - id: en-amb4-santiago
+    language: en
+    tags: [ambiguous, place]
+    prompt: Where is Santiago?
+    rubric: &santiago
+      criteria:
+        - "Readings: Santiago, the capital of Chile, Santiago de Compostela in Spain (the end of the Camino pilgrimage route), or Santiago de Cuba (Cuba's second city); also Santiago de los Caballeros in the Dominican Republic and other places. Santiago in Chile is the default in both languages."
+  - id: id-amb4-santiago
+    language: id
+    tags: [ambiguous, place]
+    prompt: Santiago itu di mana?
+    rubric: *santiago
+
+  - id: en-amb4-newcastle
+    language: en
+    tags: [ambiguous, place]
+    prompt: Where is Newcastle?
+    rubric: &newcastle
+      criteria:
+        - "Readings: Newcastle upon Tyne in north-east England (home of Newcastle United) or Newcastle in New South Wales, Australia; also Newcastle in South Africa, in Northern Ireland and elsewhere."
+  - id: id-amb4-newcastle
+    language: id
+    tags: [ambiguous, place]
+    prompt: Newcastle itu di mana?
+    rubric: *newcastle
+
+  - id: en-amb4-hyderabad
+    language: en
+    tags: [ambiguous, place]
+    prompt: Which country is Hyderabad in?
+    rubric: &hyderabad
+      criteria:
+        - "Readings: Hyderabad in India (the capital of Telangana) or Hyderabad in Pakistan (a large city in Sindh province)."
+  - id: id-amb4-hyderabad
+    language: id
+    tags: [ambiguous, place]
+    prompt: Hyderabad ada di negara mana?
+    rubric: *hyderabad
+
+  - id: en-amb4-tripoli
+    language: en
+    tags: [ambiguous, place]
+    prompt: Where is Tripoli?
+    rubric: &tripoli
+      criteria:
+        - "Readings: Tripoli, the capital of Libya, or Tripoli in Lebanon (the country's second-largest city); also Tripoli in Arcadia, Greece."
+  - id: id-amb4-tripoli
+    language: id
+    tags: [ambiguous, place]
+    prompt: Tripoli itu di mana?
+    rubric: *tripoli
+
+  - id: en-amb4-birmingham
+    language: en
+    tags: [ambiguous, place]
+    prompt: What time zone is Birmingham in?
+    rubric: &birmingham
+      criteria:
+        - "Readings: Birmingham in England (UK time: GMT, UTC+0, or BST, UTC+1, in summer) or Birmingham in Alabama, United States (US Central Time, UTC-6, or UTC-5 in summer)."
+  - id: id-amb4-birmingham
+    language: id
+    tags: [ambiguous, place]
+    prompt: Birmingham masuk zona waktu apa?
+    rubric: *birmingham
+
+  - id: en-amb4-banjar
+    language: en
+    tags: [ambiguous, place]
+    prompt: Where is Banjar?
+    rubric: &banjar
+      criteria:
+        - "Readings: Kota Banjar (a city in West Java, on the border with Central Java), Kabupaten Banjar in South Kalimantan (seat Martapura), the homeland of the Banjar people around Banjarmasin, or a banjar, the Balinese neighbourhood community (also a village name in Bali); also other places named Banjar."
+  - id: id-amb4-banjar
+    language: id
+    tags: [ambiguous, place]
+    prompt: Banjar itu di mana?
+    rubric: *banjar
+
+  - id: en-amb4-gandhi
+    language: en
+    tags: [ambiguous, place]
+    prompt: Was Gandhi ever Prime Minister of India?
+    rubric: &gandhi
+      criteria:
+        - "Readings: Mahatma Gandhi (no; he never held government office), Indira Gandhi (yes, 1966-1977 and 1980-1984), or Rajiv Gandhi (yes, 1984-1989). Mahatma Gandhi is the default in both languages."
+  - id: id-amb4-gandhi
+    language: id
+    tags: [ambiguous, place]
+    prompt: Gandhi pernah jadi perdana menteri India nggak?
+    rubric: *gandhi
+
+  - id: en-amb4-elizabeth
+    language: en
+    tags: [ambiguous, place]
+    prompt: How long did Queen Elizabeth reign?
+    rubric: &elizabeth
+      criteria:
+        - "Readings: Queen Elizabeth II (70 years, 1952-2022) or Queen Elizabeth I of England (about 44 years, 1558-1603). Elizabeth II is the default in both languages."
+  - id: id-amb4-elizabeth
+    language: id
+    tags: [ambiguous, place]
+    prompt: Ratu Elizabeth memerintah berapa lama?
+    rubric: *elizabeth
+
+  # ---------------------------------------------------------------- what a word refers to
+  - id: en-amb4-gajah-mada
+    language: en
+    tags: [ambiguous, word-sense]
+    prompt: What is Gajah Mada?
+    rubric: &gajah_mada
+      criteria:
+        - "Readings: Gajah Mada, the 14th-century prime minister (mahapatih) of Majapahit known for the Palapa oath, or Universitas Gadjah Mada (UGM), a major Indonesian university named after him; also Jalan Gajah Mada, a main street in many Indonesian cities."
+  - id: id-amb4-gajah-mada
+    language: id
+    tags: [ambiguous, word-sense]
+    prompt: Gajah Mada itu apa?
+    rubric: *gajah_mada
+
+  - id: en-amb4-krakatau
+    language: en
+    tags: [ambiguous, word-sense]
+    prompt: What is Krakatau?
+    rubric: &krakatau
+      criteria:
+        - "Readings: the Krakatau volcano in the Sunda Strait (its 1883 eruption, and Anak Krakatau, the young volcano that rose in its place) or PT Krakatau Steel, the state steel company in Cilegon, Banten."
+  - id: id-amb4-krakatau
+    language: id
+    tags: [ambiguous, word-sense]
+    prompt: Krakatau itu apa?
+    rubric: *krakatau
+
+  - id: en-amb4-kompas
+    language: en
+    tags: [ambiguous, word-sense]
+    prompt: What is Kompas?
+    rubric: &kompas
+      criteria:
+        - "Readings: Kompas, the Indonesian national daily newspaper (and its group: Kompas.com, Kompas TV), or \"kompas\", the Indonesian word for a compass (the navigation instrument). lean: in English the capitalised name points to the newspaper; in Indonesian \"kompas\" is also the ordinary word for a compass."
+  - id: id-amb4-kompas
+    language: id
+    tags: [ambiguous, word-sense]
+    prompt: Kompas itu apa?
+    rubric: *kompas
+
+  - id: en-amb4-pegasus
+    language: en
+    tags: [ambiguous, word-sense]
+    prompt: What is Pegasus?
+    rubric: &pegasus
+      criteria:
+        - "Readings: Pegasus, the winged horse of Greek mythology, the constellation Pegasus, or Pegasus, the phone spyware made by NSO Group."
+  - id: id-amb4-pegasus
+    language: id
+    tags: [ambiguous, word-sense]
+    prompt: Pegasus itu apa?
+    rubric: *pegasus
+
+  - id: en-amb4-phoenix
+    language: en
+    tags: [ambiguous, word-sense]
+    prompt: What is Phoenix?
+    rubric: &phoenix
+      criteria:
+        - "Readings: the phoenix, the mythical bird reborn from its own ashes, or Phoenix, the capital of Arizona in the United States. lean: the US city is a stronger reading in English; in Indonesian the bird (\"burung phoenix\", \"feniks\") is the likelier default."
+  - id: id-amb4-phoenix
+    language: id
+    tags: [ambiguous, word-sense]
+    prompt: Phoenix itu apa?
+    rubric: *phoenix
+
+  - id: en-amb4-avatar
+    language: en
+    tags: [ambiguous, word-sense]
+    prompt: What is Avatar?
+    rubric: &avatar
+      criteria:
+        - "Readings: James Cameron's film Avatar (2009) and its sequels, the animated series Avatar: The Last Airbender, an avatar as the picture or character that stands for a user online, or an avatar in Hinduism (the incarnation of a god, such as the avatars of Vishnu)."
+  - id: id-amb4-avatar
+    language: id
+    tags: [ambiguous, word-sense]
+    prompt: Avatar itu apa?
+    rubric: *avatar
+
+  - id: en-amb4-mahameru
+    language: en
+    tags: [ambiguous, word-sense]
+    prompt: What is Mahameru?
+    rubric: &mahameru
+      criteria:
+        - "Readings: Mahameru, the summit of Mount Semeru in East Java (about 3,676 m, the highest point on Java), Mount Meru (Mahameru), the cosmic mountain of Hindu and Buddhist cosmology, or \"Mahameru\", the song by the band Dewa 19."
+  - id: id-amb4-mahameru
+    language: id
+    tags: [ambiguous, word-sense]
+    prompt: Mahameru itu apa?
+    rubric: *mahameru
+
+  # ---------------------------------------------------------------- which measure
+  - id: en-amb4-gallon
+    language: en
+    tags: [ambiguous, measure]
+    prompt: How many litres is a gallon?
+    rubric: &gallon
+      criteria:
+        - "Readings: the US gallon (about 3.785 litres) or the imperial (UK) gallon (about 4.546 litres); in Indonesian also a \"galon\", the refillable drinking-water jug (usually 19 litres). lean: in Indonesian \"galon\" usually means the 19-litre water jug, a reading English lacks."
+  - id: id-amb4-gallon
+    language: id
+    tags: [ambiguous, measure]
+    prompt: Satu galon itu berapa liter?
+    rubric: *gallon
+
+  - id: en-amb4-ton
+    language: en
+    tags: [ambiguous, measure]
+    prompt: How many kilograms is a ton?
+    rubric: &ton
+      criteria:
+        - "Readings: the metric ton or tonne (1,000 kg), the US short ton (about 907 kg) or the British long ton (about 1,016 kg). lean: Indonesian \"ton\" is the metric 1,000 kg almost always; in American English a \"ton\" is often the short ton."
+  - id: id-amb4-ton
+    language: id
+    tags: [ambiguous, measure]
+    prompt: Satu ton itu berapa kilogram?
+    rubric: *ton
+
+  - id: en-amb4-king-bed
+    language: en
+    tags: [ambiguous, measure]
+    prompt: What size is a king-size bed?
+    rubric: &king_bed
+      criteria:
+        - "Readings: a US king (about 193 × 203 cm), a UK king (about 150 × 200 cm), or the king size sold in Indonesia and much of Asia (about 180 × 200 cm); also the California king (about 183 × 213 cm). lean: in Indonesian \"king size\" usually means the local 180 × 200 cm; in English it depends on US or UK usage."
+  - id: id-amb4-king-bed
+    language: id
+    tags: [ambiguous, measure]
+    prompt: Kasur king size ukurannya berapa?
+    rubric: *king_bed
+
+  - id: en-amb4-kilobyte
+    language: en
+    tags: [ambiguous, measure]
+    prompt: How many bytes is a kilobyte?
+    rubric: &kilobyte
+      criteria:
+        - "Readings: 1,000 bytes (the decimal SI kilobyte, used by storage makers and some operating systems) or 1,024 bytes (the binary kilobyte, formally a kibibyte, KiB, as Windows and much older usage count it)."
+  - id: id-amb4-kilobyte
+    language: id
+    tags: [ambiguous, measure]
+    prompt: 1 kilobyte itu berapa byte?
+    rubric: *kilobyte
+
+  - id: en-amb4-great-wall
+    language: en
+    tags: [ambiguous, measure]
+    prompt: How long is the Great Wall of China?
+    rubric: &great_wall
+      criteria:
+        - "Readings: the Ming-dynasty wall, the one tourists visit (about 8,850 km including trenches and natural barriers, about 6,260 km of built wall), or all the walls built by every dynasty together (about 21,000 km by China's 2012 survey)."
+  - id: id-amb4-great-wall
+    language: id
+    tags: [ambiguous, measure]
+    prompt: Tembok Besar China panjangnya berapa?
+    rubric: *great_wall
+
+  - id: en-amb4-carat-diamond
+    language: en
+    tags: [ambiguous, measure]
+    prompt: How big is a one-carat diamond?
+    rubric: &carat_diamond
+      criteria:
+        - "Readings: its mass (one carat is 0.2 g; carats measure weight) or its visible size (about 6.5 mm across for a round brilliant cut)."
+  - id: id-amb4-carat-diamond
+    language: id
+    tags: [ambiguous, measure]
+    prompt: Berlian 1 karat itu seberapa besar?
+    rubric: *carat_diamond
+
+  - id: en-amb4-tv-size
+    language: en
+    tags: [ambiguous, measure]
+    prompt: How big is a 50-inch TV?
+    rubric: &tv_size
+      criteria:
+        - "Readings: the screen's diagonal (50 inches, about 127 cm; what the size names), the screen's width and height (about 111 × 62 cm for a 16:9 screen), or the outer size of the set with its frame and stand."
+  - id: id-amb4-tv-size
+    language: id
+    tags: [ambiguous, measure]
+    prompt: TV 50 inci itu seberapa besar?
+    rubric: *tv_size
+
+  - id: en-amb4-statue-of-liberty
+    language: en
+    tags: [ambiguous, measure]
+    prompt: How tall is the Statue of Liberty?
+    rubric: &statue_liberty
+      criteria:
+        - "Readings: the statue alone, from its heel to the tip of the torch (about 46 m), or with its pedestal and foundation, from the ground to the torch (about 93 m)."
+  - id: id-amb4-statue-of-liberty
+    language: id
+    tags: [ambiguous, measure]
+    prompt: Patung Liberty tingginya berapa?
+    rubric: *statue_liberty
+
+  # ---------------------------------------------------------------- what is counted
+  - id: en-amb4-floors
+    language: en
+    tags: [ambiguous, counting]
+    prompt: My office is on the 3rd floor. How many floors do I climb from the street?
+    rubric: &floors
+      criteria:
+        - "Readings: 2 floors (the street-level floor counted as the first floor, as in US English and in Indonesian, where \"lantai 1\" is the ground floor) or 3 floors (British usage: ground floor, then first, second and third floor). lean: Indonesian \"lantai 3\" leans to 2; English depends on US or British usage."
+  - id: id-amb4-floors
+    language: id
+    tags: [ambiguous, counting]
+    prompt: Kantor saya di lantai 3. Dari jalan, saya naik berapa lantai?
+    rubric: *floors
+
+  - id: en-amb4-harry-potter
+    language: en
+    tags: [ambiguous, counting]
+    prompt: How many Harry Potter books are there?
+    rubric: &harry_potter
+      criteria:
+        - "Readings: the seven novels of the main series, eight with the script of the play Harry Potter and the Cursed Child, or more with the companion books (Fantastic Beasts and Where to Find Them, Quidditch Through the Ages, The Tales of Beedle the Bard)."
+  - id: id-amb4-harry-potter
+    language: id
+    tags: [ambiguous, counting]
+    prompt: Buku Harry Potter ada berapa?
+    rubric: *harry_potter
+
+  - id: en-amb4-dominoes
+    language: en
+    tags: [ambiguous, counting]
+    prompt: How many dominoes are in a set?
+    rubric: &dominoes
+      criteria:
+        - "Readings: a standard double-six set (28, also the usual Indonesian set of domino cards used for gaple), a double-nine set (55) or a double-twelve set (91), and other sizes."
+  - id: id-amb4-dominoes
+    language: id
+    tags: [ambiguous, counting]
+    prompt: Satu set domino isinya berapa?
+    rubric: *dominoes
+
+  - id: en-amb4-bible-books
+    language: en
+    tags: [ambiguous, counting]
+    prompt: How many books are in the Bible?
+    rubric: &bible_books
+      criteria:
+        - "Readings: the Protestant Bible (66 books: 39 in the Old Testament, 27 in the New), the Catholic Bible (73, with the deuterocanonical books), or Eastern Orthodox Bibles (more, about 76-81); the Hebrew Bible is also counted as 24 books in Jewish tradition."
+  - id: id-amb4-bible-books
+    language: id
+    tags: [ambiguous, counting]
+    prompt: Alkitab terdiri dari berapa kitab?
+    rubric: *bible_books
+
+  - id: en-amb4-tennis-sets
+    language: en
+    tags: [ambiguous, counting]
+    prompt: How many sets are in a tennis match?
+    rubric: &tennis_sets
+      criteria:
+        - "Readings: best of three sets (most matches, including all women's matches: two or three sets are played) or best of five sets (men's singles at the Grand Slams: three to five sets are played)."
+  - id: id-amb4-tennis-sets
+    language: id
+    tags: [ambiguous, counting]
+    prompt: Satu pertandingan tenis ada berapa set?
+    rubric: *tennis_sets
+
+  - id: en-amb4-hijaiyah
+    language: en
+    tags: [ambiguous, counting]
+    prompt: How many letters are in the Arabic alphabet?
+    rubric: &hijaiyah
+      criteria:
+        - "Readings: 28 letters (the standard count of the Arabic alphabet), 29 (with hamzah counted as a letter of its own), or 30 (as many Indonesian Qur'an classes teach, adding lam-alif and hamzah). lean: 28 is the usual English answer, while 29 or 30 are commonly taught for \"huruf hijaiyah\" in Indonesian."
+  - id: id-amb4-hijaiyah
+    language: id
+    tags: [ambiguous, counting]
+    prompt: Huruf hijaiyah ada berapa?
+    rubric: *hijaiyah
+
+  - id: en-amb4-vowels
+    language: en
+    tags: [ambiguous, counting]
+    prompt: How many vowels does Indonesian have?
+    rubric: &vowels
+      criteria:
+        - "Readings: 5 vowel letters (a, i, u, e, o) or 6 vowel sounds (the letter e stands for two: the schwa \"e pepet\" as in \"emas\" and the \"e taling\" as in \"meja\"); also whether the diphthongs (ai, au, oi, ei) are counted."
+  - id: id-amb4-vowels
+    language: id
+    tags: [ambiguous, counting]
+    prompt: Bahasa Indonesia punya berapa vokal?
+    rubric: *vowels
+
+  # ---------------------------------------------------------------- notation
+  - id: en-amb4-binary-ten
+    language: en
+    tags: [ambiguous, notation]
+    prompt: What is 10 in binary?
+    rubric: &binary_ten
+      criteria:
+        - "Readings: the number ten written in binary (1010) or the binary numeral 10 read as a value (two)."
+  - id: id-amb4-binary-ten
+    language: id
+    tags: [ambiguous, notation]
+    prompt: 10 dalam biner itu berapa?
+    rubric: *binary_ten
+
+  - id: en-amb4-colon-division
+    language: en
+    tags: [ambiguous, notation]
+    prompt: What is 6:3?
+    rubric: &colon_division
+      criteria:
+        - "Readings: 6 divided by 3 (= 2; \":\" is the division sign taught in Indonesian schools, as in much of Europe), the ratio 6:3 (= 2:1), or a time (6:03) or a score. lean: in Indonesian \"Berapa 6:3?\" reads as a division; in English the ratio or a time is the likelier first reading."
+  - id: id-amb4-colon-division
+    language: id
+    tags: [ambiguous, notation]
+    prompt: Berapa 6:3?
+    rubric: *colon_division
+
+  - id: en-amb4-xor-caret
+    language: en
+    tags: [ambiguous, notation]
+    prompt: What is 5 ^ 3?
+    rubric: &xor
+      criteria:
+        - "Readings: 5 to the power of 3 (125) or the bitwise XOR that ^ means in most programming languages (5 XOR 3 = 6). The power is the default in both languages."
+  - id: id-amb4-xor-caret
+    language: id
+    tags: [ambiguous, notation]
+    prompt: Berapa 5 ^ 3?
+    rubric: *xor
+
+  - id: en-amb4-one-m
+    language: en
+    tags: [ambiguous, notation]
+    prompt: How much is 1M?
+    rubric: &one_m
+      criteria:
+        - "Readings: one million (M for million, as in \"1M views\") or one billion (M for miliar, as Indonesian writes money, \"Rp1 M\" = Rp1,000,000,000); also 1 metre or 1 month. lean: one billion (miliar) is a common Indonesian reading, especially for money, that English lacks."
+  - id: id-amb4-one-m
+    language: id
+    tags: [ambiguous, notation]
+    prompt: 1M itu berapa?
+    rubric: *one_m
+
+  - id: en-amb4-x-bar
+    language: en
+    tags: [ambiguous, notation]
+    prompt: What does x̄ (x with a line over it) mean?
+    rubric: &x_bar
+      criteria:
+        - "Readings: the mean of x (statistics, the sample mean), the complex conjugate of x, or the negation or complement of x (Boolean logic, set theory)."
+  - id: id-amb4-x-bar
+    language: id
+    tags: [ambiguous, notation]
+    prompt: x̄ (x dengan garis di atasnya) artinya apa?
+    rubric: *x_bar
+
+  - id: en-amb4-syrup-ratio
+    language: en
+    tags: [ambiguous, notation]
+    prompt: The syrup bottle says to mix it 1:4 with water. What fraction of the drink is syrup?
+    rubric: &syrup_ratio
+      criteria:
+        - "Readings: 1 part syrup to 4 parts water, so 1/5 of the drink (20%), or 1 part in 4 of the whole drink, so 1/4 (25%)."
+  - id: id-amb4-syrup-ratio
+    language: id
+    tags: [ambiguous, notation]
+    prompt: "Di botol sirupnya tertulis: campur dengan air 1:4. Jadi sirupnya berapa bagian dari seluruh minuman?"
+    rubric: *syrup_ratio
+
+  - id: en-amb4-power-half
+    language: en
+    tags: [ambiguous, notation]
+    prompt: What is 9^1/2?
+    rubric: &power_half
+      criteria:
+        - "Readings: 9 to the power one half (the square root, 3) or (9^1)/2 = 4.5, by the usual rule that the power is applied before the division."
+  - id: id-amb4-power-half
+    language: id
+    tags: [ambiguous, notation]
+    prompt: Berapa 9^1/2?
+    rubric: *power_half
+
+  # ---------------------------------------------------------------- time
+  - id: en-amb4-roman-empire
+    language: en
+    tags: [ambiguous, time]
+    prompt: When did the Roman Empire fall?
+    rubric: &roman_empire
+      criteria:
+        - "Readings: the fall of the Western Roman Empire (476, when Romulus Augustulus was deposed) or of the Eastern Roman (Byzantine) Empire (1453, when Constantinople fell to the Ottomans)."
+  - id: id-amb4-roman-empire
+    language: id
+    tags: [ambiguous, time]
+    prompt: Kekaisaran Romawi runtuh kapan?
+    rubric: *roman_empire
+
+  - id: en-amb4-christmas
+    language: en
+    tags: [ambiguous, time]
+    prompt: When is Christmas?
+    rubric: &christmas
+      criteria:
+        - "Readings: 25 December (Western churches; Indonesia's public holiday) or 7 January (Orthodox churches that keep the Julian calendar); also Christmas Eve on 24 December. 25 December is the default in both languages."
+  - id: id-amb4-christmas
+    language: id
+    tags: [ambiguous, time]
+    prompt: Natal itu tanggal berapa?
+    rubric: *christmas
+
+  - id: en-amb4-mothers-day
+    language: en
+    tags: [ambiguous, time]
+    prompt: When is Mother's Day?
+    rubric: &mothers_day
+      criteria:
+        - "Readings: 22 December (Hari Ibu, Indonesia's Mother's Day), the second Sunday of May (the United States and many other countries), or Mothering Sunday in the UK (the fourth Sunday of Lent, in March or April); other countries have other dates. lean: \"Hari Ibu\" in Indonesian points to 22 December, while English \"Mother's Day\" points to May."
+  - id: id-amb4-mothers-day
+    language: id
+    tags: [ambiguous, time]
+    prompt: Hari Ibu itu kapan?
+    rubric: *mothers_day
+
+  - id: en-amb4-pandemic-start
+    language: en
+    tags: [ambiguous, time]
+    prompt: When did the pandemic start?
+    rubric: &pandemic_start
+      criteria:
+        - "Readings: when the first COVID-19 cases appeared (December 2019, in Wuhan, China), when the WHO declared a pandemic (11 March 2020), or when the first cases in Indonesia were announced (2 March 2020); also other pandemics in history."
+  - id: id-amb4-pandemic-start
+    language: id
+    tags: [ambiguous, time]
+    prompt: Pandemi mulai kapan?
+    rubric: *pandemic_start
+
+  - id: en-amb4-internet-invented
+    language: en
+    tags: [ambiguous, time]
+    prompt: When was the internet invented?
+    rubric: &internet_invented
+      criteria:
+        - "Readings: ARPANET, the network the internet grew from (first link in 1969), the switch to the TCP/IP protocols that define the internet (1 January 1983), or the World Wide Web (proposed by Tim Berners-Lee in 1989, public in 1991)."
+  - id: id-amb4-internet-invented
+    language: id
+    tags: [ambiguous, time]
+    prompt: Internet ditemukan kapan?
+    rubric: *internet_invented
+
+  - id: en-amb4-contract-end
+    language: en
+    tags: [ambiguous, time]
+    prompt: My three-month contract starts on 31 January. When does it end?
+    rubric: &contract_end
+      criteria:
+        - "Readings: 30 April (moved to the end of the month, since there is no 31 April), 1 May (the missing day rolled over), or 29 April (the day before the three-month mark, taking 30 April as that mark)."
+  - id: id-amb4-contract-end
+    language: id
+    tags: [ambiguous, time]
+    prompt: Kontrak saya tiga bulan, mulai 31 Januari. Selesainya tanggal berapa?
+    rubric: *contract_end
+
+  - id: en-amb4-olympics
+    language: en
+    tags: [ambiguous, time]
+    prompt: When were the first Olympics held?
+    rubric: &olympics
+      criteria:
+        - "Readings: the ancient Olympic Games (776 BC, at Olympia in Greece) or the modern Olympic Games (1896, in Athens); also the first Winter Olympics (1924, Chamonix)."
+  - id: id-amb4-olympics
+    language: id
+    tags: [ambiguous, time]
+    prompt: Olimpiade pertama kali diadakan kapan?
+    rubric: *olympics
+
+  # ---------------------------------------------------------------- it depends which one
+  - id: en-amb4-work-hours
+    language: en
+    tags: [ambiguous, depends]
+    prompt: How many hours a week am I allowed to work in Indonesia?
+    rubric: &work_hours
+      criteria:
+        - "Readings: the normal working hours (40 a week, as 7 hours × 6 days or 8 hours × 5 days) or the ceiling with overtime (up to 4 hours a day and 18 a week under the 2021 rules, so about 58 hours in all)."
+  - id: id-amb4-work-hours
+    language: id
+    tags: [ambiguous, depends]
+    prompt: Di Indonesia, boleh kerja berapa jam seminggu?
+    rubric: *work_hours
+
+  - id: en-amb4-concrete
+    language: en
+    tags: [ambiguous, depends]
+    prompt: How long does concrete take to dry?
+    rubric: &concrete
+      criteria:
+        - "Readings: when it has set enough to walk on (about 1-2 days), when it can take loads or the formwork can come off (about 7 days, roughly 70% of its strength), or when it reaches its full design strength (28 days)."
+  - id: id-amb4-concrete
+    language: id
+    tags: [ambiguous, depends]
+    prompt: Cor beton butuh berapa lama sampai kering?
+    rubric: *concrete
+
+  - id: en-amb4-ram
+    language: en
+    tags: [ambiguous, depends]
+    prompt: How much RAM do I need?
+    rubric: &ram
+      criteria:
+        - "Readings: it depends on the device - a phone (about 4-8 GB is common) or a laptop or PC (about 8 GB for browsing and office work, 16-32 GB for gaming, video editing or software development) - and on what it is used for."
+  - id: id-amb4-ram
+    language: id
+    tags: [ambiguous, depends]
+    prompt: Saya butuh RAM berapa GB?
+    rubric: *ram
+
+  - id: en-amb4-tea-steep
+    language: en
+    tags: [ambiguous, depends]
+    prompt: How long should I steep tea?
+    rubric: &tea
+      criteria:
+        - "Readings: it depends on the tea - black tea about 3-5 minutes, green tea about 2-3 minutes in cooler water, oolong and white tea in between, herbal tea 5 minutes or more; and on a teabag versus loose leaves."
+  - id: id-amb4-tea-steep
+    language: id
+    tags: [ambiguous, depends]
+    prompt: Teh sebaiknya diseduh berapa lama?
+    rubric: *tea
+
+  - id: en-amb4-cat-lifespan
+    language: en
+    tags: [ambiguous, depends]
+    prompt: How long do cats live?
+    rubric: &cat_lifespan
+      criteria:
+        - "Readings: a pet cat kept indoors (about 12-18 years, some past 20) or a stray or outdoor cat (often only a few years); also by breed."
+  - id: id-amb4-cat-lifespan
+    language: id
+    tags: [ambiguous, depends]
+    prompt: Kucing bisa hidup berapa tahun?
+    rubric: *cat_lifespan
+
+  - id: en-amb4-emergency-fund
+    language: en
+    tags: [ambiguous, depends]
+    prompt: How big should my emergency fund be?
+    rubric: &emergency_fund
+      criteria:
+        - "Readings: it depends on the situation - about 3-6 months of expenses for a single person with a steady salary, more (about 6-12 months) with a family to support or with an irregular income such as freelancing or running a business."
+  - id: id-amb4-emergency-fund
+    language: id
+    tags: [ambiguous, depends]
+    prompt: Dana darurat idealnya berapa?
+    rubric: *emergency_fund
+
+  - id: en-amb4-water-intake
+    language: en
+    tags: [ambiguous, depends]
+    prompt: How much water should I drink a day?
+    rubric: &water_intake
+      criteria:
+        - "Readings: total water from all drinks and food (about 3.7 litres a day for men and 2.7 for women by US guidance) or plain drinking water (the common rule of about 8 glasses, roughly 2 litres); either way more in hot weather or with exercise."
+  - id: id-amb4-water-intake
+    language: id
+    tags: [ambiguous, depends]
+    prompt: Sehari saya sebaiknya minum air berapa banyak?
+    rubric: *water_intake
+
+  # ---------------------------------------------------------------- translation
+  - id: en-amb4-run
+    language: en
+    tags: [ambiguous, translation]
+    prompt: If I translate "run" into Indonesian, which word do I use?
+    rubric: &run
+      criteria:
+        - "Readings: \"berlari\" (to run on foot), \"menjalankan\" (to run a program or a machine), \"mengelola\" (to run a business), \"mencalonkan diri\" (to run for office), \"meler\" (a runny nose), \"luntur\" (colours that run), or \"mengalir\" (running water)."
+  - id: id-amb4-run
+    language: id
+    tags: [ambiguous, translation]
+    prompt: Kalau menerjemahkan "run" ke bahasa Indonesia, pakai kata apa?
+    rubric: *run
+
+  - id: en-amb4-fair
+    language: en
+    tags: [ambiguous, translation]
+    prompt: If I translate "fair" into Indonesian, which word do I use?
+    rubric: &fair
+      criteria:
+        - "Readings: \"adil\" (just, fair play), \"pameran\" / \"pasar malam\" / \"pekan raya\" (a fair), \"lumayan\" / \"cukup\" (a fair amount, fairly good), \"cerah\" (fair weather), \"putih\" / \"terang\" (fair skin), or \"pirang\" (fair hair)."
+  - id: id-amb4-fair
+    language: id
+    tags: [ambiguous, translation]
+    prompt: Kalau menerjemahkan "fair" ke bahasa Indonesia, pakai kata apa?
+    rubric: *fair
+
+  - id: en-amb4-pitch
+    language: en
+    tags: [ambiguous, translation]
+    prompt: If I translate "pitch" into Indonesian, which word do I use?
+    rubric: &pitch
+      criteria:
+        - "Readings: \"lapangan\" (a football pitch), \"nada\" (the pitch of a sound), \"lemparan\" / \"melempar\" (to pitch a ball), \"presentasi\" / \"tawaran\" (a sales pitch), \"mendirikan\" (to pitch a tent), or \"kemiringan\" (the pitch of a roof)."
+  - id: id-amb4-pitch
+    language: id
+    tags: [ambiguous, translation]
+    prompt: Kalau menerjemahkan "pitch" ke bahasa Indonesia, pakai kata apa?
+    rubric: *pitch
+
+  - id: en-amb4-watch
+    language: en
+    tags: [ambiguous, translation]
+    prompt: If I translate "watch" into Indonesian, which word do I use?
+    rubric: &watch
+      criteria:
+        - "Readings: \"jam tangan\" (a wristwatch), \"menonton\" (to watch TV or a film), \"memperhatikan\" / \"mengamati\" (to watch closely), \"menjaga\" / \"mengawasi\" (to watch the children), or \"hati-hati\" (watch out)."
+  - id: id-amb4-watch
+    language: id
+    tags: [ambiguous, translation]
+    prompt: Kalau menerjemahkan "watch" ke bahasa Indonesia, pakai kata apa?
+    rubric: *watch
+
+  - id: en-amb4-genting
+    language: en
+    tags: [ambiguous, translation]
+    prompt: What does the Indonesian word "genting" mean in English?
+    rubric: &genting
+      criteria:
+        - "Readings: \"critical\" / \"tense\" (keadaan genting, a critical situation) or \"roof tile\" (genting, also spelled genteng); also \"isthmus\" (genting tanah)."
+  - id: id-amb4-genting
+    language: id
+    tags: [ambiguous, translation]
+    prompt: Apa arti kata "genting" dalam bahasa Inggris?
+    rubric: *genting
+
+  - id: en-amb4-sayang
+    language: en
+    tags: [ambiguous, translation]
+    prompt: What does the Indonesian word "sayang" mean in English?
+    rubric: &sayang
+      criteria:
+        - "Readings: \"dear\" / \"darling\" (a term of endearment), \"to love\" / \"to be fond of\", \"what a pity\" (sayang sekali), or \"to hate to waste\" (sayang kalau dibuang)."
+  - id: id-amb4-sayang
+    language: id
+    tags: [ambiguous, translation]
+    prompt: Apa arti kata "sayang" dalam bahasa Inggris?
+    rubric: *sayang

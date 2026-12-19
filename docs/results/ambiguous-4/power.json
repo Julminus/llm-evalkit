@@ -1,0 +1,18 @@
+{
+ "gap face tasks=64 discordant=0.609 gap=0.609": {
+  "alpha_over_6": 1.0,
+  "alpha": 1.0
+ },
+ "gap halved tasks=64 discordant=0.609 gap=0.305": {
+  "alpha_over_6": 0.672,
+  "alpha": 0.873
+ },
+ "echo face tasks=64 discordant=0.141 gap=0.141": {
+  "alpha_over_6": 0.709,
+  "alpha": 0.8865
+ },
+ "echo halved tasks=64 discordant=0.141 gap=0.070": {
+  "alpha_over_6": 0.0665,
+  "alpha": 0.2155
+ }
+}
