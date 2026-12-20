@@ -239,7 +239,7 @@ def merge_labels(
         else:
             split.add(item)
         model, case = k.split("/", 1)
-        final[model][case] = label
+        final.setdefault(model, {})[case] = label  # S6al: models beyond mt.MODELS
         one.append(labels[0])
         two.append(labels[1])
     if extra := set(adjudication) - split:

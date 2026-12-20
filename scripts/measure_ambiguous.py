@@ -229,14 +229,15 @@ def with_disagreements(
     for item, k in key.items():
         a, b = one[item]["label"], two[item]["label"]
         model, case = k.split("/", 1)
+        per = out.setdefault(model, {})  # S6al: models beyond MODELS
         if rule == "labeller 1":
-            out[model][case] = a
+            per[case] = a
         elif rule == "labeller 2":
-            out[model][case] = b
+            per[case] = b
         elif a == b:
-            out[model][case] = a
+            per[case] = a
         elif rule != "agreed only":
-            out[model][case] = rule
+            per[case] = rule
     return out
 
 
