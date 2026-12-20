@@ -3297,6 +3297,7 @@ the build log, which isn't public.
 | - | A native speaker's check of the 120 Indonesian traps: an offline review page and a pre-registered re-analysis, registered, not yet run (S6ag), `traps_id_check.py` | 2026-12-17: 2 | an agent started by an overnight session | 4 |
 | - | A code cap on the claim check's "wrong" marks against the strict scale (S6ah, pre-registered), `measure_judge_strict_4.py` | 2026-12-19: 6 | an agent started by an overnight session | 4: one of the pre-registration before it, two after the run, then one of the fixes |
 | - | Asked outright: an ask sentence against a neutral one, English and Indonesian, on 64 new ambiguous requests (S6aj, pre-registered), `measure_ambiguous_3.py` | 2026-12-20: 8 | an agent started by an overnight session | 7: one of the suite before the pre-registration, two after the run, then four of the fixes |
+| - | S6aj's question on 64 new requests, with a second Indonesian wording, bare arms and an echo rule (S6ak, pre-registered), `measure_ambiguous_4.py` | 2026-12-20: 8 | an agent started by an overnight session | 5: one of the suite before the pre-registration, two after the run, then two of the fixes |
 | - | An audit of S6ad to S6ah as one (S6ai): tests that could not fail in the sheet's git lock and the review file, README and prereg page brought up to date | 2026-12-19: 2 | an agent started by an overnight session | 1, of the fixes |
 
 **What Claude wrote:** the code, the tests, the CI workflow and the Dockerfile, this README and
