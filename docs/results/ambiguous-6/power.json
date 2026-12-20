@@ -1,0 +1,14 @@
+{
+ "llama's S6ak gap tasks=64 discordant=0.531 gap=0.469": {
+  "alpha_over_4": 1.0,
+  "alpha_over_3": 1.0
+ },
+ "half llama's gap tasks=64 discordant=0.531 gap=0.234": {
+  "alpha_over_4": 0.4595,
+  "alpha_over_3": 0.5215
+ },
+ "0.15 gap, few discordant tasks=64 discordant=0.250 gap=0.150": {
+  "alpha_over_4": 0.373,
+  "alpha_over_3": 0.424
+ }
+}
