@@ -10,8 +10,9 @@ repos:
       - id: check-added-large-files
         args: ["--maxkb=500"]
         # Measured raw data the README cites (800 judge records with every reply,
-        # 1.4 MB). Listed by name, so any other large file is still caught.
-        exclude: ^docs/results/reliability-s4\.json$
+        # 1.4 MB; S6al's two blind labelling packets, 512 answers each, ~0.55 MB).
+        # Listed by name, so any other large file is still caught.
+        exclude: ^docs/results/(reliability-s4\.json|ambiguous-5/label-(original|english)\.jsonl)$
       - id: mixed-line-ending
         args: ["--fix=lf"]
 
