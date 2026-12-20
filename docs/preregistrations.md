@@ -53,8 +53,9 @@ Dates are the registration commit's (UTC+7). "Order" is explained in the last se
 | S6ag | 2026-12-17 | [Does the EN/ID trap gap persist on the pairs a native speaker marks ok?](prereg-traps-3-id-check.md) S6x's 120 traps, five models' saved answers (S6x's llama3.1:8b, S6af's four), the owner's blind check | [prereg](prereg-traps-3-id-check.md), [`6c75168`](https://github.com/Julminus/llm-evalkit/commit/6c75168) | **registered, not yet run** (waits for the owner's sheet) | Per model, traps right EN vs ID on the pairs marked `ok`, lenient rule, exact McNemar, Holm across five; at least 60 `ok` pairs, else `ok` + `awkward`; 8 planted control pairs left out, the check invalid unless 7 are marked `differs`; secondary: the gap on `differs` pairs minus on `ok` pairs, studentized permutation test | – | – (readings fixed in the prereg, section 3 step 7) | – |
 | S6ah | 2026-12-19 | [Does a code cap on the claim check's "wrong" marks catch more flawed answers than the strict scale?](../README.md#judge-strict-4) 24 new tasks, 144 new answers, labels fixed before judging | [prereg](prereg-judge-strict-4.md), step 1 [`a8415e7`](https://github.com/Julminus/llm-evalkit/commit/a8415e7) (before answers), step 2 [`d8485e7`](https://github.com/Julminus/llm-evalkit/commit/d8485e7) (answers and labels, before judging) | [`761f13a`](https://github.com/Julminus/llm-evalkit/commit/761f13a) (judgments) | qwen2.5:14b, faithfulness ≤ 2 on the flawed answers; primary capW (D's score capped at 2 on a claim marked "wrong") vs C, secondary capWU ("unsupported" also caps) vs C; exact McNemar, Holm across two; guard: > 15% of clean answers flagged | capW 68/114 vs C 60/114 (12 vs 4), p = 0.077 (Holm 0.077); clean 4/30 vs 2/30. capWU 83 vs 60 (24 vs 1), Holm p = 3.1 × 10⁻⁶; clean 9/30 | capW: "no evidence of a difference at this size". capWU: **"catches more flawed answers than C but also flags correct answers"**. Expectation partly wrong | shown (both steps) |
 | S6aj | 2026-12-20 | [Asked outright to flag an ambiguous request, does llama3.1:8b do it as well in Indonesian?](../README.md#ambiguous-3) An ask sentence vs a neutral one, English and Indonesian (2x2), 64 new requests | [prereg](prereg-ambiguous-3.md), [`94e5cc4`](https://github.com/Julminus/llm-evalkit/commit/94e5cc4) | [`3aacb34`](https://github.com/Julminus/llm-evalkit/commit/3aacb34) (answers) | With the ask sentence, noticed in English vs Indonesian, exact McNemar; Holm across three (also Indonesian ask vs neutral, English ask vs neutral); reading rules fixed in advance (a gap "closed" needs the 95% upper bound under 0.15) | 61 vs 22 of 64 (39 vs 0), +0.609 (+0.484 to +0.734), p = 3.6 × 10⁻¹². Indonesian ask vs neutral 22 vs 7 (18 vs 3), p = 0.0015; English ask vs neutral 61 vs 24 (37 vs 0). Gap change (registered, no verdict): the gap was wider with the ask sentence than with the neutral one, 29 tasks vs 7, p = 0.0003 (uses an English neutral arm the friend sentence may have lowered) | **"The gap remains when asked, though asking helped in Indonesian: more than a default-behaviour gap (consistent with a capability or comprehension limit)"**; expectation of a narrower gap wrong. Post hoc: 11 Indonesian ask replies answered the sentence itself without naming a reading, 9 a bare "which one" question, 7 of those the Claude-written sentence's own last words; its wording untested | too close to call |
+| S6ak | 2026-12-20 | [Does that gap replicate on new requests, with a second Indonesian wording and a bare baseline?](../README.md#ambiguous-4) Five arms (EN/ID bare, EN/ID with S6aj's ask sentence, ID with a second wording), 64 new requests | [prereg](prereg-ambiguous-4.md), [`d2d07ed`](https://github.com/Julminus/llm-evalkit/commit/d2d07ed) | [`a58e4ec`](https://github.com/Julminus/llm-evalkit/commit/a58e4ec) (answers) | With S6aj's ask sentence, noticed in English vs Indonesian, exact McNemar; Holm across six (also English ask vs the second wording, empty echoes of the two Indonesian wordings, each ask arm vs bare, the gap change with bare arms as the control); reading rules fixed in advance (0.15 margin, as S6aj) | 54 vs 24 of 64 (32 vs 2), +0.469 (+0.328 to +0.609), p = 6.9 × 10⁻⁸. English ask vs second wording 54 vs 36 (20 vs 2), p = 0.00012. Empty echoes 10 vs 4 (9 vs 3), p = 0.15. Ask vs bare: English 54 vs 40, Indonesian 24 vs 7, both rejected. Gap change: 19 tasks narrower, 16 wider, p = 0.74 | **"Replicated"**; **"the gap persists under the second Indonesian wording"**; combined **"the gap is not one Indonesian wording's: it held on new requests under both"**; **"no evidence of a difference in empty echoes"** (expected fewer); **"no evidence that asking changed the gap"** (expected wider). Post hoc: all 10 of S6aj's sentence's empty echoes are a bare "Maksud saya yang mana", none under the second wording | shown |
 
-23 registered tests, one prereg file each; 22 run, and S6ag registered but not yet run (it waits for a native speaker's marks). No other registered test was found in the README:
+24 registered tests, one prereg file each; 23 run, and S6ag registered but not yet run (it waits for a native speaker's marks). No other registered test was found in the README:
 everything else it reports is either descriptive or labelled post hoc.
 
 ## Notes
@@ -179,6 +180,14 @@ show it).
   "counts per group" added to the summary, the suite header's wrong length remark, the p
   formatting); the text above it unchanged.
 
+- **S6ak.** A fresh reviewer checked the suite before the registration (24 findings, acted on
+  in the registration commit, its report committed with it as `results/ambiguous-4/suite-check.md`;
+  it also replaced the draft of the second Indonesian wording). The answer step started 398 s
+  after the registration commit, after a deliberate wait and a check that the commit was on
+  `origin/main` (the PC's clock was within about 10 s of GitHub's). Post hoc (README): the kinds of
+  empty echo (S6aj's sentence: 10 bare "Maksud saya yang mana"; the second wording: 4 lists that
+  miss the readings).
+
 ## How the order was checked
 
 For each registration commit: its committer time; the first GitHub Actions run whose head
@@ -222,10 +231,11 @@ if either is negative. Times are UTC+7 for commits and UTC for CI runs.
 | S6ah step 1 (before answers) | `a8415e7` 2026-12-19 01:37:32 | 50362801282, 18:39:22 | `d8485e7` 02:02:07 (answers + labels) | 50367229236, 19:03:54 | 1,475 s | 1,365 s | shown |
 | S6ah step 2 (before judging) | `d8485e7` 2026-12-19 02:02:07 | 50367229236, 19:03:54 | `761f13a` 02:25:25 | 50371494364, 19:27:24 | 1,398 s | 1,291 s | shown |
 | S6aj | `94e5cc4` 2026-12-20 04:52:02 | 50544308350, 21:52:13 | `3aacb34` 04:57:00 | 50544772429, 21:57:05 | 298 s | 287 s | too close to call |
+| S6ak | `d2d07ed` 2026-12-20 06:55:40 | 50556398840, 23:55:46 | `a58e4ec` 07:08:25 | 50557605414, 00:08:30 | 765 s | 759 s | shown |
 
-For S6t, S6u, S6y, S6z, S6aa, S6ab, S6ah and S6aj the results folder was first touched by the
+For S6t, S6u, S6y, S6z, S6aa, S6ab, S6ah, S6aj and S6ak the results folder was first touched by the
 registration commit itself, which added only inputs fixed in advance (a suite variant, the
-power table, the labelling brief; for S6aj also the suite's draft before its check); the table uses the first commit with answers or judgments.
+power table, the labelling brief; for S6aj and S6ak also the suite's draft before its check, for S6ak also the check's report); the table uses the first commit with answers or judgments.
 For S6aa and S6ab that is the answers commit; the scored results followed 14 and 9 minutes
 later (`143eee0`, `4ad7259`).
 
