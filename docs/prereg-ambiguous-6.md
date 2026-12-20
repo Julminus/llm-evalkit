@@ -236,3 +236,17 @@ reviewed the fixed version (0 high, 2 medium, 5 low; 19 of 19 mutations of the s
 the tests); fixed before the push: a false remark about S6aa's memory peak (that run was cache-off
 too, and its 38.4 GB peak was the whole three-model run's), S6al's rule for a failed request
 stated, which stops use up the retry, and the labelling brief's "don't open any other file".
+
+## After the run (appended; the text above is unchanged)
+
+- **The run went as registered**, with no stop and no retry: the answer step started at
+  05:47:59 by the PC's clock (registration `34d1d3e` committed 05:41:14, push returned 05:41:18,
+  CI run 50689992824 created 22:41:20 UTC; the PC was about 7 s ahead of GitHub's `Date` header);
+  commit 18.6 and 18.7 GB before the two loads, one cache-off line each, no failed request, peak
+  15.41 GB RAM / 31.44 GB commit, the watchdog did not act; the answers were committed in
+  `59b0f4c`. No method, rule or reading changed.
+- **Labelling.** Done as the brief says. Translator instance a added English glosses in
+  brackets to some Indonesian expansions and example sentences and switched decimal and
+  thousands separators (the brief says "add nothing"); the translation was used as written. The
+  agents' part files were written with CRLF and no final newline; the repository's hooks
+  normalised them in the data commit (no content change).
