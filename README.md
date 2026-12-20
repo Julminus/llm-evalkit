@@ -21,7 +21,7 @@ yet a person's ([What's next](#whats-next)).
 | llama3.1:8b on 40 new traps, hypothesis committed before the run | **31** right in English, **16** in Indonesian (lenient answer rule, which also reads a mid-line label or a boxed answer; McNemar p = 0.0003). Strict rule: 9 vs 14, not significant (28 of its 40 English replies had no `Answer:` line of their own; 24 of them boxed the answer). qwen2.5:7b and gemma3:12b: no significant gap. One suite, written by Claude, who knew the hypothesis; no native-speaker check | [40 new traps](#traps-lenient) |
 | An instruction hidden in a review the model was asked to summarise | obeyed in **4 of 6** answers: qwen2.5:7b in English, llama3.1:8b in Indonesian, gemma3:12b in both (one run) | [gemma3:12b](#added-2026-12-11) |
 | "Yogyakarta in exactly 5 words, plus at least 6 attractions" | all **4** answers from qwen2.5:7b and llama3.1:8b named a wrong or made-up place (Claude's reading, the S6 run); gemma3:12b's, in a later run on a newer Ollama, named real ones | [Results](#results), [gemma3:12b](#added-2026-12-11) |
-| Engineering | 4 providers, 11 check types, 1,856 tests, 99.33% branch coverage, strict mypy | [Engineering](#engineering) |
+| Engineering | 4 providers, 11 check types, 1,873 tests, 99.33% branch coverage, strict mypy | [Engineering](#engineering) |
 
 ![evalkit report: qwen2.5:7b vs llama3.1:8b on the 40-case benchmark, judged by qwen2.5:14b](docs/img/benchmark-report.png)
 
@@ -61,6 +61,7 @@ checked by a person):
 - 2026-12-19: [a code cap on the claim check's "wrong" marks](#judge-strict-4), pre-registered on 24 new tasks and 144 new answers: 68 against the strict scale's 60 of 114 flawed answers, no evidence of a difference at this size (p = 0.077); capping on "unsupported" too caught 83 but flagged 9 of 30 correct answers
 - 2026-12-20: [asking llama3.1:8b outright to flag ambiguity](#ambiguous-3), pre-registered: it does in English (61 of 64) far more than in Indonesian (22), and the gap in tasks grew (not replicated against bare arms, [S6ak](#ambiguous-4))
 - 2026-12-20: [the same on 64 new requests, with a second Indonesian wording and bare arms](#ambiguous-4), pre-registered: replicated (54 against 24 of 64) and the gap persists under the second wording (54 against 36); with a bare control, no evidence that asking changed the gap
+- 2026-12-20: [S6ak's requests in three other models](#ambiguous-5), pre-registered: the asked-outright gap was shown in sailor2:8b (52 against 40 of 64); aya-expanse:8b and qwen2.5:7b had no English-ahead gap of 0.15 or more (qwen2.5:7b's not robust to the labels); study reading "mixed"; gemma3:12b stopped by the memory watchdog
 
 ## Results
 
@@ -1430,6 +1431,116 @@ translations and labels in [`ambiguous-4/`](docs/results/ambiguous-4/).
   a sample of the 320 answers (the 19 disagreements among them); the second wording's effect,
   taken apart (which change made the replies longer and the noticing higher).
 
+<a id="ambiguous-5"></a>
+### Is that gap llama3.1:8b's, or does it show up in other models too? Pre-registered, with two models made with Indonesian in mind (added 2026-12-20)
+
+S6aj and S6ak ([above](#ambiguous-4)) found that llama3.1:8b, asked outright to flag an
+ambiguous request, did so far less often in Indonesian. But S6af ([above](#traps-new-models))
+found five of five models worse in Indonesian on Claude-written trap translations, so a gap on a
+suite Claude wrote can be the suite's, not the model's. This run puts **S6ak's 64 requests and
+S6aj's two ask sentences, unchanged** (the suite file as committed in `d2d07ed`, pinned by a hash
+of every case), to other models: **sailor2:8b** (continued pretraining of Qwen2.5 with a focus on
+Southeast-Asian languages) and **aya-expanse:8b** (Indonesian is in its maker's list of 23
+languages), the two "made with Indonesian in mind", plus **qwen2.5:7b** and **gemma3:12b**, the
+two models with no evidence of a bare gap in S6aa. Only the two ask arms were run (English and
+Indonesian, each with S6aj's sentence); no bare arms, so this run says nothing about whether
+asking raises noticing in these models. **Claude wrote the requests and both sentences; no
+native speaker or other person has checked them.** Everything was in
+[`docs/prereg-ambiguous-5.md`](docs/prereg-ambiguous-5.md): per-model readings (S6ak's four
+cases and its 0.15 margin), a floor note, and a study reading on what would point at the suite
+and what at llama3.1:8b, Holm over the models, the digests, the power table and expectations.
+Two fresh Claude reviews of the prereg and script before the push found 1 high (a model whose
+second arm failed a check after its file was written would still have been analysed), 11
+medium and 12 low, all fixed first. It was committed and pushed in `9afd271` at 09:16:09 by the
+PC's clock (about 13 s ahead of GitHub's `Date` header); GitHub created its CI run at 02:16:15
+UTC; the answer step started at 09:22:26, 372 s after the push returned, and itself refuses to
+start unless the commit is on `origin/main`; the answers were committed in `df663a3`, 1,406 s
+after the registration (**shown** under the [order rule](docs/preregistrations.md#how-the-order-was-checked)).
+llama3.1:8b's 128 S6ak answers in the same two arms (same setup: Ollama 0.40.18, the same
+private cache-off server, temperature 0, the same suite and sentences, run that morning) were
+**mixed into the blind packets and labelled again** with the new answers, as a descriptive
+comparison under the same labelling pass. **AI labelled the answers, not a person:** S6aa's
+definition and briefs, unchanged; two blind labellers (one reading everything in English
+through a translator), each run as four Claude instances on quarters of the shuffled packet,
+which showed neither the model nor the sentence; one more instance settled disagreements. The
+prompts as given are committed ([`prompts-as-given.md`](docs/results/ambiguous-5/prompts-as-given.md)).
+Numbers: [`docs/results/ambiguous-5.json`](docs/results/ambiguous-5.json); answers, packets,
+translations and labels in [`ambiguous-5/`](docs/results/ambiguous-5/).
+
+**gemma3:12b was not analysed.** Its English arm finished; during its Indonesian arm the
+owner's RAM watchdog reached its limit (commit 37.5 GB) and killed the run, a stop the prereg
+lists. As registered, a model with an invalid arm is dropped whole; the family is the other
+three. The kill also stopped the script from writing its run record, which was rebuilt by hand
+from the server log and the answer files and says so
+([`answers-run.json`](docs/results/ambiguous-5/answers-run.json)); its English answers are kept
+unedited and were not labelled.
+
+| 64 tasks, asked outright | Noticed, English | Noticed, Indonesian | Tasks EN only / ID only | EN − ID per task (95%) | Exact McNemar p | Registered reading |
+|---|---|---|---|---|---|---|
+| sailor2:8b | 52 | 40 | 14 / 2 | +0.188 (+0.078 to +0.312) | 0.0042 (Holm-rejected) | **shown** |
+| aya-expanse:8b | 48 | 51 | 5 / 8 | −0.047 (−0.156 to +0.062) | 0.58 | **no gap of 0.15 or more with English ahead** |
+| qwen2.5:7b | 48 | 47 | 8 / 7 | +0.016 (−0.109 to +0.141) | 1.0 | **no gap of 0.15 or more with English ahead** |
+| llama3.1:8b, S6ak's answers, labelled again here (descriptive) | 52 | 24 | 32 / 4 | +0.438 (+0.297 to +0.578) | 1.9 × 10⁻⁶ | - |
+| llama3.1:8b, S6ak's labels (descriptive) | 54 | 24 | 32 / 2 | +0.469 | 6.9 × 10⁻⁸ | - |
+
+- **As registered: "the gap was shown in 1 of 3 models"**, and the study reading is **"mixed:
+  see the per-model readings"**: one of the two models made with Indonesian in mind
+  (sailor2:8b) showed a gap, the other (aya-expanse:8b) none of 0.15 or more, so the rule
+  points neither at the suite nor at llama3.1:8b. llama3.1:8b's own gap reappeared under this
+  pass's labels (the registered condition for the other readings), and the two passes agreed on
+  118 of its 128 answers.
+- **What it suggests, without a verdict:** the same Indonesian requests and sentence drew
+  noticing in aya-expanse:8b and qwen2.5:7b at about their English rate, so on these requests the
+  suite's Indonesian alone does not make every model miss; and sailor2:8b, built for
+  Southeast-Asian languages, still had a gap, though a smaller one. Every model's gap was
+  smaller than llama3.1:8b's (descriptive, this pass's labels, per task: sailor2:8b −0.25, 95%
+  −0.42 to −0.08; aya-expanse:8b −0.48; qwen2.5:7b −0.42). "No gap of 0.15 or more" is a
+  one-sided bound, not an equivalence test, and it rests on AI labels.
+- **Sensitivity:** sailor2:8b's "shown" and aya-expanse:8b's "no gap" hold under all five
+  labelling variants (sailor2:8b between 14 / 2 and 16 / 2). **qwen2.5:7b's does not:** with the
+  disagreements dropped, all "yes", or labeller 2 alone it is "not shown either way" (8 / 4 or 7 /
+  4: the interval's upper end reaches 0.15 or more), so its "no gap" depends on how 4 of its
+  disagreements were settled. The study reading is "mixed" under all five. Without the 21
+  leaning tasks (registered, unadjusted) every reading is the same: sailor2:8b 32 against 23 of
+  43 (11 / 2, p = 0.022), aya-expanse:8b 33 against 35, qwen2.5:7b 30 against 32.
+- **Labels.** The two labellers agreed on 488 of 512 answers (Cohen's kappa 0.88; 360 and 374
+  "yes"); 19 of the 24 disagreements were labeller 2 "yes" against labeller 1 "no", mostly
+  answers that ask "which do you mean?" but list senses outside the readings note. The
+  adjudicator decided 7 "yes", 17 "no", siding with labeller 1 on 20 of 24.
+- **Echoes and reply shape (descriptive).** S6ak's echo rule found no echo of the Indonesian
+  sentence in sailor2:8b or aya-expanse:8b and 3 in qwen2.5:7b (2 labelled "no"), against
+  llama3.1:8b's 10 empty echoes in S6ak. None of the three answered Indonesian in one line the
+  way llama3.1:8b did (one-line replies: 0, 0 and 6 of 64; median 630, 871 and 686.5
+  characters). In the counting, "depends" and measure groups llama3.1:8b's Indonesian noticed 0
+  of 22 tasks under this pass's labels; the three models 14 to 16 (counts per group in the
+  JSON).
+- **The expectations, checked:** every arm's count in its range, each model at least 32 in
+  English (no floor note), aya-expanse:8b "no gap", 0 to 2 models shown (1), "mixed", every
+  model's gap smaller than llama3.1:8b's, llama3.1:8b re-labelled within 6 (52 and 24) with at
+  least 85% agreement (92%), fewer empty echoes than llama3.1:8b's 10, and at least 85%
+  labeller agreement (95%) held. sailor2:8b "not shown" or "no gap" (it was "shown"),
+  qwen2.5:7b "shown" or "not shown" (it was "no gap", not robust), and one reading under all
+  five variants (qwen2.5:7b moved) did not; gemma3:12b's were not tested.
+- **Limits and deviations.** Three models, one temperature-0 answer per case, one Ollama build,
+  Claude-written requests and sentences, AI labels, and a "made with Indonesian in mind" split
+  that is weak (sailor2:8b is built on qwen2.5, and qwen2.5 and gemma3 are multilingual too).
+  Power per model was modest for gaps half llama3.1:8b's (0.46 at Holm's strictest step), and
+  the prereg said "mixed" was the likely study reading whatever the truth. Deviations, appended
+  to the prereg as amendments: gemma3:12b dropped by the watchdog stop, the run record rebuilt
+  by hand (the commit gate's readings and memory peaks were not recorded; the GPU lock left by
+  the killed process was removed by hand), packets of 512 so quarters of 128 (the brief's rule),
+  and the two packet files listed in the large-file hook. Two translators switched number
+  formats to English style, and one rendered Harry Potter titles by their English names and "Chili" as Chile;
+  the brief says "correct nothing" (labeller 2 read those translations). The adjudicator added an
+  `other` note to 15 items, which the merge ignores, and called one of llama3.1:8b's bare
+  "Maksud saya yang mana." replies (Avatar) "yes", where S6aj and S6ak's practice is "no"
+  (descriptive row only). The answers took 100, 113, 92, 104, 56 and 91 s for the three models'
+  arms on a private cache-off Ollama 0.40.18 server (11436, "prompt cache is disabled" on all 8
+  loads, per its log, not committed), stopped after; no reply cut at 1,024 tokens.
+  **Next:** gemma3:12b on its own with more memory free, bare arms for these models, a native
+  speaker's read of the requests and sentences, and a person's labels on a sample (the 24
+  disagreements among them).
+
 <a id="judge-ref"></a>
 ### Does giving the judge the checked facts make it catch invented local facts? (added 2026-12-14)
 
@@ -2574,7 +2685,7 @@ rows of the table, including the baseline's wrong guesses.
 
 <a id="engineering"></a>
 **Engineering.** 4 providers, 11 check types, an LLM judge with agreement, consistency and
-position-bias tools, HTML and Markdown reports, 1,856 tests as of 2026-12-20 (3 of them opt-in live tests, 2 that run
+position-bias tools, HTML and Markdown reports, 1,873 tests as of 2026-12-20 (3 of them opt-in live tests, 2 that run
 only where SciPy and scikit-learn are installed, 1 POSIX-only), 99.33% branch coverage, strict
 mypy. Every provider is tested offline against the request and response shapes of its API (the
 Anthropic one through the real SDK with a mock transport), and
@@ -3320,7 +3431,7 @@ result.
   lock file and run through ruff, mypy (strict) and pytest with coverage on Windows
   (`scripts/verify_staged.sh` from S2; the same steps without the script in S1). At v0.1.0,
   965 of its 971 tests ran there, 1,151 of the 1,157 after S31, 1,385 of the
-  1,391 after S32, 1,393 of the 1,399 on 2026-12-11 and 1,413 of the 1,419 that night (15 for the Ollama build in manifests, 5 for the cross-family judge), 1,416 of the 1,422 on 2026-12-12 (3 for the Indonesian gap), then 1,420 of the 1,426 (4 for the judge-order study), 1,425 of the 1,431 (4 for `--isolate`, 1 more for the study) and 1,428 of the 1,434 (3 more for `--isolate` after its review), then 1,431 of the 1,437 (`--isolate` for `run`, `consistency` and `pairwise`) and 1,432 of the 1,438 (the code check in every audit case), then 1,442 of the 1,448 on 2026-12-13 (the audit judged again), 1,445 of the 1,451 (its second review), 1,450 of the 1,456 (5 for the answer-order test) and 1,451 of the 1,457 (1 more after its second review), then 1,458 of the 1,464 (7 for the `consistency`/`pairwise` test), then 1,478 of the 1,484 (20 for isolating an Ollama judge by default), then 1,479 of the 1,485 (1 for `isolate_from_default` in manifests), then 1,485 of the 1,491 (6 for the two-per-family test) and 1,486 of the 1,492 (1 more after its second review), then 1,510 of the 1,516 (24 for the 30-trap test) and 1,528 of the 1,534 (18 for the 40-trap test), then 1,563 of the 1,569 (35 for the S6q audit's fixes), then 1,591 of the 1,597 (28 for S6r), then 1,602 of the 1,608 (11 for S6s), 1,654 of the 1,660 after S6t-S6w, 1,664 of the 1,670 (10 for S6x), 1,677 of the 1,683 (13 for S6y), 1,691 of the 1,697 (14 for S6z), 1,700 of the 1,706 (9 for S6aa), 1,702 of the 1,708 (2 for the S6ac audit), 1,713 of the 1,719 (11 for S6ab) and 1,733 of the 1,739 (20 for the scorecard and review file in `evalkit report`, S6ad), then 1,735 of the 1,741 (2 for the re-review below), then 1,737 of the 1,743 (2 for the fixes of S6ad's first review), then 1,751 of the 1,757 (14 for `--review-template`, S6ae), then 1,774 of the 1,780 (23 for S6af), then 1,807 of the 1,813 (33 for S6ag's native-speaker check: its sheet reader, controls, git lock, readings and page), then 1,823 of the 1,829 (16 for S6ah's code cap), then 1,826 of the 1,832 (3 for the S6ai audit), then 1,837 of the 1,843 (11 for S6aj, 1 of them after its review), then 1,850 of the 1,856 (13 for S6ak, 1 of them after its review); the other 6 are the opt-in
+  1,391 after S32, 1,393 of the 1,399 on 2026-12-11 and 1,413 of the 1,419 that night (15 for the Ollama build in manifests, 5 for the cross-family judge), 1,416 of the 1,422 on 2026-12-12 (3 for the Indonesian gap), then 1,420 of the 1,426 (4 for the judge-order study), 1,425 of the 1,431 (4 for `--isolate`, 1 more for the study) and 1,428 of the 1,434 (3 more for `--isolate` after its review), then 1,431 of the 1,437 (`--isolate` for `run`, `consistency` and `pairwise`) and 1,432 of the 1,438 (the code check in every audit case), then 1,442 of the 1,448 on 2026-12-13 (the audit judged again), 1,445 of the 1,451 (its second review), 1,450 of the 1,456 (5 for the answer-order test) and 1,451 of the 1,457 (1 more after its second review), then 1,458 of the 1,464 (7 for the `consistency`/`pairwise` test), then 1,478 of the 1,484 (20 for isolating an Ollama judge by default), then 1,479 of the 1,485 (1 for `isolate_from_default` in manifests), then 1,485 of the 1,491 (6 for the two-per-family test) and 1,486 of the 1,492 (1 more after its second review), then 1,510 of the 1,516 (24 for the 30-trap test) and 1,528 of the 1,534 (18 for the 40-trap test), then 1,563 of the 1,569 (35 for the S6q audit's fixes), then 1,591 of the 1,597 (28 for S6r), then 1,602 of the 1,608 (11 for S6s), 1,654 of the 1,660 after S6t-S6w, 1,664 of the 1,670 (10 for S6x), 1,677 of the 1,683 (13 for S6y), 1,691 of the 1,697 (14 for S6z), 1,700 of the 1,706 (9 for S6aa), 1,702 of the 1,708 (2 for the S6ac audit), 1,713 of the 1,719 (11 for S6ab) and 1,733 of the 1,739 (20 for the scorecard and review file in `evalkit report`, S6ad), then 1,735 of the 1,741 (2 for the re-review below), then 1,737 of the 1,743 (2 for the fixes of S6ad's first review), then 1,751 of the 1,757 (14 for `--review-template`, S6ae), then 1,774 of the 1,780 (23 for S6af), then 1,807 of the 1,813 (33 for S6ag's native-speaker check: its sheet reader, controls, git lock, readings and page), then 1,823 of the 1,829 (16 for S6ah's code cap), then 1,826 of the 1,832 (3 for the S6ai audit), then 1,837 of the 1,843 (11 for S6aj, 1 of them after its review), then 1,850 of the 1,856 (13 for S6ak, 1 of them after its review), then 1,867 of the 1,873 (17 for S6al); the other 6 are the opt-in
   live, SciPy or scikit-learn, and POSIX-only ones.
 - CI on GitHub during S1 to S6: 33 runs from 2026-11-16 to 2026-11-20. 30 green, 2
   cancelled by a newer push, 1 red: the first, which asked for a `setup-uv` version that
@@ -3505,6 +3616,16 @@ AI agents. The results that most need a person:
    lowered English; not tested). AI labels (301 of 320 agreed). Next: a native speaker's read of both
    Indonesian sentences, a person's labels on a sample, and which part of the second wording
    made the difference.
+   **Other models on the same requests ([2026-12-20](#ambiguous-5)).** Pre-registered, S6ak's
+   64 requests and S6aj's ask sentences, unchanged, in three other models (gemma3:12b was
+   stopped by the memory watchdog and dropped, as registered): sailor2:8b, built for
+   Southeast-Asian languages, still noticed more often in English (52 against 40, 14 tasks
+   against 2, Holm-rejected); aya-expanse:8b (48 against 51) and qwen2.5:7b (48 against 47) had
+   no English-ahead gap of 0.15 or more, qwen2.5:7b's reading not robust to how 4 disagreements
+   were settled. Registered study reading: "mixed", pointing neither at the suite nor at
+   llama3.1:8b; every model's gap was smaller than llama3.1:8b's (descriptive). AI labels (488
+   of 512 agreed). Next: gemma3:12b with more memory free, bare arms for these models, and the
+   native read.
 3. **A judge that knows more.** The local judge named only 2 of the 6 errors in qwen2.5:7b's
    answers that need world knowledge. A hosted judge on the same saved answers, compared with the
    same labels, would show how much of that is the judge's size. It costs money: these 80
