@@ -177,9 +177,10 @@ show it).
   "yes" (33 against 61, the gap stays); the English neutral sentence drawing a reply to the
   friend in 59 of 64 English answers; the ratio view of the gap change; the worst case over all
   256 settings of eight inconsistent label calls (every one keeps the reading). Edited after the
-  results: an "Amendments after the run" section appended to the prereg (the registered
+  results: an "Amendments after the run" section appended to the prereg (`dfb4412`: the registered
   "counts per group" added to the summary, the suite header's wrong length remark, the p
-  formatting); the text above it unchanged.
+  formatting, the suite check's report as the source for section 8's counts); the text above it
+  unchanged.
 
 - **S6ak.** A fresh reviewer checked the suite before the registration (24 findings, acted on
   in the registration commit, its report committed with it as `results/ambiguous-4/suite-check.md`;
@@ -187,7 +188,20 @@ show it).
   after the registration commit, after a deliberate wait and a check that the commit was on
   `origin/main` (the PC's clock was within about 10 s of GitHub's). Post hoc (README): the kinds of
   empty echo (S6aj's sentence: 10 bare "Maksud saya yang mana"; the second wording: 4 lists that
-  miss the readings).
+  miss the readings). Edited after the results: an "Amendments after the run" section appended
+  to the prereg (`fb7ad24`: tests 4 and 5's registered "raised" strings added to the summary,
+  the unrounded p stored outside the family); the text above it unchanged.
+
+- **S6al.** Two fresh reviewers read the prereg and script before the registration commit;
+  their fixes are in that commit. The answer step started 372 s after the push, after a check in
+  code that the commit was on `origin/main` (the PC's clock about 13 s ahead of GitHub's). The
+  RAM watchdog stopped the run during gemma3:12b's second arm, a registered stop: gemma3:12b is
+  not analysed. Post hoc (README): aya-expanse:8b and qwen2.5:7b noticing in Indonesian at about
+  their English rate, the adjudication's direction on the English disagreements, and the
+  counting, "depends" and measure groups. Edited after the results: an "Amendments after the
+  run" section appended to the prereg (`c768497`: the part-way stop, the run record rebuilt by
+  hand, the packet size, the large-file hook; `9d199b7` and `58b8e97`: the review fixes, the
+  second extending a sentence of the first); the text above it unchanged.
 
 ## How the order was checked
 
