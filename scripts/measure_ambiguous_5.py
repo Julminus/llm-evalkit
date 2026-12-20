@@ -150,6 +150,10 @@ def cmd_answer(host: str, log: Path) -> None:
     }
     if run["git_dirty"]:
         raise SystemExit("tracked files changed: commit and push them first")
+
+    def save() -> None:  # after each step too: a watchdog kill skips `finally` (S6al's run)
+        write_text_atomic(OUT / "answers-run.json", json.dumps(run, indent=1) + "\n")
+
     try:
         with s2.gpu_lock(owner="S6al"), s2.memory_peaks("answers", owner="S6al") as peaks:
             for model in MODELS:
@@ -162,6 +166,7 @@ def cmd_answer(host: str, log: Path) -> None:
                     load: dict[str, Any] = {"model": model, "arm": arm, "commit_gb_before": gb}
                     run["loads"].append(load)
                     load["valid"] = False  # until both checks pass
+                    save()
                     at = size(log)
                     # raises after writing the arm's answers if the RAM watchdog acted
                     mt.cmd_answer(host, [model], d.arm_suite(suite, arm), OUT / arm)
@@ -169,13 +174,14 @@ def cmd_answer(host: str, log: Path) -> None:
                     if load["cache_off"] != 1:
                         raise SystemExit(f"{model} {arm}: {load['cache_off']} cache-off lines")
                     load["valid"] = True
+                    save()
     except BaseException as exc:  # SystemExit, errors, Ctrl-C: the reason is kept
         run["stopped"] = f"{type(exc).__name__}: {exc}"
         raise
     finally:  # a part-way stop keeps what ran, recorded
         run["ended_utc"] = datetime.now(UTC).isoformat(timespec="seconds")
         run["memory"] = s2.rounded(peaks) if "peaks" in locals() else None
-        write_text_atomic(OUT / "answers-run.json", json.dumps(run, indent=1) + "\n")
+        save()
 
 
 def valid_models(out: Path = OUT) -> list[str]:

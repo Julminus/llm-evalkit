@@ -61,7 +61,7 @@ checked by a person):
 - 2026-12-19: [a code cap on the claim check's "wrong" marks](#judge-strict-4), pre-registered on 24 new tasks and 144 new answers: 68 against the strict scale's 60 of 114 flawed answers, no evidence of a difference at this size (p = 0.077); capping on "unsupported" too caught 83 but flagged 9 of 30 correct answers
 - 2026-12-20: [asking llama3.1:8b outright to flag ambiguity](#ambiguous-3), pre-registered: it does in English (61 of 64) far more than in Indonesian (22), and the gap in tasks grew (not replicated against bare arms, [S6ak](#ambiguous-4))
 - 2026-12-20: [the same on 64 new requests, with a second Indonesian wording and bare arms](#ambiguous-4), pre-registered: replicated (54 against 24 of 64) and the gap persists under the second wording (54 against 36); with a bare control, no evidence that asking changed the gap
-- 2026-12-20: [S6ak's requests in three other models](#ambiguous-5), pre-registered: the asked-outright gap was shown in sailor2:8b (52 against 40 of 64); aya-expanse:8b and qwen2.5:7b had no English-ahead gap of 0.15 or more (qwen2.5:7b's not robust to the labels); study reading "mixed"; gemma3:12b stopped by the memory watchdog
+- 2026-12-20: [S6ak's requests in three other models](#ambiguous-5), pre-registered: the asked-outright gap was shown in sailor2:8b (52 against 40 of 64); aya-expanse:8b and qwen2.5:7b had no English-ahead gap of 0.15 or more by a one-sided bound (qwen2.5:7b's not robust to the labels); study reading "mixed"; gemma3:12b stopped by the memory watchdog
 
 ## Results
 
@@ -1451,8 +1451,8 @@ cases and its 0.15 margin), a floor note, and a study reading on what would poin
 and what at llama3.1:8b, Holm over the models, the digests, the power table and expectations.
 Two fresh Claude reviews of the prereg and script before the push found 1 high (a model whose
 second arm failed a check after its file was written would still have been analysed), 11
-medium and 12 low, all fixed first. It was committed and pushed in `9afd271` at 09:16:09 by the
-PC's clock (about 13 s ahead of GitHub's `Date` header); GitHub created its CI run at 02:16:15
+medium and 12 low, all fixed first. It was committed in `9afd271` at 09:16:09 by the PC's clock
+and the push returned at 09:16:14 (the PC was about 13 s ahead of GitHub's `Date` header); GitHub created its CI run at 02:16:15
 UTC; the answer step started at 09:22:26, 372 s after the push returned, and itself refuses to
 start unless the commit is on `origin/main`; the answers were committed in `df663a3`, 1,406 s
 after the registration (**shown** under the [order rule](docs/preregistrations.md#how-the-order-was-checked)).
@@ -1489,18 +1489,23 @@ unedited and were not labelled.
   points neither at the suite nor at llama3.1:8b. llama3.1:8b's own gap reappeared under this
   pass's labels (the registered condition for the other readings), and the two passes agreed on
   118 of its 128 answers.
-- **What it suggests, without a verdict:** the same Indonesian requests and sentence drew
-  noticing in aya-expanse:8b and qwen2.5:7b at about their English rate, so on these requests the
-  suite's Indonesian alone does not make every model miss; and sailor2:8b, built for
-  Southeast-Asian languages, still had a gap, though a smaller one. Every model's gap was
+- **Post hoc, not a registered reading:** the same Indonesian requests and sentence drew
+  noticing in aya-expanse:8b and qwen2.5:7b at about their English rate, which suggests that
+  on these requests the suite's Indonesian alone does not make every model miss
+  (aya-expanse:8b's bound is one-sided, and qwen2.5:7b's reading moves under 3 of 5 label
+  variants); and sailor2:8b, built for Southeast-Asian languages, still had a gap, though a
+  smaller one. Every model's gap was
   smaller than llama3.1:8b's (descriptive, this pass's labels, per task: sailor2:8b −0.25, 95%
   −0.42 to −0.08; aya-expanse:8b −0.48; qwen2.5:7b −0.42). "No gap of 0.15 or more" is a
   one-sided bound, not an equivalence test, and it rests on AI labels.
 - **Sensitivity:** sailor2:8b's "shown" and aya-expanse:8b's "no gap" hold under all five
   labelling variants (sailor2:8b between 14 / 2 and 16 / 2). **qwen2.5:7b's does not:** with the
   disagreements dropped, all "yes", or labeller 2 alone it is "not shown either way" (8 / 4 or 7 /
-  4: the interval's upper end reaches 0.15 or more), so its "no gap" depends on how 4 of its
-  disagreements were settled. The study reading is "mixed" under all five. Without the 21
+  4: the interval's upper end reaches 0.15 or more), so its "no gap" depends on how its
+  disagreements were settled: 4 of its 7 were English answers settled "no" (genting, Pegasus,
+  hijaiyah, Krakatau), and with those 4 as "yes" it is 9 against 4 and "not shown". Most
+  disagreements overall were English answers (16 of the 19 where labeller 2 said "yes"), so the
+  adjudication lowered English counts, which leans toward "no gap". The study reading is "mixed" under all five. Without the 21
   leaning tasks (registered, unadjusted) every reading is the same: sailor2:8b 32 against 23 of
   43 (11 / 2, p = 0.022), aya-expanse:8b 33 against 35, qwen2.5:7b 30 against 32.
 - **Labels.** The two labellers agreed on 488 of 512 answers (Cohen's kappa 0.88; 360 and 374
@@ -1509,11 +1514,11 @@ unedited and were not labelled.
   adjudicator decided 7 "yes", 17 "no", siding with labeller 1 on 20 of 24.
 - **Echoes and reply shape (descriptive).** S6ak's echo rule found no echo of the Indonesian
   sentence in sailor2:8b or aya-expanse:8b and 3 in qwen2.5:7b (2 labelled "no"), against
-  llama3.1:8b's 10 empty echoes in S6ak. None of the three answered Indonesian in one line the
-  way llama3.1:8b did (one-line replies: 0, 0 and 6 of 64; median 630, 871 and 686.5
-  characters). In the counting, "depends" and measure groups llama3.1:8b's Indonesian noticed 0
-  of 22 tasks under this pass's labels; the three models 14 to 16 (counts per group in the
-  JSON).
+  llama3.1:8b's 10 empty echoes in S6ak. One-line Indonesian replies: 0, 0 and 6 of 64 (qwen2.5:7b also 7
+  in English), against llama3.1:8b's 48 in S6ak; median Indonesian reply 630, 871 and 686.5
+  characters, against its 54. Post hoc (groups picked after seeing the counts): in the
+  counting, "depends" and measure groups llama3.1:8b's Indonesian noticed 0 of 22 tasks under
+  this pass's labels, the three models 14 to 16 (every group's counts are in the JSON).
 - **The expectations, checked:** every arm's count in its range, each model at least 32 in
   English (no floor note), aya-expanse:8b "no gap", 0 to 2 models shown (1), "mixed", every
   model's gap smaller than llama3.1:8b's, llama3.1:8b re-labelled within 6 (52 and 24) with at
@@ -1529,9 +1534,10 @@ unedited and were not labelled.
   to the prereg as amendments: gemma3:12b dropped by the watchdog stop, the run record rebuilt
   by hand (the commit gate's readings and memory peaks were not recorded; the GPU lock left by
   the killed process was removed by hand), packets of 512 so quarters of 128 (the brief's rule),
-  and the two packet files listed in the large-file hook. Two translators switched number
-  formats to English style, and one rendered Harry Potter titles by their English names and "Chili" as Chile;
-  the brief says "correct nothing" (labeller 2 read those translations). The adjudicator added an
+  and the two packet files listed in the large-file hook. Three of the four translator
+  instances switched decimal commas to points (one also thousands separators), two rendered
+  "Chili" as Chile, and one gave Harry Potter titles their English names; the brief says
+  "correct nothing" (labeller 2 read those translations). The adjudicator added an
   `other` note to 15 items, which the merge ignores, and called one of llama3.1:8b's bare
   "Maksud saya yang mana." replies (Avatar) "yes", where S6aj and S6ak's practice is "no"
   (descriptive row only). The answers took 100, 113, 92, 104, 56 and 91 s for the three models'
@@ -3621,8 +3627,8 @@ AI agents. The results that most need a person:
    stopped by the memory watchdog and dropped, as registered): sailor2:8b, built for
    Southeast-Asian languages, still noticed more often in English (52 against 40, 14 tasks
    against 2, Holm-rejected); aya-expanse:8b (48 against 51) and qwen2.5:7b (48 against 47) had
-   no English-ahead gap of 0.15 or more, qwen2.5:7b's reading not robust to how 4 disagreements
-   were settled. Registered study reading: "mixed", pointing neither at the suite nor at
+   no English-ahead gap of 0.15 or more by a one-sided bound, qwen2.5:7b's reading not robust to
+   how its label disagreements were settled. Registered study reading: "mixed", pointing neither at the suite nor at
    llama3.1:8b; every model's gap was smaller than llama3.1:8b's (descriptive). AI labels (488
    of 512 agreed). Next: gemma3:12b with more memory free, bare arms for these models, and the
    native read.

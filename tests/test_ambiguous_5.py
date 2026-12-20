@@ -335,3 +335,141 @@ def test_answer_refuses_wrong_weights_before_any_load(monkeypatch, tmp_path):
     monkeypatch.setattr(e.mt, "cmd_answer", lambda *x, **k: pytest.fail("loaded a model"))
     with pytest.raises(SystemExit, match="digests not the registered ones"):
         e.cmd_answer("http://127.0.0.1:11436", tmp_path / "log")
+
+
+def test_shuffle_seed_is_pinned():
+    key = e.blind_items(SUITE, answers([*e.MODELS, e.LLAMA]))[1]
+    assert key["b000"] == "sailor2:8b/en-ask/en-amb4-bible-books"
+    assert key["b639"] == "gemma3:12b/en-ask/en-amb4-colon-division"
+
+
+def test_llama_gap_gone_and_the_unadjusted_without_leaning_rows(monkeypatch):
+    counts = {**same(50, 50), "qwen2.5:7b": {"en-ask": 54, "id-ask": 24}}
+    lab = labels({**counts, e.LLAMA: {"en-ask": 30, "id-ask": 50}})  # llama3.1:8b reversed
+    st = e.tests(lab, answers(), None)
+    assert st["llama_gap_reappeared"] is False
+    assert st["overall"] == e.LLAMA_GONE
+    lab[e.LLAMA] = labels({e.LLAMA: {"en-ask": 40, "id-ask": 30}})[e.LLAMA]  # 10 vs 0, p 0.002
+    st = e.tests(lab, answers(), None)
+    assert st["llama_gap_reappeared"] is True
+    assert st["overall"].startswith("points at the models")
+    lab[e.LLAMA] = labels({e.LLAMA: {"en-ask": 35, "id-ask": 30}})[e.LLAMA]  # 5 vs 0, p 0.06
+    assert e.tests(lab, answers(), None)["llama_gap_reappeared"] is False
+    # at p = 0.02 everywhere: Holm (first step 0.05 / 4) rejects nothing, the unadjusted
+    # without-leaning test does, so its status differs from the full test's
+    monkeypatch.setattr(e.mt, "mcnemar_p", lambda x, y: 0.02)
+    row = e.tests(lab, answers(), None)["without_leaning_tasks"]["qwen2.5:7b"]
+    assert row["status"] == "gap"
+    assert row["agrees_with_full_test"] is False
+
+
+def test_sensitivity_lists_a_floor_change(tmp_path):
+    lab = labels(same(54, 24))
+    two_lab = labels({**same(54, 24), "sailor2:8b": {"en-ask": 24, "id-ask": 24}})
+    key, one, two, adj = {}, {}, {}, {}
+    for n, (m, k) in enumerate(sorted((m, k) for m, per in lab.items() for k in per)):
+        item = f"b{n:03d}"
+        key[item] = f"{m}/{k}"
+        one[item], two[item] = {"label": lab[m][k]}, {"label": two_lab[m][k]}
+        if lab[m][k] != two_lab[m][k]:
+            adj[item] = one[item]
+    final, stats = s2.merge_labels(one, two, adj, key, values=a.VALUES)
+    write_run(tmp_path, {m: v for m, v in final.items() if v}, stats, one, two, key)
+    res = e.summarise(tmp_path, ROOT / d.LABELS)
+    # labeller 2 alone: sailor2:8b English 24 of 64, a "no gap" under the floor note
+    # (and the study reading, "not llama3.1:8b's alone" -> "mixed")
+    assert res["sensitivity"]["labeller 2"]["differs_from_registered"] == ["sailor2:8b", "overall"]
+    assert res["sensitivity"]["labeller 1"]["differs_from_registered"] == []
+
+
+def write_run(tmp_path, final, stats, one, two, key):
+    for name, obj in (
+        (e.LABELS.name, final),
+        ("labels-meta.json", {"stats": stats}),
+        (e.LABELLERS[0].name, one),
+        (e.LABELLERS[1].name, two),
+        (e.KEY.name, key),
+    ):
+        (tmp_path / name).write_text(json.dumps(obj), encoding="utf-8")
+    for m, per in answers().items():
+        for arm, x in per.items():
+            p = mt.answers_path(m, tmp_path / arm)
+            p.parent.mkdir(parents=True, exist_ok=True)
+            p.write_text("".join(json.dumps({"id": i, "response": t}) + "\n" for i, t in x.items()))
+    loads = [{"model": m, "arm": arm, "valid": True} for m in e.MODELS for arm in e.ARMS]
+    (tmp_path / "answers-run.json").write_text(json.dumps({"loads": loads}))
+
+
+def fake_answer_step(monkeypatch, tmp_path, cache_off):
+    """cmd_answer with the server, git, lock, memory and model calls faked; each load appends
+    cache_off(model, arm) "prompt cache is disabled" lines to the server log."""
+    from contextlib import contextmanager
+
+    log = tmp_path / "server.log"
+    log.write_text("Listening on 127.0.0.1:11436\n", encoding="utf-8")
+    (tmp_path / "out").mkdir()  # the results folder exists from the registration
+    dog = tmp_path / "ram-watchdog.log"
+    dog.write_text("", encoding="utf-8")
+
+    async def tags(host):
+        return dict(e.DIGESTS)
+
+    async def meta(host):
+        return {"ollama_version": e.OLLAMA_VERSION}
+
+    async def unload(host):
+        return None
+
+    @contextmanager
+    def nothing(*a, **k):
+        yield {"ram_gb": 1.0, "commit_gb": 2.0}
+
+    seen = []
+
+    def answer(host, models, suite, out):
+        run = json.loads((tmp_path / "out" / "answers-run.json").read_text(encoding="utf-8"))
+        seen.append(run["loads"][-1])  # the record is on disk before the model runs
+        out.mkdir(parents=True, exist_ok=True)
+        mt.answers_path(models[0], out).write_text("", encoding="utf-8")
+        with log.open("a", encoding="utf-8") as f:
+            f.write(f"{t3.NO_CACHE}\n" * cache_off(models[0], out.name))
+
+    class Done:
+        returncode, stdout = 0, ""
+
+    monkeypatch.setattr(e.t3, "tags_on", tags)
+    monkeypatch.setattr(e.t3, "server_meta", meta)
+    monkeypatch.setattr(e.t3, "unload", unload)
+    monkeypatch.setattr(e.mt, "WATCHDOG_LOG", dog)
+    monkeypatch.setattr(e.subprocess, "run", lambda *a, **k: Done())
+    monkeypatch.setattr(e.s2, "gpu_lock", nothing)
+    monkeypatch.setattr(e.s2, "memory_peaks", nothing)
+    monkeypatch.setattr(e.s2, "wait_for_commit", lambda *a, **k: 20.0)
+    monkeypatch.setattr(e.mt, "cmd_answer", answer)
+    monkeypatch.setattr(e, "OUT", tmp_path / "out")
+    return log, seen
+
+
+def test_answer_step_marks_a_bad_load_invalid_and_records_every_step(monkeypatch, tmp_path):
+    log, seen = fake_answer_step(
+        monkeypatch, tmp_path, lambda m, arm: 2 if (m, arm) == ("aya-expanse:8b", "id-ask") else 1
+    )
+    with pytest.raises(SystemExit, match="2 cache-off lines"):
+        e.cmd_answer("http://127.0.0.1:11436", log)
+    assert all(x["valid"] is False for x in seen)  # written before each model ran
+    assert len(seen) == 4
+    out = tmp_path / "out"
+    run = json.loads((out / "answers-run.json").read_text(encoding="utf-8"))
+    assert [x["valid"] for x in run["loads"]] == [True, True, True, False]
+    assert run["stopped"].startswith("SystemExit")
+    assert e.valid_models(out) == ["sailor2:8b"]
+
+
+def test_answer_step_stops_starting_models_at_the_time_limit(monkeypatch, tmp_path):
+    log, _ = fake_answer_step(monkeypatch, tmp_path, lambda m, arm: 1)
+    calls = iter([False, False, True])
+    monkeypatch.setattr(e, "past_start_limit", lambda now: next(calls))
+    e.cmd_answer("http://127.0.0.1:11436", log)
+    run = json.loads((tmp_path / "out" / "answers-run.json").read_text(encoding="utf-8"))
+    assert run["stopped"].startswith("11:30 rule: qwen2.5:7b")
+    assert e.valid_models(tmp_path / "out") == ["sailor2:8b", "aya-expanse:8b"]

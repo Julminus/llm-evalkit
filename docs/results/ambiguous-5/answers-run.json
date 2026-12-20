@@ -1,5 +1,5 @@
 {
- "reconstructed": "written by hand after the run: the RAM watchdog killed the answer process at 09:38:17 (PC clock) during gemma3:12b's id-ask arm (its log: 'LIMIT: RAM 18.45 GB, commit 37.5 GB'), so the script's own record (written in a finally block) was never written. Each load's time and cache-off count are read from the private server's log; 'answers_written' from the answer files; 'valid' follows prereg section 6 (both checks passed; measure_traps.cmd_answer raises on a watchdog event after each arm, and none happened before 09:38:17). The commit reading before each load and the memory peaks were not recorded.",
+ "reconstructed": "written by hand after the run: the RAM watchdog killed the answer process at 09:38:17 (PC clock) during gemma3:12b's id-ask arm (its log: 'LIMIT: RAM 18.45 GB, commit 37.5 GB'; the shell recorded exit 127), so the script's own record (then written only in a finally block) was never written. Sources: each load's time and cache-off count from the private server's log; 'answers_written' from the answer files; 'started_pc' and the end from the answer step's console log (not committed), which has no 'commit ... waiting' line, so the 30 GB commit gate passed at once before every load (the readings themselves were not recorded); 'gpu_lock_taken' from the lock file's content, read before it was removed by hand at 09:39. 'valid' follows prereg section 6 (both checks passed; measure_traps.cmd_answer raises on a watchdog event after each arm, and the watchdog log has none between 06:22:16 and 09:38:17). The registered digests, suite hash, Ollama version, clean tree and origin/main checks run before any load, so they passed, but the script's record of them was lost; the memory peaks were not recorded.",
  "started_pc": "2026-12-20T09:22:26+07:00",
  "gpu_lock_taken": "2026-12-20T09:22:27+07:00",
  "killed_pc": "2026-12-20T09:38:17+07:00",
@@ -84,5 +84,6 @@
   "qwen2.5:7b en-ask": 56.4,
   "qwen2.5:7b id-ask": 91.3,
   "gemma3:12b en-ask": 179.1
- }
+ },
+ "digests_checked_before_load": "not recorded (the script refuses to load otherwise)"
 }

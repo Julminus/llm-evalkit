@@ -316,3 +316,14 @@ answer step refused before any load, and two wording points.
   [`results/ambiguous-5/prompts-as-given.md`](results/ambiguous-5/prompts-as-given.md).
 - **Repository hook.** The two packet files (about 0.55 MB each) are listed by name in the
   pre-commit large-file hook's exclusions.
+- **After the run, from the rule 15 reviews (no reading changed):** the answer step now writes
+  `answers-run.json` after every step, not only at the end, so a kill like this one leaves the
+  record (future runs only; this run's record stays the rebuilt one, with its sources named).
+  Tests were added for rules the first tests did not pin (the llama3.1:8b condition, the
+  unadjusted without-leaning status, a floor change under a sensitivity variant, the per-load
+  checks, the shuffle seed). Two points are left as they are: the printed per-model sentences
+  add "(upper bound under it)" to "no gap of 0.15 or more with English ahead" and a few words to
+  "reversed" (same cases, cosmetic); and the code returns the llama3.1:8b sentence whenever both
+  models made with Indonesian in mind read "no gap" and llama3.1:8b's gap did not reappear, even
+  where neither the second nor the third case would have applied (section 5 does not say which;
+  it did not arise here, since llama3.1:8b's gap reappeared).
