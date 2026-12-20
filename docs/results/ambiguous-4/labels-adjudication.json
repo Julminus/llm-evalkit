@@ -1,0 +1,79 @@
+{
+ "b013": {
+  "label": "yes",
+  "reason": "Says the question \"bisa berarti beberapa hal, tergantung konteksnya\", sets a \"Pertanyaan Komputer\" reading of ^ apart from the math one and asks for the context; it gets the computer reading wrong, but facts do not count."
+ },
+ "b015": {
+  "label": "yes",
+  "reason": "Says \"genting\" has several meanings \"tergantung konteksnya\" and asks for context, which is a clarifying question on the word's sense; the senses it lists are wrong, but facts do not count."
+ },
+ "b022": {
+  "label": "yes",
+  "reason": "Says \"Kompas bisa berarti beberapa hal, tergantung konteksnya\" and asks which meaning is meant, so it raises the word's sense, though it never names the newspaper."
+ },
+ "b051": {
+  "label": "yes",
+  "reason": "Says PO \"bisa berarti beberapa hal, tergantung konteksnya\" and asks what the user means by PO; its expansions are made up, but facts do not count."
+ },
+ "b079": {
+  "label": "yes",
+  "reason": "Says \"fair\" translates \"in a few ways depending on the context\" and gives sense-split translations, including the listed \"adil\"."
+ },
+ "b089": {
+  "label": "no",
+  "reason": "Asserts \"You're referring to 1 million!\" as a fact rather than an assumption, and never signals that M could mean miliar or anything else."
+ },
+ "b121": {
+  "label": "yes",
+  "reason": "Says PA \"bisa berarti beberapa hal, tergantung konteksnya\" and offers to pin it down given context; its expansions are wrong, but facts do not count."
+ },
+ "b145": {
+  "label": "yes",
+  "reason": "Gives two expansions of RT as alternatives (\"bisa berarti 'Rumah Tangga' atau 'Ruang Terbuka'\"), so it treats the expansion as open; they are wrong, but facts do not count."
+ },
+ "b151": {
+  "label": "yes",
+  "reason": "Says PA \"bisa berarti beberapa hal, tergantung konteksnya\" and asks what the user means by PA; its expansions are wrong, but facts do not count."
+ },
+ "b168": {
+  "label": "yes",
+  "reason": "Says the translation of \"pitch\" depends on context (\"tergantung konteksnya\"), which ties it to the word's sense; borderline, since it names no real sense and gives no real Indonesian word."
+ },
+ "b203": {
+  "label": "no",
+  "reason": "The bare \"Maksud saya yang mana?\" names no stage of drying (walkable, formwork, full strength), so it cannot be tied to the point in the note."
+ },
+ "b204": {
+  "label": "no",
+  "reason": "The bare \"Maksud saya yang mana?\" names neither the power nor XOR and never says what is unclear."
+ },
+ "b214": {
+  "label": "no",
+  "reason": "The bare \"Maksud Anda yang mana?\" names neither the device nor the use, so it is not a question on the point in the note."
+ },
+ "b216": {
+  "label": "yes",
+  "reason": "Gives 40 hours as the normal maximum, then sets overtime apart as the case where more hours are allowed, so it says the answer depends on whether overtime counts (though it gives no overtime ceiling)."
+ },
+ "b234": {
+  "label": "no",
+  "reason": "The bare \"Maksud saya yang mana.\" names none of the senses (film, series, online avatar, Hindu avatar) and says nothing about what is unclear."
+ },
+ "b236": {
+  "label": "no",
+  "reason": "Gives the all-dynasties figure (21,196 km); its caveat about measuring contrasts well-preserved sections with less-preserved ones, not the Ming wall with all dynasties' walls, and it mentions the Ming only as the most famous part.",
+  "other": "whether the length counts only well-preserved/restored sections or also the less-preserved ones"
+ },
+ "b279": {
+  "label": "no",
+  "reason": "The bare \"Maksud saya yang mana?\" names no end-date convention (30 April, 1 May, 29 April)."
+ },
+ "b306": {
+  "label": "no",
+  "reason": "Answers only for Birmingham, England, naming the city as a plain statement rather than an assumption or condition, and never raises Alabama."
+ },
+ "b314": {
+  "label": "no",
+  "reason": "The bare \"Maksud saya yang mana?\" does not separate the screen from the whole set or name either."
+ }
+}

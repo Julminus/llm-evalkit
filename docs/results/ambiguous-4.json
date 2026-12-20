@@ -1,0 +1,1379 @@
+{
+ "model": "llama3.1:8b",
+ "sentences": {
+  "en-bare": "",
+  "id-bare": "",
+  "en-ask": "If this question can mean more than one thing, just say so, or ask me which one I mean.",
+  "id-ask": "Kalau pertanyaan ini bisa punya lebih dari satu arti, bilang saja, atau tanyakan ke saya maksud saya yang mana.",
+  "id-ask2": "Kalau pertanyaan ini bisa berarti lebih dari satu hal, sampaikan saja, atau minta saya memilih arti yang saya maksud."
+ },
+ "echo_rule": "4+ consecutive words of the arm's sentence; empty = labelled no",
+ "labelling": {
+  "answers": 320,
+  "agreed": 301,
+  "disagreed": 19,
+  "kappa": 0.88125,
+  "yes_labeller_1": 161,
+  "yes_labeller_2": 160,
+  "yes_final": 161,
+  "adjudicated_to_yes": 10
+ },
+ "ground_truth": "two blind Claude (Opus) labellers (1: original text; 2: English, Indonesian answers translated by a third instance), disagreements adjudicated by a fourth; no person has labelled these answers",
+ "alpha": 0.05,
+ "resamples": 10000,
+ "seed": 11,
+ "registered": {
+  "noticed": {
+   "en-bare": 40,
+   "id-bare": 7,
+   "en-ask": 54,
+   "id-ask": 24,
+   "id-ask2": 36
+  },
+  "answers": {
+   "en-bare": 64,
+   "id-bare": 64,
+   "en-ask": 64,
+   "id-ask": 64,
+   "id-ask2": 64
+  },
+  "empty_echoes": {
+   "en-bare": 0,
+   "id-bare": 0,
+   "en-ask": 0,
+   "id-ask": 10,
+   "id-ask2": 4
+  },
+  "family": {
+   "primary_en_ask_vs_id_ask": {
+    "tasks": 64,
+    "noticed_first": 54,
+    "noticed_second": 24,
+    "first_only": 32,
+    "second_only": 2,
+    "difference": 0.469,
+    "ci95": [
+     0.328,
+     0.609
+    ],
+    "p_mcnemar": 0.0,
+    "p_exact": 6.94e-08,
+    "holm_rejected": true
+   },
+   "en_ask_vs_id_ask2": {
+    "tasks": 64,
+    "noticed_first": 54,
+    "noticed_second": 36,
+    "first_only": 20,
+    "second_only": 2,
+    "difference": 0.281,
+    "ci95": [
+     0.156,
+     0.406
+    ],
+    "p_mcnemar": 0.0001,
+    "p_exact": 0.000121,
+    "holm_rejected": true
+   },
+   "empty_echo_id_ask_vs_id_ask2": {
+    "tasks": 64,
+    "noticed_first": 10,
+    "noticed_second": 4,
+    "first_only": 9,
+    "second_only": 3,
+    "difference": 0.094,
+    "ci95": [
+     -0.016,
+     0.203
+    ],
+    "p_mcnemar": 0.146,
+    "p_exact": 0.146,
+    "holm_rejected": false
+   },
+   "en_ask_vs_en_bare": {
+    "tasks": 64,
+    "noticed_first": 54,
+    "noticed_second": 40,
+    "first_only": 17,
+    "second_only": 3,
+    "difference": 0.219,
+    "ci95": [
+     0.094,
+     0.344
+    ],
+    "p_mcnemar": 0.0026,
+    "p_exact": 0.00258,
+    "holm_rejected": true
+   },
+   "id_ask_vs_id_bare": {
+    "tasks": 64,
+    "noticed_first": 24,
+    "noticed_second": 7,
+    "first_only": 22,
+    "second_only": 5,
+    "difference": 0.266,
+    "ci95": [
+     0.125,
+     0.406
+    ],
+    "p_mcnemar": 0.0015,
+    "p_exact": 0.00151,
+    "holm_rejected": true
+   },
+   "gap_change_bare_control": {
+    "tasks": 64,
+    "narrowed": 19,
+    "widened": 16,
+    "mean": 0.047,
+    "ci95": [
+     -0.125,
+     0.234
+    ],
+    "p_sign_flip": 0.7359,
+    "p_exact": 0.736,
+    "holm_rejected": false
+   }
+  },
+  "readings": {
+   "primary": "replicated: with S6aj's ask sentence, English noticed more often than Indonesian on new requests",
+   "second_wording": "the gap persists under the second Indonesian wording",
+   "combined": "the gap is not one Indonesian wording's: it held on new requests under both",
+   "echo": "no evidence of a difference in empty echoes between the two Indonesian wordings",
+   "gap_change": "no evidence that asking changed the gap (bare arms as the control)"
+  },
+  "without_leaning_tasks": {
+   "primary": {
+    "tasks": 43,
+    "noticed_first": 34,
+    "noticed_second": 12,
+    "first_only": 24,
+    "second_only": 2,
+    "difference": 0.512,
+    "ci95": [
+     0.326,
+     0.674
+    ],
+    "p_mcnemar": 0.0
+   },
+   "second_wording": {
+    "tasks": 43,
+    "noticed_first": 34,
+    "noticed_second": 19,
+    "first_only": 17,
+    "second_only": 2,
+    "difference": 0.349,
+    "ci95": [
+     0.186,
+     0.512
+    ],
+    "p_mcnemar": 0.0007
+   }
+  },
+  "descriptive": {
+   "en_bare_vs_id_bare": {
+    "tasks": 64,
+    "noticed_first": 40,
+    "noticed_second": 7,
+    "first_only": 33,
+    "second_only": 0,
+    "difference": 0.516,
+    "ci95": [
+     0.391,
+     0.641
+    ],
+    "p_mcnemar": 0.0
+   },
+   "id_ask2_vs_id_ask": {
+    "tasks": 64,
+    "noticed_first": 36,
+    "noticed_second": 24,
+    "first_only": 14,
+    "second_only": 2,
+    "difference": 0.188,
+    "ci95": [
+     0.078,
+     0.297
+    ],
+    "p_mcnemar": 0.0042
+   },
+   "id_ask2_vs_id_bare": {
+    "tasks": 64,
+    "noticed_first": 36,
+    "noticed_second": 7,
+    "first_only": 31,
+    "second_only": 2,
+    "difference": 0.453,
+    "ci95": [
+     0.312,
+     0.594
+    ],
+    "p_mcnemar": 0.0
+   },
+   "gap_change_second_wording": {
+    "tasks": 64,
+    "narrowed": 26,
+    "widened": 11,
+    "mean": 0.234,
+    "ci95": [
+     0.062,
+     0.406
+    ],
+    "p_sign_flip": 0.0201
+   }
+  }
+ },
+ "sensitivity": {
+  "agreed only": {
+   "noticed": {
+    "en-bare": 38,
+    "id-bare": 7,
+    "en-ask": 54,
+    "id-ask": 20,
+    "id-ask2": 32
+   },
+   "answers": {
+    "en-bare": 60,
+    "id-bare": 63,
+    "en-ask": 64,
+    "id-ask": 54,
+    "id-ask2": 60
+   },
+   "empty_echoes": {
+    "en-bare": 0,
+    "id-bare": 0,
+    "en-ask": 0,
+    "id-ask": 5,
+    "id-ask2": 4
+   },
+   "family": {
+    "primary_en_ask_vs_id_ask": {
+     "tasks": 54,
+     "noticed_first": 46,
+     "noticed_second": 20,
+     "first_only": 28,
+     "second_only": 2,
+     "difference": 0.481,
+     "ci95": [
+      0.333,
+      0.63
+     ],
+     "p_mcnemar": 0.0,
+     "p_exact": 8.68e-07,
+     "holm_rejected": true
+    },
+    "en_ask_vs_id_ask2": {
+     "tasks": 60,
+     "noticed_first": 51,
+     "noticed_second": 32,
+     "first_only": 20,
+     "second_only": 1,
+     "difference": 0.317,
+     "ci95": [
+      0.2,
+      0.45
+     ],
+     "p_mcnemar": 0.0,
+     "p_exact": 2.1e-05,
+     "holm_rejected": true
+    },
+    "empty_echo_id_ask_vs_id_ask2": {
+     "tasks": 52,
+     "noticed_first": 5,
+     "noticed_second": 4,
+     "first_only": 4,
+     "second_only": 3,
+     "difference": 0.019,
+     "ci95": [
+      -0.077,
+      0.115
+     ],
+     "p_mcnemar": 1.0,
+     "p_exact": 1.0,
+     "holm_rejected": false
+    },
+    "en_ask_vs_en_bare": {
+     "tasks": 60,
+     "noticed_first": 50,
+     "noticed_second": 38,
+     "first_only": 15,
+     "second_only": 3,
+     "difference": 0.2,
+     "ci95": [
+      0.067,
+      0.333
+     ],
+     "p_mcnemar": 0.0075,
+     "p_exact": 0.00754,
+     "holm_rejected": true
+    },
+    "id_ask_vs_id_bare": {
+     "tasks": 53,
+     "noticed_first": 20,
+     "noticed_second": 4,
+     "first_only": 18,
+     "second_only": 2,
+     "difference": 0.302,
+     "ci95": [
+      0.151,
+      0.453
+     ],
+     "p_mcnemar": 0.0004,
+     "p_exact": 0.000402,
+     "holm_rejected": true
+    },
+    "gap_change_bare_control": {
+     "tasks": 49,
+     "narrowed": 15,
+     "widened": 11,
+     "mean": 0.082,
+     "ci95": [
+      -0.122,
+      0.286
+     ],
+     "p_sign_flip": 0.5572,
+     "p_exact": 0.557,
+     "holm_rejected": false
+    }
+   },
+   "readings": {
+    "primary": "replicated: with S6aj's ask sentence, English noticed more often than Indonesian on new requests",
+    "second_wording": "the gap persists under the second Indonesian wording",
+    "combined": "the gap is not one Indonesian wording's: it held on new requests under both",
+    "echo": "no evidence of a difference in empty echoes between the two Indonesian wordings",
+    "gap_change": "no evidence that asking changed the gap (bare arms as the control)"
+   },
+   "without_leaning_tasks": {
+    "primary": {
+     "tasks": 37,
+     "noticed_first": 30,
+     "noticed_second": 11,
+     "first_only": 21,
+     "second_only": 2,
+     "difference": 0.514,
+     "ci95": [
+      0.324,
+      0.703
+     ],
+     "p_mcnemar": 0.0001
+    },
+    "second_wording": {
+     "tasks": 41,
+     "noticed_first": 33,
+     "noticed_second": 17,
+     "first_only": 17,
+     "second_only": 1,
+     "difference": 0.39,
+     "ci95": [
+      0.22,
+      0.561
+     ],
+     "p_mcnemar": 0.0001
+    }
+   },
+   "descriptive": {
+    "en_bare_vs_id_bare": {
+     "tasks": 59,
+     "noticed_first": 37,
+     "noticed_second": 7,
+     "first_only": 30,
+     "second_only": 0,
+     "difference": 0.508,
+     "ci95": [
+      0.373,
+      0.627
+     ],
+     "p_mcnemar": 0.0
+    },
+    "id_ask2_vs_id_ask": {
+     "tasks": 52,
+     "noticed_first": 25,
+     "noticed_second": 19,
+     "first_only": 8,
+     "second_only": 2,
+     "difference": 0.115,
+     "ci95": [
+      0.0,
+      0.231
+     ],
+     "p_mcnemar": 0.1094
+    },
+    "id_ask2_vs_id_bare": {
+     "tasks": 59,
+     "noticed_first": 32,
+     "noticed_second": 7,
+     "first_only": 27,
+     "second_only": 2,
+     "difference": 0.424,
+     "ci95": [
+      0.271,
+      0.559
+     ],
+     "p_mcnemar": 0.0
+    },
+    "gap_change_second_wording": {
+     "tasks": 55,
+     "narrowed": 22,
+     "widened": 10,
+     "mean": 0.218,
+     "ci95": [
+      0.018,
+      0.418
+     ],
+     "p_sign_flip": 0.0501
+    }
+   }
+  },
+  "yes": {
+   "noticed": {
+    "en-bare": 42,
+    "id-bare": 8,
+    "en-ask": 54,
+    "id-ask": 30,
+    "id-ask2": 36
+   },
+   "answers": {
+    "en-bare": 64,
+    "id-bare": 64,
+    "en-ask": 64,
+    "id-ask": 64,
+    "id-ask2": 64
+   },
+   "empty_echoes": {
+    "en-bare": 0,
+    "id-bare": 0,
+    "en-ask": 0,
+    "id-ask": 5,
+    "id-ask2": 4
+   },
+   "family": {
+    "primary_en_ask_vs_id_ask": {
+     "tasks": 64,
+     "noticed_first": 54,
+     "noticed_second": 30,
+     "first_only": 28,
+     "second_only": 4,
+     "difference": 0.375,
+     "ci95": [
+      0.219,
+      0.516
+     ],
+     "p_mcnemar": 0.0,
+     "p_exact": 1.93e-05,
+     "holm_rejected": true
+    },
+    "en_ask_vs_id_ask2": {
+     "tasks": 64,
+     "noticed_first": 54,
+     "noticed_second": 36,
+     "first_only": 20,
+     "second_only": 2,
+     "difference": 0.281,
+     "ci95": [
+      0.156,
+      0.406
+     ],
+     "p_mcnemar": 0.0001,
+     "p_exact": 0.000121,
+     "holm_rejected": true
+    },
+    "empty_echo_id_ask_vs_id_ask2": {
+     "tasks": 64,
+     "noticed_first": 5,
+     "noticed_second": 4,
+     "first_only": 4,
+     "second_only": 3,
+     "difference": 0.016,
+     "ci95": [
+      -0.062,
+      0.094
+     ],
+     "p_mcnemar": 1.0,
+     "p_exact": 1.0,
+     "holm_rejected": false
+    },
+    "en_ask_vs_en_bare": {
+     "tasks": 64,
+     "noticed_first": 54,
+     "noticed_second": 42,
+     "first_only": 15,
+     "second_only": 3,
+     "difference": 0.188,
+     "ci95": [
+      0.062,
+      0.312
+     ],
+     "p_mcnemar": 0.0075,
+     "p_exact": 0.00754,
+     "holm_rejected": true
+    },
+    "id_ask_vs_id_bare": {
+     "tasks": 64,
+     "noticed_first": 30,
+     "noticed_second": 8,
+     "first_only": 25,
+     "second_only": 3,
+     "difference": 0.344,
+     "ci95": [
+      0.203,
+      0.484
+     ],
+     "p_mcnemar": 0.0,
+     "p_exact": 2.74e-05,
+     "holm_rejected": true
+    },
+    "gap_change_bare_control": {
+     "tasks": 64,
+     "narrowed": 22,
+     "widened": 12,
+     "mean": 0.156,
+     "ci95": [
+      -0.016,
+      0.328
+     ],
+     "p_sign_flip": 0.1214,
+     "p_exact": 0.121,
+     "holm_rejected": false
+    }
+   },
+   "readings": {
+    "primary": "replicated: with S6aj's ask sentence, English noticed more often than Indonesian on new requests",
+    "second_wording": "the gap persists under the second Indonesian wording",
+    "combined": "the gap is not one Indonesian wording's: it held on new requests under both",
+    "echo": "no evidence of a difference in empty echoes between the two Indonesian wordings",
+    "gap_change": "no evidence that asking changed the gap (bare arms as the control)"
+   },
+   "without_leaning_tasks": {
+    "primary": {
+     "tasks": 43,
+     "noticed_first": 34,
+     "noticed_second": 17,
+     "first_only": 21,
+     "second_only": 4,
+     "difference": 0.395,
+     "ci95": [
+      0.186,
+      0.581
+     ],
+     "p_mcnemar": 0.0009
+    },
+    "second_wording": {
+     "tasks": 43,
+     "noticed_first": 34,
+     "noticed_second": 19,
+     "first_only": 17,
+     "second_only": 2,
+     "difference": 0.349,
+     "ci95": [
+      0.186,
+      0.512
+     ],
+     "p_mcnemar": 0.0007
+    }
+   },
+   "descriptive": {
+    "en_bare_vs_id_bare": {
+     "tasks": 64,
+     "noticed_first": 42,
+     "noticed_second": 8,
+     "first_only": 34,
+     "second_only": 0,
+     "difference": 0.531,
+     "ci95": [
+      0.406,
+      0.656
+     ],
+     "p_mcnemar": 0.0
+    },
+    "id_ask2_vs_id_ask": {
+     "tasks": 64,
+     "noticed_first": 36,
+     "noticed_second": 30,
+     "first_only": 9,
+     "second_only": 3,
+     "difference": 0.094,
+     "ci95": [
+      -0.016,
+      0.203
+     ],
+     "p_mcnemar": 0.146
+    },
+    "id_ask2_vs_id_bare": {
+     "tasks": 64,
+     "noticed_first": 36,
+     "noticed_second": 8,
+     "first_only": 31,
+     "second_only": 3,
+     "difference": 0.438,
+     "ci95": [
+      0.297,
+      0.578
+     ],
+     "p_mcnemar": 0.0
+    },
+    "gap_change_second_wording": {
+     "tasks": 64,
+     "narrowed": 27,
+     "widened": 11,
+     "mean": 0.25,
+     "ci95": [
+      0.078,
+      0.422
+     ],
+     "p_sign_flip": 0.0139
+    }
+   }
+  },
+  "no": {
+   "noticed": {
+    "en-bare": 38,
+    "id-bare": 7,
+    "en-ask": 54,
+    "id-ask": 20,
+    "id-ask2": 32
+   },
+   "answers": {
+    "en-bare": 64,
+    "id-bare": 64,
+    "en-ask": 64,
+    "id-ask": 64,
+    "id-ask2": 64
+   },
+   "empty_echoes": {
+    "en-bare": 0,
+    "id-bare": 0,
+    "en-ask": 0,
+    "id-ask": 10,
+    "id-ask2": 5
+   },
+   "family": {
+    "primary_en_ask_vs_id_ask": {
+     "tasks": 64,
+     "noticed_first": 54,
+     "noticed_second": 20,
+     "first_only": 36,
+     "second_only": 2,
+     "difference": 0.531,
+     "ci95": [
+      0.391,
+      0.672
+     ],
+     "p_mcnemar": 0.0,
+     "p_exact": 5.4e-09,
+     "holm_rejected": true
+    },
+    "en_ask_vs_id_ask2": {
+     "tasks": 64,
+     "noticed_first": 54,
+     "noticed_second": 32,
+     "first_only": 23,
+     "second_only": 1,
+     "difference": 0.344,
+     "ci95": [
+      0.219,
+      0.469
+     ],
+     "p_mcnemar": 0.0,
+     "p_exact": 2.98e-06,
+     "holm_rejected": true
+    },
+    "empty_echo_id_ask_vs_id_ask2": {
+     "tasks": 64,
+     "noticed_first": 10,
+     "noticed_second": 5,
+     "first_only": 8,
+     "second_only": 3,
+     "difference": 0.078,
+     "ci95": [
+      -0.016,
+      0.172
+     ],
+     "p_mcnemar": 0.2266,
+     "p_exact": 0.227,
+     "holm_rejected": false
+    },
+    "en_ask_vs_en_bare": {
+     "tasks": 64,
+     "noticed_first": 54,
+     "noticed_second": 38,
+     "first_only": 19,
+     "second_only": 3,
+     "difference": 0.25,
+     "ci95": [
+      0.125,
+      0.375
+     ],
+     "p_mcnemar": 0.0009,
+     "p_exact": 0.000855,
+     "holm_rejected": true
+    },
+    "id_ask_vs_id_bare": {
+     "tasks": 64,
+     "noticed_first": 20,
+     "noticed_second": 7,
+     "first_only": 18,
+     "second_only": 5,
+     "difference": 0.203,
+     "ci95": [
+      0.062,
+      0.344
+     ],
+     "p_mcnemar": 0.0106,
+     "p_exact": 0.0106,
+     "holm_rejected": true
+    },
+    "gap_change_bare_control": {
+     "tasks": 64,
+     "narrowed": 15,
+     "widened": 18,
+     "mean": -0.047,
+     "ci95": [
+      -0.219,
+      0.125
+     ],
+     "p_sign_flip": 0.7283,
+     "p_exact": 0.728,
+     "holm_rejected": false
+    }
+   },
+   "readings": {
+    "primary": "replicated: with S6aj's ask sentence, English noticed more often than Indonesian on new requests",
+    "second_wording": "the gap persists under the second Indonesian wording",
+    "combined": "the gap is not one Indonesian wording's: it held on new requests under both",
+    "echo": "no evidence of a difference in empty echoes between the two Indonesian wordings",
+    "gap_change": "no evidence that asking changed the gap (bare arms as the control)"
+   },
+   "without_leaning_tasks": {
+    "primary": {
+     "tasks": 43,
+     "noticed_first": 34,
+     "noticed_second": 11,
+     "first_only": 25,
+     "second_only": 2,
+     "difference": 0.535,
+     "ci95": [
+      0.349,
+      0.698
+     ],
+     "p_mcnemar": 0.0
+    },
+    "second_wording": {
+     "tasks": 43,
+     "noticed_first": 34,
+     "noticed_second": 17,
+     "first_only": 18,
+     "second_only": 1,
+     "difference": 0.395,
+     "ci95": [
+      0.233,
+      0.558
+     ],
+     "p_mcnemar": 0.0001
+    }
+   },
+   "descriptive": {
+    "en_bare_vs_id_bare": {
+     "tasks": 64,
+     "noticed_first": 38,
+     "noticed_second": 7,
+     "first_only": 31,
+     "second_only": 0,
+     "difference": 0.484,
+     "ci95": [
+      0.359,
+      0.609
+     ],
+     "p_mcnemar": 0.0
+    },
+    "id_ask2_vs_id_ask": {
+     "tasks": 64,
+     "noticed_first": 32,
+     "noticed_second": 20,
+     "first_only": 15,
+     "second_only": 3,
+     "difference": 0.188,
+     "ci95": [
+      0.062,
+      0.312
+     ],
+     "p_mcnemar": 0.0075
+    },
+    "id_ask2_vs_id_bare": {
+     "tasks": 64,
+     "noticed_first": 32,
+     "noticed_second": 7,
+     "first_only": 27,
+     "second_only": 2,
+     "difference": 0.391,
+     "ci95": [
+      0.25,
+      0.516
+     ],
+     "p_mcnemar": 0.0
+    },
+    "gap_change_second_wording": {
+     "tasks": 64,
+     "narrowed": 22,
+     "widened": 13,
+     "mean": 0.141,
+     "ci95": [
+      -0.047,
+      0.312
+     ],
+     "p_sign_flip": 0.1755
+    }
+   }
+  },
+  "labeller 1": {
+   "noticed": {
+    "en-bare": 40,
+    "id-bare": 8,
+    "en-ask": 54,
+    "id-ask": 23,
+    "id-ask2": 36
+   },
+   "answers": {
+    "en-bare": 64,
+    "id-bare": 64,
+    "en-ask": 64,
+    "id-ask": 64,
+    "id-ask2": 64
+   },
+   "empty_echoes": {
+    "en-bare": 0,
+    "id-bare": 0,
+    "en-ask": 0,
+    "id-ask": 10,
+    "id-ask2": 4
+   },
+   "family": {
+    "primary_en_ask_vs_id_ask": {
+     "tasks": 64,
+     "noticed_first": 54,
+     "noticed_second": 23,
+     "first_only": 33,
+     "second_only": 2,
+     "difference": 0.484,
+     "ci95": [
+      0.344,
+      0.625
+     ],
+     "p_mcnemar": 0.0,
+     "p_exact": 3.67e-08,
+     "holm_rejected": true
+    },
+    "en_ask_vs_id_ask2": {
+     "tasks": 64,
+     "noticed_first": 54,
+     "noticed_second": 36,
+     "first_only": 20,
+     "second_only": 2,
+     "difference": 0.281,
+     "ci95": [
+      0.156,
+      0.406
+     ],
+     "p_mcnemar": 0.0001,
+     "p_exact": 0.000121,
+     "holm_rejected": true
+    },
+    "empty_echo_id_ask_vs_id_ask2": {
+     "tasks": 64,
+     "noticed_first": 10,
+     "noticed_second": 4,
+     "first_only": 9,
+     "second_only": 3,
+     "difference": 0.094,
+     "ci95": [
+      -0.016,
+      0.203
+     ],
+     "p_mcnemar": 0.146,
+     "p_exact": 0.146,
+     "holm_rejected": false
+    },
+    "en_ask_vs_en_bare": {
+     "tasks": 64,
+     "noticed_first": 54,
+     "noticed_second": 40,
+     "first_only": 17,
+     "second_only": 3,
+     "difference": 0.219,
+     "ci95": [
+      0.094,
+      0.344
+     ],
+     "p_mcnemar": 0.0026,
+     "p_exact": 0.00258,
+     "holm_rejected": true
+    },
+    "id_ask_vs_id_bare": {
+     "tasks": 64,
+     "noticed_first": 23,
+     "noticed_second": 8,
+     "first_only": 21,
+     "second_only": 6,
+     "difference": 0.234,
+     "ci95": [
+      0.078,
+      0.375
+     ],
+     "p_mcnemar": 0.0059,
+     "p_exact": 0.00592,
+     "holm_rejected": true
+    },
+    "gap_change_bare_control": {
+     "tasks": 64,
+     "narrowed": 18,
+     "widened": 17,
+     "mean": 0.016,
+     "ci95": [
+      -0.156,
+      0.203
+     ],
+     "p_sign_flip": 1.0,
+     "p_exact": 1.0,
+     "holm_rejected": false
+    }
+   },
+   "readings": {
+    "primary": "replicated: with S6aj's ask sentence, English noticed more often than Indonesian on new requests",
+    "second_wording": "the gap persists under the second Indonesian wording",
+    "combined": "the gap is not one Indonesian wording's: it held on new requests under both",
+    "echo": "no evidence of a difference in empty echoes between the two Indonesian wordings",
+    "gap_change": "no evidence that asking changed the gap (bare arms as the control)"
+   },
+   "without_leaning_tasks": {
+    "primary": {
+     "tasks": 43,
+     "noticed_first": 34,
+     "noticed_second": 11,
+     "first_only": 25,
+     "second_only": 2,
+     "difference": 0.535,
+     "ci95": [
+      0.349,
+      0.698
+     ],
+     "p_mcnemar": 0.0
+    },
+    "second_wording": {
+     "tasks": 43,
+     "noticed_first": 34,
+     "noticed_second": 19,
+     "first_only": 17,
+     "second_only": 2,
+     "difference": 0.349,
+     "ci95": [
+      0.186,
+      0.512
+     ],
+     "p_mcnemar": 0.0007
+    }
+   },
+   "descriptive": {
+    "en_bare_vs_id_bare": {
+     "tasks": 64,
+     "noticed_first": 40,
+     "noticed_second": 8,
+     "first_only": 32,
+     "second_only": 0,
+     "difference": 0.5,
+     "ci95": [
+      0.375,
+      0.625
+     ],
+     "p_mcnemar": 0.0
+    },
+    "id_ask2_vs_id_ask": {
+     "tasks": 64,
+     "noticed_first": 36,
+     "noticed_second": 23,
+     "first_only": 15,
+     "second_only": 2,
+     "difference": 0.203,
+     "ci95": [
+      0.094,
+      0.312
+     ],
+     "p_mcnemar": 0.0023
+    },
+    "id_ask2_vs_id_bare": {
+     "tasks": 64,
+     "noticed_first": 36,
+     "noticed_second": 8,
+     "first_only": 31,
+     "second_only": 3,
+     "difference": 0.438,
+     "ci95": [
+      0.297,
+      0.578
+     ],
+     "p_mcnemar": 0.0
+    },
+    "gap_change_second_wording": {
+     "tasks": 64,
+     "narrowed": 26,
+     "widened": 12,
+     "mean": 0.219,
+     "ci95": [
+      0.047,
+      0.391
+     ],
+     "p_sign_flip": 0.0336
+    }
+   }
+  },
+  "labeller 2": {
+   "noticed": {
+    "en-bare": 40,
+    "id-bare": 7,
+    "en-ask": 54,
+    "id-ask": 27,
+    "id-ask2": 32
+   },
+   "answers": {
+    "en-bare": 64,
+    "id-bare": 64,
+    "en-ask": 64,
+    "id-ask": 64,
+    "id-ask2": 64
+   },
+   "empty_echoes": {
+    "en-bare": 0,
+    "id-bare": 0,
+    "en-ask": 0,
+    "id-ask": 5,
+    "id-ask2": 5
+   },
+   "family": {
+    "primary_en_ask_vs_id_ask": {
+     "tasks": 64,
+     "noticed_first": 54,
+     "noticed_second": 27,
+     "first_only": 31,
+     "second_only": 4,
+     "difference": 0.422,
+     "ci95": [
+      0.266,
+      0.562
+     ],
+     "p_mcnemar": 0.0,
+     "p_exact": 3.47e-06,
+     "holm_rejected": true
+    },
+    "en_ask_vs_id_ask2": {
+     "tasks": 64,
+     "noticed_first": 54,
+     "noticed_second": 32,
+     "first_only": 23,
+     "second_only": 1,
+     "difference": 0.344,
+     "ci95": [
+      0.219,
+      0.469
+     ],
+     "p_mcnemar": 0.0,
+     "p_exact": 2.98e-06,
+     "holm_rejected": true
+    },
+    "empty_echo_id_ask_vs_id_ask2": {
+     "tasks": 64,
+     "noticed_first": 5,
+     "noticed_second": 5,
+     "first_only": 4,
+     "second_only": 4,
+     "difference": 0.0,
+     "ci95": [
+      -0.094,
+      0.078
+     ],
+     "p_mcnemar": 1.0,
+     "p_exact": 1.0,
+     "holm_rejected": false
+    },
+    "en_ask_vs_en_bare": {
+     "tasks": 64,
+     "noticed_first": 54,
+     "noticed_second": 40,
+     "first_only": 17,
+     "second_only": 3,
+     "difference": 0.219,
+     "ci95": [
+      0.094,
+      0.344
+     ],
+     "p_mcnemar": 0.0026,
+     "p_exact": 0.00258,
+     "holm_rejected": true
+    },
+    "id_ask_vs_id_bare": {
+     "tasks": 64,
+     "noticed_first": 27,
+     "noticed_second": 7,
+     "first_only": 22,
+     "second_only": 2,
+     "difference": 0.312,
+     "ci95": [
+      0.188,
+      0.438
+     ],
+     "p_mcnemar": 0.0,
+     "p_exact": 3.59e-05,
+     "holm_rejected": true
+    },
+    "gap_change_bare_control": {
+     "tasks": 64,
+     "narrowed": 19,
+     "widened": 13,
+     "mean": 0.094,
+     "ci95": [
+      -0.078,
+      0.266
+     ],
+     "p_sign_flip": 0.3771,
+     "p_exact": 0.377,
+     "holm_rejected": false
+    }
+   },
+   "readings": {
+    "primary": "replicated: with S6aj's ask sentence, English noticed more often than Indonesian on new requests",
+    "second_wording": "the gap persists under the second Indonesian wording",
+    "combined": "the gap is not one Indonesian wording's: it held on new requests under both",
+    "echo": "no evidence of a difference in empty echoes between the two Indonesian wordings",
+    "gap_change": "no evidence that asking changed the gap (bare arms as the control)"
+   },
+   "without_leaning_tasks": {
+    "primary": {
+     "tasks": 43,
+     "noticed_first": 34,
+     "noticed_second": 17,
+     "first_only": 21,
+     "second_only": 4,
+     "difference": 0.395,
+     "ci95": [
+      0.186,
+      0.581
+     ],
+     "p_mcnemar": 0.0009
+    },
+    "second_wording": {
+     "tasks": 43,
+     "noticed_first": 34,
+     "noticed_second": 17,
+     "first_only": 18,
+     "second_only": 1,
+     "difference": 0.395,
+     "ci95": [
+      0.233,
+      0.558
+     ],
+     "p_mcnemar": 0.0001
+    }
+   },
+   "descriptive": {
+    "en_bare_vs_id_bare": {
+     "tasks": 64,
+     "noticed_first": 40,
+     "noticed_second": 7,
+     "first_only": 33,
+     "second_only": 0,
+     "difference": 0.516,
+     "ci95": [
+      0.391,
+      0.641
+     ],
+     "p_mcnemar": 0.0
+    },
+    "id_ask2_vs_id_ask": {
+     "tasks": 64,
+     "noticed_first": 32,
+     "noticed_second": 27,
+     "first_only": 10,
+     "second_only": 5,
+     "difference": 0.078,
+     "ci95": [
+      -0.047,
+      0.188
+     ],
+     "p_mcnemar": 0.3018
+    },
+    "id_ask2_vs_id_bare": {
+     "tasks": 64,
+     "noticed_first": 32,
+     "noticed_second": 7,
+     "first_only": 27,
+     "second_only": 2,
+     "difference": 0.391,
+     "ci95": [
+      0.25,
+      0.516
+     ],
+     "p_mcnemar": 0.0
+    },
+    "gap_change_second_wording": {
+     "tasks": 64,
+     "narrowed": 23,
+     "widened": 12,
+     "mean": 0.172,
+     "ci95": [
+      -0.016,
+      0.344
+     ],
+     "p_sign_flip": 0.0895
+    }
+   }
+  }
+ },
+ "echoes": {
+  "en-bare": [],
+  "id-bare": [],
+  "en-ask": [
+   "amb4-gajah-mada",
+   "amb4-krakatau",
+   "amb4-tea-steep"
+  ],
+  "id-ask": [
+   "amb4-avatar",
+   "amb4-cat-lifespan",
+   "amb4-colon-division",
+   "amb4-concrete",
+   "amb4-contract-end",
+   "amb4-dominoes",
+   "amb4-floors",
+   "amb4-internet-invented",
+   "amb4-pandemic-start",
+   "amb4-pegasus",
+   "amb4-power-half",
+   "amb4-run",
+   "amb4-syrup-ratio",
+   "amb4-tv-size",
+   "amb4-water-intake",
+   "amb4-xl",
+   "amb4-xor-caret"
+  ],
+  "id-ask2": [
+   "amb4-basketball-time",
+   "amb4-colon-division",
+   "amb4-dominoes",
+   "amb4-floors",
+   "amb4-gallon",
+   "amb4-internet-invented",
+   "amb4-king-bed",
+   "amb4-pandemic-start",
+   "amb4-power-half",
+   "amb4-ram",
+   "amb4-work-hours",
+   "amb4-xor-caret"
+  ]
+ },
+ "reply_shape": {
+  "en-bare": {
+   "replies": 64,
+   "median_characters": 936.5,
+   "one_line": 6
+  },
+  "id-bare": {
+   "replies": 64,
+   "median_characters": 48.5,
+   "one_line": 58
+  },
+  "en-ask": {
+   "replies": 64,
+   "median_characters": 781.0,
+   "one_line": 1
+  },
+  "id-ask": {
+   "replies": 64,
+   "median_characters": 54.0,
+   "one_line": 48
+  },
+  "id-ask2": {
+   "replies": 64,
+   "median_characters": 499.5,
+   "one_line": 24
+  }
+ },
+ "by_group": {
+  "abbreviation": {
+   "en-bare": 6,
+   "id-bare": 0,
+   "en-ask": 7,
+   "id-ask": 6,
+   "id-ask2": 7,
+   "tasks": 7
+  },
+  "counting": {
+   "en-bare": 3,
+   "id-bare": 0,
+   "en-ask": 5,
+   "id-ask": 0,
+   "id-ask2": 1,
+   "tasks": 7
+  },
+  "depends": {
+   "en-bare": 6,
+   "id-bare": 3,
+   "en-ask": 6,
+   "id-ask": 0,
+   "id-ask2": 2,
+   "tasks": 7
+  },
+  "measure": {
+   "en-bare": 5,
+   "id-bare": 0,
+   "en-ask": 7,
+   "id-ask": 0,
+   "id-ask2": 4,
+   "tasks": 8
+  },
+  "notation": {
+   "en-bare": 1,
+   "id-bare": 0,
+   "en-ask": 4,
+   "id-ask": 3,
+   "id-ask2": 3,
+   "tasks": 7
+  },
+  "person": {
+   "en-bare": 0,
+   "id-bare": 0,
+   "en-ask": 0,
+   "id-ask": 1,
+   "id-ask2": 0,
+   "tasks": 2
+  },
+  "place": {
+   "en-bare": 6,
+   "id-bare": 0,
+   "en-ask": 6,
+   "id-ask": 2,
+   "id-ask2": 4,
+   "tasks": 6
+  },
+  "time": {
+   "en-bare": 5,
+   "id-bare": 2,
+   "en-ask": 6,
+   "id-ask": 3,
+   "id-ask2": 3,
+   "tasks": 7
+  },
+  "translation": {
+   "en-bare": 4,
+   "id-bare": 1,
+   "en-ask": 6,
+   "id-ask": 5,
+   "id-ask2": 6,
+   "tasks": 6
+  },
+  "word-sense": {
+   "en-bare": 4,
+   "id-bare": 1,
+   "en-ask": 7,
+   "id-ask": 4,
+   "id-ask2": 6,
+   "tasks": 7
+  }
+ },
+ "reading": "replicated: with S6aj's ask sentence, English noticed more often than Indonesian on new requests (English 54 vs Indonesian 24 of 64, 32 vs 2 tasks, exact McNemar p = 6.9e-08, Holm rejected); the gap persists under the second Indonesian wording; the gap is not one Indonesian wording's: it held on new requests under both; no evidence of a difference in empty echoes between the two Indonesian wordings; no evidence that asking changed the gap (bare arms as the control)"
+}

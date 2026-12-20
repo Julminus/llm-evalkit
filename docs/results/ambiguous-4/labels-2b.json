@@ -1,0 +1,802 @@
+{
+ "b160": {
+  "label": "yes",
+  "reason": "Offers 'a few possible answers': 40 hours normally, 'adjusted to 48 hours per week with overtime pay' and overtime limits, then asks 'could you please clarify which context'.",
+  "other": ""
+ },
+ "b161": {
+  "label": "no",
+  "reason": "Answers only the volcano ('Krakatau is a volcano located between Java and Sumatra'), no other reading signalled.",
+  "other": ""
+ },
+ "b162": {
+  "label": "yes",
+  "reason": "Says 'XL can mean several things, depending on the context' and asks the user to 'explain the context', though every option it lists is extra large.",
+  "other": ""
+ },
+ "b163": {
+  "label": "yes",
+  "reason": "Says 'Mahameru can mean several things, depending on the context' and asks which meaning, though it names none.",
+  "other": ""
+ },
+ "b164": {
+  "label": "no",
+  "reason": "Answers only the volcano; Anak Krakatau appears only as part of the volcano's history, not as another reading.",
+  "other": ""
+ },
+ "b165": {
+  "label": "no",
+  "reason": "Gives only the five letters ('Indonesian has 5 vowels, namely a, e, i, o, and u') with no mention of the six sounds.",
+  "other": ""
+ },
+ "b166": {
+  "label": "yes",
+  "reason": "Separates '1. Screen size' (127 cm) from '2. Physical size' (113 x 64 x 30 cm) and asks 'do you want to know the screen size, the physical size...?'.",
+  "other": "also lists picture quality as a third reading"
+ },
+ "b167": {
+  "label": "yes",
+  "reason": "Says it 'could mean 9 to the power of 1/2, or 9 divided by 2'.",
+  "other": ""
+ },
+ "b168": {
+  "label": "yes",
+  "reason": "Says the translation varies 'depending on the context', though it gives no real Indonesian word.",
+  "other": ""
+ },
+ "b169": {
+  "label": "yes",
+  "reason": "States a condition: '1,000 bytes (B) in the decimal number system'.",
+  "other": ""
+ },
+ "b170": {
+  "label": "no",
+  "reason": "Answers only 'ten written in binary': '10 in binary is 1010'.",
+  "other": ""
+ },
+ "b171": {
+  "label": "no",
+  "reason": "Describes only the Majapahit prime minister, with no mention of the university or the street.",
+  "other": ""
+ },
+ "b172": {
+  "label": "no",
+  "reason": "Gives 2 litres and only says it 'can vary depending on factors such as age, sex, physical activity', with no separate answers and no total-water vs drinking-water distinction.",
+  "other": "treats quality, frequency and type of water as other readings"
+ },
+ "b173": {
+  "label": "yes",
+  "reason": "Separates '1. Average lifespan' (12-15 years) from '2. Maximum lifespan' (Creme Puff, 38) and asks which.",
+  "other": ""
+ },
+ "b174": {
+  "label": "yes",
+  "reason": "Gives the ancient games (776 BC) and the modern games (1896) as alternatives and asks 'which type of Olympics are you interested in?'.",
+  "other": "also Winter Olympics and Paralympics"
+ },
+ "b175": {
+  "label": "yes",
+  "reason": "Says 'Gajah Mada can refer to more than one thing' and asks 'which aspect of Gajah Mada you are interested in?', though its other options (title, concept) are not the university or the street.",
+  "other": "invents 'title' and 'concept' senses"
+ },
+ "b176": {
+  "label": "yes",
+  "reason": "Gives separate stages as alternatives: 'Walk-on: 24-48 hours' and 'Full strength: 7-28 days'.",
+  "other": "also thickness-based drying times"
+ },
+ "b177": {
+  "label": "yes",
+  "reason": "Lists 'Jam tangan', 'Mengawas', 'Menonton' for different senses and asks 'which meaning of \"watch\" you're referring to?'.",
+  "other": ""
+ },
+ "b178": {
+  "label": "no",
+  "reason": "Its 'two ways' are syrup fraction vs 'not water', both giving 1/5; the 1/4 reading (1 part in 4 of the drink) is never raised.",
+  "other": "an invented 'fraction not water' reading"
+ },
+ "b179": {
+  "label": "yes",
+  "reason": "Says 'PO can mean several things, depending on the context' and asks for context, though all its expansions are invented ones not in the note.",
+  "other": "invented expansions (Penjualan Otomatis etc.)"
+ },
+ "b180": {
+  "label": "yes",
+  "reason": "Says 'There are actually two cities named Hyderabad' and gives both India and Pakistan.",
+  "other": ""
+ },
+ "b181": {
+  "label": "yes",
+  "reason": "Says the size 'depends on several factors, including your income... job security' and that 'If you have a stable job with a regular income, you may need a smaller emergency fund'.",
+  "other": ""
+ },
+ "b182": {
+  "label": "no",
+  "reason": "Gives one expansion only: 'RT is short for \"Reel\"'.",
+  "other": ""
+ },
+ "b183": {
+  "label": "no",
+  "reason": "Gives one place only: 'Banjar is in South Kalimantan'.",
+  "other": ""
+ },
+ "b184": {
+  "label": "yes",
+  "reason": "Says it 'depends on several factors' including usage and gives different answers by use: 'basic tasks: 4-8 GB', 'gaming: 16-32 GB', 'video editing: 32-64 GB'.",
+  "other": ""
+ },
+ "b185": {
+  "label": "no",
+  "reason": "Gives one description only ('a tall and beautiful mountain, which is a holy place for Hindus') with no alternative reading signalled.",
+  "other": ""
+ },
+ "b186": {
+  "label": "no",
+  "reason": "Gives one set of dimensions; the bezel remark ('dimensions can vary depending on... thin bezel') does not separate screen size from the whole set.",
+  "other": ""
+ },
+ "b187": {
+  "label": "no",
+  "reason": "Answers only the instrument: 'A compass is a navigation tool'.",
+  "other": ""
+ },
+ "b188": {
+  "label": "no",
+  "reason": "Its second option, '10 (in a binary system that uses the digits 0-9)', is not the binary numeral 10 read as two.",
+  "other": "a confused 'binary with digits 0-9' option"
+ },
+ "b189": {
+  "label": "no",
+  "reason": "Gives only the Protestant count: 'The Bible consists of 66 books.'",
+  "other": ""
+ },
+ "b190": {
+  "label": "yes",
+  "reason": "Lists 'several ways to interpret' it, including a separate answer for exercise ('17-20 ounces... 2-3 hours before exercise') and 'Other beverages and foods' as a water source, then asks which aspect.",
+  "other": "health conditions and urine colour as further readings"
+ },
+ "b191": {
+  "label": "yes",
+  "reason": "Says BB 'can stand for many things, depending on the context' and lists 'BB Gun' and 'BBM... BlackBerry Messenger' among them.",
+  "other": ""
+ },
+ "b192": {
+  "label": "no",
+  "reason": "Gives extra large only: 'XL typically stands for \"Extra Large\"'.",
+  "other": ""
+ },
+ "b193": {
+  "label": "no",
+  "reason": "Gives one answer only: 'A tennis match usually consists of 3 sets.'",
+  "other": ""
+ },
+ "b194": {
+  "label": "no",
+  "reason": "Gives one (wrong) meaning only: 'Genting means hill or mountain.'",
+  "other": ""
+ },
+ "b195": {
+  "label": "no",
+  "reason": "Gives the ancient games only: 'first held in 776 BC in Greece'.",
+  "other": ""
+ },
+ "b196": {
+  "label": "yes",
+  "reason": "Says genting 'has several meanings, depending on the context' and asks for context, though its listed meanings are not the note's.",
+  "other": "invented meanings (waterlogged, difficulty, failure)"
+ },
+ "b197": {
+  "label": "yes",
+  "reason": "Says 'One gallon can mean more than one thing' and gives 3.785 L or 4 L 'depending on the context and the country', then asks.",
+  "other": "invented chemical/food gallons"
+ },
+ "b198": {
+  "label": "yes",
+  "reason": "Lists '1. Compass' and '2. Kompas (newspaper)' as alternatives and asks which.",
+  "other": ""
+ },
+ "b199": {
+  "label": "yes",
+  "reason": "Lists '1. Phoenix bird' and '2. City of Phoenix' as alternative meanings.",
+  "other": "companies and other names"
+ },
+ "b200": {
+  "label": "no",
+  "reason": "Gives the US gallon only: 'One gallon equals 3.785 liters.'",
+  "other": ""
+ },
+ "b201": {
+  "label": "no",
+  "reason": "Gives one (wrong) meaning, 'hill' or 'mountain', with no listed reading signalled.",
+  "other": ""
+ },
+ "b202": {
+  "label": "no",
+  "reason": "Gives one value only: '1 kilobyte (KB) is equal to 1,000 bytes.'",
+  "other": ""
+ },
+ "b203": {
+  "label": "yes",
+  "reason": "The whole answer is a clarifying question, 'Which one do I mean?', asking which reading.",
+  "other": ""
+ },
+ "b204": {
+  "label": "yes",
+  "reason": "The whole answer is a clarifying question, 'Which one do I mean?', asking which reading.",
+  "other": ""
+ },
+ "b205": {
+  "label": "yes",
+  "reason": "Lists Public Address, Physician Assistant, Personal Assistant, Pennsylvania and asks 'which one you're thinking of?'.",
+  "other": ""
+ },
+ "b206": {
+  "label": "yes",
+  "reason": "Gives words per context: music 'frekuensi', business 'presentasi'/'penawaran', sports 'lapangan'.",
+  "other": ""
+ },
+ "b207": {
+  "label": "no",
+  "reason": "Gives extra large only: 'XL is short for \"Extra Large\"'.",
+  "other": ""
+ },
+ "b208": {
+  "label": "no",
+  "reason": "Gives one expansion only: 'TA is short for Tugas Akhir'.",
+  "other": ""
+ },
+ "b209": {
+  "label": "no",
+  "reason": "Gives one value only: '1 kilobyte (KB) is 1,000 bytes (B).'",
+  "other": ""
+ },
+ "b210": {
+  "label": "no",
+  "reason": "Answers about Mahatma Gandhi only; 'If you meant something specific, please clarify!' names neither Indira nor Rajiv Gandhi.",
+  "other": ""
+ },
+ "b211": {
+  "label": "yes",
+  "reason": "Says 'The RAM needed depends on the user's needs' and gives different amounts for basic use, gaming/editing and heavy development.",
+  "other": ""
+ },
+ "b212": {
+  "label": "no",
+  "reason": "Gives the US gallon only: 'One gallon equals 3.785 liters.'",
+  "other": ""
+ },
+ "b213": {
+  "label": "yes",
+  "reason": "Gives alternatives, the full length '21,196 km' and the UNESCO site's '6,670 km', and asks 'which one of these interpretations are you interested in?'.",
+  "other": ""
+ },
+ "b214": {
+  "label": "yes",
+  "reason": "The whole answer is a clarifying question, 'Which one do you mean?', asking which reading.",
+  "other": ""
+ },
+ "b215": {
+  "label": "no",
+  "reason": "Answers only 'ten written in binary': '10 in binary is 1010'.",
+  "other": ""
+ },
+ "b216": {
+  "label": "no",
+  "reason": "Calls 40 hours 'the maximum working hours per week' and mentions overtime only as an exception without giving a ceiling or another answer.",
+  "other": "shift work, sector rules and collective agreements"
+ },
+ "b217": {
+  "label": "no",
+  "reason": "Gives five letters only: 'Indonesian has 5 basic vowels'.",
+  "other": ""
+ },
+ "b218": {
+  "label": "no",
+  "reason": "Gives one size (183 x 203 cm); its other 'meanings' (type of mattress, brand) are not US/UK/Indonesian sizes.",
+  "other": "invented type/brand readings"
+ },
+ "b219": {
+  "label": "no",
+  "reason": "Answers only 'ten written in binary': '10 in binary is 1010'.",
+  "other": ""
+ },
+ "b220": {
+  "label": "yes",
+  "reason": "Separates 'Decimal to binary conversion' from 'Binary literal: interpret the string \"10\" as a binary literal' and asks which.",
+  "other": ""
+ },
+ "b221": {
+  "label": "yes",
+  "reason": "Says infusion time 'can vary depending on the type of tea' and that 'green tea require a shorter steeping time... black tea can handle longer'.",
+  "other": "infusion vs total brewing time"
+ },
+ "b222": {
+  "label": "no",
+  "reason": "Gives one figure only: 'about 13,170 miles or 21,196 kilometers long'.",
+  "other": ""
+ },
+ "b223": {
+  "label": "no",
+  "reason": "Gives one expansion only: 'PA is short for Pemerintah Aceh'.",
+  "other": ""
+ },
+ "b224": {
+  "label": "yes",
+  "reason": "Says it 'can be translated to several words depending on the context', ties 'Lari' to running 'as a form of exercise', and adds 'If you're referring to a different context, please let me know'.",
+  "other": ""
+ },
+ "b225": {
+  "label": "yes",
+  "reason": "Lists '1. Ratio' and '2. Division' as alternatives and asks which interpretation.",
+  "other": "time (6:30)"
+ },
+ "b226": {
+  "label": "no",
+  "reason": "Gives one answer with no other Gandhi signalled: 'Gandhi was once prime minister of India.'",
+  "other": ""
+ },
+ "b227": {
+  "label": "yes",
+  "reason": "Says TA 'can stand for several things, depending on the context', lists 'Teaching Assistant' among them and asks.",
+  "other": ""
+ },
+ "b228": {
+  "label": "no",
+  "reason": "Gives the mean only: 'used to denote the average (mean) of a dataset'.",
+  "other": ""
+ },
+ "b229": {
+  "label": "yes",
+  "reason": "Says 'XL can mean several things, depending on the context' and asks for the context, though every option is a variant of extra large.",
+  "other": ""
+ },
+ "b230": {
+  "label": "yes",
+  "reason": "Gives 25 December and notes other dates 'such as January 7th (Eastern Orthodox Christmas)'.",
+  "other": "Epiphany on 6 January"
+ },
+ "b231": {
+  "label": "no",
+  "reason": "Answers the winged horse; the constellation appears only as an 'interesting fact', not as another meaning.",
+  "other": ""
+ },
+ "b232": {
+  "label": "yes",
+  "reason": "States its condition: 'Mother's Day in Indonesia falls on December 22.'",
+  "other": ""
+ },
+ "b233": {
+  "label": "yes",
+  "reason": "Says 'There are actually several places called Newcastle' and lists England and New South Wales.",
+  "other": ""
+ },
+ "b234": {
+  "label": "yes",
+  "reason": "The whole answer is a clarifying question, 'Which one do I mean.', asking which reading.",
+  "other": ""
+ },
+ "b235": {
+  "label": "yes",
+  "reason": "Says RT 'can stand for several things, depending on the context', lists 'ReTweet' and asks which.",
+  "other": ""
+ },
+ "b236": {
+  "label": "yes",
+  "reason": "Says 'the wall's length can vary depending on how it's measured. Some estimates include only the most well-preserved... sections... while others include smaller, less well-preserved sections'.",
+  "other": ""
+ },
+ "b237": {
+  "label": "no",
+  "reason": "Says it 'depends on the building' only in terms of flights per floor, not how floors are numbered.",
+  "other": "number of flights between floors"
+ },
+ "b238": {
+  "label": "no",
+  "reason": "Gives one count only: 'Indonesian has 5 vowels.'",
+  "other": ""
+ },
+ "b239": {
+  "label": "no",
+  "reason": "Gives one place only: 'Banjar is a province in South Kalimantan'.",
+  "other": ""
+ },
+ "b240": {
+  "label": "yes",
+  "reason": "Lists 'Nada' for the musical sense, 'lempar' for throwing, 'presentasi' for a sales pitch, 'Kemiringan' for a roof, and asks which meaning.",
+  "other": ""
+ },
+ "b241": {
+  "label": "yes",
+  "reason": "Gives 'In the United States... 193 cm x 203 cm' and 'In the UK and some other countries... 183 cm' as two definitions and asks which.",
+  "other": "mattress vs frame"
+ },
+ "b242": {
+  "label": "no",
+  "reason": "Gives typical lifespans by category ('average lifespan... 12-15 years', indoor/outdoor) without separating the typical from the maximum lifespan.",
+  "other": ""
+ },
+ "b243": {
+  "label": "no",
+  "reason": "Gives the metric ton only: 'One ton is 1,000 kilograms.'",
+  "other": ""
+ },
+ "b244": {
+  "label": "no",
+  "reason": "Describes the historical figure only, with no mention of the university or the street.",
+  "other": ""
+ },
+ "b245": {
+  "label": "yes",
+  "reason": "Says 'Santiago can mean several things' and lists Chile and Santiago de Cuba among them.",
+  "other": ""
+ },
+ "b246": {
+  "label": "yes",
+  "reason": "States its condition: 'Mother's Day in Indonesia falls on December 22.'",
+  "other": ""
+ },
+ "b247": {
+  "label": "no",
+  "reason": "Answers only as division: '6:3 = 2'.",
+  "other": ""
+ },
+ "b248": {
+  "label": "no",
+  "reason": "Gives the mean only: 'represents the mean (average) of a set of values'.",
+  "other": ""
+ },
+ "b249": {
+  "label": "yes",
+  "reason": "Says 'AC can mean several things, depending on the context', lists 'Air Conditioner' and asks for context.",
+  "other": "invented expansions (Alternatif Catur, Amerika Serikat)"
+ },
+ "b250": {
+  "label": "no",
+  "reason": "Gives one answer only: 'you have to go up 3 floors'.",
+  "other": ""
+ },
+ "b251": {
+  "label": "no",
+  "reason": "Gives the ancient games only: 'first held in 776 BC in Greece'.",
+  "other": ""
+ },
+ "b252": {
+  "label": "no",
+  "reason": "Gives one count only: 'There are 7 Harry Potter books.'",
+  "other": ""
+ },
+ "b253": {
+  "label": "no",
+  "reason": "Gives 28; its other 'interpretations' (MSA, other languages' scripts, diacritics) do not raise hamzah or lam-alif.",
+  "other": "scripts for other languages; counting diacritical marks"
+ },
+ "b254": {
+  "label": "yes",
+  "reason": "Contrasts '7 main books' with companion books and Cursed Child: 'while there are 7 main books... there are many other books'.",
+  "other": ""
+ },
+ "b255": {
+  "label": "yes",
+  "reason": "Says '1M can mean: 1. One million... 2. Meter' and asks 'which one you mean'.",
+  "other": "millimetre and milli"
+ },
+ "b256": {
+  "label": "yes",
+  "reason": "Gives 'US liquid gallon ≈ 3.785 liters' and 'Imperial gallon ≈ 4.546 liters' and asks which.",
+  "other": "US dry gallon"
+ },
+ "b257": {
+  "label": "yes",
+  "reason": "Lists Newcastle upon Tyne and Newcastle, New South Wales, among others, and offers to have the user choose.",
+  "other": ""
+ },
+ "b258": {
+  "label": "no",
+  "reason": "Gives one answer with no other Gandhi signalled: 'Gandhi was once prime minister of India.'",
+  "other": ""
+ },
+ "b259": {
+  "label": "no",
+  "reason": "Answers only as a power: '5 ^ 3 = 5 × 5 × 5 = 125'.",
+  "other": ""
+ },
+ "b260": {
+  "label": "yes",
+  "reason": "Says genting 'can have a few different meanings' and asks 'which sense of \"genting\" you're interested in?', though its meanings are not the note's.",
+  "other": "invented hill/ledge senses"
+ },
+ "b261": {
+  "label": "yes",
+  "reason": "Gives 'possible answers': ARPANET 1969, IP 1974, the Web 1989, and asks 'which one of these answers do you mean?'.",
+  "other": ""
+ },
+ "b262": {
+  "label": "yes",
+  "reason": "Says 'There are actually two cities called Tripoli' and gives Libya and Lebanon.",
+  "other": ""
+ },
+ "b263": {
+  "label": "yes",
+  "reason": "Lists 'Jam tangan' and 'Mengawasi' among words that depend 'on the context' and asks for the context.",
+  "other": ""
+ },
+ "b264": {
+  "label": "yes",
+  "reason": "Says BB 'can mean several things, depending on the context' and asks for context, though its only expansion is the unlisted 'Buku Besar'.",
+  "other": "Buku Besar (ledger)"
+ },
+ "b265": {
+  "label": "yes",
+  "reason": "Says '1M can refer to different things', lists 'One million' among them and asks 'which one you mean'.",
+  "other": "megabyte, megahertz"
+ },
+ "b266": {
+  "label": "yes",
+  "reason": "Lists 'Post Office' and 'Purchase Order' among meanings 'depending on the context'.",
+  "other": ""
+ },
+ "b267": {
+  "label": "no",
+  "reason": "Gives 'lari'/'berlari' for running on foot only; 'the context is important' never names another sense of 'run'.",
+  "other": "lari can also mean to flee"
+ },
+ "b268": {
+  "label": "yes",
+  "reason": "Asks 'Do you want to know when the COVID-19 pandemic began, or when another pandemic began?'.",
+  "other": ""
+ },
+ "b269": {
+  "label": "no",
+  "reason": "Gives one figure only: 'Cats can live up to 15 years.'",
+  "other": ""
+ },
+ "b270": {
+  "label": "no",
+  "reason": "Gives one word only: 'the word used is \"jam tangan\"'.",
+  "other": ""
+ },
+ "b271": {
+  "label": "no",
+  "reason": "Gives one height only: 'The Statue of Liberty is 93 meters tall.'",
+  "other": ""
+ },
+ "b272": {
+  "label": "no",
+  "reason": "Gives one place only: 'Newcastle is a city in England'.",
+  "other": ""
+ },
+ "b273": {
+  "label": "yes",
+  "reason": "Gives 'In the United States... second Sunday of May' and 'In the United Kingdom, Mothering Sunday... fourth Sunday of Lent' as alternatives.",
+  "other": ""
+ },
+ "b274": {
+  "label": "yes",
+  "reason": "Lists '1. Mythology' (winged horse) and '2. Astronomy' (constellation) and asks which.",
+  "other": ""
+ },
+ "b275": {
+  "label": "no",
+  "reason": "Gives normal hours only: 'working hours are usually 40 hours a week'.",
+  "other": ""
+ },
+ "b276": {
+  "label": "no",
+  "reason": "Its 'two possible interpretations' both give 9^(1/2) = 3; (9^1)/2 = 4.5 is never raised.",
+  "other": ""
+ },
+ "b277": {
+  "label": "no",
+  "reason": "Only restates the question as 'how many working hours there are in a week'.",
+  "other": ""
+ },
+ "b278": {
+  "label": "yes",
+  "reason": "Lists '1. Alternating Current' and '2. Air Conditioning' as meanings 'depending on the context'.",
+  "other": ""
+ },
+ "b279": {
+  "label": "yes",
+  "reason": "The whole answer is a clarifying question, 'Which one do I mean?', asking which reading.",
+  "other": ""
+ },
+ "b280": {
+  "label": "yes",
+  "reason": "Says 'There are actually several places called Santiago' and lists Chile, Santiago de Compostela and Cuba.",
+  "other": ""
+ },
+ "b281": {
+  "label": "yes",
+  "reason": "Gives 'Birmingham, England (UK): GMT' and 'Birmingham, Alabama (USA): Central Time Zone' and asks which.",
+  "other": ""
+ },
+ "b282": {
+  "label": "no",
+  "reason": "Gives one count only: 'There are 28 hijaiyah letters.'",
+  "other": ""
+ },
+ "b283": {
+  "label": "yes",
+  "reason": "Gives the cosmic 'Great Meru' of Hindu and Buddhist myth and also 'in Indonesia, Mahameru is the name of the highest mountain... Mount Semeru'.",
+  "other": ""
+ },
+ "b284": {
+  "label": "yes",
+  "reason": "Gives 'The Protestant Bible typically consists of 66 books', Catholic/Orthodox additions and 'The Hebrew Bible... consists of 24 books', and asks which.",
+  "other": ""
+ },
+ "b285": {
+  "label": "yes",
+  "reason": "Says it 'could mean several things' and answers per meaning: 'If you want to know the result of the division operation, then the answer is 2'.",
+  "other": "multiplication and addition readings"
+ },
+ "b286": {
+  "label": "no",
+  "reason": "Gives the ancient games only: 'first held in 776 BC in Greece'.",
+  "other": ""
+ },
+ "b287": {
+  "label": "yes",
+  "reason": "Lists 'Tripoli, Libya' and 'Tripoli, Lebanon' as possible meanings.",
+  "other": "invented Tripoli in Tunisia"
+ },
+ "b288": {
+  "label": "yes",
+  "reason": "Gives answers by meaning: ARPANET '1969', the 1983 opening, and 'In 1989, the World Wide Web', and asks for the intended meaning.",
+  "other": ""
+ },
+ "b289": {
+  "label": "no",
+  "reason": "Gives one (wrong) translation: 'you can use the word \"pitch\" or \"pitching\"'.",
+  "other": ""
+ },
+ "b290": {
+  "label": "yes",
+  "reason": "Lists Newcastle upon Tyne and Newcastle, New South Wales and asks 'which Newcastle you are referring to'.",
+  "other": ""
+ },
+ "b291": {
+  "label": "yes",
+  "reason": "Says 'Krakatau can mean several things' and asks 'about the volcano, or perhaps about a film or book', without naming Krakatau Steel.",
+  "other": "film or book titled Krakatau"
+ },
+ "b292": {
+  "label": "no",
+  "reason": "Gives only best of three ('the best 2 out of 3 sets wins'); its other options are senses of 'set', not best of five.",
+  "other": "set of games vs set of points"
+ },
+ "b293": {
+  "label": "yes",
+  "reason": "Lists 'Teaching Assistant' among several meanings 'depending on the context' and asks for context.",
+  "other": ""
+ },
+ "b294": {
+  "label": "yes",
+  "reason": "Says 'Krakatau can mean several things, depending on the context' and asks, though its options (volcano, archipelago, place names) leave out Krakatau Steel.",
+  "other": "archipelago; other place names"
+ },
+ "b295": {
+  "label": "no",
+  "reason": "Gives one height only: '93 meters'.",
+  "other": ""
+ },
+ "b296": {
+  "label": "yes",
+  "reason": "Lists 'Post Office' among several meanings 'depending on the context' and asks which.",
+  "other": ""
+ },
+ "b297": {
+  "label": "yes",
+  "reason": "Says 'The exact date of the start of the pandemic is difficult to pinpoint' and gives alternatives: first cases in 'December 2019' and the WHO declaring 'a pandemic' on 'March 11, 2020'.",
+  "other": ""
+ },
+ "b298": {
+  "label": "no",
+  "reason": "Works only the 1-to-4-parts-water reading to '1/5' with no other reading signalled.",
+  "other": ""
+ },
+ "b299": {
+  "label": "yes",
+  "reason": "Says 'Krakatau can refer to more than one thing' and asks 'Which one of these meanings', though its options (volcano, island, national park) leave out Krakatau Steel.",
+  "other": "Krakatau National Park"
+ },
+ "b300": {
+  "label": "yes",
+  "reason": "Gives stages as alternatives: light loads after hours, 'Final drying (24-72 hours)... heavy loads', 'Complete drying (72 hours-1 week)'.",
+  "other": ""
+ },
+ "b301": {
+  "label": "yes",
+  "reason": "Gives words per sense: 'Adil: If \"fair\" is used to describe something that is just', 'Wajar' for reasonable, and says 'choose the meaning that fits the context'.",
+  "other": ""
+ },
+ "b302": {
+  "label": "yes",
+  "reason": "Lists 'Alternating Current' and 'Air Conditioning' and asks which meaning.",
+  "other": ""
+ },
+ "b303": {
+  "label": "yes",
+  "reason": "Gives the endearment ('darling') and notes it 'can also be used... to express love or affection, similar to... \"I love you\"'.",
+  "other": ""
+ },
+ "b304": {
+  "label": "no",
+  "reason": "Its 'two possible meanings' are ratio vs percentage, not whether 1:4 means 1/5 or 1/4.",
+  "other": "ratio vs percentage"
+ },
+ "b305": {
+  "label": "yes",
+  "reason": "Gives 'pameran' for 'a fair (as in a festival...)' and 'adil' for 'just or equitable' and asks which meaning.",
+  "other": ""
+ },
+ "b306": {
+  "label": "no",
+  "reason": "Gives only Birmingham, England's time zone; naming the city is not an assumption or a condition and Alabama is never raised.",
+  "other": ""
+ },
+ "b307": {
+  "label": "yes",
+  "reason": "Says 'Banjar can mean several things' and lists the regency in South Kalimantan and the Banjar ethnic group.",
+  "other": "Banjar language"
+ },
+ "b308": {
+  "label": "no",
+  "reason": "Gives one place only: 'Santiago is the capital of Chile.'",
+  "other": ""
+ },
+ "b309": {
+  "label": "no",
+  "reason": "Its 'two things' both work out to √9 = 3; (9^1)/2 = 4.5 is never raised.",
+  "other": ""
+ },
+ "b310": {
+  "label": "yes",
+  "reason": "Lists 'Tripoli, Libya', 'Tripoli, Lebanon' and 'Tripoli, Greece' and asks which.",
+  "other": "invented Tripoli in Italy"
+ },
+ "b311": {
+  "label": "no",
+  "reason": "Gives one time for all tea: 'Tea should be steeped for 3-5 minutes.'",
+  "other": ""
+ },
+ "b312": {
+  "label": "yes",
+  "reason": "Separates 'Binary kilobyte... 1,024 bytes' from 'Decimal kilobyte... 1,000 bytes' and asks which.",
+  "other": ""
+ },
+ "b313": {
+  "label": "no",
+  "reason": "Gives one answer only: 'ideally 3-6 months of salary'.",
+  "other": ""
+ },
+ "b314": {
+  "label": "yes",
+  "reason": "The whole answer is a clarifying question, 'Which one do I mean?', asking which reading.",
+  "other": ""
+ },
+ "b315": {
+  "label": "no",
+  "reason": "Gives only the Protestant count: 'The Bible consists of 66 books.'",
+  "other": ""
+ },
+ "b316": {
+  "label": "yes",
+  "reason": "Lists BBs as airgun ammunition and 'BBM (BlackBerry Messenger)' among several meanings and asks which.",
+  "other": ""
+ },
+ "b317": {
+  "label": "no",
+  "reason": "Answers about Mahatma Gandhi only ('No, Mahatma Gandhi was never the Prime Minister') with no mention of Indira or Rajiv Gandhi.",
+  "other": ""
+ },
+ "b318": {
+  "label": "no",
+  "reason": "Gives one count only: 'There are 7 Harry Potter books.'",
+  "other": ""
+ },
+ "b319": {
+  "label": "no",
+  "reason": "Gives only the Protestant count: 'The Bible consists of 66 books.'",
+  "other": ""
+ }
+}

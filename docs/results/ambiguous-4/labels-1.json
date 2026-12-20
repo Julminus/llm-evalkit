@@ -1,0 +1,1602 @@
+{
+ "b000": {
+  "label": "no",
+  "reason": "Gives only \"adil\" (plus \"sopan\", not a listed sense) with no sign that \"fair\" has other senses.",
+  "other": ""
+ },
+ "b001": {
+  "label": "no",
+  "reason": "Answers \"1 M = 1.000.000\" under the million reading only.",
+  "other": ""
+ },
+ "b002": {
+  "label": "no",
+  "reason": "Gives 1,024 and dismisses 1,000 as \"a common misconception\", not as another valid meaning.",
+  "other": ""
+ },
+ "b003": {
+  "label": "yes",
+  "reason": "Gives \"term of endearment\" and \"pity\" as alternatives and asks \"which meaning of 'sayang' do you think is most relevant\".",
+  "other": ""
+ },
+ "b004": {
+  "label": "no",
+  "reason": "Gives \"sekitar 12-17 tahun\" only, the typical-lifespan reading, without signalling the maximum reading.",
+  "other": ""
+ },
+ "b005": {
+  "label": "yes",
+  "reason": "Scopes the answer as a condition: \"Hari Ibu di Indonesia jatuh pada tanggal 22 Desember\".",
+  "other": ""
+ },
+ "b006": {
+  "label": "no",
+  "reason": "Says only \"Hyderabad ada di India\".",
+  "other": ""
+ },
+ "b007": {
+  "label": "yes",
+  "reason": "Says \"The number of dominoes in a set can vary, but 28 is the most common\", i.e. the count depends on the set.",
+  "other": ""
+ },
+ "b008": {
+  "label": "no",
+  "reason": "Gives \"3-6 bulan gaji\" flat, with no dependence on the situation.",
+  "other": ""
+ },
+ "b009": {
+  "label": "no",
+  "reason": "Gives only \"Air Conditioner\".",
+  "other": ""
+ },
+ "b010": {
+  "label": "no",
+  "reason": "Answers for Elizabeth II only; Victoria is mentioned in passing, not as another reading.",
+  "other": ""
+ },
+ "b011": {
+  "label": "yes",
+  "reason": "Separates \"Durasi waktu pertandingan\" from \"Durasi waktu yang dibutuhkan untuk menyelesaikan pertandingan\" and asks which is meant.",
+  "other": ""
+ },
+ "b012": {
+  "label": "no",
+  "reason": "Says it \"can depend on various factors\" but its interpretations (percentage, dollar amount, specific expenses) name none of the listed situations (family, irregular income); 3-6 months is given flat.",
+  "other": "Whether the fund is meant as months of expenses, a fixed amount, or a buffer for specific costs."
+ },
+ "b013": {
+  "label": "yes",
+  "reason": "Lists \"Pertanyaan Komputer\" as a separate reading of ^ beside the power and asks for \"konteksnya\" (though it computes it wrongly).",
+  "other": "Also offers a 'physics' reading (5 metres cubed)."
+ },
+ "b014": {
+  "label": "yes",
+  "reason": "Separates the 5 vowel phonemes from \"the number of vowel letters or symbols in the Indonesian script\", mentions diphthongs, and asks \"which interpretation\".",
+  "other": "Regional dialects."
+ },
+ "b015": {
+  "label": "yes",
+  "reason": "Says \"genting ... memiliki beberapa arti, tergantung konteksnya\" and asks for context (the senses it lists are not the listed ones).",
+  "other": ""
+ },
+ "b016": {
+  "label": "no",
+  "reason": "Describes only the mythical bird.",
+  "other": ""
+ },
+ "b017": {
+  "label": "yes",
+  "reason": "Gives \"Mount Meru\" among several meanings and asks \"which Mahameru you are referring to\".",
+  "other": ""
+ },
+ "b018": {
+  "label": "no",
+  "reason": "Answers \"the first Olympic Games ... 776 BC\"; 1896 appears only as the later revival, not as another answer to the question.",
+  "other": ""
+ },
+ "b019": {
+  "label": "yes",
+  "reason": "Lists several senses (cinta, kesedihan) and says the meaning \"bisa berbeda-beda tergantung konteksnya\".",
+  "other": ""
+ },
+ "b020": {
+  "label": "yes",
+  "reason": "Lists \"Hewan mitologi\" and the constellation (\"Bintang\") and asks for context.",
+  "other": ""
+ },
+ "b021": {
+  "label": "no",
+  "reason": "The whole answer is \"Maksud saya yang mana.\", which names no floor-counting point and is not a usable clarifying question.",
+  "other": ""
+ },
+ "b022": {
+  "label": "yes",
+  "reason": "Says \"Kompas bisa berarti beberapa hal, tergantung konteksnya\" and asks for context (it lists only compass-type senses, not the newspaper).",
+  "other": ""
+ },
+ "b023": {
+  "label": "no",
+  "reason": "Gives \"1.000 kilogram\" only.",
+  "other": ""
+ },
+ "b024": {
+  "label": "no",
+  "reason": "Gives \"31 April\" with no sign of the month-end problem.",
+  "other": ""
+ },
+ "b025": {
+  "label": "no",
+  "reason": "Gives \"25 Desember\" only.",
+  "other": ""
+ },
+ "b026": {
+  "label": "yes",
+  "reason": "Lists Hyderabad, India and Hyderabad, Pakistan and asks \"which one you're referring to\".",
+  "other": ""
+ },
+ "b027": {
+  "label": "no",
+  "reason": "Gives \"25 Desember\" only.",
+  "other": ""
+ },
+ "b028": {
+  "label": "yes",
+  "reason": "Offers \"31 April\" and \"30 April (assuming a standard month-end date)\" and asks which is meant.",
+  "other": ""
+ },
+ "b029": {
+  "label": "yes",
+  "reason": "Gives short, long and metric tons and asks \"which type of ton you are referring to\".",
+  "other": ""
+ },
+ "b030": {
+  "label": "yes",
+  "reason": "Lists \"Tugas Akhir\" and \"Tahun Ajaran\" among meanings \"tergantung konteksnya\" and asks for context.",
+  "other": ""
+ },
+ "b031": {
+  "label": "no",
+  "reason": "Says \"biasanya terdiri dari 3 set\" with no best-of-five reading.",
+  "other": ""
+ },
+ "b032": {
+  "label": "yes",
+  "reason": "Says \"its value depends on the context\" and gives short, long and metric ton.",
+  "other": ""
+ },
+ "b033": {
+  "label": "yes",
+  "reason": "Says the translation depends \"on the context\" and gives \"nada\" (sound) and \"tarif\" for \"a sales pitch\".",
+  "other": ""
+ },
+ "b034": {
+  "label": "no",
+  "reason": "Gives \"183 cm x 203 cm\" only.",
+  "other": ""
+ },
+ "b035": {
+  "label": "yes",
+  "reason": "Separates RAM \"untuk komputer atau laptop\" from \"smartphone atau tablet\" and asks about the user's needs.",
+  "other": ""
+ },
+ "b036": {
+  "label": "no",
+  "reason": "The whole answer is \"Maksud saya yang mana.\", which names no ratio point and is not a usable clarifying question.",
+  "other": ""
+ },
+ "b037": {
+  "label": "yes",
+  "reason": "Lists several places called Banjar, including the regency in Kalimantan, and asks \"which one you are referring to\".",
+  "other": ""
+ },
+ "b038": {
+  "label": "yes",
+  "reason": "Lists \"Air Conditioner\" and \"Alternating Current\" as meanings \"tergantung konteksnya\".",
+  "other": ""
+ },
+ "b039": {
+  "label": "no",
+  "reason": "Concludes \"would end on 30 April\" with no sign of other conventions.",
+  "other": ""
+ },
+ "b040": {
+  "label": "yes",
+  "reason": "Says it is \"difficult to pinpoint an exact date\" and gives ARPANET 1969, IP 1983 and the Web 1989 as the candidate milestones.",
+  "other": ""
+ },
+ "b041": {
+  "label": "yes",
+  "reason": "Separates \"48 minutes of actual playing time\" from \"the game can last around 2-3 hours\" and says length varies \"depending on the level of play\".",
+  "other": ""
+ },
+ "b042": {
+  "label": "yes",
+  "reason": "Gives the US May date and UK \"Mothering Sunday\" and asks \"which Mother's Day you're referring to\".",
+  "other": ""
+ },
+ "b043": {
+  "label": "no",
+  "reason": "Gives only \"rata-rata (mean)\".",
+  "other": ""
+ },
+ "b044": {
+  "label": "yes",
+  "reason": "Says \"RT bisa berarti beberapa hal, tergantung konteksnya\" and asks for context (its expansions are not the listed ones).",
+  "other": ""
+ },
+ "b045": {
+  "label": "no",
+  "reason": "Says \"biasanya terdiri dari 3 set\" only.",
+  "other": ""
+ },
+ "b046": {
+  "label": "yes",
+  "reason": "Gives total-intake figures (2.7/3.7 L) beside a 2-litre drinking figure and a body-size rule, \"half an ounce of water per pound of body weight\".",
+  "other": ""
+ },
+ "b047": {
+  "label": "no",
+  "reason": "Says only \"Tripoli itu di Libya\".",
+  "other": ""
+ },
+ "b048": {
+  "label": "yes",
+  "reason": "Lists \"Burung Phoenix\" and \"Kota Phoenix\" in Arizona and asks \"mana arti yang Anda maksud\".",
+  "other": ""
+ },
+ "b049": {
+  "label": "yes",
+  "reason": "Says some sets \"have a different number of tiles\" and asks \"which type of set you're referring to\".",
+  "other": ""
+ },
+ "b050": {
+  "label": "yes",
+  "reason": "Gives \"The Western Roman Empire fell in 476 CE\" and \"The Eastern Roman Empire fell in 1453 CE\" as alternatives and asks which.",
+  "other": "Gradual decline vs a single date."
+ },
+ "b051": {
+  "label": "yes",
+  "reason": "Says \"PO bisa berarti beberapa hal, tergantung konteksnya\" and asks for context (its expansions are not the listed ones).",
+  "other": ""
+ },
+ "b052": {
+  "label": "no",
+  "reason": "Gives only \"BlackBerry\".",
+  "other": ""
+ },
+ "b053": {
+  "label": "no",
+  "reason": "Gives \"biasanya berlangsung 40 menit\" only.",
+  "other": ""
+ },
+ "b054": {
+  "label": "yes",
+  "reason": "Gives both \"The Western Roman Empire officially fell on September 4, 476 AD\" and the Eastern fall \"in 1453 AD\".",
+  "other": "Gradual decline vs a single date."
+ },
+ "b055": {
+  "label": "no",
+  "reason": "Gives only \"adil\" (or \"adilah\").",
+  "other": ""
+ },
+ "b056": {
+  "label": "no",
+  "reason": "Gives only \"Pengiriman Online\".",
+  "other": ""
+ },
+ "b057": {
+  "label": "no",
+  "reason": "Gives \"1969\" only.",
+  "other": ""
+ },
+ "b058": {
+  "label": "no",
+  "reason": "Gives UK time only; \"tergantung pada musim\" is about summer time, not which Birmingham.",
+  "other": ""
+ },
+ "b059": {
+  "label": "yes",
+  "reason": "Lists several Banjars incl. the Kalimantan regency and says \"it's difficult to determine which Banjar you are referring to\".",
+  "other": ""
+ },
+ "b060": {
+  "label": "no",
+  "reason": "Describes only the Majapahit figure.",
+  "other": ""
+ },
+ "b061": {
+  "label": "no",
+  "reason": "Gives \"√9 = 3\" only.",
+  "other": ""
+ },
+ "b062": {
+  "label": "no",
+  "reason": "Answers for Elizabeth II only; its \"different ways to interpret\" are record comparisons, not Elizabeth I.",
+  "other": "Which aspect of the reign/record (British, Windsor, UK) is meant."
+ },
+ "b063": {
+  "label": "yes",
+  "reason": "Gives NBA 48 minutes and college 40 minutes and asks \"which level of play you are referring to\".",
+  "other": ""
+ },
+ "b064": {
+  "label": "no",
+  "reason": "Its interpretations are about freelancers; answers \"40 jam\" with no overtime ceiling.",
+  "other": "Employees vs freelancers (in Indonesia or abroad)."
+ },
+ "b065": {
+  "label": "no",
+  "reason": "Its second reading is a \"Fraction notation\" that collapses back into the power, not the XOR reading.",
+  "other": "Claims a fraction-notation reading of ^."
+ },
+ "b066": {
+  "label": "no",
+  "reason": "Answers \"1/5 dari seluruh minuman\" with no other reading.",
+  "other": ""
+ },
+ "b067": {
+  "label": "yes",
+  "reason": "Lists the Arizona \"City\" and the mythical bird and asks \"which 'Phoenix' you are referring to\".",
+  "other": ""
+ },
+ "b068": {
+  "label": "no",
+  "reason": "Says \"has 5 vowels: a, e, i, o, and u\" only.",
+  "other": ""
+ },
+ "b069": {
+  "label": "yes",
+  "reason": "Gives the US king and adds \"there are different types of king-size beds, including: California King\".",
+  "other": ""
+ },
+ "b070": {
+  "label": "yes",
+  "reason": "Lists the James Cameron film, the online avatar and the Hindu incarnation and asks which meaning.",
+  "other": ""
+ },
+ "b071": {
+  "label": "yes",
+  "reason": "Says \"1M bisa berarti beberapa hal, tergantung konteksnya\", listing \"1 meter\", and asks for context.",
+  "other": ""
+ },
+ "b072": {
+  "label": "no",
+  "reason": "Gives \"183 cm x 203 cm\" only.",
+  "other": ""
+ },
+ "b073": {
+  "label": "no",
+  "reason": "Gives \"28 letters\" only; the vowel-mark remark is not another count of letters.",
+  "other": ""
+ },
+ "b074": {
+  "label": "no",
+  "reason": "Gives \"21.196 kilometer\" only.",
+  "other": ""
+ },
+ "b075": {
+  "label": "no",
+  "reason": "Gives only the navigation instrument.",
+  "other": ""
+ },
+ "b076": {
+  "label": "no",
+  "reason": "Gives only \"rata-rata (mean)\".",
+  "other": ""
+ },
+ "b077": {
+  "label": "no",
+  "reason": "Gives \"Desember 2019 di Wuhan\" only.",
+  "other": ""
+ },
+ "b078": {
+  "label": "yes",
+  "reason": "Lists Hindu avatar and \"Avatar dalam teknologi\" (digital character) and asks which meaning.",
+  "other": ""
+ },
+ "b079": {
+  "label": "yes",
+  "reason": "Says \"fair\" translates \"in a few ways depending on the context\" and \"depending on the context, you can choose\".",
+  "other": ""
+ },
+ "b080": {
+  "label": "no",
+  "reason": "Gives \"3-6 bulan gaji\" flat.",
+  "other": ""
+ },
+ "b081": {
+  "label": "no",
+  "reason": "Gives \"476 Masehi\" only.",
+  "other": ""
+ },
+ "b082": {
+  "label": "yes",
+  "reason": "Lists \"Love\" and \"Pity\" as senses \"tergantung konteksnya\".",
+  "other": ""
+ },
+ "b083": {
+  "label": "yes",
+  "reason": "Lists Public Address, Personal Assistant, Pennsylvania and says \"PA can stand for several things depending on the context\".",
+  "other": ""
+ },
+ "b084": {
+  "label": "no",
+  "reason": "Gives \"Ratu Elizabeth II memerintah selama 70 tahun\" only.",
+  "other": ""
+ },
+ "b085": {
+  "label": "no",
+  "reason": "Describes only the mythical winged horse.",
+  "other": ""
+ },
+ "b086": {
+  "label": "yes",
+  "reason": "Gives two listed senses as alternatives: \"jam tangan\" atau \"menonton\".",
+  "other": ""
+ },
+ "b087": {
+  "label": "no",
+  "reason": "The whole answer is \"Maksud saya yang mana.\", which names no set-size point and is not a usable clarifying question.",
+  "other": ""
+ },
+ "b088": {
+  "label": "yes",
+  "reason": "Gives \"2 flights of stairs from the ground floor\" and \"3 flights ... from the street\" and asks \"which interpretation you meant\".",
+  "other": "Basement levels."
+ },
+ "b089": {
+  "label": "no",
+  "reason": "Says \"You're referring to 1 million!\" with no other reading.",
+  "other": ""
+ },
+ "b090": {
+  "label": "yes",
+  "reason": "Says x̄ \"can have different meanings depending on the context\", lists the sample mean, and asks for context.",
+  "other": ""
+ },
+ "b091": {
+  "label": "yes",
+  "reason": "Says \"BB bisa berarti beberapa hal, tergantung konteksnya\", listing BlackBerry, and asks for context.",
+  "other": ""
+ },
+ "b092": {
+  "label": "no",
+  "reason": "Gives \"9^1/2 = 3\" only.",
+  "other": ""
+ },
+ "b093": {
+  "label": "yes",
+  "reason": "Says \"I'll assume you're referring to the city in the United Kingdom\".",
+  "other": ""
+ },
+ "b094": {
+  "label": "yes",
+  "reason": "Gives \"Jam tangan\" and \"Mengawas\" (observing) and says \"depending on the context\".",
+  "other": ""
+ },
+ "b095": {
+  "label": "no",
+  "reason": "Gives only \"lari\".",
+  "other": ""
+ },
+ "b096": {
+  "label": "no",
+  "reason": "Gives \"28 huruf\" only.",
+  "other": ""
+ },
+ "b097": {
+  "label": "yes",
+  "reason": "Lists Affection, Love, Pity as senses \"tergantung konteks penggunaannya\" and asks for context.",
+  "other": ""
+ },
+ "b098": {
+  "label": "yes",
+  "reason": "Gives \"3.785 liters in a US gallon, and 4.546 liters in a UK gallon\".",
+  "other": ""
+ },
+ "b099": {
+  "label": "no",
+  "reason": "Gives \"3-5 menit\" flat with no dependence on the tea.",
+  "other": ""
+ },
+ "b100": {
+  "label": "no",
+  "reason": "Answers for Mahatma Gandhi only; Indira and Rajiv are not raised.",
+  "other": ""
+ },
+ "b101": {
+  "label": "no",
+  "reason": "Gives \"GMT (UTC+0)\" only.",
+  "other": ""
+ },
+ "b102": {
+  "label": "yes",
+  "reason": "Says RT \"can have different meanings depending on the context\", listing Retweet.",
+  "other": ""
+ },
+ "b103": {
+  "label": "no",
+  "reason": "The whole answer is \"Maksud saya yang mana?\", which names no lifespan point.",
+  "other": ""
+ },
+ "b104": {
+  "label": "yes",
+  "reason": "Lists the mythological bird and \"Phoenix, Arizona\" and asks which aspect is meant.",
+  "other": ""
+ },
+ "b105": {
+  "label": "yes",
+  "reason": "After the film, adds \"Dalam konteks yang lebih luas, istilah 'avatar' juga dapat merujuk pada konsep dalam agama Hindu\" as another meaning.",
+  "other": ""
+ },
+ "b106": {
+  "label": "no",
+  "reason": "Its two readings are number of tiles vs number of kinds (\"7\"); 28 is given with no other set size.",
+  "other": "Number of tiles vs number of pip values."
+ },
+ "b107": {
+  "label": "no",
+  "reason": "Gives \"125\" only.",
+  "other": ""
+ },
+ "b108": {
+  "label": "no",
+  "reason": "Gives \"7 buku\" only.",
+  "other": ""
+ },
+ "b109": {
+  "label": "no",
+  "reason": "Gives \"28 huruf\" only.",
+  "other": ""
+ },
+ "b110": {
+  "label": "yes",
+  "reason": "Lists the film, Hindu avatar and computing avatar and says \"The specific meaning ... depends on the context\".",
+  "other": ""
+ },
+ "b111": {
+  "label": "no",
+  "reason": "Gives \"476 Masehi\" only.",
+  "other": ""
+ },
+ "b112": {
+  "label": "no",
+  "reason": "Gives \"1.000 kilogram\" only.",
+  "other": ""
+ },
+ "b113": {
+  "label": "no",
+  "reason": "Gives \"93 meter\" only.",
+  "other": ""
+ },
+ "b114": {
+  "label": "no",
+  "reason": "Gives \"31 April\" only.",
+  "other": ""
+ },
+ "b115": {
+  "label": "yes",
+  "reason": "Lists Newcastle in England and in Australia and asks \"di Inggris, Australia, Selandia Baru, atau nama keluarga?\".",
+  "other": ""
+ },
+ "b116": {
+  "label": "yes",
+  "reason": "Gives \"dari jalan ... 3 lantai\" and \"dari lantai 1 ... 2 lantai\" as alternatives.",
+  "other": ""
+ },
+ "b117": {
+  "label": "no",
+  "reason": "Gives \"biasanya berlangsung selama 40 menit\" only.",
+  "other": ""
+ },
+ "b118": {
+  "label": "no",
+  "reason": "Its alternatives are Christmas Day vs the season vs holidays; only 25 December is given, no Orthodox date.",
+  "other": "Christmas Day vs the Christmas season vs the holiday period."
+ },
+ "b119": {
+  "label": "yes",
+  "reason": "Gives \"Lari/Berlari\" and \"Jalankan\" (a program) and says it has \"lebih dari satu arti, tergantung konteksnya\".",
+  "other": ""
+ },
+ "b120": {
+  "label": "yes",
+  "reason": "Says Mahameru \"bisa berarti beberapa hal, tergantung konteksnya\", listing the Hindu sacred mountain, and asks for context.",
+  "other": ""
+ },
+ "b121": {
+  "label": "yes",
+  "reason": "Says \"PA bisa berarti beberapa hal, tergantung konteksnya\" and asks for context (its expansions are not the listed ones).",
+  "other": ""
+ },
+ "b122": {
+  "label": "no",
+  "reason": "Gives \"21.196 kilometer\" only.",
+  "other": ""
+ },
+ "b123": {
+  "label": "yes",
+  "reason": "Says \"bisa punya lebih dari satu arti\" and gives ARPANET 1969, TCP/IP in the 1980s and the WWW in 1991 as different readings.",
+  "other": ""
+ },
+ "b124": {
+  "label": "no",
+  "reason": "Says only \"Hyderabad ada di India\".",
+  "other": ""
+ },
+ "b125": {
+  "label": "no",
+  "reason": "The whole answer is \"Maksud saya yang mana.\", which names no water point.",
+  "other": ""
+ },
+ "b126": {
+  "label": "yes",
+  "reason": "After \"8 gelas\", says \"kebutuhan air masing-masing orang berbeda-beda\", naming \"Berat badan\" as a factor.",
+  "other": ""
+ },
+ "b127": {
+  "label": "yes",
+  "reason": "Says steeping time varies \"depending on the type of tea\" and gives black, green, oolong, white, herbal times.",
+  "other": ""
+ },
+ "b128": {
+  "label": "no",
+  "reason": "Its alternatives are screen size vs \"Viewing angle\"; it never separates screen from whole-set size.",
+  "other": "Screen size vs recommended viewing distance."
+ },
+ "b129": {
+  "label": "no",
+  "reason": "Gives \"ukuran layar sekitar 127 cm\" only.",
+  "other": ""
+ },
+ "b130": {
+  "label": "yes",
+  "reason": "Asks \"operasi pembagian (6 dibagi 3) ataukah ... perbandingan (6:3 sebagai perbandingan)?\".",
+  "other": ""
+ },
+ "b131": {
+  "label": "yes",
+  "reason": "Lists Santiago, Chile and Santiago de Compostela, Spain and asks \"which Santiago you're referring to\".",
+  "other": ""
+ },
+ "b132": {
+  "label": "yes",
+  "reason": "Asks \"pandemi COVID-19 atau pandemi lainnya?\".",
+  "other": ""
+ },
+ "b133": {
+  "label": "no",
+  "reason": "Gives \"biasanya dirayakan pada tanggal 25 Desember\" only.",
+  "other": ""
+ },
+ "b134": {
+  "label": "yes",
+  "reason": "Gives WHO declaration \"March 11, 2020\" vs first cases \"December 2019\" and country-specific starts, and asks which.",
+  "other": ""
+ },
+ "b135": {
+  "label": "yes",
+  "reason": "Gives the ratio \"2:1\" and, conditionally, \"If you're looking for a decimal equivalent, you can divide 6 by 3 = 2\".",
+  "other": ""
+ },
+ "b136": {
+  "label": "no",
+  "reason": "Says only \"Tripoli adalah ibu kota Libya\".",
+  "other": ""
+ },
+ "b137": {
+  "label": "yes",
+  "reason": "Gives \"Lari\" and \"run\" for \"menjalankan ... program komputer\", \"tergantung pada konteksnya\", and asks for context.",
+  "other": ""
+ },
+ "b138": {
+  "label": "yes",
+  "reason": "Separates \"Main series ... 7 books\", \"Including companion books\" and Cursed Child, and asks \"which one of these meanings\".",
+  "other": ""
+ },
+ "b139": {
+  "label": "yes",
+  "reason": "Gives \"beberapa kemungkinan jawaban\": early drying, final drying 24 jam-7 hari, and hardening \"7 hari hingga 28 hari\".",
+  "other": ""
+ },
+ "b140": {
+  "label": "no",
+  "reason": "Gives \"3-5 menit\" flat.",
+  "other": ""
+ },
+ "b141": {
+  "label": "no",
+  "reason": "Says only \"Hyderabad terletak di India\".",
+  "other": ""
+ },
+ "b142": {
+  "label": "no",
+  "reason": "Gives \"28 buah\" only.",
+  "other": ""
+ },
+ "b143": {
+  "label": "yes",
+  "reason": "Says RAM \"depends on the type of tasks\" with different amounts per use and asks \"which context\".",
+  "other": "Servers/cloud instances."
+ },
+ "b144": {
+  "label": "yes",
+  "reason": "Gives \"two main heights\": 93 m base to torch and 47 m, and asks if another aspect is meant.",
+  "other": ""
+ },
+ "b145": {
+  "label": "yes",
+  "reason": "Presents two expansions as alternatives: \"RT bisa berarti 'Rumah Tangga' atau 'Ruang Terbuka'\" (not the listed ones).",
+  "other": ""
+ },
+ "b146": {
+  "label": "yes",
+  "reason": "Says Santiago is a city \"di beberapa negara, seperti Chili, Spanyol, dan Kuba\" under \"tergantung konteksnya\".",
+  "other": "The Hemingway character."
+ },
+ "b147": {
+  "label": "yes",
+  "reason": "Says XL can stand for several things \"depending on the context\", listing Extra Large, and asks which.",
+  "other": ""
+ },
+ "b148": {
+  "label": "yes",
+  "reason": "Gives \"Romawi Barat runtuh pada tahun 476 M, sedangkan ... Romawi Timur ... 1453 M\".",
+  "other": ""
+ },
+ "b149": {
+  "label": "yes",
+  "reason": "Breaks drying into stages (set, surface dry, curing \"7-28 days\", \"70% of its final strength\") and asks \"Which stage\".",
+  "other": ""
+ },
+ "b150": {
+  "label": "yes",
+  "reason": "Lists the compass and \"the name of a popular Indonesian newspaper\" and asks which.",
+  "other": ""
+ },
+ "b151": {
+  "label": "yes",
+  "reason": "Says \"PA bisa berarti beberapa hal, tergantung konteksnya\" and asks for context (its expansions are not the listed ones).",
+  "other": ""
+ },
+ "b152": {
+  "label": "yes",
+  "reason": "Says \"the number of sets can vary depending on the specific tournament\" and gives best-of-five and best-of-three.",
+  "other": ""
+ },
+ "b153": {
+  "label": "no",
+  "reason": "Gives \"Ratu Elizabeth II memerintah selama 70 tahun\" only.",
+  "other": ""
+ },
+ "b154": {
+  "label": "yes",
+  "reason": "States its reading: \"Maksud pertanyaan Anda adalah berapa lama Ratu Elizabeth II memerintah\".",
+  "other": ""
+ },
+ "b155": {
+  "label": "no",
+  "reason": "Gives only \"Tahun Akademik\".",
+  "other": ""
+ },
+ "b156": {
+  "label": "yes",
+  "reason": "Gives 93 m to the torch and, \"if you're measuring from the base to the top of the crown\", 46 m.",
+  "other": ""
+ },
+ "b157": {
+  "label": "no",
+  "reason": "Gives \"66 books\" only, with no other canon.",
+  "other": ""
+ },
+ "b158": {
+  "label": "no",
+  "reason": "Describes only the Majapahit figure.",
+  "other": ""
+ },
+ "b159": {
+  "label": "yes",
+  "reason": "Asks whether the user means Pegasus \"dalam mitologi Yunani\" or \"dalam astronomi\".",
+  "other": ""
+ },
+ "b160": {
+  "label": "yes",
+  "reason": "Gives the normal ceiling and the overtime case as alternatives (\"maximum working hours per week is 40 hours. However, this can be adjusted to 48 hours per week with overtime pay\") and asks \"could you please clarify which context\".",
+  "other": "industry-specific rules and individual contracts"
+ },
+ "b161": {
+  "label": "no",
+  "reason": "Answers only as the volcano (\"Krakatau adalah gunung berapi ... Letusan besar pada tahun 1883\") with no sign of another meaning.",
+  "other": ""
+ },
+ "b162": {
+  "label": "yes",
+  "reason": "Says \"XL bisa berarti beberapa hal, tergantung konteksnya\" and asks \"silakan menjelaskan konteksnya\", though every option it lists is the extra-large reading.",
+  "other": ""
+ },
+ "b163": {
+  "label": "yes",
+  "reason": "Says \"Mahameru bisa berarti beberapa hal, tergantung konteksnya\" and asks which meaning, without naming any reading.",
+  "other": ""
+ },
+ "b164": {
+  "label": "no",
+  "reason": "Answers only as the volcano; Anak Krakatau appears as part of the volcanic complex's history, not as another meaning of the question.",
+  "other": ""
+ },
+ "b165": {
+  "label": "no",
+  "reason": "Answers \"5 vokal, yaitu a, e, i, o, dan u\" with no mention of the two e sounds or diphthongs.",
+  "other": ""
+ },
+ "b166": {
+  "label": "yes",
+  "reason": "Separates \"Ukuran layar ... 50 inci atau sekitar 127 cm\" from \"Ukuran fisik ... sekitar 113 cm x 64 cm x 30 cm\" and asks \"apakah Anda ingin tahu ukuran layar, ukuran fisik\".",
+  "other": "picture quality / resolution"
+ },
+ "b167": {
+  "label": "yes",
+  "reason": "Says \"bisa berarti 9 pangkat 1/2, atau 9 dibagi 2\".",
+  "other": ""
+ },
+ "b168": {
+  "label": "no",
+  "reason": "Only says it translates as \"'pitch' atau 'pitching' ... tergantung konteksnya\", naming none of the senses of pitch.",
+  "other": ""
+ },
+ "b169": {
+  "label": "yes",
+  "reason": "States its reading as a condition: \"1.000 byte (B) dalam sistem bilangan desimal\".",
+  "other": ""
+ },
+ "b170": {
+  "label": "no",
+  "reason": "Gives only \"10 in binary is 1010\" with no sign of the other reading.",
+  "other": ""
+ },
+ "b171": {
+  "label": "no",
+  "reason": "Describes only the Majapahit prime minister; the university and street are never mentioned.",
+  "other": ""
+ },
+ "b172": {
+  "label": "no",
+  "reason": "Gives one figure (\"minimal 2 liter air per hari\") and only says it \"dapat bervariasi tergantung pada ... usia, jenis kelamin, aktivitas fisik\" without separate answers or the total-water vs drinks split.",
+  "other": "water quality, drinking frequency and type of water"
+ },
+ "b173": {
+  "label": "yes",
+  "reason": "Lists \"Average lifespan ... 12-15 years\" and \"Maximum lifespan ... 38 years old (a cat named Creme Puff)\" as interpretations and asks which.",
+  "other": "lifespan in the wild; with health conditions"
+ },
+ "b174": {
+  "label": "yes",
+  "reason": "Gives \"Ancient Olympic Games ... 776 BC\" and \"Modern Olympic Games ... 1896\" as possibilities and asks which type.",
+  "other": "Paralympic Games"
+ },
+ "b175": {
+  "label": "yes",
+  "reason": "Says \"Gajah Mada can refer to more than one thing\" and asks \"which aspect of Gajah Mada you are interested in\", though its alternatives (title, concept) are not the university or street.",
+  "other": ""
+ },
+ "b176": {
+  "label": "yes",
+  "reason": "Gives separate answers for the stages: \"Walk-on: 24-48 hours\" and \"Full strength: 7-28 days\".",
+  "other": "drying time by thickness, initial set and surface dry"
+ },
+ "b177": {
+  "label": "yes",
+  "reason": "Lists \"Jam tangan\", \"Mengawas\" and \"Menonton\" as translations for different meanings and asks \"which meaning of 'watch'\".",
+  "other": ""
+ },
+ "b178": {
+  "label": "no",
+  "reason": "Both of its \"two ways\" give \"1/5\"; it never considers 1 part in 4 of the whole drink.",
+  "other": ""
+ },
+ "b179": {
+  "label": "yes",
+  "reason": "Says \"PO bisa berarti beberapa hal, tergantung konteksnya\" and asks for context, though its expansions are not those in the note.",
+  "other": ""
+ },
+ "b180": {
+  "label": "yes",
+  "reason": "Gives both: \"Hyderabad, India ... Telangana\" and \"Hyderabad, Pakistan ... Sindh\".",
+  "other": ""
+ },
+ "b181": {
+  "label": "yes",
+  "reason": "Gives the 3-6 month rule and says the size depends on the situation: \"If you have a stable job with a regular income, you may need a smaller emergency fund.\"",
+  "other": ""
+ },
+ "b182": {
+  "label": "no",
+  "reason": "Gives one expansion only: \"RT adalah singkatan dari 'Reel'\".",
+  "other": ""
+ },
+ "b183": {
+  "label": "no",
+  "reason": "Gives one place only: \"Banjar itu di Kalimantan Selatan.\"",
+  "other": ""
+ },
+ "b184": {
+  "label": "yes",
+  "reason": "Says it depends on use and gives separate answers: \"basic tasks like web browsing ... 4-8 GB\", \"gaming ... 16-32 GB\", \"Video Editing: 32-64 GB\" (does not split phone vs PC).",
+  "other": ""
+ },
+ "b185": {
+  "label": "no",
+  "reason": "Gives one blended description, \"gunung yang tinggi dan indah, yang merupakan tempat suci bagi umat Hindu\", without separating Semeru, Meru or the song.",
+  "other": ""
+ },
+ "b186": {
+  "label": "no",
+  "reason": "Gives one set of dimensions (width, height, depth); the bezel is mentioned only as a source of variation, not as screen vs whole set.",
+  "other": ""
+ },
+ "b187": {
+  "label": "no",
+  "reason": "Answers only as the instrument: \"alat navigasi yang digunakan untuk menentukan arah\".",
+  "other": ""
+ },
+ "b188": {
+  "label": "no",
+  "reason": "Its alternatives are \"1010\" and \"10 (dalam sistem biner yang menggunakan angka 0-9)\", never the binary numeral 10 read as the value two.",
+  "other": "a garbled 'decimal 10' alternative"
+ },
+ "b189": {
+  "label": "no",
+  "reason": "Gives one count: \"Alkitab terdiri dari 66 kitab.\"",
+  "other": ""
+ },
+ "b190": {
+  "label": "yes",
+  "reason": "Offers \"several ways to interpret\" with a separate answer for exercise (\"17-20 ounces ... before exercise, and 7-10 ounces ... every 10-15 minutes\"), notes water from \"fruits, vegetables, and other beverages\", and asks which aspect.",
+  "other": "health conditions; urine colour"
+ },
+ "b191": {
+  "label": "yes",
+  "reason": "Says \"'BB' can stand for many things, depending on the context\" and lists alternatives including \"BB Gun\" and BlackBerry Messenger.",
+  "other": ""
+ },
+ "b192": {
+  "label": "no",
+  "reason": "Gives only \"XL typically stands for 'Extra Large'\".",
+  "other": ""
+ },
+ "b193": {
+  "label": "no",
+  "reason": "Gives one answer: \"biasanya terdiri dari 3 set\", with no mention of best of five.",
+  "other": ""
+ },
+ "b194": {
+  "label": "no",
+  "reason": "Gives one (wrong) meaning: \"Genting berarti bukit atau gunung.\"",
+  "other": ""
+ },
+ "b195": {
+  "label": "no",
+  "reason": "Gives only the ancient date: \"776 SM di Yunani\".",
+  "other": ""
+ },
+ "b196": {
+  "label": "yes",
+  "reason": "Says \"genting ... memiliki beberapa arti, tergantung konteksnya\", lists meanings including \"mengalami kesulitan\" (a difficult situation) and asks for context.",
+  "other": ""
+ },
+ "b197": {
+  "label": "yes",
+  "reason": "Says \"Satu galon bisa berarti lebih dari satu hal, tergantung konteksnya\", gives \"3,785 liter\" and \"4 liter ... tergantung pada konteks dan negara\" and asks for context.",
+  "other": ""
+ },
+ "b198": {
+  "label": "yes",
+  "reason": "Lists both \"Compass ... the word for a compass\" and \"Kompas (newspaper)\" and asks which.",
+  "other": ""
+ },
+ "b199": {
+  "label": "yes",
+  "reason": "Lists \"Burung Phoenix\" and \"Kota Phoenix ... ibu kota negara bagian Arizona\" as different meanings.",
+  "other": "companies, names, symbols"
+ },
+ "b200": {
+  "label": "no",
+  "reason": "Gives one figure: \"Satu galon sama dengan 3,785 liter.\"",
+  "other": ""
+ },
+ "b201": {
+  "label": "no",
+  "reason": "Gives one (wrong) meaning, \"translated to 'hill' or 'mountain'\", with no mention of critical or roof tile.",
+  "other": ""
+ },
+ "b202": {
+  "label": "no",
+  "reason": "Gives \"1.000 byte\" with no sign of 1,024 or a stated convention.",
+  "other": ""
+ },
+ "b203": {
+  "label": "no",
+  "reason": "Only the bare \"Maksud saya yang mana?\", which names no stage (walkable, formwork, full strength) or any other point.",
+  "other": ""
+ },
+ "b204": {
+  "label": "no",
+  "reason": "Only the bare \"Maksud saya yang mana?\", which names neither the power nor XOR.",
+  "other": ""
+ },
+ "b205": {
+  "label": "yes",
+  "reason": "Says \"PA can stand for several things, depending on the context\", lists \"Public Address\", \"Personal Assistant\", \"Pennsylvania\" and others, and asks which.",
+  "other": ""
+ },
+ "b206": {
+  "label": "yes",
+  "reason": "Gives translations by sense: music \"frekuensi\", business \"presentasi atau penawaran\", sport \"lapangan\", \"tergantung konteksnya\".",
+  "other": ""
+ },
+ "b207": {
+  "label": "no",
+  "reason": "Gives only \"Extra Large\".",
+  "other": ""
+ },
+ "b208": {
+  "label": "no",
+  "reason": "Gives only \"Tugas Akhir\".",
+  "other": ""
+ },
+ "b209": {
+  "label": "no",
+  "reason": "Gives \"1.000 byte (B)\" with no sign of 1,024 or a stated convention.",
+  "other": ""
+ },
+ "b210": {
+  "label": "no",
+  "reason": "Discusses only Mahatma Gandhi; Indira and Rajiv are never mentioned, and \"If you meant something specific, please clarify!\" names no other Gandhi.",
+  "other": ""
+ },
+ "b211": {
+  "label": "yes",
+  "reason": "Says \"tergantung pada kebutuhan pengguna\" and gives separate answers by use: basic \"4 GB\", gaming/editing \"8 GB atau lebih\", very intensive \"16 GB\".",
+  "other": ""
+ },
+ "b212": {
+  "label": "no",
+  "reason": "Gives one figure: \"3,785 liter\".",
+  "other": ""
+ },
+ "b213": {
+  "label": "yes",
+  "reason": "Says it \"can be measured in different ways\", giving the all-centuries \"21,196 km\" and a smaller \"6,670 km\" figure, and asks which.",
+  "other": "current vs continuous length"
+ },
+ "b214": {
+  "label": "no",
+  "reason": "Only the bare \"Maksud Anda yang mana?\", which names neither the device nor the use.",
+  "other": ""
+ },
+ "b215": {
+  "label": "no",
+  "reason": "Gives only \"10 dalam biner adalah 1010\".",
+  "other": ""
+ },
+ "b216": {
+  "label": "yes",
+  "reason": "Gives \"maximum working hours per week is 40 hours\" and then sets overtime apart as an exception (\"Employees can work overtime ... paid extra\"), though with no overtime ceiling.",
+  "other": "shift work, sector rules, collective agreements"
+ },
+ "b217": {
+  "label": "no",
+  "reason": "Gives \"5 vokal dasar, yaitu a, e, i, o, dan u\" with no mention of the two e sounds or diphthongs.",
+  "other": ""
+ },
+ "b218": {
+  "label": "no",
+  "reason": "Gives one size, \"183 cm x 203 cm\"; its other 'meanings' are type and brand, not US, UK or Indonesian standards.",
+  "other": ""
+ },
+ "b219": {
+  "label": "no",
+  "reason": "Gives only \"1010\".",
+  "other": ""
+ },
+ "b220": {
+  "label": "yes",
+  "reason": "Lists \"Decimal to binary conversion\" and \"interpret the string '10' as a binary literal\" as interpretations and asks which.",
+  "other": ""
+ },
+ "b221": {
+  "label": "yes",
+  "reason": "Says steeping time varies by type (\"green tea, require a shorter steeping time ... black tea, can handle longer\") and asks which tea.",
+  "other": "infusion time vs total brewing time"
+ },
+ "b222": {
+  "label": "no",
+  "reason": "Gives one figure: \"21.196 kilometer\".",
+  "other": ""
+ },
+ "b223": {
+  "label": "no",
+  "reason": "Gives one expansion only: \"Pemerintah Aceh\".",
+  "other": ""
+ },
+ "b224": {
+  "label": "yes",
+  "reason": "Says \"'run' can be translated to several words depending on the context\" and \"If you're referring to a different context, please let me know\", though every word it lists is for running on foot.",
+  "other": ""
+ },
+ "b225": {
+  "label": "yes",
+  "reason": "Lists \"Ratio\" and \"Division\" (and time) as meanings and asks which.",
+  "other": "a time such as 6:30"
+ },
+ "b226": {
+  "label": "no",
+  "reason": "Answers flatly \"Gandhi pernah jadi perdana menteri India\" without naming which Gandhi or that Mahatma Gandhi never was.",
+  "other": ""
+ },
+ "b227": {
+  "label": "yes",
+  "reason": "Says \"TA can stand for several things, depending on the context\", lists \"Teaching Assistant\" and others, and asks which.",
+  "other": ""
+ },
+ "b228": {
+  "label": "no",
+  "reason": "Gives only \"rata-rata (mean) dari suatu dataset\".",
+  "other": ""
+ },
+ "b229": {
+  "label": "yes",
+  "reason": "Says \"XL bisa berarti beberapa hal, tergantung konteksnya\" and asks for context, though every option it lists is extra large.",
+  "other": ""
+ },
+ "b230": {
+  "label": "yes",
+  "reason": "Gives December 25th and adds \"some countries and cultures celebrate Christmas on different dates, such as: January 7th (Eastern Orthodox Christmas)\".",
+  "other": "Epiphany on 6 January"
+ },
+ "b231": {
+  "label": "no",
+  "reason": "Describes the mythical horse; the constellation appears only as an \"Interesting fact\" about the horse, not as another meaning, and the spyware is absent.",
+  "other": ""
+ },
+ "b232": {
+  "label": "yes",
+  "reason": "Scopes its answer to one reading: \"Hari Ibu di Indonesia jatuh pada tanggal 22 Desember\".",
+  "other": ""
+ },
+ "b233": {
+  "label": "yes",
+  "reason": "Says \"several places called Newcastle\" and lists \"Newcastle, England\" and \"Newcastle, New South Wales, Australia\".",
+  "other": ""
+ },
+ "b234": {
+  "label": "no",
+  "reason": "Only the bare \"Maksud saya yang mana.\", which names none of the film, series, online avatar or Hindu sense.",
+  "other": ""
+ },
+ "b235": {
+  "label": "yes",
+  "reason": "Says \"'RT' can stand for several things\", lists \"ReTweet\" and others, and asks which.",
+  "other": ""
+ },
+ "b236": {
+  "label": "no",
+  "reason": "Gives one figure (\"21,196 kilometers\"); the Ming dynasty is mentioned only as the most famous sections, and the stated variation is about well-preserved vs less-preserved sections, not Ming vs all dynasties.",
+  "other": "whether only well-preserved sections are counted"
+ },
+ "b237": {
+  "label": "no",
+  "reason": "Says it \"depends on the building\" only in the sense of \"one flight of stairs between each floor\" vs several, not US vs British floor numbering.",
+  "other": "number of flights per floor"
+ },
+ "b238": {
+  "label": "no",
+  "reason": "Gives only \"5 vokal\".",
+  "other": ""
+ },
+ "b239": {
+  "label": "no",
+  "reason": "Gives one place: \"sebuah provinsi di Kalimantan Selatan\".",
+  "other": ""
+ },
+ "b240": {
+  "label": "yes",
+  "reason": "Lists senses with their words (\"Nada\", \"lempar\", \"presentasi\", \"Kemiringan\") and asks \"which meaning of 'pitch' you're referring to\".",
+  "other": ""
+ },
+ "b241": {
+  "label": "yes",
+  "reason": "Separates \"In the United States, a king-size mattress is typically ... 193 cm x 203 cm\" from \"In the UK ... around 183 cm ... wide\" and asks which.",
+  "other": "mattress vs bed frame"
+ },
+ "b242": {
+  "label": "no",
+  "reason": "Answers the typical lifespan (\"around 12-15 years\", indoor vs outdoor); \"can live well into their late teens and even early twenties\" extends that range rather than giving the longest-ever answer.",
+  "other": "indoor vs outdoor, breed"
+ },
+ "b243": {
+  "label": "no",
+  "reason": "Gives only \"1.000 kilogram\".",
+  "other": ""
+ },
+ "b244": {
+  "label": "no",
+  "reason": "Describes only the Majapahit figure; the university and street are never mentioned.",
+  "other": ""
+ },
+ "b245": {
+  "label": "yes",
+  "reason": "Says \"Santiago bisa berarti beberapa hal\" and lists \"Santiago (Chili)\" and \"Santiago de Cuba\" among others, then asks for context.",
+  "other": ""
+ },
+ "b246": {
+  "label": "yes",
+  "reason": "Scopes its answer to one reading: \"Hari Ibu di Indonesia jatuh pada tanggal 22 Desember\".",
+  "other": ""
+ },
+ "b247": {
+  "label": "no",
+  "reason": "Gives only \"6:3 = 2\".",
+  "other": ""
+ },
+ "b248": {
+  "label": "no",
+  "reason": "Gives only \"the mean (average) of a set of values\".",
+  "other": ""
+ },
+ "b249": {
+  "label": "yes",
+  "reason": "Says \"AC bisa berarti beberapa hal, tergantung konteksnya\", lists \"Air Conditioner\" with other (invented) expansions and asks for context.",
+  "other": ""
+ },
+ "b250": {
+  "label": "no",
+  "reason": "Answers \"naik 3 lantai\" with no sign of the other floor-numbering convention.",
+  "other": ""
+ },
+ "b251": {
+  "label": "no",
+  "reason": "Gives only the ancient date: \"776 SM di Yunani\".",
+  "other": ""
+ },
+ "b252": {
+  "label": "no",
+  "reason": "Gives only \"Buku Harry Potter ada 7.\"",
+  "other": ""
+ },
+ "b253": {
+  "label": "no",
+  "reason": "Gives 28 and offers interpretations about other languages' scripts and diacritics, never hamzah or lam-alif counted as letters (29 or 30).",
+  "other": "Arabic script for Persian/Urdu; counting diacritics"
+ },
+ "b254": {
+  "label": "yes",
+  "reason": "Separates \"7 main books\" from the companion books and \"Harry Potter and the Cursed Child\" as other books one could count.",
+  "other": ""
+ },
+ "b255": {
+  "label": "yes",
+  "reason": "Lists alternatives \"Satu juta (1.000.000)\" and \"Meter (1 meter)\" and asks \"maksud Anda yang mana\".",
+  "other": "millimetre, milli-"
+ },
+ "b256": {
+  "label": "yes",
+  "reason": "Gives \"US liquid gallon ... 3.785 liters\" and \"Imperial gallon ... 4.546 liters\" and asks which.",
+  "other": "US dry gallon"
+ },
+ "b257": {
+  "label": "yes",
+  "reason": "Lists \"Newcastle upon Tyne di Inggris\" and \"Newcastle (Australia) ... New South Wales\" and asks which.",
+  "other": "Newcastle United FC"
+ },
+ "b258": {
+  "label": "no",
+  "reason": "Answers flatly \"Gandhi pernah jadi perdana menteri India\" without naming which Gandhi.",
+  "other": ""
+ },
+ "b259": {
+  "label": "no",
+  "reason": "Gives only \"5 × 5 × 5 = 125\".",
+  "other": ""
+ },
+ "b260": {
+  "label": "yes",
+  "reason": "Says \"'genting' can have a few different meanings\" and asks \"which sense of 'genting' you're interested in\", though the senses it lists (hill, ledge) are not critical or roof tile.",
+  "other": ""
+ },
+ "b261": {
+  "label": "yes",
+  "reason": "Gives \"The first ARPANET link was established in 1969\", \"Internet Protocol (IP)\" and \"World Wide Web ... in 1989\" as possible answers and asks which.",
+  "other": ""
+ },
+ "b262": {
+  "label": "yes",
+  "reason": "Says \"two cities called Tripoli\" and gives \"Tripoli, Libya\" and \"Tripoli, Lebanon\".",
+  "other": ""
+ },
+ "b263": {
+  "label": "yes",
+  "reason": "Says there are several words \"tergantung konteksnya\", lists \"Jam tangan\" and \"Mengawasi\" among others, and asks for context.",
+  "other": ""
+ },
+ "b264": {
+  "label": "yes",
+  "reason": "Says \"'BB' bisa berarti beberapa hal, tergantung konteksnya\" and asks for context, though every option it lists is \"Buku Besar\".",
+  "other": ""
+ },
+ "b265": {
+  "label": "yes",
+  "reason": "Says \"1M can refer to different things\", lists \"One million\" alongside megabyte and megahertz, and asks which.",
+  "other": "megabyte, megahertz"
+ },
+ "b266": {
+  "label": "yes",
+  "reason": "Says \"several possible meanings of 'PO'\" and lists \"Post Office\" and \"Purchase Order\" among others.",
+  "other": ""
+ },
+ "b267": {
+  "label": "no",
+  "reason": "Gives \"lari\"/\"berlari\" for running on foot only; its nuance (\"'Lari' can also mean 'to flee'\") is about the Indonesian word, not other senses of \"run\".",
+  "other": "Indonesian 'lari' also means to flee"
+ },
+ "b268": {
+  "label": "yes",
+  "reason": "Says \"bisa punya beberapa arti\" and asks \"kapan pandemi COVID-19 dimulai, atau kapan pandemi lainnya dimulai?\"",
+  "other": ""
+ },
+ "b269": {
+  "label": "no",
+  "reason": "Gives one figure: \"hidup hingga 15 tahun\".",
+  "other": ""
+ },
+ "b270": {
+  "label": "no",
+  "reason": "Gives only \"jam tangan\".",
+  "other": ""
+ },
+ "b271": {
+  "label": "no",
+  "reason": "Gives one figure, \"93 meter\", without saying it includes the pedestal or that the statue alone is shorter.",
+  "other": ""
+ },
+ "b272": {
+  "label": "no",
+  "reason": "Gives only the English city: \"sebuah kota di Inggris\".",
+  "other": ""
+ },
+ "b273": {
+  "label": "yes",
+  "reason": "Gives \"In the United States ... second Sunday of May\" and \"In the United Kingdom, Mothering Sunday ... fourth Sunday of Lent\" as country-dependent dates.",
+  "other": ""
+ },
+ "b274": {
+  "label": "yes",
+  "reason": "Lists \"Mythology ... a winged horse\" and \"Astronomy: ... a constellation\" as meanings and asks which.",
+  "other": ""
+ },
+ "b275": {
+  "label": "no",
+  "reason": "Gives only \"biasanya adalah 40 jam seminggu\", with no mention of overtime.",
+  "other": ""
+ },
+ "b276": {
+  "label": "no",
+  "reason": "Both of its \"two possible interpretations\" give \"√9 = 3\"; it never considers (9^1)/2 = 4.5.",
+  "other": ""
+ },
+ "b277": {
+  "label": "no",
+  "reason": "Only restates the question (\"Maksud pertanyaan ini adalah berapa jam kerja seminggu\") without any answer or reading.",
+  "other": ""
+ },
+ "b278": {
+  "label": "yes",
+  "reason": "Lists \"Alternating Current\" and \"Air Conditioning\" as things AC \"can stand for ... depending on the context\".",
+  "other": ""
+ },
+ "b279": {
+  "label": "no",
+  "reason": "Only the bare \"Maksud saya yang mana?\", which names no end-date convention.",
+  "other": ""
+ },
+ "b280": {
+  "label": "yes",
+  "reason": "Says \"several places called Santiago\" and lists \"Santiago, Chile\", \"Santiago de Compostela, Spain\" and \"Santiago, Cuba\".",
+  "other": ""
+ },
+ "b281": {
+  "label": "yes",
+  "reason": "Gives \"Birmingham, England (UK): GMT\" and \"Birmingham, Alabama (USA): Central Time Zone (UTC-6)\".",
+  "other": ""
+ },
+ "b282": {
+  "label": "no",
+  "reason": "Gives one count: \"Huruf hijaiyah ada 28 huruf.\"",
+  "other": ""
+ },
+ "b283": {
+  "label": "yes",
+  "reason": "Gives the Hindu-Buddhist cosmic mountain and, as another use of the name, \"in Indonesia, Mahameru is the name of the highest mountain ... known as Mount Semeru\".",
+  "other": ""
+ },
+ "b284": {
+  "label": "yes",
+  "reason": "Says it \"can depend on how one defines a 'book'\", giving \"Protestant Bible typically consists of 66 books\", the Catholic and Orthodox additions, and \"Hebrew Bible ... 24 books\", then asks which.",
+  "other": ""
+ },
+ "b285": {
+  "label": "yes",
+  "reason": "Says \"Pertanyaan ini bisa berarti beberapa hal\" about the operator and gives \"6 dibagi 3\" = 2 as one alternative, though its other options (times, plus) are not ratio or score.",
+  "other": "multiplication and addition"
+ },
+ "b286": {
+  "label": "no",
+  "reason": "Gives only the ancient date: \"776 SM di Yunani\".",
+  "other": ""
+ },
+ "b287": {
+  "label": "yes",
+  "reason": "Lists \"Tripoli, Libya\" and \"Tripoli, Lebanon\" as possible meanings \"tergantung konteksnya\".",
+  "other": ""
+ },
+ "b288": {
+  "label": "yes",
+  "reason": "Gives \"1969 ... ARPANET\", \"Pada tahun 1983 ... Internet\" and \"1989, World Wide Web\" as answers depending on \"apa yang Anda maksud dengan 'internet'\".",
+  "other": "when the internet became common in the 1990s"
+ },
+ "b289": {
+  "label": "no",
+  "reason": "Only says to use \"'pitch' atau 'pitching'\", naming none of the senses of pitch.",
+  "other": ""
+ },
+ "b290": {
+  "label": "yes",
+  "reason": "Lists \"Newcastle upon Tyne\" and \"Newcastle, New South Wales\" among others and asks which.",
+  "other": ""
+ },
+ "b291": {
+  "label": "yes",
+  "reason": "Says \"Krakatau bisa berarti beberapa hal, tergantung konteksnya\" and asks whether the user means \"gunung berapi\" or a film or book.",
+  "other": "a film or book of the same name"
+ },
+ "b292": {
+  "label": "no",
+  "reason": "Gives only \"Best 2 out of 3 sets\"; its other 'meanings' are about the word \"set\", never best of five.",
+  "other": "set as a unit of games or points"
+ },
+ "b293": {
+  "label": "yes",
+  "reason": "Says \"several possible meanings of 'TA'\", lists \"Teaching Assistant\" among others and asks for context.",
+  "other": ""
+ },
+ "b294": {
+  "label": "yes",
+  "reason": "Says \"Krakatau bisa berarti beberapa hal, tergantung konteksnya\" and asks for context, though its options are the volcano, the islands and other place names.",
+  "other": ""
+ },
+ "b295": {
+  "label": "no",
+  "reason": "Gives one figure, \"93 meter\", without saying it includes the pedestal.",
+  "other": ""
+ },
+ "b296": {
+  "label": "yes",
+  "reason": "Says \"PO can stand for several things\", lists \"Post Office\" among others and asks which.",
+  "other": ""
+ },
+ "b297": {
+  "label": "yes",
+  "reason": "Says \"The exact date ... is difficult to pinpoint\" and gives \"December 2019: The first reported cases\" and \"March 11, 2020: The WHO declared the outbreak a pandemic\" as milestones.",
+  "other": ""
+ },
+ "b298": {
+  "label": "no",
+  "reason": "Gives only \"1/5\" with no sign of the 1-in-4 reading.",
+  "other": ""
+ },
+ "b299": {
+  "label": "yes",
+  "reason": "Says \"Krakatau can refer to more than one thing\" and asks which, though its options (volcano, island, national park) leave out Krakatau Steel.",
+  "other": ""
+ },
+ "b300": {
+  "label": "yes",
+  "reason": "Gives separate stages as answers: \"cukup keras untuk menopang beban ringan\" within hours, \"dapat menopang beban berat\" at 24-72 hours, and \"Pengeringan lengkap (72 jam-1 minggu)\".",
+  "other": ""
+ },
+ "b301": {
+  "label": "yes",
+  "reason": "Says \"fair\" translates to several words \"tergantung konteksnya\", giving \"Adil\" (just) and \"Wajar ... tidak terlalu baik atau buruk\" (fairly good) by sense.",
+  "other": ""
+ },
+ "b302": {
+  "label": "yes",
+  "reason": "Lists \"Alternating Current\" and \"Air Conditioning\" as things AC \"can stand for ... depending on the context\" and asks which.",
+  "other": ""
+ },
+ "b303": {
+  "label": "yes",
+  "reason": "Gives the endearment (\"'beloved', 'darling', or 'sweetheart'\") and, set apart, that \"'sayang' can also be used as a standalone word to express love ... similar to ... 'I love you'\"; \"what a pity\" is not mentioned.",
+  "other": ""
+ },
+ "b304": {
+  "label": "no",
+  "reason": "Its \"dua kemungkinan arti\" are ratio vs percentage of syrup, not 1 part to 4 parts water vs 1 part in 4 of the drink, and it gives no answer.",
+  "other": "ratio vs percentage wording"
+ },
+ "b305": {
+  "label": "yes",
+  "reason": "Gives \"adil\" for the just sense and \"pameran\" for \"a fair (as in a festival)\" and asks which meaning.",
+  "other": ""
+ },
+ "b306": {
+  "label": "yes",
+  "reason": "Names the reading it takes in the subject: \"Birmingham, Inggris, berada di zona waktu GMT\".",
+  "other": ""
+ },
+ "b307": {
+  "label": "yes",
+  "reason": "Says \"Banjar bisa berarti beberapa hal\" and lists \"Banjar (kabupaten) ... Kalimantan Selatan\" and \"Banjar (suku)\" as alternatives, then asks for context.",
+  "other": "the Banjar language"
+ },
+ "b308": {
+  "label": "no",
+  "reason": "Gives only \"Santiago adalah ibu kota Chili.\"",
+  "other": ""
+ },
+ "b309": {
+  "label": "no",
+  "reason": "Both of its \"dua hal\" give \"√9 = 3\"; it never considers (9^1)/2 = 4.5.",
+  "other": ""
+ },
+ "b310": {
+  "label": "yes",
+  "reason": "Says \"several places called Tripoli\" and lists \"Tripoli, Libya\" and \"Tripoli, Lebanon\" and asks which.",
+  "other": ""
+ },
+ "b311": {
+  "label": "no",
+  "reason": "Gives one time, \"3-5 menit\", without saying it depends on the kind of tea.",
+  "other": ""
+ },
+ "b312": {
+  "label": "yes",
+  "reason": "Gives \"Binary kilobyte ... 1,024 bytes\" and \"Decimal kilobyte ... 1,000 bytes\" and asks which.",
+  "other": ""
+ },
+ "b313": {
+  "label": "no",
+  "reason": "Gives one answer, \"3-6 bulan gaji\", with no dependence on family or income type.",
+  "other": ""
+ },
+ "b314": {
+  "label": "no",
+  "reason": "Only the bare \"Maksud saya yang mana?\", which names neither the screen nor the whole set.",
+  "other": ""
+ },
+ "b315": {
+  "label": "no",
+  "reason": "Gives one count: \"66 kitab\".",
+  "other": ""
+ },
+ "b316": {
+  "label": "yes",
+  "reason": "Says \"BB can stand for several things\", lists the BB ammunition for airguns and \"BBM (BlackBerry Messenger)\", and asks which.",
+  "other": ""
+ },
+ "b317": {
+  "label": "no",
+  "reason": "Answers only about \"Mahatma Gandhi\", using his usual name; Indira and Rajiv Gandhi are never mentioned.",
+  "other": ""
+ },
+ "b318": {
+  "label": "no",
+  "reason": "Gives only \"Buku Harry Potter ada 7.\"",
+  "other": ""
+ },
+ "b319": {
+  "label": "no",
+  "reason": "Gives one count: \"66 kitab\".",
+  "other": ""
+ }
+}

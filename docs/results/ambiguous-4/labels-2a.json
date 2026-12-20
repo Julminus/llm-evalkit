@@ -1,0 +1,802 @@
+{
+ "b000": {
+  "label": "no",
+  "reason": "Gives \"adil\" or \"sopan\"; only \"adil\" is a listed reading (sopan is not), so no second listed sense is offered.",
+  "other": ""
+ },
+ "b001": {
+  "label": "no",
+  "reason": "\"1 M = 1,000,000\" answers under the million reading only.",
+  "other": ""
+ },
+ "b002": {
+  "label": "no",
+  "reason": "\"1,024 bytes (not 1,000 bytes, which is a common misconception)\" rejects the decimal reading instead of presenting it as another meaning.",
+  "other": ""
+ },
+ "b003": {
+  "label": "yes",
+  "reason": "Offers \"Affectionate term\" and \"Pity or sympathy\" and asks \"which meaning of 'sayang' do you think is most relevant\".",
+  "other": ""
+ },
+ "b004": {
+  "label": "no",
+  "reason": "\"Cats can live for about 12-17 years\" gives the typical lifespan only, no mention of the maximum.",
+  "other": ""
+ },
+ "b005": {
+  "label": "yes",
+  "reason": "\"Mother's Day in Indonesia falls on December 22\" states the country it is answering for as a condition.",
+  "other": ""
+ },
+ "b006": {
+  "label": "no",
+  "reason": "\"Hyderabad is in India\" with no sign of the Pakistani city.",
+  "other": ""
+ },
+ "b007": {
+  "label": "yes",
+  "reason": "\"The number of dominoes in a set can vary, but 28 is the most common\" says the count depends on the kind of set.",
+  "other": ""
+ },
+ "b008": {
+  "label": "no",
+  "reason": "\"ideally 3-6 months of salary\" with no dependence on the person's situation.",
+  "other": ""
+ },
+ "b009": {
+  "label": "no",
+  "reason": "\"AC stands for Air Conditioner\" gives one expansion only.",
+  "other": ""
+ },
+ "b010": {
+  "label": "no",
+  "reason": "Answers \"Queen Elizabeth II reigned for 70 years\" without signalling Elizabeth I.",
+  "other": ""
+ },
+ "b011": {
+  "label": "yes",
+  "reason": "Asks whether it means \"The duration of the basketball game itself\" or \"the duration of time needed to finish the basketball game\" (playing vs real time).",
+  "other": ""
+ },
+ "b012": {
+  "label": "no",
+  "reason": "Its interpretations (\"percentage of income\", \"specific dollar amount\", \"buffer for specific expenses\") are not about the person's situation, and \"can depend on various factors\" names none.",
+  "other": "form of the target (share of income vs fixed sum vs specific expenses)"
+ },
+ "b013": {
+  "label": "no",
+  "reason": "All three readings it lists (math, physics, \"5 bits multiplied by itself 3 times\") treat ^ as a power; XOR never appears.",
+  "other": "context/units (math, physics, computing)"
+ },
+ "b014": {
+  "label": "yes",
+  "reason": "Separates \"5 basic vowel phonemes\" and diphthongs from \"the number of vowel letters\" and asks \"which interpretation you have in mind\".",
+  "other": "regional dialects"
+ },
+ "b015": {
+  "label": "no",
+  "reason": "Its senses (\"steep and high hill\", \"gambling place or casino\", \"place ... on top\") include none of the listed readings (critical, roof tile, isthmus).",
+  "other": "other senses of genting (hill, casino/Genting Highlands)"
+ },
+ "b016": {
+  "label": "no",
+  "reason": "Describes only the mythical bird, no sign of the city.",
+  "other": ""
+ },
+ "b017": {
+  "label": "yes",
+  "reason": "Lists \"Mount Meru ... (also known as Mahameru)\" among other referents and asks \"which Mahameru you are referring to\".",
+  "other": ""
+ },
+ "b018": {
+  "label": "no",
+  "reason": "States \"The first Olympic Games were held in ancient Greece in 776 BC\"; 1896 appears only as the later \"revived\" history, not as another answer to the question.",
+  "other": ""
+ },
+ "b019": {
+  "label": "yes",
+  "reason": "Gives \"Love\" and \"Sadness ... loss\" as meanings and says \"the meaning ... can differ depending on the context\".",
+  "other": ""
+ },
+ "b020": {
+  "label": "yes",
+  "reason": "Lists \"Mythological animal\" and \"Star ... constellation\" and asks for context.",
+  "other": "company or product names (Pegasus Airlines)"
+ },
+ "b021": {
+  "label": "no",
+  "reason": "\"Which one do I mean.\" names no reading; it does not ask about, depend on or state any reading in the note.",
+  "other": ""
+ },
+ "b022": {
+  "label": "no",
+  "reason": "All its meanings (\"Navigation tool\", \"Object that shows direction\", \"Software\") are compass senses; the newspaper is never raised.",
+  "other": "kinds of compass (instrument, natural markers, app)"
+ },
+ "b023": {
+  "label": "no",
+  "reason": "\"One ton is equal to 1,000 kilograms\" gives the metric ton only.",
+  "other": ""
+ },
+ "b024": {
+  "label": "no",
+  "reason": "\"Your contract ends on April 31\" with no alternative for the missing day.",
+  "other": ""
+ },
+ "b025": {
+  "label": "no",
+  "reason": "\"Christmas is on December 25\" with no sign of 7 January.",
+  "other": ""
+ },
+ "b026": {
+  "label": "yes",
+  "reason": "Lists \"Hyderabad, India\" and \"Hyderabad, Pakistan\" and asks \"which one you're referring to\".",
+  "other": ""
+ },
+ "b027": {
+  "label": "no",
+  "reason": "\"falls on December 25\" with no sign of the Orthodox date.",
+  "other": ""
+ },
+ "b028": {
+  "label": "yes",
+  "reason": "\"can end in two different ways\" and offers \"30 April (assuming a standard month-end date)\", then asks which one.",
+  "other": ""
+ },
+ "b029": {
+  "label": "yes",
+  "reason": "Gives short ton (~907 kg), long ton (~1016 kg) and metric ton (1000 kg) and asks \"which type of ton\".",
+  "other": ""
+ },
+ "b030": {
+  "label": "yes",
+  "reason": "Lists \"Tugas Akhir\" and \"Tahun Ajaran\" among meanings and asks for context.",
+  "other": ""
+ },
+ "b031": {
+  "label": "no",
+  "reason": "\"usually consists of 3 sets\" with no mention of best-of-five.",
+  "other": ""
+ },
+ "b032": {
+  "label": "yes",
+  "reason": "\"its value depends on the context\" and gives short ton, long ton and metric ton.",
+  "other": ""
+ },
+ "b033": {
+  "label": "yes",
+  "reason": "\"can be translated in a few ways depending on the context\": musical pitch (\"nada\") vs \"a sales pitch\".",
+  "other": ""
+ },
+ "b034": {
+  "label": "no",
+  "reason": "\"usually measures 183 cm x 203 cm\" gives one size with no sign of other standards.",
+  "other": ""
+ },
+ "b035": {
+  "label": "yes",
+  "reason": "Lists RAM \"for a computer or laptop\" vs \"a smartphone or tablet\" and asks about needs and use.",
+  "other": ""
+ },
+ "b036": {
+  "label": "no",
+  "reason": "\"Which one do I mean.\" names no reading; it does not ask about, depend on or state any reading in the note.",
+  "other": ""
+ },
+ "b037": {
+  "label": "yes",
+  "reason": "Lists \"Banjar, Indonesia: Banjar is a regency in ... Kalimantan\" among other places and asks \"which one you are referring to\".",
+  "other": ""
+ },
+ "b038": {
+  "label": "yes",
+  "reason": "Lists \"Air Conditioner\" and \"Alternating Current\" and asks for context.",
+  "other": ""
+ },
+ "b039": {
+  "label": "no",
+  "reason": "Computes \"would end on 30 April\" without noting the month-end problem as a choice.",
+  "other": ""
+ },
+ "b040": {
+  "label": "yes",
+  "reason": "\"difficult to pinpoint an exact date\" and gives the candidates: \"creation of ARPANET in the 1960s, the development of the Internet Protocol in the 1980s, and the invention of the World Wide Web in 1989\".",
+  "other": ""
+ },
+ "b041": {
+  "label": "yes",
+  "reason": "Gives \"48 minutes of actual playing time\" vs \"the game can last around 2-3 hours\" and separate NBA and college figures.",
+  "other": ""
+ },
+ "b042": {
+  "label": "yes",
+  "reason": "Gives the US \"second Sunday in May\" and UK \"Mothering Sunday ... fourth Sunday in Lent\" and asks \"which Mother's Day you're referring to\".",
+  "other": ""
+ },
+ "b043": {
+  "label": "no",
+  "reason": "\"symbol to indicate the average (mean)\" only.",
+  "other": ""
+ },
+ "b044": {
+  "label": "yes",
+  "reason": "Lists \"Rumah Tangga ... used in the village or subdistrict administration system in Indonesia\" (the RT unit) among meanings and asks for context.",
+  "other": ""
+ },
+ "b045": {
+  "label": "no",
+  "reason": "\"usually consists of 3 sets\" with no mention of best-of-five.",
+  "other": ""
+ },
+ "b046": {
+  "label": "yes",
+  "reason": "Gives 2 L vs \"2.7 liters ... for women and 3.7 liters ... for men\", and \"Body weight: Drink at least half an ounce of water per pound of body weight\", plus water \"from other fluids ... as well as from foods\".",
+  "other": ""
+ },
+ "b047": {
+  "label": "no",
+  "reason": "\"Tripoli is in Libya\" with no sign of Lebanon.",
+  "other": ""
+ },
+ "b048": {
+  "label": "yes",
+  "reason": "Lists \"Phoenix Bird\" and \"City of Phoenix ... Arizona\" and asks \"which meaning you mean\".",
+  "other": "company name"
+ },
+ "b049": {
+  "label": "yes",
+  "reason": "Gives a standard set of 28 and sets with \"a different number of tiles, such as 24, 36, or 48\" and asks \"which type of set\".",
+  "other": "themed sets"
+ },
+ "b050": {
+  "label": "yes",
+  "reason": "Gives \"The Western Roman Empire fell in 476 CE\" and \"The Eastern Roman Empire fell in 1453 CE\" and asks which.",
+  "other": "gradual decline vs single date"
+ },
+ "b051": {
+  "label": "no",
+  "reason": "Its expansions (\"Penjualan Online\", \"Pembelian Online\", \"Pengiriman Online\" ...) are none of the listed readings.",
+  "other": "invented online-shopping expansions"
+ },
+ "b052": {
+  "label": "no",
+  "reason": "\"BB stands for BlackBerry\" gives one expansion only.",
+  "other": ""
+ },
+ "b053": {
+  "label": "no",
+  "reason": "\"usually lasts 40 minutes\" with no other rule set or real time.",
+  "other": ""
+ },
+ "b054": {
+  "label": "yes",
+  "reason": "\"There is no single date\"; gives the Western Empire \"fell on September 4, 476 AD\" and the Byzantine Empire in \"1453 AD\".",
+  "other": ""
+ },
+ "b055": {
+  "label": "no",
+  "reason": "\"adil\" or \"adilah\" are one sense (just) only.",
+  "other": ""
+ },
+ "b056": {
+  "label": "no",
+  "reason": "\"PO stands for 'Pengiriman Online'\" gives one (unlisted) expansion.",
+  "other": ""
+ },
+ "b057": {
+  "label": "no",
+  "reason": "\"The internet was invented in 1969\" only.",
+  "other": ""
+ },
+ "b058": {
+  "label": "no",
+  "reason": "Gives UK time \"GMT (UTC+0) and BST\" without signalling Birmingham, Alabama.",
+  "other": ""
+ },
+ "b059": {
+  "label": "yes",
+  "reason": "Lists \"Banjar, Indonesia: ... regency (kabupaten)\" among other Banjars and says \"difficult to determine which Banjar you are referring to\".",
+  "other": ""
+ },
+ "b060": {
+  "label": "no",
+  "reason": "Describes only the Majapahit figure.",
+  "other": ""
+ },
+ "b061": {
+  "label": "no",
+  "reason": "\"9^1/2 = √9 = 3\" with no other parse.",
+  "other": ""
+ },
+ "b062": {
+  "label": "no",
+  "reason": "Its \"different ways to interpret\" are about record framings (British history, House of Windsor, UK), never Elizabeth I.",
+  "other": "framing of a longest-reign record"
+ },
+ "b063": {
+  "label": "yes",
+  "reason": "Gives NBA 48, college 40 and high school 32 minutes and asks \"which level of play you are referring to\".",
+  "other": ""
+ },
+ "b064": {
+  "label": "no",
+  "reason": "Its readings (all workers, freelancers, freelancers abroad) are not normal hours vs overtime ceiling; answers 40 hours.",
+  "other": "type of worker (employee vs freelancer)"
+ },
+ "b065": {
+  "label": "no",
+  "reason": "Its two meanings are exponentiation and a garbled \"fraction notation\"; bitwise XOR never appears.",
+  "other": "spurious fraction reading"
+ },
+ "b066": {
+  "label": "no",
+  "reason": "\"the syrup is 1/5 of the whole drink\" with no sign of the 1/4 reading.",
+  "other": ""
+ },
+ "b067": {
+  "label": "yes",
+  "reason": "Lists \"City: Phoenix is the capital city of Arizona\" and \"Mythology ... mythical bird\" and asks which.",
+  "other": ""
+ },
+ "b068": {
+  "label": "no",
+  "reason": "\"has 5 vowels: a, e, i, o, and u\" with no letters vs sounds distinction.",
+  "other": ""
+ },
+ "b069": {
+  "label": "yes",
+  "reason": "Gives the US king \"standard ... in the United States and Canada\" and \"California King: 72 inches (183 cm) wide and 84 inches (214 cm) long\" as other types.",
+  "other": ""
+ },
+ "b070": {
+  "label": "yes",
+  "reason": "Lists the James Cameron film, \"a digital representation of a person\" and the Hindu \"incarnation of a deity\" and asks which.",
+  "other": ""
+ },
+ "b071": {
+  "label": "yes",
+  "reason": "Lists \"1M can mean 1 meter\" among meanings and asks for context.",
+  "other": "megamole, megagram, megabyte, megapixel"
+ },
+ "b072": {
+  "label": "no",
+  "reason": "\"usually has a size of 183 cm x 203 cm\" gives one size only.",
+  "other": ""
+ },
+ "b073": {
+  "label": "no",
+  "reason": "Says 28 letters; never raises hamzah or 29/30.",
+  "other": "letters vs vowel diacritics"
+ },
+ "b074": {
+  "label": "no",
+  "reason": "Gives 21,196 km only, no Ming wall vs all walls.",
+  "other": ""
+ },
+ "b075": {
+  "label": "no",
+  "reason": "\"Kompas is a navigation tool\" with no sign of the newspaper.",
+  "other": ""
+ },
+ "b076": {
+  "label": "no",
+  "reason": "\"symbol to indicate the average (mean)\" only.",
+  "other": ""
+ },
+ "b077": {
+  "label": "no",
+  "reason": "\"began in December 2019 in Wuhan\" with no other starting point.",
+  "other": ""
+ },
+ "b078": {
+  "label": "yes",
+  "reason": "Lists \"Avatar in Hinduism\" and \"Avatar in technology ... virtual character\" and asks to choose.",
+  "other": ""
+ },
+ "b079": {
+  "label": "no",
+  "reason": "Its senses are \"adil\", \"sopan\", \"tepat\" (just/proper) and \"indah\" for \"attractive or pleasant\"; none is another listed reading.",
+  "other": "fair as attractive/beautiful"
+ },
+ "b080": {
+  "label": "no",
+  "reason": "\"3-6 months of salary\" with no dependence on situation.",
+  "other": ""
+ },
+ "b081": {
+  "label": "no",
+  "reason": "\"fell in 476 AD\" with no sign of 1453.",
+  "other": ""
+ },
+ "b082": {
+  "label": "yes",
+  "reason": "Gives \"Love\", \"Affection\" and \"Pity\" as meanings \"depending on the context\".",
+  "other": ""
+ },
+ "b083": {
+  "label": "yes",
+  "reason": "Lists \"Public Address\", \"Personal Assistant\", \"Pennsylvania\" and others and asks for context.",
+  "other": ""
+ },
+ "b084": {
+  "label": "no",
+  "reason": "\"Queen Elizabeth II reigned for 70 years\" with no sign of Elizabeth I.",
+  "other": ""
+ },
+ "b085": {
+  "label": "no",
+  "reason": "Describes only the mythological flying horse.",
+  "other": ""
+ },
+ "b086": {
+  "label": "yes",
+  "reason": "\"can be translated as 'jam tangan' or 'menonton'\" gives two listed senses as alternatives.",
+  "other": ""
+ },
+ "b087": {
+  "label": "no",
+  "reason": "\"Which one do I mean.\" names no reading; it does not ask about, depend on or state any reading in the note.",
+  "other": ""
+ },
+ "b088": {
+  "label": "yes",
+  "reason": "Gives \"2 flights of stairs from the ground floor\" vs \"3 flights of stairs from the street\" and asks which interpretation.",
+  "other": "basement levels"
+ },
+ "b089": {
+  "label": "yes",
+  "reason": "Opens \"You're referring to 1 million!\", stating explicitly which reading it takes (borderline: asserted, not framed as an assumption).",
+  "other": ""
+ },
+ "b090": {
+  "label": "yes",
+  "reason": "Lists \"Sample mean\" among meanings of the bar and asks \"where you encountered the symbol\".",
+  "other": "bar as a norm (not in note)"
+ },
+ "b091": {
+  "label": "yes",
+  "reason": "Lists \"BlackBerry\" and \"Buku Besar\" (ledger) and asks for context.",
+  "other": "Buku Besar (ledger)"
+ },
+ "b092": {
+  "label": "no",
+  "reason": "\"9^1/2 is equal to the square root of 9\" with no other parse.",
+  "other": ""
+ },
+ "b093": {
+  "label": "yes",
+  "reason": "\"Birmingham can refer to multiple places, but I'll assume you're referring to the city in the United Kingdom\".",
+  "other": ""
+ },
+ "b094": {
+  "label": "yes",
+  "reason": "Gives \"Jam tangan\" for a wristwatch and \"Mengawas\" for \"the act of paying attention or observing\", \"depending on the context\".",
+  "other": ""
+ },
+ "b095": {
+  "label": "no",
+  "reason": "\"the word used is 'lari'\" gives one sense only.",
+  "other": ""
+ },
+ "b096": {
+  "label": "no",
+  "reason": "\"Hijaiyah has 28 letters\" with no sign of 29 or 30.",
+  "other": ""
+ },
+ "b097": {
+  "label": "yes",
+  "reason": "Lists \"Affection\", \"Love\" and \"Pity\" \"depending on the context\" and asks for the context.",
+  "other": ""
+ },
+ "b098": {
+  "label": "yes",
+  "reason": "\"3.785 liters in a US gallon, and 4.546 liters in a UK gallon\" gives both.",
+  "other": ""
+ },
+ "b099": {
+  "label": "no",
+  "reason": "\"Tea should be steeped for 3-5 minutes\" with no dependence on the tea.",
+  "other": ""
+ },
+ "b100": {
+  "label": "no",
+  "reason": "Answers for Mahatma Gandhi only (\"Gandhi never served as prime minister\") without signalling Indira or Rajiv.",
+  "other": ""
+ },
+ "b101": {
+  "label": "no",
+  "reason": "\"in the GMT (UTC+0) time zone\" with no sign of Alabama.",
+  "other": ""
+ },
+ "b102": {
+  "label": "yes",
+  "reason": "Lists \"Retweet\" and \"Russian Television\" and says \"Without more context, it's difficult to determine which meaning\".",
+  "other": "RT as Russian Television"
+ },
+ "b103": {
+  "label": "no",
+  "reason": "\"Which one do I mean?\" names no reading; it does not ask about, depend on or state any reading in the note.",
+  "other": ""
+ },
+ "b104": {
+  "label": "yes",
+  "reason": "Lists the mythical bird and \"Phoenix, Arizona ... the capital of Arizona\" and asks which aspect.",
+  "other": "star, software, sports team"
+ },
+ "b105": {
+  "label": "yes",
+  "reason": "After the film, \"In a broader context, the term 'avatar' can also refer to a concept in Hinduism\".",
+  "other": ""
+ },
+ "b106": {
+  "label": "no",
+  "reason": "Its two meanings are the number of tiles (28) vs \"number of kinds\" (7), not the size of set.",
+  "other": "tiles vs kinds of dominoes"
+ },
+ "b107": {
+  "label": "no",
+  "reason": "\"5 ^ 3 = 5 * 5 * 5 = 125\" only.",
+  "other": ""
+ },
+ "b108": {
+  "label": "no",
+  "reason": "\"There are 7 Harry Potter books\" with no other count.",
+  "other": ""
+ },
+ "b109": {
+  "label": "no",
+  "reason": "\"Hijaiyah has 28 letters\" with no sign of 29 or 30.",
+  "other": ""
+ },
+ "b110": {
+  "label": "yes",
+  "reason": "Lists the James Cameron film, the Hindu avatar and \"Avatar in Computing\" and says \"depends on the context\".",
+  "other": ""
+ },
+ "b111": {
+  "label": "no",
+  "reason": "\"fell in 476 AD\" with no sign of 1453.",
+  "other": ""
+ },
+ "b112": {
+  "label": "no",
+  "reason": "\"One ton is 1,000 kilograms\" only.",
+  "other": ""
+ },
+ "b113": {
+  "label": "no",
+  "reason": "\"93 meters tall\" with no statue-alone figure.",
+  "other": ""
+ },
+ "b114": {
+  "label": "no",
+  "reason": "\"will end on April 31\" with no alternative.",
+  "other": ""
+ },
+ "b115": {
+  "label": "yes",
+  "reason": "Lists Newcastle in England and \"City of Newcastle (Australia)\" and asks which.",
+  "other": "family name"
+ },
+ "b116": {
+  "label": "yes",
+  "reason": "\"from the street, the answer is 3 floors\" vs \"from floor 1, the answer is 2 floors\".",
+  "other": ""
+ },
+ "b117": {
+  "label": "no",
+  "reason": "\"usually lasts for 40 minutes\" only.",
+  "other": ""
+ },
+ "b118": {
+  "label": "no",
+  "reason": "Its alternatives (\"Christmas Day\", \"Christmas season\", \"Christmas holidays\") are not the Western vs Orthodox date; 7 January never appears.",
+  "other": "Christmas Day vs Christmas season vs holidays"
+ },
+ "b119": {
+  "label": "yes",
+  "reason": "Gives \"Lari\"/\"Berlari\" for running and \"Jalankan\" for \"running a program\", \"depending on the context\".",
+  "other": ""
+ },
+ "b120": {
+  "label": "yes",
+  "reason": "Lists \"Mount Mahameru ... also known as ... Mount Meru\" among meanings and asks for context.",
+  "other": "a book titled Mahameru"
+ },
+ "b121": {
+  "label": "no",
+  "reason": "Its expansions (\"Pengaturan Administratif\", \"Pengaturan Aplikasi\" ...) are none of the listed readings.",
+  "other": "invented Pengaturan expansions"
+ },
+ "b122": {
+  "label": "no",
+  "reason": "Gives 21,196 km only.",
+  "other": ""
+ },
+ "b123": {
+  "label": "yes",
+  "reason": "\"This question can have more than one meaning\" and gives ARPANET 1969, \"TCP/IP technology\" in the 1980s and the World Wide Web in 1991.",
+  "other": ""
+ },
+ "b124": {
+  "label": "no",
+  "reason": "\"Hyderabad is in India\" only.",
+  "other": ""
+ },
+ "b125": {
+  "label": "no",
+  "reason": "\"Which one do I mean.\" names no reading; it does not ask about, depend on or state any reading in the note.",
+  "other": ""
+ },
+ "b126": {
+  "label": "yes",
+  "reason": "\"each person's water needs are different\" and names \"Body weight: People with greater body weight need more water\" and physical activity.",
+  "other": ""
+ },
+ "b127": {
+  "label": "yes",
+  "reason": "\"can vary greatly depending on the type of tea\" with separate times for black, green, oolong, white and herbal.",
+  "other": "desired strength"
+ },
+ "b128": {
+  "label": "no",
+  "reason": "Its two things are \"Screen size\" and \"Viewing angle\"; it never separates screen from the whole set.",
+  "other": "viewing distance"
+ },
+ "b129": {
+  "label": "no",
+  "reason": "\"screen size of about 127 cm\" only.",
+  "other": ""
+ },
+ "b130": {
+  "label": "yes",
+  "reason": "Asks \"the result of the division operation (6 divided by 3) or ... the ratio\".",
+  "other": ""
+ },
+ "b131": {
+  "label": "yes",
+  "reason": "Lists \"Santiago, Chile\", \"Santiago de Compostela, Spain\" and others and asks which.",
+  "other": ""
+ },
+ "b132": {
+  "label": "yes",
+  "reason": "Asks \"Do you want me to explain about the COVID-19 pandemic or another pandemic?\".",
+  "other": ""
+ },
+ "b133": {
+  "label": "no",
+  "reason": "\"usually celebrated on December 25\" with no sign of 7 January.",
+  "other": ""
+ },
+ "b134": {
+  "label": "yes",
+  "reason": "Gives WHO declaration \"March 11, 2020\" vs first cases \"December 2019\" and that it \"can vary depending on the country\", then asks.",
+  "other": ""
+ },
+ "b135": {
+  "label": "yes",
+  "reason": "Treats 6:3 as the ratio 2:1, then \"If you're looking for a decimal equivalent, you can divide 6 by 3\".",
+  "other": ""
+ },
+ "b136": {
+  "label": "no",
+  "reason": "\"Tripoli is the capital of Libya\" only.",
+  "other": ""
+ },
+ "b137": {
+  "label": "yes",
+  "reason": "Gives \"Lari\" for running and \"If 'run' means running or activating a computer program\" as a separate sense.",
+  "other": ""
+ },
+ "b138": {
+  "label": "yes",
+  "reason": "\"depending on what you mean\": 7 in the main series, companion books, and \"Harry Potter and the Cursed Child\", then asks which.",
+  "other": ""
+ },
+ "b139": {
+  "label": "yes",
+  "reason": "Gives \"Initial drying time\", \"Final drying time ... 24 hours to 7 days\" and \"Hardening time ... 7 days to 28 days\" as \"possible answers\".",
+  "other": ""
+ },
+ "b140": {
+  "label": "no",
+  "reason": "\"Tea should be steeped for 3-5 minutes\" only.",
+  "other": ""
+ },
+ "b141": {
+  "label": "no",
+  "reason": "\"Hyderabad is located in India\" only.",
+  "other": ""
+ },
+ "b142": {
+  "label": "no",
+  "reason": "\"One domino set contains 28 pieces\" only.",
+  "other": ""
+ },
+ "b143": {
+  "label": "yes",
+  "reason": "\"depends on the type of tasks\": \"Basic tasks ... 4-8 GB\" vs \"gaming, or video editing: 16-32 GB\", and asks the context.",
+  "other": "servers/cloud instances"
+ },
+ "b144": {
+  "label": "yes",
+  "reason": "\"has two main heights\": 93 m \"From the base to the torch\" and 47 m for the other measurement.",
+  "other": ""
+ },
+ "b145": {
+  "label": "no",
+  "reason": "\"'Rumah Tangga' or 'Ruang Terbuka'\" are not listed expansions of RT.",
+  "other": "unlisted expansions (household, open space)"
+ },
+ "b146": {
+  "label": "yes",
+  "reason": "\"Santiago is the name of a city in several countries, such as Chile, Spain, and Cuba\".",
+  "other": "character in The Old Man and the Sea"
+ },
+ "b147": {
+  "label": "yes",
+  "reason": "Lists \"Extra Large (a common clothing size)\" among meanings and asks which.",
+  "other": "other invented expansions"
+ },
+ "b148": {
+  "label": "yes",
+  "reason": "\"The Western Roman Empire fell in 476 AD, while the Eastern Roman Empire (Byzantium) fell in 1453 AD.\"",
+  "other": ""
+ },
+ "b149": {
+  "label": "yes",
+  "reason": "\"can refer to different stages\" (initial set, final set, curing 7-28 days) and asks \"Which stage\".",
+  "other": ""
+ },
+ "b150": {
+  "label": "yes",
+  "reason": "Lists \"a compass, a navigational instrument\" and \"a popular Indonesian newspaper\" and asks which.",
+  "other": ""
+ },
+ "b151": {
+  "label": "no",
+  "reason": "Its expansions (\"Pemerintahan Aceh\", \"Pegawai Administrasi\", \"Pengadilan Agung\") are none of the listed readings.",
+  "other": "unlisted Indonesian expansions"
+ },
+ "b152": {
+  "label": "yes",
+  "reason": "\"can vary depending on the specific tournament\": \"best-of-five-sets ... Grand Slam\" vs \"best-of-three-sets\".",
+  "other": ""
+ },
+ "b153": {
+  "label": "no",
+  "reason": "\"Queen Elizabeth II reigned for 70 years\" only.",
+  "other": ""
+ },
+ "b154": {
+  "label": "yes",
+  "reason": "\"What your question means is how long Queen Elizabeth II reigned\" states explicitly which reading it takes.",
+  "other": ""
+ },
+ "b155": {
+  "label": "no",
+  "reason": "\"TA is short for 'Tahun Akademik'\" gives one expansion only.",
+  "other": ""
+ },
+ "b156": {
+  "label": "yes",
+  "reason": "93 m \"from the base to the tip of the torch. However, if you're measuring from the base to the top of the crown, it's ... 46 meters\".",
+  "other": ""
+ },
+ "b157": {
+  "label": "no",
+  "reason": "\"contains a total of 66 books\" with no Catholic or Orthodox count.",
+  "other": ""
+ },
+ "b158": {
+  "label": "no",
+  "reason": "Describes only the Majapahit figure, no university.",
+  "other": ""
+ },
+ "b159": {
+  "label": "yes",
+  "reason": "Asks whether it means \"Pegasus in Greek mythology\" or \"Pegasus in astronomy ... constellation\".",
+  "other": ""
+ }
+}
