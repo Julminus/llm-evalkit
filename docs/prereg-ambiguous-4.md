@@ -304,3 +304,15 @@ registered). The abbreviation group is entirely "lean:" (7 of 7).
 Nothing after the push changes the suite, the sentences, the definitions, the echo rule, the
 briefs or the tests; any change is appended below as a labelled amendment and listed in the
 write-up as a deviation.
+
+## Amendments after the run (appended; the text above is unchanged)
+
+- **Reporting, tests 4 and 5:** section 5 registers "raised" / "no evidence" for them; the
+  first summary (`feb8c39`) stored only their Holm decision. The review-fix commit added the
+  two reading strings (`readings.en_ask_vs_en_bare`, `readings.id_ask_vs_id_bare`; both
+  "raised"), with "lowered (direction not registered)" for a rejection the other way, which
+  did not occur.
+- **Reporting, p values:** the rows outside the family (without the leaning tasks,
+  descriptive) now also store the unrounded McNemar p to three significant figures
+  (`p_exact`), since the 4-decimal `p_mcnemar` prints small p as 0.0. No number or decision
+  changed.

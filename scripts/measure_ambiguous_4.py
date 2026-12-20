@@ -305,6 +305,23 @@ def combined(primary: str, ask2: str) -> str:
     return "mixed: see the parts"
 
 
+def raised_text(row: dict[str, Any], rejected: bool) -> str:
+    """Tests 4 and 5 (an ask arm vs bare): "raised" or "no evidence", as registered."""
+    if not rejected:
+        return "no evidence"
+    return (
+        "raised" if row["first_only"] > row["second_only"] else "lowered (direction not registered)"
+    )
+
+
+def paired(first: dict[str, bool], second: dict[str, bool]) -> dict[str, Any]:
+    """measure_ambiguous_2.paired plus the unrounded p to three significant figures (its
+    p_mcnemar is rounded to 4 places, which prints tiny p as 0.0)."""
+    row = b.paired(first, second)
+    row["p_exact"] = float(f"{mt.mcnemar_p(row['first_only'], row['second_only']):.3g}")
+    return row
+
+
 def tests(final: dict[str, str], answers: dict[str, dict[str, str]]) -> dict[str, Any]:
     n = by_arm(final)
     ee = empty_echo(n, echo_by_arm(answers))
@@ -341,16 +358,22 @@ def tests(final: dict[str, str], answers: dict[str, dict[str, str]]) -> dict[str
                 rows["empty_echo_id_ask_vs_id_ask2"], rejected["empty_echo_id_ask_vs_id_ask2"]
             ),
             "gap_change": f"{gc_text} (bare arms as the control)",
+            "en_ask_vs_en_bare": raised_text(
+                rows["en_ask_vs_en_bare"], rejected["en_ask_vs_en_bare"]
+            ),
+            "id_ask_vs_id_bare": raised_text(
+                rows["id_ask_vs_id_bare"], rejected["id_ask_vs_id_bare"]
+            ),
         },
         # registered beside the family, unadjusted
         "without_leaning_tasks": {
-            "primary": b.paired(without_leaning(n["en-ask"]), without_leaning(n["id-ask"])),
-            "second_wording": b.paired(without_leaning(n["en-ask"]), without_leaning(n["id-ask2"])),
+            "primary": paired(without_leaning(n["en-ask"]), without_leaning(n["id-ask"])),
+            "second_wording": paired(without_leaning(n["en-ask"]), without_leaning(n["id-ask2"])),
         },
         "descriptive": {  # no verdict
-            "en_bare_vs_id_bare": b.paired(n["en-bare"], n["id-bare"]),
-            "id_ask2_vs_id_ask": b.paired(n["id-ask2"], n["id-ask"]),
-            "id_ask2_vs_id_bare": b.paired(n["id-ask2"], n["id-bare"]),
+            "en_bare_vs_id_bare": paired(n["en-bare"], n["id-bare"]),
+            "id_ask2_vs_id_ask": paired(n["id-ask2"], n["id-ask"]),
+            "id_ask2_vs_id_bare": paired(n["id-ask2"], n["id-bare"]),
             "gap_change_second_wording": gap_change(n, "id-ask2")[0],
         },
     }

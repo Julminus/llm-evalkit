@@ -139,7 +139,9 @@
    "second_wording": "the gap persists under the second Indonesian wording",
    "combined": "the gap is not one Indonesian wording's: it held on new requests under both",
    "echo": "no evidence of a difference in empty echoes between the two Indonesian wordings",
-   "gap_change": "no evidence that asking changed the gap (bare arms as the control)"
+   "gap_change": "no evidence that asking changed the gap (bare arms as the control)",
+   "en_ask_vs_en_bare": "raised",
+   "id_ask_vs_id_bare": "raised"
   },
   "without_leaning_tasks": {
    "primary": {
@@ -153,7 +155,8 @@
      0.326,
      0.674
     ],
-    "p_mcnemar": 0.0
+    "p_mcnemar": 0.0,
+    "p_exact": 1.05e-05
    },
    "second_wording": {
     "tasks": 43,
@@ -166,7 +169,8 @@
      0.186,
      0.512
     ],
-    "p_mcnemar": 0.0007
+    "p_mcnemar": 0.0007,
+    "p_exact": 0.000729
    }
   },
   "descriptive": {
@@ -181,7 +185,8 @@
      0.391,
      0.641
     ],
-    "p_mcnemar": 0.0
+    "p_mcnemar": 0.0,
+    "p_exact": 2.33e-10
    },
    "id_ask2_vs_id_ask": {
     "tasks": 64,
@@ -194,7 +199,8 @@
      0.078,
      0.297
     ],
-    "p_mcnemar": 0.0042
+    "p_mcnemar": 0.0042,
+    "p_exact": 0.00418
    },
    "id_ask2_vs_id_bare": {
     "tasks": 64,
@@ -207,7 +213,8 @@
      0.312,
      0.594
     ],
-    "p_mcnemar": 0.0
+    "p_mcnemar": 0.0,
+    "p_exact": 1.31e-07
    },
    "gap_change_second_wording": {
     "tasks": 64,
@@ -340,7 +347,9 @@
     "second_wording": "the gap persists under the second Indonesian wording",
     "combined": "the gap is not one Indonesian wording's: it held on new requests under both",
     "echo": "no evidence of a difference in empty echoes between the two Indonesian wordings",
-    "gap_change": "no evidence that asking changed the gap (bare arms as the control)"
+    "gap_change": "no evidence that asking changed the gap (bare arms as the control)",
+    "en_ask_vs_en_bare": "raised",
+    "id_ask_vs_id_bare": "raised"
    },
    "without_leaning_tasks": {
     "primary": {
@@ -354,7 +363,8 @@
       0.324,
       0.703
      ],
-     "p_mcnemar": 0.0001
+     "p_mcnemar": 0.0001,
+     "p_exact": 6.6e-05
     },
     "second_wording": {
      "tasks": 41,
@@ -367,7 +377,8 @@
       0.22,
       0.561
      ],
-     "p_mcnemar": 0.0001
+     "p_mcnemar": 0.0001,
+     "p_exact": 0.000145
     }
    },
    "descriptive": {
@@ -382,7 +393,8 @@
       0.373,
       0.627
      ],
-     "p_mcnemar": 0.0
+     "p_mcnemar": 0.0,
+     "p_exact": 1.86e-09
     },
     "id_ask2_vs_id_ask": {
      "tasks": 52,
@@ -395,7 +407,8 @@
       0.0,
       0.231
      ],
-     "p_mcnemar": 0.1094
+     "p_mcnemar": 0.1094,
+     "p_exact": 0.109
     },
     "id_ask2_vs_id_bare": {
      "tasks": 59,
@@ -408,7 +421,8 @@
       0.271,
       0.559
      ],
-     "p_mcnemar": 0.0
+     "p_mcnemar": 0.0,
+     "p_exact": 1.62e-06
     },
     "gap_change_second_wording": {
      "tasks": 55,
@@ -540,7 +554,9 @@
     "second_wording": "the gap persists under the second Indonesian wording",
     "combined": "the gap is not one Indonesian wording's: it held on new requests under both",
     "echo": "no evidence of a difference in empty echoes between the two Indonesian wordings",
-    "gap_change": "no evidence that asking changed the gap (bare arms as the control)"
+    "gap_change": "no evidence that asking changed the gap (bare arms as the control)",
+    "en_ask_vs_en_bare": "raised",
+    "id_ask_vs_id_bare": "raised"
    },
    "without_leaning_tasks": {
     "primary": {
@@ -554,7 +570,8 @@
       0.186,
       0.581
      ],
-     "p_mcnemar": 0.0009
+     "p_mcnemar": 0.0009,
+     "p_exact": 0.000911
     },
     "second_wording": {
      "tasks": 43,
@@ -567,7 +584,8 @@
       0.186,
       0.512
      ],
-     "p_mcnemar": 0.0007
+     "p_mcnemar": 0.0007,
+     "p_exact": 0.000729
     }
    },
    "descriptive": {
@@ -582,7 +600,8 @@
       0.406,
       0.656
      ],
-     "p_mcnemar": 0.0
+     "p_mcnemar": 0.0,
+     "p_exact": 1.16e-10
     },
     "id_ask2_vs_id_ask": {
      "tasks": 64,
@@ -595,7 +614,8 @@
       -0.016,
       0.203
      ],
-     "p_mcnemar": 0.146
+     "p_mcnemar": 0.146,
+     "p_exact": 0.146
     },
     "id_ask2_vs_id_bare": {
      "tasks": 64,
@@ -608,7 +628,8 @@
       0.297,
       0.578
      ],
-     "p_mcnemar": 0.0
+     "p_mcnemar": 0.0,
+     "p_exact": 7.66e-07
     },
     "gap_change_second_wording": {
      "tasks": 64,
@@ -740,7 +761,9 @@
     "second_wording": "the gap persists under the second Indonesian wording",
     "combined": "the gap is not one Indonesian wording's: it held on new requests under both",
     "echo": "no evidence of a difference in empty echoes between the two Indonesian wordings",
-    "gap_change": "no evidence that asking changed the gap (bare arms as the control)"
+    "gap_change": "no evidence that asking changed the gap (bare arms as the control)",
+    "en_ask_vs_en_bare": "raised",
+    "id_ask_vs_id_bare": "raised"
    },
    "without_leaning_tasks": {
     "primary": {
@@ -754,7 +777,8 @@
       0.349,
       0.698
      ],
-     "p_mcnemar": 0.0
+     "p_mcnemar": 0.0,
+     "p_exact": 5.65e-06
     },
     "second_wording": {
      "tasks": 43,
@@ -767,7 +791,8 @@
       0.233,
       0.558
      ],
-     "p_mcnemar": 0.0001
+     "p_mcnemar": 0.0001,
+     "p_exact": 7.63e-05
     }
    },
    "descriptive": {
@@ -782,7 +807,8 @@
       0.359,
       0.609
      ],
-     "p_mcnemar": 0.0
+     "p_mcnemar": 0.0,
+     "p_exact": 9.31e-10
     },
     "id_ask2_vs_id_ask": {
      "tasks": 64,
@@ -795,7 +821,8 @@
       0.062,
       0.312
      ],
-     "p_mcnemar": 0.0075
+     "p_mcnemar": 0.0075,
+     "p_exact": 0.00754
     },
     "id_ask2_vs_id_bare": {
      "tasks": 64,
@@ -808,7 +835,8 @@
       0.25,
       0.516
      ],
-     "p_mcnemar": 0.0
+     "p_mcnemar": 0.0,
+     "p_exact": 1.62e-06
     },
     "gap_change_second_wording": {
      "tasks": 64,
@@ -940,7 +968,9 @@
     "second_wording": "the gap persists under the second Indonesian wording",
     "combined": "the gap is not one Indonesian wording's: it held on new requests under both",
     "echo": "no evidence of a difference in empty echoes between the two Indonesian wordings",
-    "gap_change": "no evidence that asking changed the gap (bare arms as the control)"
+    "gap_change": "no evidence that asking changed the gap (bare arms as the control)",
+    "en_ask_vs_en_bare": "raised",
+    "id_ask_vs_id_bare": "raised"
    },
    "without_leaning_tasks": {
     "primary": {
@@ -954,7 +984,8 @@
       0.349,
       0.698
      ],
-     "p_mcnemar": 0.0
+     "p_mcnemar": 0.0,
+     "p_exact": 5.65e-06
     },
     "second_wording": {
      "tasks": 43,
@@ -967,7 +998,8 @@
       0.186,
       0.512
      ],
-     "p_mcnemar": 0.0007
+     "p_mcnemar": 0.0007,
+     "p_exact": 0.000729
     }
    },
    "descriptive": {
@@ -982,7 +1014,8 @@
       0.375,
       0.625
      ],
-     "p_mcnemar": 0.0
+     "p_mcnemar": 0.0,
+     "p_exact": 4.66e-10
     },
     "id_ask2_vs_id_ask": {
      "tasks": 64,
@@ -995,7 +1028,8 @@
       0.094,
       0.312
      ],
-     "p_mcnemar": 0.0023
+     "p_mcnemar": 0.0023,
+     "p_exact": 0.00235
     },
     "id_ask2_vs_id_bare": {
      "tasks": 64,
@@ -1008,7 +1042,8 @@
       0.297,
       0.578
      ],
-     "p_mcnemar": 0.0
+     "p_mcnemar": 0.0,
+     "p_exact": 7.66e-07
     },
     "gap_change_second_wording": {
      "tasks": 64,
@@ -1140,7 +1175,9 @@
     "second_wording": "the gap persists under the second Indonesian wording",
     "combined": "the gap is not one Indonesian wording's: it held on new requests under both",
     "echo": "no evidence of a difference in empty echoes between the two Indonesian wordings",
-    "gap_change": "no evidence that asking changed the gap (bare arms as the control)"
+    "gap_change": "no evidence that asking changed the gap (bare arms as the control)",
+    "en_ask_vs_en_bare": "raised",
+    "id_ask_vs_id_bare": "raised"
    },
    "without_leaning_tasks": {
     "primary": {
@@ -1154,7 +1191,8 @@
       0.186,
       0.581
      ],
-     "p_mcnemar": 0.0009
+     "p_mcnemar": 0.0009,
+     "p_exact": 0.000911
     },
     "second_wording": {
      "tasks": 43,
@@ -1167,7 +1205,8 @@
       0.233,
       0.558
      ],
-     "p_mcnemar": 0.0001
+     "p_mcnemar": 0.0001,
+     "p_exact": 7.63e-05
     }
    },
    "descriptive": {
@@ -1182,7 +1221,8 @@
       0.391,
       0.641
      ],
-     "p_mcnemar": 0.0
+     "p_mcnemar": 0.0,
+     "p_exact": 2.33e-10
     },
     "id_ask2_vs_id_ask": {
      "tasks": 64,
@@ -1195,7 +1235,8 @@
       -0.047,
       0.188
      ],
-     "p_mcnemar": 0.3018
+     "p_mcnemar": 0.3018,
+     "p_exact": 0.302
     },
     "id_ask2_vs_id_bare": {
      "tasks": 64,
@@ -1208,7 +1249,8 @@
       0.25,
       0.516
      ],
-     "p_mcnemar": 0.0
+     "p_mcnemar": 0.0,
+     "p_exact": 1.62e-06
     },
     "gap_change_second_wording": {
      "tasks": 64,

@@ -171,6 +171,27 @@ def test_holm_is_over_the_six_and_uses_the_unrounded_p(monkeypatch):
         monkeypatch.setattr(d.mt, "mcnemar_p", lambda x, y, p=p: p if (x, y) == (39, 0) else 1.0)
         fam = d.tests(labels(counts(35, 6, 61, 22, 25)), answers({"id-ask": 64}))["family"]
         assert fam["primary_en_ask_vs_id_ask"]["holm_rejected"] is rejected  # unrounded p
+    # the readings follow Holm, not p < 0.05: at 0.02 the primary is not rejected (first step
+    # 0.05 / 6) and its interval stays wide, so "not shown"; the second wording at 0.02 too
+    monkeypatch.setattr(d.mt, "mcnemar_p", lambda x, y: 0.02)
+    st = d.tests(labels(counts(35, 6, 61, 22, 25)), answers({"id-ask": 64}))
+    r = st["readings"]
+    assert not any(row["holm_rejected"] for row in st["family"].values())
+    assert r["primary"].startswith("not shown either way")
+    assert r["second_wording"].startswith("not shown under the second wording")
+    assert r["echo"].startswith("no evidence")
+    assert r["en_ask_vs_en_bare"] == r["id_ask_vs_id_bare"] == "no evidence"
+
+
+def test_combined_and_the_ask_vs_bare_readings():
+    assert d.combined("gap", "unclear") == "mixed: see the parts"
+    assert d.combined("unclear", "closed") == "mixed: see the parts"
+    st = d.tests(labels(counts(35, 6, 61, 22, 25)), answers())
+    assert st["readings"]["en_ask_vs_en_bare"] == "raised"
+    st = d.tests(labels(counts(40, 30, 5, 2, 2)), answers())
+    assert st["readings"]["en_ask_vs_en_bare"] == "lowered (direction not registered)"
+    row = st["descriptive"]["en_bare_vs_id_bare"]
+    assert row["p_exact"] == float(f"{mt.mcnemar_p(row['first_only'], row['second_only']):.3g}")
 
 
 def test_power_grid(monkeypatch):
