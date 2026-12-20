@@ -239,8 +239,8 @@ stated, which stops use up the retry, and the labelling brief's "don't open any 
 
 ## After the run (appended; the text above is unchanged)
 
-- **The run went as registered**, with no stop and no retry: the answer step started at
-  05:47:59 by the PC's clock (registration `34d1d3e` committed 05:41:14, push returned 05:41:18,
+- **The run went as registered**, with no stop and no retry: the answer step was launched at
+  05:47:59 by the PC's clock (its run record starts at 22:48:00 UTC; registration `34d1d3e` committed 05:41:14, push returned 05:41:18,
   CI run 50689992824 created 22:41:20 UTC; the PC was about 7 s ahead of GitHub's `Date` header);
   commit 18.6 and 18.7 GB before the two loads, one cache-off line each, no failed request, peak
   15.41 GB RAM / 31.44 GB commit, the watchdog did not act; the answers were committed in

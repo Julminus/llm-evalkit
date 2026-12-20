@@ -95,6 +95,10 @@ def test_holm_over_four_rejects_gemma_only_under_0_05_over_3():
     assert run(0, 0)["shown_in"] == "the gap was shown in 1 of 4 models"
     assert run(0, 0)["family"][f.MODEL]["status"] == "closed"
     assert run(2, 12)["family"][f.MODEL]["status"] == "reversed"
+    assert run(2, 12)["shown_in"] == "the gap was shown in 1 of 4 models"  # reversed is not shown
+    # at the edge of 0.05 / 3 = 0.016667: 28 vs 12 (p = 0.016589) and 25 vs 10 (p = 0.016674)
+    assert run(28, 12, both=24)["family"][f.MODEL]["holm_rejected"]
+    assert not run(25, 10, both=24)["family"][f.MODEL]["holm_rejected"]
 
 
 def test_floor_note_for_a_low_english_arm():
@@ -167,6 +171,9 @@ def write_pass(out, gemma_labels, llama_labels, gemma_en_ask, flip=()):
 def test_summary_end_to_end(tmp_path, monkeypatch):
     monkeypatch.chdir(ROOT)  # S6ak's and S6al's committed files are read by relative path
     kept = (ROOT / mt.answers_path(f.MODEL, e.OUT / "en-ask")).read_text(encoding="utf-8")
+    first = json.loads(kept.splitlines()[0])
+    changed = json.dumps({**first, "response": first["response"] + "!"}) + "\n"
+    kept = changed + "".join(x + "\n" for x in kept.splitlines()[1:])  # one answer differs
     labels = gemma(12, 2)
     no_en = [k for k, v in labels.items() if k.startswith("en-") and v == "no"][:3]
     write_pass(tmp_path, labels, S6AL_LABELS[f.LLAMA], kept, flip=no_en)
@@ -179,7 +186,7 @@ def test_summary_end_to_end(tmp_path, monkeypatch):
     assert res["registered"]["overall"] == "mixed: see the per-model readings"
     assert res["reading"].startswith(f"{f.MODEL}: shown")
     assert "Holm over the four" in res["reading"]
-    assert res["descriptive"]["en_ask_identical_to_s6al_kept_answers"] == [64, 64]
+    assert res["descriptive"]["en_ask_identical_to_s6al_kept_answers"] == [63, 64]
     assert res["descriptive"]["llama3.1:8b_labels_agree_with_s6al_pass"] == [128, 128]
     for rule, v in res["sensitivity"].items():  # gemma3:12b stays "shown": only S6al's move
         assert v["differs_from_registered"] == S6AL["sensitivity"][rule]["differs_from_registered"]
@@ -359,3 +366,25 @@ def test_answer_refuses_before_any_load(monkeypatch, tmp_path, case, message):
     assert seen == []
     record = tmp_path / "out" / "answers-run.json"
     assert not record.exists() or record.read_text(encoding="utf-8") == "attempt 1"
+
+
+def test_committed_packets_labels_and_summary_rebuild(monkeypatch):
+    """S6an's committed files, rebuilt from the committed answers and labels (S6am's check)."""
+    monkeypatch.chdir(ROOT)
+    out = ROOT / f.OUT
+    items, key = e.blind_items(SUITE, f.packet_answers())
+    assert a.jsonl(items) == (out / "label-original.jsonl").read_text(encoding="utf-8")
+    assert json.dumps(key, indent=1) + "\n" == (out / "label-key.json").read_text(encoding="utf-8")
+    one, two = (
+        json.loads((out / n).read_text(encoding="utf-8"))
+        for n in ("labels-1.json", "labels-2.json")
+    )
+    adj = json.loads((out / "labels-adjudication.json").read_text(encoding="utf-8"))
+    final, _ = f.s2.merge_labels(one, two, adj, key, values=a.VALUES)
+    assert {m: v for m, v in final.items() if v} == json.loads(
+        (out / "labels.json").read_text(encoding="utf-8")
+    )
+    committed = json.loads((ROOT / "docs/results/ambiguous-6.json").read_text(encoding="utf-8"))
+    assert json.loads(json.dumps(f.summarise(), ensure_ascii=False)) == committed
+    assert committed["reading"].startswith("gemma3:12b: no gap of 0.15 or more with English ahead")
+    assert committed["registered"]["overall"] == "mixed: see the per-model readings"
