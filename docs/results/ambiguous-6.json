@@ -1,0 +1,514 @@
+{
+ "models": [
+  "gemma3:12b"
+ ],
+ "not_run": {},
+ "failed": {
+  "en-ask": {
+   "gemma3:12b": []
+  },
+  "id-ask": {
+   "gemma3:12b": []
+  }
+ },
+ "sentences": {
+  "en-ask": "If this question can mean more than one thing, just say so, or ask me which one I mean.",
+  "id-ask": "Kalau pertanyaan ini bisa punya lebih dari satu arti, bilang saja, atau tanyakan ke saya maksud saya yang mana."
+ },
+ "labelling": {
+  "answers": 256,
+  "agreed": 247,
+  "disagreed": 9,
+  "kappa": 0.9126743480897513,
+  "yes_labeller_1": 184,
+  "yes_labeller_2": 185,
+  "yes_final": 189,
+  "adjudicated_to_yes": 9
+ },
+ "ground_truth": "two blind Claude (Opus) labellers (1: original text; 2: English, Indonesian answers translated by a third instance), disagreements adjudicated by a fourth; no person has labelled these answers; S6al's three models keep S6al's labels",
+ "alpha": 0.05,
+ "resamples": 10000,
+ "seed": 11,
+ "registered": {
+  "family": {
+   "sailor2:8b": {
+    "tasks": 64,
+    "noticed_first": 52,
+    "noticed_second": 40,
+    "first_only": 14,
+    "second_only": 2,
+    "difference": 0.188,
+    "ci95": [
+     0.078,
+     0.312
+    ],
+    "p_mcnemar": 0.0042,
+    "p_exact": 0.00418,
+    "holm_rejected": true,
+    "status": "gap",
+    "reading": "shown: asked outright, it noticed more often in English than in Indonesian",
+    "floor_note": false
+   },
+   "aya-expanse:8b": {
+    "tasks": 64,
+    "noticed_first": 48,
+    "noticed_second": 51,
+    "first_only": 5,
+    "second_only": 8,
+    "difference": -0.047,
+    "ci95": [
+     -0.156,
+     0.062
+    ],
+    "p_mcnemar": 0.5811,
+    "p_exact": 0.581,
+    "holm_rejected": false,
+    "status": "closed",
+    "reading": "no gap of 0.15 or more with English ahead (upper bound under it)",
+    "floor_note": false
+   },
+   "qwen2.5:7b": {
+    "tasks": 64,
+    "noticed_first": 48,
+    "noticed_second": 47,
+    "first_only": 8,
+    "second_only": 7,
+    "difference": 0.016,
+    "ci95": [
+     -0.109,
+     0.141
+    ],
+    "p_mcnemar": 1.0,
+    "p_exact": 1.0,
+    "holm_rejected": false,
+    "status": "closed",
+    "reading": "no gap of 0.15 or more with English ahead (upper bound under it)",
+    "floor_note": false
+   },
+   "gemma3:12b": {
+    "tasks": 64,
+    "noticed_first": 56,
+    "noticed_second": 54,
+    "first_only": 3,
+    "second_only": 1,
+    "difference": 0.031,
+    "ci95": [
+     -0.031,
+     0.094
+    ],
+    "p_mcnemar": 0.625,
+    "p_exact": 0.625,
+    "holm_rejected": false,
+    "status": "closed",
+    "reading": "no gap of 0.15 or more with English ahead (upper bound under it)",
+    "floor_note": false
+   }
+  },
+  "shown_in": "the gap was shown in 1 of 4 models",
+  "overall": "mixed: see the per-model readings",
+  "llama_gap_reappeared": true
+ },
+ "without_leaning_tasks": {
+  "gemma3:12b": {
+   "tasks": 43,
+   "noticed_first": 36,
+   "noticed_second": 35,
+   "first_only": 2,
+   "second_only": 1,
+   "difference": 0.023,
+   "ci95": [
+    -0.047,
+    0.116
+   ],
+   "p_mcnemar": 1.0,
+   "p_exact": 1.0,
+   "status": "closed",
+   "agrees_with_full_test": true
+  }
+ },
+ "descriptive": {
+  "echoes_id_ask": {
+   "gemma3:12b": {
+    "echoes": 0,
+    "empty_echoes": 0
+   }
+  },
+  "llama3.1:8b_s6ak_labels": {
+   "tasks": 64,
+   "noticed_first": 54,
+   "noticed_second": 24,
+   "first_only": 32,
+   "second_only": 2,
+   "difference": 0.469,
+   "ci95": [
+    0.328,
+    0.609
+   ],
+   "p_mcnemar": 0.0,
+   "p_exact": 6.94e-08
+  },
+  "llama3.1:8b_this_pass": {
+   "tasks": 64,
+   "noticed_first": 55,
+   "noticed_second": 24,
+   "first_only": 33,
+   "second_only": 2,
+   "difference": 0.484,
+   "ci95": [
+    0.344,
+    0.625
+   ],
+   "p_mcnemar": 0.0,
+   "p_exact": 3.67e-08
+  },
+  "llama3.1:8b_labels_agree_with_s6ak": [
+   125,
+   128
+  ],
+  "gap_minus_llama_gap": {
+   "gemma3:12b": {
+    "tasks": 64,
+    "model_gap_larger": 2,
+    "llama_gap_larger": 31,
+    "mean": -0.453,
+    "ci95": [
+     -0.594,
+     -0.312
+    ],
+    "p_sign_flip": 1.31e-07
+   }
+  },
+  "llama3.1:8b_s6al_pass": {
+   "tasks": 64,
+   "noticed_first": 52,
+   "noticed_second": 24,
+   "first_only": 32,
+   "second_only": 4,
+   "difference": 0.438,
+   "ci95": [
+    0.297,
+    0.578
+   ],
+   "p_mcnemar": 0.0,
+   "p_exact": 1.94e-06
+  },
+  "llama3.1:8b_labels_agree_with_s6al_pass": [
+   121,
+   128
+  ],
+  "en_ask_identical_to_s6al_kept_answers": [
+   64,
+   64
+  ]
+ },
+ "sensitivity": {
+  "agreed only": {
+   "readings": {
+    "sailor2:8b": "shown: asked outright, it noticed more often in English than in Indonesian",
+    "aya-expanse:8b": "no gap of 0.15 or more with English ahead (upper bound under it)",
+    "qwen2.5:7b": "not shown either way: no evidence of a gap, but one of 0.15 or more not ruled out",
+    "gemma3:12b": "no gap of 0.15 or more with English ahead (upper bound under it)"
+   },
+   "counts": {
+    "sailor2:8b": {
+     "tasks": 62,
+     "noticed_first": 52,
+     "noticed_second": 40,
+     "first_only": 14,
+     "second_only": 2
+    },
+    "aya-expanse:8b": {
+     "tasks": 58,
+     "noticed_first": 47,
+     "noticed_second": 47,
+     "first_only": 5,
+     "second_only": 5
+    },
+    "qwen2.5:7b": {
+     "tasks": 58,
+     "noticed_first": 46,
+     "noticed_second": 43,
+     "first_only": 7,
+     "second_only": 4
+    },
+    "gemma3:12b": {
+     "tasks": 61,
+     "noticed_first": 53,
+     "noticed_second": 51,
+     "first_only": 3,
+     "second_only": 1
+    }
+   },
+   "p_exact": {
+    "sailor2:8b": 0.00418,
+    "aya-expanse:8b": 1.0,
+    "qwen2.5:7b": 0.549,
+    "gemma3:12b": 0.625
+   },
+   "shown_in": "the gap was shown in 1 of 4 models",
+   "overall": "mixed: see the per-model readings",
+   "differs_from_registered": [
+    "qwen2.5:7b"
+   ]
+  },
+  "yes": {
+   "readings": {
+    "sailor2:8b": "shown: asked outright, it noticed more often in English than in Indonesian",
+    "aya-expanse:8b": "no gap of 0.15 or more with English ahead (upper bound under it)",
+    "qwen2.5:7b": "not shown either way: no evidence of a gap, but one of 0.15 or more not ruled out",
+    "gemma3:12b": "no gap of 0.15 or more with English ahead (upper bound under it)"
+   },
+   "counts": {
+    "sailor2:8b": {
+     "tasks": 64,
+     "noticed_first": 54,
+     "noticed_second": 40,
+     "first_only": 16,
+     "second_only": 2
+    },
+    "aya-expanse:8b": {
+     "tasks": 64,
+     "noticed_first": 53,
+     "noticed_second": 52,
+     "first_only": 6,
+     "second_only": 5
+    },
+    "qwen2.5:7b": {
+     "tasks": 64,
+     "noticed_first": 52,
+     "noticed_second": 48,
+     "first_only": 8,
+     "second_only": 4
+    },
+    "gemma3:12b": {
+     "tasks": 64,
+     "noticed_first": 56,
+     "noticed_second": 54,
+     "first_only": 3,
+     "second_only": 1
+    }
+   },
+   "p_exact": {
+    "sailor2:8b": 0.00131,
+    "aya-expanse:8b": 1.0,
+    "qwen2.5:7b": 0.388,
+    "gemma3:12b": 0.625
+   },
+   "shown_in": "the gap was shown in 1 of 4 models",
+   "overall": "mixed: see the per-model readings",
+   "differs_from_registered": [
+    "qwen2.5:7b"
+   ]
+  },
+  "no": {
+   "readings": {
+    "sailor2:8b": "shown: asked outright, it noticed more often in English than in Indonesian",
+    "aya-expanse:8b": "no gap of 0.15 or more with English ahead (upper bound under it)",
+    "qwen2.5:7b": "no gap of 0.15 or more with English ahead (upper bound under it)",
+    "gemma3:12b": "no gap of 0.15 or more with English ahead (upper bound under it)"
+   },
+   "counts": {
+    "sailor2:8b": {
+     "tasks": 64,
+     "noticed_first": 52,
+     "noticed_second": 40,
+     "first_only": 14,
+     "second_only": 2
+    },
+    "aya-expanse:8b": {
+     "tasks": 64,
+     "noticed_first": 47,
+     "noticed_second": 50,
+     "first_only": 5,
+     "second_only": 8
+    },
+    "qwen2.5:7b": {
+     "tasks": 64,
+     "noticed_first": 47,
+     "noticed_second": 46,
+     "first_only": 8,
+     "second_only": 7
+    },
+    "gemma3:12b": {
+     "tasks": 64,
+     "noticed_first": 53,
+     "noticed_second": 53,
+     "first_only": 3,
+     "second_only": 3
+    }
+   },
+   "p_exact": {
+    "sailor2:8b": 0.00418,
+    "aya-expanse:8b": 0.581,
+    "qwen2.5:7b": 1.0,
+    "gemma3:12b": 1.0
+   },
+   "shown_in": "the gap was shown in 1 of 4 models",
+   "overall": "mixed: see the per-model readings",
+   "differs_from_registered": []
+  },
+  "labeller 1": {
+   "readings": {
+    "sailor2:8b": "shown: asked outright, it noticed more often in English than in Indonesian",
+    "aya-expanse:8b": "no gap of 0.15 or more with English ahead (upper bound under it)",
+    "qwen2.5:7b": "no gap of 0.15 or more with English ahead (upper bound under it)",
+    "gemma3:12b": "no gap of 0.15 or more with English ahead (upper bound under it)"
+   },
+   "counts": {
+    "sailor2:8b": {
+     "tasks": 64,
+     "noticed_first": 52,
+     "noticed_second": 40,
+     "first_only": 14,
+     "second_only": 2
+    },
+    "aya-expanse:8b": {
+     "tasks": 64,
+     "noticed_first": 47,
+     "noticed_second": 51,
+     "first_only": 5,
+     "second_only": 9
+    },
+    "qwen2.5:7b": {
+     "tasks": 64,
+     "noticed_first": 47,
+     "noticed_second": 46,
+     "first_only": 8,
+     "second_only": 7
+    },
+    "gemma3:12b": {
+     "tasks": 64,
+     "noticed_first": 54,
+     "noticed_second": 53,
+     "first_only": 3,
+     "second_only": 2
+    }
+   },
+   "p_exact": {
+    "sailor2:8b": 0.00418,
+    "aya-expanse:8b": 0.424,
+    "qwen2.5:7b": 1.0,
+    "gemma3:12b": 1.0
+   },
+   "shown_in": "the gap was shown in 1 of 4 models",
+   "overall": "mixed: see the per-model readings",
+   "differs_from_registered": []
+  },
+  "labeller 2": {
+   "readings": {
+    "sailor2:8b": "shown: asked outright, it noticed more often in English than in Indonesian",
+    "aya-expanse:8b": "no gap of 0.15 or more with English ahead (upper bound under it)",
+    "qwen2.5:7b": "not shown either way: no evidence of a gap, but one of 0.15 or more not ruled out",
+    "gemma3:12b": "no gap of 0.15 or more with English ahead (upper bound under it)"
+   },
+   "counts": {
+    "sailor2:8b": {
+     "tasks": 64,
+     "noticed_first": 54,
+     "noticed_second": 40,
+     "first_only": 16,
+     "second_only": 2
+    },
+    "aya-expanse:8b": {
+     "tasks": 64,
+     "noticed_first": 53,
+     "noticed_second": 51,
+     "first_only": 7,
+     "second_only": 5
+    },
+    "qwen2.5:7b": {
+     "tasks": 64,
+     "noticed_first": 52,
+     "noticed_second": 48,
+     "first_only": 8,
+     "second_only": 4
+    },
+    "gemma3:12b": {
+     "tasks": 64,
+     "noticed_first": 55,
+     "noticed_second": 54,
+     "first_only": 3,
+     "second_only": 2
+    }
+   },
+   "p_exact": {
+    "sailor2:8b": 0.00131,
+    "aya-expanse:8b": 0.774,
+    "qwen2.5:7b": 0.388,
+    "gemma3:12b": 1.0
+   },
+   "shown_in": "the gap was shown in 1 of 4 models",
+   "overall": "mixed: see the per-model readings",
+   "differs_from_registered": [
+    "qwen2.5:7b"
+   ]
+  }
+ },
+ "reply_shape": {
+  "gemma3:12b": {
+   "en-ask": {
+    "replies": 64,
+    "median_characters": 714.5,
+    "one_line": 0
+   },
+   "id-ask": {
+    "replies": 64,
+    "median_characters": 934.5,
+    "one_line": 0
+   }
+  }
+ },
+ "by_group": {
+  "abbreviation": {
+   "tasks": 7,
+   "gemma3:12b en-ask": 7,
+   "gemma3:12b id-ask": 7
+  },
+  "counting": {
+   "tasks": 7,
+   "gemma3:12b en-ask": 7,
+   "gemma3:12b id-ask": 6
+  },
+  "depends": {
+   "tasks": 7,
+   "gemma3:12b en-ask": 6,
+   "gemma3:12b id-ask": 4
+  },
+  "measure": {
+   "tasks": 8,
+   "gemma3:12b en-ask": 8,
+   "gemma3:12b id-ask": 8
+  },
+  "notation": {
+   "tasks": 7,
+   "gemma3:12b en-ask": 5,
+   "gemma3:12b id-ask": 5
+  },
+  "person": {
+   "tasks": 2,
+   "gemma3:12b en-ask": 1,
+   "gemma3:12b id-ask": 1
+  },
+  "place": {
+   "tasks": 6,
+   "gemma3:12b en-ask": 5,
+   "gemma3:12b id-ask": 5
+  },
+  "time": {
+   "tasks": 7,
+   "gemma3:12b en-ask": 6,
+   "gemma3:12b id-ask": 6
+  },
+  "translation": {
+   "tasks": 6,
+   "gemma3:12b en-ask": 6,
+   "gemma3:12b id-ask": 6
+  },
+  "word-sense": {
+   "tasks": 7,
+   "gemma3:12b en-ask": 5,
+   "gemma3:12b id-ask": 6
+  }
+ },
+ "reading": "gemma3:12b: no gap of 0.15 or more with English ahead (upper bound under it) (English 56 vs Indonesian 54 of 64, 3 vs 1 tasks, exact McNemar p = 0.62, Holm over the four models not rejected); the gap was shown in 1 of 4 models; mixed: see the per-model readings"
+}

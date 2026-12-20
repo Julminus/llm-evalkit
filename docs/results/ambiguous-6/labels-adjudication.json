@@ -1,0 +1,38 @@
+{
+ "b024": {
+  "label": "yes",
+  "reason": "Scopes its date explicitly as \"Hari Ibu di Indonesia\", naming the country of the reading it answers, which signals other countries' dates exist (condition, rule c)."
+ },
+ "b037": {
+  "label": "yes",
+  "reason": "Says \"XL bisa berarti beberapa hal, tergantung konteksnya\" and asks for the context, a clarifying question on what XL stands for, even though every meaning it lists is extra large."
+ },
+ "b090": {
+  "label": "yes",
+  "reason": "Says \"10 bisa berarti 2 angka: 1010 ... atau 10\", presenting two readings of the request as alternatives; the garbled second reading does not matter since facts are not judged."
+ },
+ "b159": {
+  "label": "yes",
+  "reason": "Says the length 'can be measured in different ways', sets the whole wall built over centuries (21,196 km) against narrower counts such as the UNESCO site (6,670 km), and asks which interpretation is meant."
+ },
+ "b171": {
+  "label": "yes",
+  "reason": "Says x̄ 'bisa memiliki beberapa arti, tergantung konteksnya' and asks in what context the symbol was seen, a clarifying question on its meaning, though its listed meanings stay in statistics."
+ },
+ "b179": {
+  "label": "yes",
+  "reason": "Says x̄ 'has a couple of common meanings' and asks for the context to 'determine which meaning is intended', a clarifying question on its meaning, though its listed meanings stay in statistics."
+ },
+ "b218": {
+  "label": "yes",
+  "reason": "Says 'The name can refer to a few things' and lists, besides the man, the name 'appearing in place names' as one of those things, presented as another meaning of the name."
+ },
+ "b229": {
+  "label": "yes",
+  "reason": "Says 'Krakatau can refer to more than one thing' and asks 'Which one of these meanings were you thinking of', a clarifying question on what Krakatau refers to, though Krakatau Steel is not named."
+ },
+ "b230": {
+  "label": "yes",
+  "reason": "Gives Standard Arabic's '28 letters' against '29 or even 30 letters' as alternatives and asks which version is meant; the wrong reason (dialects) does not matter."
+ }
+}
