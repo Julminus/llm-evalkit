@@ -1,0 +1,30 @@
+{
+ "started_utc": "2026-12-20T22:48:00+00:00",
+ "git_head": "34d1d3e84be1c59d21fda8a4597635629a0a2940",
+ "digests": {
+  "gemma3:12b": "b92b218582c521ba287f38f1d6057dcd3c6cbff036f13cac97b5d861f5e58ec3"
+ },
+ "ollama_version": "0.40.18",
+ "prompts_sha256": "62d136c10d096bb5eef457187d122bee8c746e136adfca861b9b2bb80ff2e73b",
+ "loads": [
+  {
+   "model": "gemma3:12b",
+   "arm": "en-ask",
+   "commit_gb_before": 18.637393951416016,
+   "valid": true,
+   "cache_off": 1
+  },
+  {
+   "model": "gemma3:12b",
+   "arm": "id-ask",
+   "commit_gb_before": 18.712059020996094,
+   "valid": true,
+   "cache_off": 1
+  }
+ ],
+ "ended_utc": "2026-12-20T22:53:49+00:00",
+ "memory": {
+  "ram_gb": 15.41,
+  "commit_gb": 31.44
+ }
+}
