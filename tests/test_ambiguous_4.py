@@ -190,8 +190,12 @@ def test_combined_and_the_ask_vs_bare_readings():
     assert st["readings"]["en_ask_vs_en_bare"] == "raised"
     st = d.tests(labels(counts(40, 30, 5, 2, 2)), answers())
     assert st["readings"]["en_ask_vs_en_bare"] == "lowered (direction not registered)"
-    row = st["descriptive"]["en_bare_vs_id_bare"]
-    assert row["p_exact"] == float(f"{mt.mcnemar_p(row['first_only'], row['second_only']):.3g}")
+    # en-bare noticed 40 tasks, id-bare 30: 10 against 0, exact p = 2 * 0.5**10, by hand
+    assert st["descriptive"]["en_bare_vs_id_bare"]["p_exact"] == 0.00195
+    st = d.tests(labels(counts(0, 0, 64, 0, 0)), answers())
+    assert set(st["without_leaning_tasks"]) == {"primary", "second_wording"}
+    for row in st["without_leaning_tasks"].values():
+        assert row["p_exact"] == 2.27e-13  # 43 against 0: 2 * 0.5**43
 
 
 def test_power_grid(monkeypatch):
