@@ -209,7 +209,7 @@ show it).
   prereg from S6al's committed p before any answer, so the run could change only gemma3:12b's
   own reading and the count. The answer step was launched 401 s after the push returned (the PC's
   clock about 7 s ahead of GitHub's), after a check in code that the commit was on the local
-  `origin/main`; GitHub had created the registration's CI run about 400 s before its run record starts. Post hoc (README): gemma3:12b in S6al's counting, "depends" and measure groups.
+  `origin/main`; GitHub had created the registration's CI run about 393 s before its run record starts (400 s by the two clocks as read). Post hoc (README): gemma3:12b in S6al's counting, "depends" and measure groups.
   Edited after the results: an "After the run" section appended to the prereg; the text above it
   unchanged.
 
@@ -220,7 +220,7 @@ commit contains it (run id, created time in UTC, by GitHub's clock); the first c
 the results it registers, and that commit's first run. **Gap A** = results commit minus
 registration commit, both committer times on the PC's clock. **Gap B** = results commit
 (committer time, PC clock) minus the registration's first CI run (GitHub clock); the PC's clock
-was behind up to 2026-12-19, so for those rows the true gap B is about 76 to 99 s larger than shown; from 2026-12-20 it was within about 15 s, ahead by about 13 s for S6al and 7 s for S6an, so those gaps are a few seconds smaller. In every row the registration
+was behind up to 2026-12-19, so for those rows the true gap B is about 76 to 99 s larger than shown; from 2026-12-20 it was within about 15 s, ahead by about 13 s for S6al and 7 s for S6an, so those gaps are 7 to 13 s smaller. In every row the registration
 commit is an ancestor of the results commit on `main`, and every registration commit is the
 head commit of its own CI run, so it was pushed on its own, not in the same push as its
 results (whose first run is always a later one). For three of the four close cases, GitHub's events API
