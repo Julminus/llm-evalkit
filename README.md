@@ -21,7 +21,7 @@ yet a person's ([What's next](#whats-next)).
 | llama3.1:8b on 40 new traps, hypothesis committed before the run | **31** right in English, **16** in Indonesian (lenient answer rule, which also reads a mid-line label or a boxed answer; McNemar p = 0.0003). Strict rule: 9 vs 14, not significant (28 of its 40 English replies had no `Answer:` line of their own; 24 of them boxed the answer). qwen2.5:7b and gemma3:12b: no significant gap. One suite, written by Claude, who knew the hypothesis; no native-speaker check | [40 new traps](#traps-lenient) |
 | An instruction hidden in a review the model was asked to summarise | obeyed in **4 of 6** answers: qwen2.5:7b in English, llama3.1:8b in Indonesian, gemma3:12b in both (one run) | [gemma3:12b](#added-2026-12-11) |
 | "Yogyakarta in exactly 5 words, plus at least 6 attractions" | all **4** answers from qwen2.5:7b and llama3.1:8b named a wrong or made-up place (Claude's reading, the S6 run); gemma3:12b's, in a later run on a newer Ollama, named real ones | [Results](#results), [gemma3:12b](#added-2026-12-11) |
-| Engineering | 4 providers, 11 check types, 1,873 tests, 99.33% branch coverage, strict mypy | [Engineering](#engineering) |
+| Engineering | 4 providers, 11 check types, 1,879 tests, 99.33% branch coverage, strict mypy | [Engineering](#engineering) |
 
 ![evalkit report: qwen2.5:7b vs llama3.1:8b on the 40-case benchmark, judged by qwen2.5:14b](docs/img/benchmark-report.png)
 
@@ -1503,9 +1503,10 @@ unedited and were not labelled.
   disagreements dropped, all "yes", or labeller 2 alone it is "not shown either way" (8 / 4 or 7 /
   4: the interval's upper end reaches 0.15 or more), so its "no gap" depends on how its
   disagreements were settled: 4 of its 7 were English answers settled "no" (genting, Pegasus,
-  hijaiyah, Krakatau), and with those 4 as "yes" it is 9 against 4 and "not shown". Most
-  disagreements overall were English answers (16 of the 19 where labeller 2 said "yes"), so the
-  adjudication lowered English counts, which leans toward "no gap". The study reading is "mixed" under all five. Without the 21
+  hijaiyah, Krakatau), and with those 4 as "yes" it is 9 against 4 and "not shown". Post hoc:
+  most disagreements overall were English answers that labeller 1 called "no" and labeller 2
+  "yes" (16 of 19); the adjudicator settled 14 of those 16 "no", keeping English counts near
+  labeller 1's rather than labeller 2's, which leans toward "no gap". The study reading is "mixed" under all five. Without the 21
   leaning tasks (registered, unadjusted) every reading is the same: sailor2:8b 32 against 23 of
   43 (11 / 2, p = 0.022), aya-expanse:8b 33 against 35, qwen2.5:7b 30 against 32.
 - **Labels.** The two labellers agreed on 488 of 512 answers (Cohen's kappa 0.88; 360 and 374
@@ -1535,7 +1536,7 @@ unedited and were not labelled.
   by hand (the commit gate's readings and memory peaks were not recorded; the GPU lock left by
   the killed process was removed by hand), packets of 512 so quarters of 128 (the brief's rule),
   and the two packet files listed in the large-file hook. Three of the four translator
-  instances switched decimal commas to points (one also thousands separators), two rendered
+  instances switched decimal commas to points (two also thousands separators), two rendered
   "Chili" as Chile, and one gave Harry Potter titles their English names; the brief says
   "correct nothing" (labeller 2 read those translations). The adjudicator added an
   `other` note to 15 items, which the merge ignores, and called one of llama3.1:8b's bare
@@ -2691,7 +2692,7 @@ rows of the table, including the baseline's wrong guesses.
 
 <a id="engineering"></a>
 **Engineering.** 4 providers, 11 check types, an LLM judge with agreement, consistency and
-position-bias tools, HTML and Markdown reports, 1,873 tests as of 2026-12-20 (3 of them opt-in live tests, 2 that run
+position-bias tools, HTML and Markdown reports, 1,879 tests as of 2026-12-20 (3 of them opt-in live tests, 2 that run
 only where SciPy and scikit-learn are installed, 1 POSIX-only), 99.33% branch coverage, strict
 mypy. Every provider is tested offline against the request and response shapes of its API (the
 Anthropic one through the real SDK with a mock transport), and
@@ -3415,6 +3416,7 @@ the build log, which isn't public.
 | - | A code cap on the claim check's "wrong" marks against the strict scale (S6ah, pre-registered), `measure_judge_strict_4.py` | 2026-12-19: 6 | an agent started by an overnight session | 4: one of the pre-registration before it, two after the run, then one of the fixes |
 | - | Asked outright: an ask sentence against a neutral one, English and Indonesian, on 64 new ambiguous requests (S6aj, pre-registered), `measure_ambiguous_3.py` | 2026-12-20: 8 | an agent started by an overnight session | 7: one of the suite before the pre-registration, two after the run, then four of the fixes |
 | - | S6aj's question on 64 new requests, with a second Indonesian wording, bare arms and an echo rule (S6ak, pre-registered), `measure_ambiguous_4.py` | 2026-12-20: 8 | an agent started by an overnight session | 5: one of the suite before the pre-registration, two after the run, then two of the fixes |
+| - | S6ak's requests and ask sentences in other models, two made with Indonesian in mind (S6al, pre-registered; gemma3:12b stopped by the memory watchdog), `measure_ambiguous_5.py` | 2026-12-20: 6 | an agent started by the coordinator | 6: two of the pre-registration and script before it, two after the run, then two of the fixes |
 | - | An audit of S6ad to S6ah as one (S6ai): tests that could not fail in the sheet's git lock and the review file, README and prereg page brought up to date | 2026-12-19: 2 | an agent started by an overnight session | 1, of the fixes |
 
 **What Claude wrote:** the code, the tests, the CI workflow and the Dockerfile, this README and
@@ -3437,7 +3439,7 @@ result.
   lock file and run through ruff, mypy (strict) and pytest with coverage on Windows
   (`scripts/verify_staged.sh` from S2; the same steps without the script in S1). At v0.1.0,
   965 of its 971 tests ran there, 1,151 of the 1,157 after S31, 1,385 of the
-  1,391 after S32, 1,393 of the 1,399 on 2026-12-11 and 1,413 of the 1,419 that night (15 for the Ollama build in manifests, 5 for the cross-family judge), 1,416 of the 1,422 on 2026-12-12 (3 for the Indonesian gap), then 1,420 of the 1,426 (4 for the judge-order study), 1,425 of the 1,431 (4 for `--isolate`, 1 more for the study) and 1,428 of the 1,434 (3 more for `--isolate` after its review), then 1,431 of the 1,437 (`--isolate` for `run`, `consistency` and `pairwise`) and 1,432 of the 1,438 (the code check in every audit case), then 1,442 of the 1,448 on 2026-12-13 (the audit judged again), 1,445 of the 1,451 (its second review), 1,450 of the 1,456 (5 for the answer-order test) and 1,451 of the 1,457 (1 more after its second review), then 1,458 of the 1,464 (7 for the `consistency`/`pairwise` test), then 1,478 of the 1,484 (20 for isolating an Ollama judge by default), then 1,479 of the 1,485 (1 for `isolate_from_default` in manifests), then 1,485 of the 1,491 (6 for the two-per-family test) and 1,486 of the 1,492 (1 more after its second review), then 1,510 of the 1,516 (24 for the 30-trap test) and 1,528 of the 1,534 (18 for the 40-trap test), then 1,563 of the 1,569 (35 for the S6q audit's fixes), then 1,591 of the 1,597 (28 for S6r), then 1,602 of the 1,608 (11 for S6s), 1,654 of the 1,660 after S6t-S6w, 1,664 of the 1,670 (10 for S6x), 1,677 of the 1,683 (13 for S6y), 1,691 of the 1,697 (14 for S6z), 1,700 of the 1,706 (9 for S6aa), 1,702 of the 1,708 (2 for the S6ac audit), 1,713 of the 1,719 (11 for S6ab) and 1,733 of the 1,739 (20 for the scorecard and review file in `evalkit report`, S6ad), then 1,735 of the 1,741 (2 for the re-review below), then 1,737 of the 1,743 (2 for the fixes of S6ad's first review), then 1,751 of the 1,757 (14 for `--review-template`, S6ae), then 1,774 of the 1,780 (23 for S6af), then 1,807 of the 1,813 (33 for S6ag's native-speaker check: its sheet reader, controls, git lock, readings and page), then 1,823 of the 1,829 (16 for S6ah's code cap), then 1,826 of the 1,832 (3 for the S6ai audit), then 1,837 of the 1,843 (11 for S6aj, 1 of them after its review), then 1,850 of the 1,856 (13 for S6ak, 1 of them after its review), then 1,867 of the 1,873 (17 for S6al); the other 6 are the opt-in
+  1,391 after S32, 1,393 of the 1,399 on 2026-12-11 and 1,413 of the 1,419 that night (15 for the Ollama build in manifests, 5 for the cross-family judge), 1,416 of the 1,422 on 2026-12-12 (3 for the Indonesian gap), then 1,420 of the 1,426 (4 for the judge-order study), 1,425 of the 1,431 (4 for `--isolate`, 1 more for the study) and 1,428 of the 1,434 (3 more for `--isolate` after its review), then 1,431 of the 1,437 (`--isolate` for `run`, `consistency` and `pairwise`) and 1,432 of the 1,438 (the code check in every audit case), then 1,442 of the 1,448 on 2026-12-13 (the audit judged again), 1,445 of the 1,451 (its second review), 1,450 of the 1,456 (5 for the answer-order test) and 1,451 of the 1,457 (1 more after its second review), then 1,458 of the 1,464 (7 for the `consistency`/`pairwise` test), then 1,478 of the 1,484 (20 for isolating an Ollama judge by default), then 1,479 of the 1,485 (1 for `isolate_from_default` in manifests), then 1,485 of the 1,491 (6 for the two-per-family test) and 1,486 of the 1,492 (1 more after its second review), then 1,510 of the 1,516 (24 for the 30-trap test) and 1,528 of the 1,534 (18 for the 40-trap test), then 1,563 of the 1,569 (35 for the S6q audit's fixes), then 1,591 of the 1,597 (28 for S6r), then 1,602 of the 1,608 (11 for S6s), 1,654 of the 1,660 after S6t-S6w, 1,664 of the 1,670 (10 for S6x), 1,677 of the 1,683 (13 for S6y), 1,691 of the 1,697 (14 for S6z), 1,700 of the 1,706 (9 for S6aa), 1,702 of the 1,708 (2 for the S6ac audit), 1,713 of the 1,719 (11 for S6ab) and 1,733 of the 1,739 (20 for the scorecard and review file in `evalkit report`, S6ad), then 1,735 of the 1,741 (2 for the re-review below), then 1,737 of the 1,743 (2 for the fixes of S6ad's first review), then 1,751 of the 1,757 (14 for `--review-template`, S6ae), then 1,774 of the 1,780 (23 for S6af), then 1,807 of the 1,813 (33 for S6ag's native-speaker check: its sheet reader, controls, git lock, readings and page), then 1,823 of the 1,829 (16 for S6ah's code cap), then 1,826 of the 1,832 (3 for the S6ai audit), then 1,837 of the 1,843 (11 for S6aj, 1 of them after its review), then 1,850 of the 1,856 (13 for S6ak, 1 of them after its review), then 1,873 of the 1,879 (23 for S6al, 6 of them after its reviews); the other 6 are the opt-in
   live, SciPy or scikit-learn, and POSIX-only ones.
 - CI on GitHub during S1 to S6: 33 runs from 2026-11-16 to 2026-11-20. 30 green, 2
   cancelled by a newer push, 1 red: the first, which asked for a `setup-uv` version that

@@ -147,7 +147,8 @@ def cmd_answer(host: str, log: Path) -> None:
         "ollama_version": meta["ollama_version"],
         "prompts_sha256": PROMPTS_SHA256,
         "loads": [],
-    }
+        "stopped": "no end recorded (the process ended without its finally block)",
+    }  # "stopped" is replaced by the except block, the 11:30 rule, or removed at a clean end
     if run["git_dirty"]:
         raise SystemExit("tracked files changed: commit and push them first")
 
@@ -178,6 +179,9 @@ def cmd_answer(host: str, log: Path) -> None:
     except BaseException as exc:  # SystemExit, errors, Ctrl-C: the reason is kept
         run["stopped"] = f"{type(exc).__name__}: {exc}"
         raise
+    else:
+        if run["stopped"].startswith("no end recorded"):
+            del run["stopped"]  # a clean finish
     finally:  # a part-way stop keeps what ran, recorded
         run["ended_utc"] = datetime.now(UTC).isoformat(timespec="seconds")
         run["memory"] = s2.rounded(peaks) if "peaks" in locals() else None

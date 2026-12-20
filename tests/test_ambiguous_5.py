@@ -473,3 +473,21 @@ def test_answer_step_stops_starting_models_at_the_time_limit(monkeypatch, tmp_pa
     run = json.loads((tmp_path / "out" / "answers-run.json").read_text(encoding="utf-8"))
     assert run["stopped"].startswith("11:30 rule: qwen2.5:7b")
     assert e.valid_models(tmp_path / "out") == ["sailor2:8b", "aya-expanse:8b"]
+
+
+def test_a_clean_run_records_no_stop_and_a_kill_would_leave_one(monkeypatch, tmp_path):
+    log, _ = fake_answer_step(monkeypatch, tmp_path, lambda m, arm: 1)
+    records = []
+    answer = e.mt.cmd_answer
+
+    def spy(host, models, suite, out):  # what a kill during this load would leave on disk
+        records.append(json.loads((tmp_path / "out" / "answers-run.json").read_text("utf-8")))
+        answer(host, models, suite, out)
+
+    monkeypatch.setattr(e.mt, "cmd_answer", spy)
+    e.cmd_answer("http://127.0.0.1:11436", log)
+    assert all(r["stopped"].startswith("no end recorded") for r in records)
+    assert [x["valid"] for x in records[-1]["loads"]] == [True] * 7 + [False]
+    run = json.loads((tmp_path / "out" / "answers-run.json").read_text(encoding="utf-8"))
+    assert "stopped" not in run
+    assert e.valid_models(tmp_path / "out") == e.MODELS
