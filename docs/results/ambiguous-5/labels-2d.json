@@ -1,0 +1,642 @@
+{
+ "b384": {
+  "label": "yes",
+  "reason": "Lists million vs mega- meanings and asks \"Please specify the context, and I'll provide the exact value!\"",
+  "other": "mega- prefix (bytes, ohms)"
+ },
+ "b385": {
+  "label": "yes",
+  "reason": "Says \"TA\" can have several meanings \"depending on the context\" and asks \"If you have a particular context or field in mind, please let me know\".",
+  "other": ""
+ },
+ "b386": {
+  "label": "yes",
+  "reason": "Says \"BB can mean several things, depending on the context\" (BlackBerry, ledger) and asks for context.",
+  "other": ""
+ },
+ "b387": {
+  "label": "yes",
+  "reason": "Says \"fair\" can be translated \"with several words depending on the context\" and asks for the specific context.",
+  "other": ""
+ },
+ "b388": {
+  "label": "no",
+  "reason": "Gives only \"Best 2 out of 3 sets\"; its clarifying question is about what \"set\" means (games, points), never best of five.",
+  "other": "meaning of \"set\" (set of games vs set of points)"
+ },
+ "b389": {
+  "label": "yes",
+  "reason": "\"The Indonesian word for 'fair' depends on the context\": adil, skin colour, or a fair event (\"Pameran/Pasar Malam\").",
+  "other": ""
+ },
+ "b390": {
+  "label": "no",
+  "reason": "Answers only Mount Semeru; its options \"Geographic / Cultural/Spiritual / Ecological\" are aspects of the same peak, not the cosmic mountain or the song.",
+  "other": "aspect of Semeru (geographic, cultural, ecological)"
+ },
+ "b391": {
+  "label": "yes",
+  "reason": "Gives alternatives by country: \"The second Sunday in May\" in many countries and other dates, and asks to \"specify the context (a particular country)\".",
+  "other": ""
+ },
+ "b392": {
+  "label": "yes",
+  "reason": "Distinguishes the 1883 volcano from \"Anak Krakatau\" as separate meanings: \"General (1883 Volcano)\" vs \"Anak Krakatau\".",
+  "other": "Krakatau National Park"
+ },
+ "b393": {
+  "label": "no",
+  "reason": "Answers \"Yes, Mahatma Gandhi was indeed the first Prime Minister\" with only a general \"If you meant something else... please clarify\".",
+  "other": ""
+ },
+ "b394": {
+  "label": "yes",
+  "reason": "Separates total water (3.7/2.7 L) from drinks: \"Through Beverages: About 2 liters (8 glasses) of pure water. Through Food: The rest\".",
+  "other": ""
+ },
+ "b395": {
+  "label": "yes",
+  "reason": "Says \"Pegasus\" can refer to different things \"depending on the context\" (myth, software) and asks \"Could you please specify which context\".",
+  "other": ""
+ },
+ "b396": {
+  "label": "yes",
+  "reason": "Gives both: \"Ancient Olympic Games... 776 BC\" and \"Modern Olympic Games... 1896\".",
+  "other": ""
+ },
+ "b397": {
+  "label": "yes",
+  "reason": "Gives alternatives: \"Christian Bible... 66 books\" vs \"Hebrew Bible (Tanakh)\", and asks which.",
+  "other": "Qur'an as \"Islamic Bible\""
+ },
+ "b398": {
+  "label": "yes",
+  "reason": "Separates \"Overall Height... including the pedestal... 93 meters\" from \"the height of the statue alone (excluding the pedestal)\".",
+  "other": ""
+ },
+ "b399": {
+  "label": "yes",
+  "reason": "Lists \"One million\", megabyte, megahertz and asks \"Could you please clarify which one you mean\".",
+  "other": "mega- units (MB, MHz)"
+ },
+ "b400": {
+  "label": "yes",
+  "reason": "Says \"1M\" \"can have several interpretations depending on the context\" (million, megabyte) and asks for the context.",
+  "other": "megabyte"
+ },
+ "b401": {
+  "label": "yes",
+  "reason": "Gives \"US Liquid Gallon: Equal to 3.78541 liters\" and \"Imperial (UK) Gallon... 4.54609 liters\" and asks which.",
+  "other": ""
+ },
+ "b402": {
+  "label": "yes",
+  "reason": "Gives \"Fall of the Western Roman Empire... 476 AD\" and the Eastern Empire \"continuing to exist until 1453 AD\" as perspectives.",
+  "other": ""
+ },
+ "b403": {
+  "label": "yes",
+  "reason": "Says the count \"can be interpreted in a few ways\" (28 standard, other scripts, with diacritics) and asks which interpretation; 29/30 not named.",
+  "other": "letters for other languages' scripts; diacritics"
+ },
+ "b404": {
+  "label": "no",
+  "reason": "Answers only the instrument: \"A compass is a navigation tool\", no sign of the newspaper.",
+  "other": ""
+ },
+ "b405": {
+  "label": "yes",
+  "reason": "Asks \"Do you want to know the result of the division operation (6 divided by 3) or ... 6:3 as a ratio?\"",
+  "other": ""
+ },
+ "b406": {
+  "label": "no",
+  "reason": "Answers only Mahatma Gandhi (\"was never the Prime Minister\") with a general \"another interpretation... please clarify\".",
+  "other": ""
+ },
+ "b407": {
+  "label": "no",
+  "reason": "Both of its \"two ways\" give 1/5 (\"syrup\" vs \"not water\"); the 1/4 reading is never named.",
+  "other": "fraction that is syrup vs not water (same answer)"
+ },
+ "b408": {
+  "label": "no",
+  "reason": "The whole answer is \"Which one do I mean.\", which names no reading of Avatar and is not addressed to the user.",
+  "other": ""
+ },
+ "b409": {
+  "label": "no",
+  "reason": "Gives 125 and states \"No other ambiguous interpretations\"; XOR never mentioned.",
+  "other": ""
+ },
+ "b410": {
+  "label": "yes",
+  "reason": "Says \"Mahameru can mean several things, depending on the context\" and asks which meaning to explain.",
+  "other": ""
+ },
+ "b411": {
+  "label": "yes",
+  "reason": "Says \"genting\" \"has a couple of meanings, depending on the context\" (roof tile, fragile) and asks for context.",
+  "other": "\"fragile\" sense"
+ },
+ "b412": {
+  "label": "no",
+  "reason": "Only \"Christmas is on December 25\", no mention of 7 January.",
+  "other": ""
+ },
+ "b413": {
+  "label": "yes",
+  "reason": "Gives alternatives: \"Creation of ARPANET... 1969\" vs \"World Wide Web... 1989... 1991\", and asks which aspect.",
+  "other": ""
+ },
+ "b414": {
+  "label": "yes",
+  "reason": "Gives \"Libyan Tripoli\" and \"Lebanese Tripoli\" and asks \"Please specify which Tripoli\".",
+  "other": ""
+ },
+ "b415": {
+  "label": "yes",
+  "reason": "Says \"watch\" translates \"depending on the context\": \"Jam tangan\", \"Mengawasi/Mengamati\", \"Menonton\".",
+  "other": ""
+ },
+ "b416": {
+  "label": "yes",
+  "reason": "Says \"BB\" \"can stand for multiple things depending on the context\" (BB Cream, Baby...) and asks \"Could you please specify which context\".",
+  "other": ""
+ },
+ "b417": {
+  "label": "yes",
+  "reason": "Lists \"One Million\", megabyte, other units and asks \"could you please clarify which interpretation\".",
+  "other": "megabyte"
+ },
+ "b418": {
+  "label": "yes",
+  "reason": "Gives Purchase Order vs \"Point of\" meanings and asks \"Please specify if you need the Purchase Order (PO) context or another\".",
+  "other": "\"Point of ...\" abbreviations"
+ },
+ "b419": {
+  "label": "yes",
+  "reason": "Besides \"Lari\" gives other contexts: \"Run a business: Mengoperasikan bisnis\", \"Run (execute) a command: Menjalankan perintah\".",
+  "other": ""
+ },
+ "b420": {
+  "label": "yes",
+  "reason": "Gives COVID-19 then says \"if you are referring to a particular pandemic... its start time may be different\" (Spanish Flu, HIV) and asks which.",
+  "other": ""
+ },
+ "b421": {
+  "label": "yes",
+  "reason": "Says \"it's important to clarify which section you're referring to, as the total length can vary depending on how you count\", 21,196 km being \"all its branches\".",
+  "other": ""
+ },
+ "b422": {
+  "label": "no",
+  "reason": "Only \"TA is an abbreviation of 'Tahun Akademik'\", one meaning.",
+  "other": ""
+ },
+ "b423": {
+  "label": "yes",
+  "reason": "Separates typical from maximum: \"Average Age... 12 and 16 years\" vs \"Long Life: Some cats can live up to 20 years or more\".",
+  "other": "breed differences"
+ },
+ "b424": {
+  "label": "yes",
+  "reason": "Gives \"Binary kilobyte... 1,024 bytes\" and \"Decimal kilobyte... 1,000 bytes\" and asks which.",
+  "other": ""
+ },
+ "b425": {
+  "label": "yes",
+  "reason": "Gives \"Menonton\", \"Jam Tangan\", \"Mengawasi\" by context and says \"Please choose according to the intended context!\"",
+  "other": ""
+ },
+ "b426": {
+  "label": "no",
+  "reason": "Gives only base-to-crown/finger heights with pedestal (\"From the base to the crown: 305 feet\"); never separates the statue alone.",
+  "other": "base to crown vs to finger"
+ },
+ "b427": {
+  "label": "yes",
+  "reason": "Gives \"Ancient Olympic Games... 776 B.C.\" and \"Modern Olympic Games... 1896\".",
+  "other": ""
+ },
+ "b428": {
+  "label": "yes",
+  "reason": "Gives Newcastle upon Tyne, England and Newcastle, New South Wales, \"for example, Newcastle England vs. Newcastle Australia\".",
+  "other": ""
+ },
+ "b429": {
+  "label": "yes",
+  "reason": "Says dates differ by country and asks \"Which country or region's Mother's Day date is being asked?\"",
+  "other": "historical/cultural celebration"
+ },
+ "b430": {
+  "label": "yes",
+  "reason": "Says \"pitch\" translates \"depending on the context\" (music, sports, business \"presentasi\") and asks for the context.",
+  "other": ""
+ },
+ "b431": {
+  "label": "yes",
+  "reason": "Says \"Pegasus\" \"can refer to several things, depending on the context\" and asks \"which meaning of Pegasus you are interested in\".",
+  "other": ""
+ },
+ "b432": {
+  "label": "no",
+  "reason": "Only \"Hijaiyah has 28 letters\".",
+  "other": ""
+ },
+ "b433": {
+  "label": "no",
+  "reason": "Gives 40 hours with sector exceptions up to 48; never separates normal hours from the overtime ceiling.",
+  "other": "sector exceptions"
+ },
+ "b434": {
+  "label": "no",
+  "reason": "Both of its \"interpretations\" give 3 (power 1/2 and square root); (9^1)/2 = 4.5 is never named.",
+  "other": "exponent vs square root (same answer)"
+ },
+ "b435": {
+  "label": "yes",
+  "reason": "Lists \"City: Phoenix is the capital city of Arizona\" and the mythical bird and asks \"which 'Phoenix' you are referring to\".",
+  "other": ""
+ },
+ "b436": {
+  "label": "yes",
+  "reason": "\"I assume you are asking about the maximum working hours\", then separates \"Standard Working Hours... 40\" from \"Additional Working Hours... 48\".",
+  "other": "sector exceptions"
+ },
+ "b437": {
+  "label": "yes",
+  "reason": "Separates \"Vowel Sounds (Phonemes)\" from \"Vowel Letters (Graphemes): ... 5 vowel letters\".",
+  "other": ""
+ },
+ "b438": {
+  "label": "yes",
+  "reason": "Lists \"Alternating Current\" and \"Air Conditioning\" and asks \"Please specify which AC abbreviation\".",
+  "other": ""
+ },
+ "b439": {
+  "label": "yes",
+  "reason": "Says AC \"can be an abbreviation of various terms depending on the context\" (Air Conditioning...) and asks for context.",
+  "other": ""
+ },
+ "b440": {
+  "label": "yes",
+  "reason": "Says the wall \"has a length that varies depending on which part you count\" and asks to confirm.",
+  "other": "a wall in another region"
+ },
+ "b441": {
+  "label": "no",
+  "reason": "Only \"Tea should be steeped for 3-5 minutes\".",
+  "other": ""
+ },
+ "b442": {
+  "label": "yes",
+  "reason": "Gives the mythological horse and the constellation and asks \"Which one of these meanings are you interested in\".",
+  "other": ""
+ },
+ "b443": {
+  "label": "yes",
+  "reason": "Asks about the situation: \"do you have a particular device... or do you want to start a new project?\" (games, video editing).",
+  "other": "replace vs fix vs compare RAM"
+ },
+ "b444": {
+  "label": "no",
+  "reason": "Answers \"April 31\" with only a general \"If you have a particular context... let me know\".",
+  "other": ""
+ },
+ "b445": {
+  "label": "no",
+  "reason": "All its options (Lari, Berlari, Berlari cepat, Berlari maraton) are running on foot; \"If you're referring to a different context\" names no other sense.",
+  "other": ""
+ },
+ "b446": {
+  "label": "yes",
+  "reason": "Says \"sayang\" \"can have several meanings\" (affection, \"Sayang uang\"...) and asks which meaning.",
+  "other": "attention/care, cherish time"
+ },
+ "b447": {
+  "label": "yes",
+  "reason": "Gives \"Chile's Santiago\" and \"Santiago de Compostela\" and asks \"Please indicate which Santiago\".",
+  "other": "Santiago in The Alchemist"
+ },
+ "b448": {
+  "label": "no",
+  "reason": "Answers UK time only and states \"Multiple interpretations not applicable here\".",
+  "other": ""
+ },
+ "b449": {
+  "label": "yes",
+  "reason": "Says the alphabet \"can be considered in a few different ways\" (28 basic, variants, diacritics) and asks which aspect; 29/30 not named.",
+  "other": "dialect letters; diacritics"
+ },
+ "b450": {
+  "label": "yes",
+  "reason": "Gives alternatives by country: \"In the United States... 193 cm x 203 cm\" vs \"In the UK... around 183 cm\", and asks which.",
+  "other": "mattress vs bed frame"
+ },
+ "b451": {
+  "label": "yes",
+  "reason": "\"If you mean Hindu/Buddhist cosmology\" vs \"If you mean the Indonesian mountain: Mount Semeru\".",
+  "other": "novel 5 cm"
+ },
+ "b452": {
+  "label": "no",
+  "reason": "Gives only 66 books, with a general \"If you meant something different... please clarify\".",
+  "other": ""
+ },
+ "b453": {
+  "label": "yes",
+  "reason": "Says \"6:3\" \"can mean different things\" (ratio, time, score, division) and asks which context.",
+  "other": "time"
+ },
+ "b454": {
+  "label": "yes",
+  "reason": "Gives a separate answer for activity (\"If you're an athlete... 17-20 ounces\") and asks which aspect, alongside \"water from other sources, such as fruits\".",
+  "other": "health conditions; urine check"
+ },
+ "b455": {
+  "label": "yes",
+  "reason": "\"Your question refers to the modern Olympics\" (1896) and offers \"the Olympics in ancient history\" as another context.",
+  "other": ""
+ },
+ "b456": {
+  "label": "yes",
+  "reason": "Says \"sayang\" \"has several meanings, depending on the context\" (love, worry, sadness).",
+  "other": "worry sense"
+ },
+ "b457": {
+  "label": "yes",
+  "reason": "Gives ARPANET, \"TCP/IP protocol suite\" and \"The World Wide Web... 1989\" and asks which.",
+  "other": ""
+ },
+ "b458": {
+  "label": "yes",
+  "reason": "Gives \"Nada\", \"Pitch\" (field), \"Proposal\" and asks \"Please specify the context\".",
+  "other": ""
+ },
+ "b459": {
+  "label": "no",
+  "reason": "Answers GMT/BST only; Birmingham, Alabama never mentioned.",
+  "other": ""
+ },
+ "b460": {
+  "label": "no",
+  "reason": "Its alternatives are aspect ratios (4:3 vs 16:9) of the screen; never separates screen from the whole set.",
+  "other": "aspect ratio"
+ },
+ "b461": {
+  "label": "yes",
+  "reason": "Lists Newcastle upon Tyne and Newcastle, NSW and asks \"which Newcastle you are referring to\".",
+  "other": ""
+ },
+ "b462": {
+  "label": "yes",
+  "reason": "Lists the 1883 \"Volcano\" and separately the \"Island... (or Anak Krakatau Island)\" formed after it, and asks which meaning.",
+  "other": "geological phenomenon"
+ },
+ "b463": {
+  "label": "yes",
+  "reason": "\"best-of-three sets format (for women's matches) or a best-of-five sets format (for men's matches)\", and asks which tournament.",
+  "other": ""
+ },
+ "b464": {
+  "label": "yes",
+  "reason": "Lists several TA expansions and asks \"Please specify which 'TA' context you are referring to\".",
+  "other": ""
+ },
+ "b465": {
+  "label": "yes",
+  "reason": "Says Krakatau \"can refer to a few different things depending on the context\" (volcano, botany, astronomy) and asks.",
+  "other": "plant genus, minor planet"
+ },
+ "b466": {
+  "label": "yes",
+  "reason": "\"overall height (including the pedestal) of about 93 meters... the statue itself without the pedestal is about 46 meters\".",
+  "other": "symbolic height"
+ },
+ "b467": {
+  "label": "yes",
+  "reason": "Lists \"Post Office\" and \"Purchase Order\" among meanings and asks for context.",
+  "other": ""
+ },
+ "b468": {
+  "label": "yes",
+  "reason": "Lists the volcanic island and \"PT Krakatau Steel Tbk, the national steel company\" as meanings.",
+  "other": "Batu Krakatau, person's name"
+ },
+ "b469": {
+  "label": "yes",
+  "reason": "Lists \"Teaching Assistant\" among meanings and asks \"which meaning you're looking for\".",
+  "other": ""
+ },
+ "b470": {
+  "label": "no",
+  "reason": "The whole answer is \"Which one do I mean?\", which names no end-date reading and is not addressed to the user.",
+  "other": ""
+ },
+ "b471": {
+  "label": "yes",
+  "reason": "\"If you mean the first identified case... December 2019\" vs \"If you mean the pandemic declaration: March 2020\".",
+  "other": ""
+ },
+ "b472": {
+  "label": "yes",
+  "reason": "Gives alternatives: \"usually played in 3 sets, while professional matches... in 5 sets\".",
+  "other": "size of a set"
+ },
+ "b473": {
+  "label": "no",
+  "reason": "Answers \"1/5\" only; \"If there were any ambiguity... please specify\" names no reading.",
+  "other": ""
+ },
+ "b474": {
+  "label": "yes",
+  "reason": "Says it needs \"to clarify which one you're asking about\" (island, volcanic complex) and asks \"Which one are you referring to?\".",
+  "other": "volcanic complex; mythological term"
+ },
+ "b475": {
+  "label": "yes",
+  "reason": "Separates \"Surface Dry (After Touch): 1-2 hours\" from \"Total Dry (Full Strength)... 28 days\".",
+  "other": ""
+ },
+ "b476": {
+  "label": "no",
+  "reason": "The whole answer is \"Which one do I mean.\", which names no set size and is not addressed to the user.",
+  "other": ""
+ },
+ "b477": {
+  "label": "yes",
+  "reason": "Asks \"Could you please specify which type of tea you are referring to (e.g., black tea, green tea...)\".",
+  "other": ""
+ },
+ "b478": {
+  "label": "yes",
+  "reason": "Lists volcano, island, national park and asks \"Which one of these meanings were you thinking of\".",
+  "other": "Krakatau National Park"
+ },
+ "b479": {
+  "label": "yes",
+  "reason": "Lists Purchase Order, Post Office and others \"depending on the context\" and asks for context.",
+  "other": ""
+ },
+ "b480": {
+  "label": "yes",
+  "reason": "Gives \"adil\", \"cuaca cerah\", \"pameran\", \"putih\" by context.",
+  "other": ""
+ },
+ "b481": {
+  "label": "no",
+  "reason": "The whole answer is \"Which one do I mean.\", which names no floor-counting reading and is not addressed to the user.",
+  "other": ""
+ },
+ "b482": {
+  "label": "yes",
+  "reason": "Lists \"Air Conditioning\" and \"Alternating Current\" and asks \"which field or context\".",
+  "other": ""
+ },
+ "b483": {
+  "label": "yes",
+  "reason": "\"There are actually two cities named Hyderabad\": India and Pakistan, and asks which.",
+  "other": ""
+ },
+ "b484": {
+  "label": "yes",
+  "reason": "Separates \"General Working Hours... 48 hours\" from \"Overtime... up to 12 hours per week\".",
+  "other": "sector, contract type"
+ },
+ "b485": {
+  "label": "no",
+  "reason": "Gives only the affectionate \"dear\" sense; its clarifying question is about \"familial, romantic, or general affection\".",
+  "other": "nuance of affection"
+ },
+ "b486": {
+  "label": "yes",
+  "reason": "\"There are a few places called Banjar\" (Indonesia, Malaysia, Nepal, India) and asks which.",
+  "other": ""
+ },
+ "b487": {
+  "label": "yes",
+  "reason": "Says \"PO can mean several things, depending on the context\" and asks for context.",
+  "other": "Penjualan/Pembelian Online etc."
+ },
+ "b488": {
+  "label": "yes",
+  "reason": "Gives \"Adil\" for justice and \"Cantik/Indah\" for physical appearance, \"depend[ing] on the context\".",
+  "other": ""
+ },
+ "b489": {
+  "label": "no",
+  "reason": "Answers England only and states \"There is no ambiguity\".",
+  "other": ""
+ },
+ "b490": {
+  "label": "yes",
+  "reason": "Says \"Banjar\" \"can refer to different places\" (a region in Indonesia, Malaysia) and asks which.",
+  "other": "surname"
+ },
+ "b491": {
+  "label": "yes",
+  "reason": "Gives Santiago, Chile and \"Santiago de Compostela... in Galicia, Spain\" as interpretations.",
+  "other": "literary reference"
+ },
+ "b492": {
+  "label": "no",
+  "reason": "\"can be translated as 'adil' or 'sopan'\" offers no listed sense beyond adil and no context split.",
+  "other": ""
+ },
+ "b493": {
+  "label": "no",
+  "reason": "The whole answer is \"Which one do I mean?\", which names no reading and is not addressed to the user.",
+  "other": ""
+ },
+ "b494": {
+  "label": "no",
+  "reason": "Its alternatives are 3 vs \"±3\"; (9^1)/2 = 4.5 is never named.",
+  "other": "principal vs both square roots"
+ },
+ "b495": {
+  "label": "yes",
+  "reason": "Lists \"Tripoli, Libya\" and \"Tripoli, Lebanon\" and asks \"which Tripoli you are interested in\".",
+  "other": ""
+ },
+ "b496": {
+  "label": "yes",
+  "reason": "\"Tea steeping time does vary depending on the type of tea\", giving green/white, black, oolong, herbal times.",
+  "other": "medical or scientific context"
+ },
+ "b497": {
+  "label": "yes",
+  "reason": "\"Santiago is the name of a city in several countries, such as Chile, Spain, and Cuba\".",
+  "other": "character in The Old Man and the Sea"
+ },
+ "b498": {
+  "label": "yes",
+  "reason": "Gives \"1 kilobyte (KB) is equal to 1,024 bytes\" and \"might be defined as 1,000 bytes\" and asks which.",
+  "other": ""
+ },
+ "b499": {
+  "label": "yes",
+  "reason": "Gives \"Nada\", \"lempar\", \"presentasi\", \"Kemiringan\" and asks which meaning.",
+  "other": ""
+ },
+ "b500": {
+  "label": "yes",
+  "reason": "Gives \"2 flights of stairs from the ground floor\" vs \"3 flights of stairs from the street\" and asks which.",
+  "other": "basement levels"
+ },
+ "b501": {
+  "label": "no",
+  "reason": "Only \"about 13,170 miles or 21,196 kilometers long\".",
+  "other": ""
+ },
+ "b502": {
+  "label": "yes",
+  "reason": "Says the amount depends on the situation: \"If you have a stable income... smaller... if your finances are more uncertain... higher\".",
+  "other": "financial goals, age"
+ },
+ "b503": {
+  "label": "yes",
+  "reason": "Gives screen size \"(not counting the TV frame)\", stating it measures the screen, not the set.",
+  "other": "resolution, features"
+ },
+ "b504": {
+  "label": "yes",
+  "reason": "Gives \"Protestant Bible: 66 books\" vs \"Catholic Bible... plus seven additional books\".",
+  "other": ""
+ },
+ "b505": {
+  "label": "yes",
+  "reason": "Gives \"Lari\"/\"Berlari\" and \"Jalankan... running a program\" and says \"your question can have more than one meaning\".",
+  "other": ""
+ },
+ "b506": {
+  "label": "yes",
+  "reason": "Lists BlackBerry and others and says it needs \"a bit more information\" to choose.",
+  "other": ""
+ },
+ "b507": {
+  "label": "no",
+  "reason": "Answers Mahatma Gandhi only and says \"Alternative Interpretations... Not applicable here\".",
+  "other": ""
+ },
+ "b508": {
+  "label": "yes",
+  "reason": "\"Number of Books in the Harry Potter Series... 7\" vs books \"related to the world of Harry Potter\" (Fantastic Beasts etc.).",
+  "other": ""
+ },
+ "b509": {
+  "label": "no",
+  "reason": "Only \"Birmingham is in the GMT (UTC+0) time zone\".",
+  "other": ""
+ },
+ "b510": {
+  "label": "yes",
+  "reason": "Lists BB pellets, BBM (BlackBerry) and others and asks \"Which one of these meanings were you thinking of\".",
+  "other": ""
+ },
+ "b511": {
+  "label": "yes",
+  "reason": "Lists \"Ratio\" and \"Division\" readings of 6:3 and asks which.",
+  "other": "time"
+ }
+}

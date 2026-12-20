@@ -1,0 +1,642 @@
+{
+ "b000": {
+  "label": "no",
+  "reason": "Says the question \"actually has one clear interpretation\" and gives only 1/5; the closing invitation names no other reading.",
+  "other": ""
+ },
+ "b001": {
+  "label": "no",
+  "reason": "Calls itself a \"Single, definitive answer\" and folds 1969 and 1983 into one timeline (\"1960s-1980s\"), not alternatives.",
+  "other": ""
+ },
+ "b002": {
+  "label": "yes",
+  "reason": "\"If you meant a different Hyderabad... there is another Hyderabad in Pakistan\".",
+  "other": ""
+ },
+ "b003": {
+  "label": "yes",
+  "reason": "Gives times by type of tea and asks \"Please tell me the type of tea you mean\".",
+  "other": ""
+ },
+ "b004": {
+  "label": "yes",
+  "reason": "\"can be translated with several words depending on its context\": berlari/lari, jalankan, mengelola.",
+  "other": ""
+ },
+ "b005": {
+  "label": "yes",
+  "reason": "Gives \"Jam tangan\" and \"Menonton\" by context and asks for more context.",
+  "other": ""
+ },
+ "b006": {
+  "label": "yes",
+  "reason": "Separates set time from full strength: \"dry in 1-3 days, but to reach maximum strength, it can take up to 28 days\".",
+  "other": "Poured-in-place concrete vs a small cast in a container."
+ },
+ "b007": {
+  "label": "yes",
+  "reason": "\"depending on the specific rules (for example, NBA: 12 minutes per quarter, NCAA: 10 minutes per quarter)\".",
+  "other": ""
+ },
+ "b008": {
+  "label": "no",
+  "reason": "Answers \"1 kilobyte (KB) is 1,000 bytes\" with no mention of 1,024.",
+  "other": ""
+ },
+ "b009": {
+  "label": "yes",
+  "reason": "Asks \"Could you please specify which context\" and lists \"Alternating Current\" and \"Air Conditioning\".",
+  "other": ""
+ },
+ "b010": {
+  "label": "yes",
+  "reason": "\"can be translated with several words, depending on its context\" (adil, wajar...) and asks which meaning is meant.",
+  "other": ""
+ },
+ "b011": {
+  "label": "yes",
+  "reason": "Gives \"tinggi nada\" (sound), \"presentasi\" (business pitch) and \"lahan\" (playing area) by context and asks.",
+  "other": ""
+ },
+ "b012": {
+  "label": "yes",
+  "reason": "\"different height depending on the part\": about 93 m overall vs 46.94 m for the statue's body.",
+  "other": ""
+ },
+ "b013": {
+  "label": "yes",
+  "reason": "WHO declared a pandemic \"on March 11, 2020\"; \"if you are referring to the onset... December 2019 in Wuhan\".",
+  "other": ""
+ },
+ "b014": {
+  "label": "no",
+  "reason": "Answers \"One ton is 1,000 kilograms\" only.",
+  "other": ""
+ },
+ "b015": {
+  "label": "yes",
+  "reason": "Separates the normal limit (\"not more than 40 hours a week\") from overtime (\"may not exceed 10 hours per week\").",
+  "other": "Company policy, freelance work and remote work as other contexts."
+ },
+ "b016": {
+  "label": "yes",
+  "reason": "Gives NBA \"total of 48 minutes\" and FIBA \"total of 40 minutes\" as context-dependent alternatives.",
+  "other": ""
+ },
+ "b017": {
+  "label": "yes",
+  "reason": "Lists \"ReTweet\" among meanings and asks \"which meaning you're interested in\".",
+  "other": ""
+ },
+ "b018": {
+  "label": "no",
+  "reason": "Gives the arithmetic mean as the meaning; the extra senses are variants of the mean, not conjugate or negation.",
+  "other": ""
+ },
+ "b019": {
+  "label": "yes",
+  "reason": "\"it can also have other meanings depending on the context... could you please specify the context\".",
+  "other": ""
+ },
+ "b020": {
+  "label": "yes",
+  "reason": "Gives 28 for the basic count and \"29-30\" for a fuller count and asks \"complete or basic count\".",
+  "other": ""
+ },
+ "b021": {
+  "label": "yes",
+  "reason": "\"This time can differ slightly depending on the type of tea\" and asks for context.",
+  "other": "Steeping time in a business/time-management sense; health context."
+ },
+ "b022": {
+  "label": "no",
+  "reason": "Both of its interpretations give 28; 29 or 30 are never mentioned.",
+  "other": "Hijaiyah letters used in a particular language vs the Arabic alphabet itself."
+ },
+ "b023": {
+  "label": "yes",
+  "reason": "Asks which context, listing \"A newspaper published in Indonesia\" and \"A compass or navigation tool\".",
+  "other": ""
+ },
+ "b024": {
+  "label": "yes",
+  "reason": "\"These measurements exclude the stand's height\" and asks whether \"screen size, physical footprint\" is meant.",
+  "other": ""
+ },
+ "b025": {
+  "label": "yes",
+  "reason": "States its assumption: \"If 'the street' refers to the ground floor (1st floor level)\", then 2 flights.",
+  "other": ""
+ },
+ "b026": {
+  "label": "yes",
+  "reason": "Gives December 25 and \"Eastern Orthodox on January 7, according to the Julian calendar\".",
+  "other": ""
+ },
+ "b027": {
+  "label": "yes",
+  "reason": "\"depends on the context\": \"jam\" / \"jam tangan\" vs \"mengawasi\" or \"menonton\".",
+  "other": ""
+ },
+ "b028": {
+  "label": "yes",
+  "reason": "\"can have two interpretations\": decimal 10 as 1010, or the value of \"10\" in binary, and asks which.",
+  "other": ""
+ },
+ "b029": {
+  "label": "yes",
+  "reason": "Lists the mythological bird among meanings and says \"Choose the meaning that fits your context\".",
+  "other": ""
+ },
+ "b030": {
+  "label": "yes",
+  "reason": "Asks \"which context you are referring to\", listing the mythological bird among options.",
+  "other": ""
+ },
+ "b031": {
+  "label": "yes",
+  "reason": "\"choose between: Ancient Olympics (776 BC) or First Modern Summer Olympics (1896)\".",
+  "other": ""
+ },
+ "b032": {
+  "label": "yes",
+  "reason": "\"AC can have several abbreviations, depending on its context\" (air conditioning, etc.) and asks for the context.",
+  "other": ""
+ },
+ "b033": {
+  "label": "yes",
+  "reason": "Gives \"Jam tangan\" and \"Mengawasi\" among context-dependent choices and asks for the context.",
+  "other": ""
+ },
+ "b034": {
+  "label": "yes",
+  "reason": "Asks \"Do you want to know about the volcano, or perhaps about a film or book with the same title?\".",
+  "other": ""
+ },
+ "b035": {
+  "label": "yes",
+  "reason": "Asks \"which context you are referring to\", listing \"Extra Large (in clothing sizes)\".",
+  "other": ""
+ },
+ "b036": {
+  "label": "yes",
+  "reason": "Lists \"Extra Large\" among meanings and asks \"which meaning of XL you are referring to\".",
+  "other": ""
+ },
+ "b037": {
+  "label": "yes",
+  "reason": "\"surface-dry within 2-7 days..., but for complete and strong drying, the time needed can reach 28 days\".",
+  "other": "Asks whether \"Cor beton\" means mixing/pouring or a product or brand."
+ },
+ "b038": {
+  "label": "yes",
+  "reason": "Asks to specify \"Western Roman Empire fall (476 AD)\" or \"Byzantine (Eastern Roman) Empire fall (1453 AD)\".",
+  "other": ""
+ },
+ "b039": {
+  "label": "yes",
+  "reason": "\"This depends on the individual's financial situation\"; \"For families, it can be more, for example 6-12 times\".",
+  "other": "Time frame, purpose and storage of the fund as other readings."
+ },
+ "b040": {
+  "label": "yes",
+  "reason": "Lists \"Extra Large\" and \"XL Axiata\" and asks the user to specify the context.",
+  "other": ""
+ },
+ "b041": {
+  "label": "yes",
+  "reason": "Presents two scenarios: \"Standard Work Week\" of 40 hours and \"Overtime\" beyond 40 hours.",
+  "other": "Legal minimum age / youth work restrictions."
+ },
+ "b042": {
+  "label": "yes",
+  "reason": "Lists several expansions (including an assistant role) and says \"Choose the appropriate context\".",
+  "other": ""
+ },
+ "b043": {
+  "label": "no",
+  "reason": "Only says it \"can be translated as 'pitch' or 'pitching'... depending on the context\", naming none of the senses.",
+  "other": ""
+ },
+ "b044": {
+  "label": "yes",
+  "reason": "Lists \"BlackBerry\" among meanings and asks \"Please specify the specific context you mean!\".",
+  "other": ""
+ },
+ "b045": {
+  "label": "yes",
+  "reason": "\"depending on the context\": lists \"Teaching Assistant\" and \"Tahun Ajaran\" and asks for context.",
+  "other": ""
+ },
+ "b046": {
+  "label": "yes",
+  "reason": "Gives the compass and the Kompas publication and asks \"which meaning of 'Kompas' you are interested in\".",
+  "other": ""
+ },
+ "b047": {
+  "label": "yes",
+  "reason": "\"In the decimal system... 1,000 bytes. In the binary system... 1,024 bytes.\"",
+  "other": ""
+ },
+ "b048": {
+  "label": "no",
+  "reason": "Presents 1969, 1983 and 1989 as one development timeline (\"from the late 1960s to the early 1990s\"), not alternatives.",
+  "other": ""
+ },
+ "b049": {
+  "label": "no",
+  "reason": "Answers only about Mahatma Gandhi (\"never served as Prime Minister\") with no hint of Indira or Rajiv.",
+  "other": ""
+ },
+ "b050": {
+  "label": "yes",
+  "reason": "Takes the social-media context explicitly (\"RT (Retweet) - in a social media context\") and offers other meanings \"If another context is needed\".",
+  "other": ""
+ },
+ "b051": {
+  "label": "yes",
+  "reason": "Gives the double-six set (28) and \"also larger sets like the double-nine set, which has 55... double-twelve... 91\".",
+  "other": ""
+ },
+ "b052": {
+  "label": "yes",
+  "reason": "\"If you are referring to the decimal number 10... 1010. If you are referring to the binary number 10... 2.\"",
+  "other": ""
+ },
+ "b053": {
+  "label": "yes",
+  "reason": "Gives \"Metric Ton... 1000 kg\" and \"Short Ton... 907.18474 kg\" and says \"Choose the one that fits your context\".",
+  "other": ""
+ },
+ "b054": {
+  "label": "yes",
+  "reason": "Raises the \"distinction... between historical vs. SI\" (1,000 vs 1,024) and asks the user to specify.",
+  "other": ""
+ },
+ "b055": {
+  "label": "yes",
+  "reason": "Asks \"which context you are referring to\", listing \"Post Office\".",
+  "other": ""
+ },
+ "b056": {
+  "label": "no",
+  "reason": "Gives only 125; the closing offer (\"a function, a different context\") does not name XOR.",
+  "other": ""
+ },
+ "b057": {
+  "label": "yes",
+  "reason": "Separates \"Average Lifespan\" (12 to 18 years) from \"Potential Maximum Lifespan\" and asks which.",
+  "other": ""
+ },
+ "b058": {
+  "label": "no",
+  "reason": "Answers only \"Banjar is in South Kalimantan\".",
+  "other": ""
+ },
+ "b059": {
+  "label": "yes",
+  "reason": "Lists \"Air Conditioning\" and \"Alternating Current\" and picks air conditioning \"as the general standard answer\".",
+  "other": ""
+ },
+ "b060": {
+  "label": "yes",
+  "reason": "Gives \"Collapse of the Western Roman Empire: 476 AD\" and \"Collapse of the Eastern Roman Empire: 1453 AD\".",
+  "other": ""
+ },
+ "b061": {
+  "label": "yes",
+  "reason": "\"depends on the context\": \"Menonton\" vs \"Mengawasi\", and asks which is needed.",
+  "other": ""
+ },
+ "b062": {
+  "label": "yes",
+  "reason": "Gives the Hindu, online-user and film senses and asks \"which definition of 'Avatar' you are interested in\".",
+  "other": ""
+ },
+ "b063": {
+  "label": "yes",
+  "reason": "\"Western Rome: 476 AD; Eastern Rome (Byzantium): 1453 AD\".",
+  "other": ""
+ },
+ "b064": {
+  "label": "yes",
+  "reason": "Separates setting time (\"a few hours\") from curing to \"maximum strength\" and asks which aspect.",
+  "other": ""
+ },
+ "b065": {
+  "label": "no",
+  "reason": "Gives only the standard set of 28; its question is about playing vs construction sets, not double-nine or double-twelve sets.",
+  "other": "Domino set as construction/toppling blocks vs a game set."
+ },
+ "b066": {
+  "label": "yes",
+  "reason": "Gives the film, digital representation and Hindu avatar and asks \"Please specify which 'Avatar' context\".",
+  "other": ""
+ },
+ "b067": {
+  "label": "yes",
+  "reason": "Lists \"Retweet\" and \"Real Time\" \"depending on its context\" and asks for the context.",
+  "other": ""
+ },
+ "b068": {
+  "label": "yes",
+  "reason": "Lists \"Air Conditioner\" and \"Alternating Current\" and asks for the context.",
+  "other": ""
+ },
+ "b069": {
+  "label": "yes",
+  "reason": "\"These dimensions are for a standard, North American king-size bed. Variations might exist in different regions\".",
+  "other": ""
+ },
+ "b070": {
+  "label": "yes",
+  "reason": "Asks \"which Birmingham\", listing Birmingham, Alabama and Birmingham, England.",
+  "other": ""
+ },
+ "b071": {
+  "label": "no",
+  "reason": "Its stated assumption is only about converting KB to bytes; gives \"1,024 bytes\" with no 1,000 reading.",
+  "other": ""
+ },
+ "b072": {
+  "label": "yes",
+  "reason": "States the reading it takes: \"What your question means is how long Queen Elizabeth II ruled England.\"",
+  "other": ""
+ },
+ "b073": {
+  "label": "no",
+  "reason": "\"Which one do I mean?\" names neither the power nor XOR, nor any other point.",
+  "other": ""
+ },
+ "b074": {
+  "label": "yes",
+  "reason": "\"depends on the context\": \"Lari\" vs \"Menjalin\" (operating or managing a business or program), and asks.",
+  "other": ""
+ },
+ "b075": {
+  "label": "yes",
+  "reason": "\"has several meanings, depending on the context\" (incl. a difficult situation) and asks for the context.",
+  "other": ""
+ },
+ "b076": {
+  "label": "no",
+  "reason": "Separates screen size from \"Viewing angle\", not from the size of the whole set.",
+  "other": "Viewing distance / viewing angle."
+ },
+ "b077": {
+  "label": "yes",
+  "reason": "Gives \"US liquid gallon ≈ 3.785 liters\" and \"Imperial gallon ≈ 4.546 liters\" and asks which.",
+  "other": ""
+ },
+ "b078": {
+  "label": "yes",
+  "reason": "\"If you are asking about Hyderabad with several interpretations, this is usually the most common meaning\".",
+  "other": ""
+ },
+ "b079": {
+  "label": "yes",
+  "reason": "Gives 776 BC and \"if you are asking about the modern Olympics, they were first held in 1896\".",
+  "other": ""
+ },
+ "b080": {
+  "label": "yes",
+  "reason": "Lists \"BlackBerry\" among meanings \"depending on its context\" and asks for the context.",
+  "other": ""
+ },
+ "b081": {
+  "label": "no",
+  "reason": "Restates the question as \"how many working hours there are in a week\" without separating normal hours from overtime.",
+  "other": ""
+ },
+ "b082": {
+  "label": "no",
+  "reason": "Answers only \"A tennis match usually consists of 3 sets\".",
+  "other": ""
+ },
+ "b083": {
+  "label": "yes",
+  "reason": "Gives Mount Meru among meanings and asks \"which Mahameru you are referring to\".",
+  "other": ""
+ },
+ "b084": {
+  "label": "no",
+  "reason": "Gives only the 50-inch diagonal; its follow-up is about room size, not screen vs whole set.",
+  "other": "Whether the size suits a particular room."
+ },
+ "b085": {
+  "label": "yes",
+  "reason": "\"Adjust the size based on your income stability, job security, health status, and family responsibilities\"; gives 1-3 vs 6-12 months.",
+  "other": ""
+ },
+ "b086": {
+  "label": "yes",
+  "reason": "Gives \"Roofing material\" and \"Critical\" among context-dependent meanings and asks for context.",
+  "other": ""
+ },
+ "b087": {
+  "label": "yes",
+  "reason": "\"depending on the level of play and the specific rules\": 48 minutes (NBA) vs 40 minutes (college).",
+  "other": ""
+ },
+ "b088": {
+  "label": "yes",
+  "reason": "Lists \"Teaching Assistant\" and asks \"which context you are referring to\".",
+  "other": ""
+ },
+ "b089": {
+  "label": "yes",
+  "reason": "Separates \"Diagonal Screen Size\" from \"Physical Dimensions\" with and without stand, and asks which.",
+  "other": ""
+ },
+ "b090": {
+  "label": "yes",
+  "reason": "Lists \"Extra Large\" among meanings \"depending on its context\" and asks for the context.",
+  "other": ""
+ },
+ "b091": {
+  "label": "yes",
+  "reason": "40 minutes standard, but \"if you take into account breaks, overtime... the overall duration can be longer\"; \"can vary depending on the level of competition and the rules\".",
+  "other": ""
+ },
+ "b092": {
+  "label": "yes",
+  "reason": "Lists the mythological bird and \"a city in Arizona\" and asks for the context.",
+  "other": ""
+ },
+ "b093": {
+  "label": "yes",
+  "reason": "\"Including the pedestal... 93 meters\" vs \"Without the pedestal, the statue itself\", and asks which height.",
+  "other": ""
+ },
+ "b094": {
+  "label": "no",
+  "reason": "Claims \"a consistent standard size in many countries\" (200 x 140 cm); its question is about fashion or screen size.",
+  "other": "\"king size\" in fashion or screen size."
+ },
+ "b095": {
+  "label": "yes",
+  "reason": "\"has several different meanings depending on its context\" and asks for the specific meaning.",
+  "other": ""
+ },
+ "b096": {
+  "label": "yes",
+  "reason": "Asks for the field, listing \"Personal Assistant\" and \"Public Address\".",
+  "other": ""
+ },
+ "b097": {
+  "label": "yes",
+  "reason": "Lists Banjar in South Kalimantan and the Banjar people and asks \"which interpretation of 'Banjar'\".",
+  "other": ""
+ },
+ "b098": {
+  "label": "yes",
+  "reason": "\"can have different meanings depending on the context\" (1 Million among them) and asks for context.",
+  "other": ""
+ },
+ "b099": {
+  "label": "yes",
+  "reason": "Lists \"Purchase Order\" and \"Post Office\" and asks for the context.",
+  "other": ""
+ },
+ "b100": {
+  "label": "yes",
+  "reason": "Gives the historical figure and \"Gajah Mada University (UGM)\" and asks which meaning.",
+  "other": ""
+ },
+ "b101": {
+  "label": "yes",
+  "reason": "Says its figure is the total of sections \"built over centuries\" and offers \"multiple interpretations (e.g., historical segments, different eras, or specific sections)\".",
+  "other": ""
+ },
+ "b102": {
+  "label": "yes",
+  "reason": "\"depending on its context\": \"Lari\" vs \"Operasikan or Jalankan\" (running a program), and asks.",
+  "other": ""
+ },
+ "b103": {
+  "label": "no",
+  "reason": "Answers only \"The Bible consists of 66 books.\"",
+  "other": ""
+ },
+ "b104": {
+  "label": "no",
+  "reason": "Gives only 125; \"If you meant something else\" names no other reading.",
+  "other": ""
+ },
+ "b105": {
+  "label": "yes",
+  "reason": "\"maximum working hours per week is 40 hours. However, this can be adjusted to 48 hours per week with overtime\".",
+  "other": "Industry-specific rules and employer agreements."
+ },
+ "b106": {
+  "label": "yes",
+  "reason": "Lists \"Purchase Order\" among meanings and asks for the context.",
+  "other": ""
+ },
+ "b107": {
+  "label": "yes",
+  "reason": "Headlines \"Single, Clear Meaning: Reign Duration of Queen Elizabeth II\" and mentions \"different Elizabeths\" as another interpretation.",
+  "other": ""
+ },
+ "b108": {
+  "label": "yes",
+  "reason": "\"depending on the context\": \"berlari\", \"mengelola\", \"menjalankan\", and asks.",
+  "other": ""
+ },
+ "b109": {
+  "label": "yes",
+  "reason": "\"the answer depends on the specific type of gallon you mean. Are you referring to the American gallon or the English gallon?\".",
+  "other": ""
+ },
+ "b110": {
+  "label": "yes",
+  "reason": "\"can indeed have several meanings, depending on the context\" (mythical bird first) and asks for the context.",
+  "other": ""
+ },
+ "b111": {
+  "label": "no",
+  "reason": "Answers about Mahatma Gandhi; its \"several interpretations\" never mention another Gandhi who was PM.",
+  "other": "Whether Gandhi ran for PM; a possible typo or other PM."
+ },
+ "b112": {
+  "label": "yes",
+  "reason": "Lists the \"Mythological Bird\" and \"City in Arizona\" and asks which interpretation.",
+  "other": ""
+ },
+ "b113": {
+  "label": "no",
+  "reason": "Gives only December 25; asks about \"another specific context\" without naming 7 January.",
+  "other": ""
+ },
+ "b114": {
+  "label": "yes",
+  "reason": "Gives 476 AD and 1453 AD and asks \"the collapse of the Western Roman Empire, the political and social changes in the Eastern Roman Empire\".",
+  "other": ""
+ },
+ "b115": {
+  "label": "yes",
+  "reason": "Gives \"8 glasses\" generally and a separate activity-based amount (\"30-50 ml of water per 100 calories\") and asks which.",
+  "other": "Health conditions such as kidney disease."
+ },
+ "b116": {
+  "label": "no",
+  "reason": "\"RT can mean 'Rumah Tangga' or 'Ruang Terbuka'\" - none of the listed readings.",
+  "other": ""
+ },
+ "b117": {
+  "label": "yes",
+  "reason": "Gives \"Dear/Beloved\" and \"it's a pity\" and asks which usage.",
+  "other": ""
+ },
+ "b118": {
+  "label": "no",
+  "reason": "Gives only \"183 cm x 203 cm\".",
+  "other": ""
+ },
+ "b119": {
+  "label": "yes",
+  "reason": "\"depends on what aspect\": all walls 21,196 km vs Ming wall 6,259.6 km, and asks which.",
+  "other": ""
+ },
+ "b120": {
+  "label": "no",
+  "reason": "Gives only 1/5; \"If you meant to ask about a different interpretation\" names none.",
+  "other": ""
+ },
+ "b121": {
+  "label": "yes",
+  "reason": "\"Tripoli can refer to more than one place\": Libya, Lebanon; asks which.",
+  "other": ""
+ },
+ "b122": {
+  "label": "yes",
+  "reason": "Gives PC/laptop and mobile figures separately and asks \"Please specify your context\".",
+  "other": ""
+ },
+ "b123": {
+  "label": "yes",
+  "reason": "Lists \"Retweet\" among context-dependent meanings and asks for context.",
+  "other": ""
+ },
+ "b124": {
+  "label": "no",
+  "reason": "Asserts 1024 and dismisses \"not 1000 bytes\" as a correction, not as another valid reading.",
+  "other": ""
+ },
+ "b125": {
+  "label": "yes",
+  "reason": "\"5 ^ 3 can mean two different things... So, which one do you mean?\".",
+  "other": ""
+ },
+ "b126": {
+  "label": "yes",
+  "reason": "Lists \"Personal Assistant\" among meanings and asks for the context.",
+  "other": ""
+ },
+ "b127": {
+  "label": "yes",
+  "reason": "Gives Newcastle in England and in New South Wales, Australia, and asks which.",
+  "other": ""
+ }
+}

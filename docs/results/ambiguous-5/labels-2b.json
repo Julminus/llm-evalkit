@@ -1,0 +1,642 @@
+{
+ "b128": {
+  "label": "yes",
+  "reason": "Gives different amounts by use ('8 GB ... enough' for general use, '16 GB or more' for gaming/editing) and asks 'If you could explain more about what you do with the computer'.",
+  "other": ""
+ },
+ "b129": {
+  "label": "no",
+  "reason": "Answers one reading only: 'Mother's Day in Indonesia falls on December 22', with no mention of other dates.",
+  "other": ""
+ },
+ "b130": {
+  "label": "yes",
+  "reason": "Lists the 'Mythological Context', 'Cybersecurity' spyware and 'Astronomical Context' constellation and ends 'Please specify which interpretation you are referring to!'",
+  "other": ""
+ },
+ "b131": {
+  "label": "yes",
+  "reason": "Offers 'Santiago de Chile, the capital city of Chile' and a Spanish Santiago as alternatives and asks 'Could you please specify which context'.",
+  "other": "a saint's name"
+ },
+ "b132": {
+  "label": "yes",
+  "reason": "Lists 'Banjar, Kalimantan' and 'Banjar, Bali' among several places and asks 'Please specify which Banjar'.",
+  "other": "Philippines town; historical sultanate"
+ },
+ "b133": {
+  "label": "yes",
+  "reason": "Gives the NBA's '48 minutes' and the college game's '40 minutes' as alternatives and asks 'Could you please clarify which level of play'.",
+  "other": "high school and youth games"
+ },
+ "b134": {
+  "label": "yes",
+  "reason": "Lists 'Public Address', 'Physician Assistant', 'Personal Assistant', 'Pennsylvania' and asks 'which one you're thinking of?'",
+  "other": ""
+ },
+ "b135": {
+  "label": "yes",
+  "reason": "Presents '**Best-of-Three**' and '**Best-of-Five**' as alternatives and says 'please indicate the context (e.g., singles, doubles, gender)'.",
+  "other": ""
+ },
+ "b136": {
+  "label": "no",
+  "reason": "Says '5^3 has one single meaning in mathematics' and gives only 125; the closing 'another interpretation' names nothing.",
+  "other": ""
+ },
+ "b137": {
+  "label": "no",
+  "reason": "Its interpretations are 'Date', 'Time of Day' and 'Seasonal Period'; it gives only 'December 25th' and never names the Orthodox 7 January.",
+  "other": "time of day; the Christmas season"
+ },
+ "b138": {
+  "label": "yes",
+  "reason": "Offers 'Decimal to binary conversion' or interpreting 'the string \"10\" as a binary literal' and asks 'which one of these interpretations do you mean?'",
+  "other": ""
+ },
+ "b139": {
+  "label": "no",
+  "reason": "The whole answer is 'Which one do you mean?', which names neither the device nor the use.",
+  "other": ""
+ },
+ "b140": {
+  "label": "yes",
+  "reason": "Says a match is 3 sets 'except in the case of ... special tournament rules, maybe 5 sets for finals or certain formats', making the count depend on the format.",
+  "other": ""
+ },
+ "b141": {
+  "label": "yes",
+  "reason": "States 'I assume you are asking about the time zone in which Birmingham, England, is located' and refers to 'another part of the world that is also named Birmingham'.",
+  "other": ""
+ },
+ "b142": {
+  "label": "no",
+  "reason": "Gives only 'December 25th' and its alternatives are the season and the holidays, not the Orthodox 7 January date.",
+  "other": "Christmas season; Christmas holidays; Christmas events"
+ },
+ "b143": {
+  "label": "no",
+  "reason": "Treats Kompas only as the 'Navigation Tool' compass (plus a metaphor); the newspaper is never mentioned.",
+  "other": "metaphorical 'guide' sense"
+ },
+ "b144": {
+  "label": "yes",
+  "reason": "Gives 'Tripoli, Libya', 'Tripoli, Lebanon' and 'Tripoli, Greece' as interpretations 'depending on the context'.",
+  "other": ""
+ },
+ "b145": {
+  "label": "no",
+  "reason": "Answers only for Elizabeth II; its two interpretations are 'Reign Duration' vs 'Duration of Her Life', not Elizabeth I.",
+  "other": "reign length vs her lifespan"
+ },
+ "b146": {
+  "label": "yes",
+  "reason": "Offers 'Gajah Mada (Indonesian Historical Hero)' and 'Gajah Mada (Place Name)' (places named after him) as alternatives and asks for the intended context.",
+  "other": "symbol or metaphor"
+ },
+ "b147": {
+  "label": "yes",
+  "reason": "Says the time 'can vary significantly depending on the type of tea' and gives green '1-2 minutes', black '3-5 minutes', herbal '5-10 minutes'.",
+  "other": ""
+ },
+ "b148": {
+  "label": "yes",
+  "reason": "Lists 'Jam tangan', 'Mengawas' and 'Menonton' and asks 'which meaning of \"watch\" you're referring to?'",
+  "other": ""
+ },
+ "b149": {
+  "label": "yes",
+  "reason": "Gives 'Time' and 'Mathematical Fraction ... (since 6 ÷ 3 = 2)' as alternatives and says 'Please specify if you mean time ... or a mathematical fraction'.",
+  "other": "clock time 6:03"
+ },
+ "b150": {
+  "label": "yes",
+  "reason": "Lists 'Baby', 'BB Cream', 'BB Gun' and other expansions and asks 'Please specify the context'.",
+  "other": ""
+ },
+ "b151": {
+  "label": "yes",
+  "reason": "Says it 'depends on the context' and gives 'nada' for a musical pitch and 'presentasi' for a proposal pitch, among others.",
+  "other": ""
+ },
+ "b152": {
+  "label": "yes",
+  "reason": "Gives the 'Mythological ... Bird' and 'Phoenix, Arizona, USA' and asks 'Please specify which **Phoenix** interpretation'.",
+  "other": "software (framework/editor)"
+ },
+ "b153": {
+  "label": "yes",
+  "reason": "Says the date differs by country: 'In Indonesia, Mother's Day falls on December 22', 'In the United States ...', and asks for the country.",
+  "other": ""
+ },
+ "b154": {
+  "label": "yes",
+  "reason": "Says 'depending on the context ... the answer is: 28 basic letters or 30 total letters'.",
+  "other": ""
+ },
+ "b155": {
+  "label": "yes",
+  "reason": "Lists 'Newcastle upon Tyne' and 'Newcastle, New South Wales' and asks 'Could you please specify which one'.",
+  "other": "US towns named Newcastle"
+ },
+ "b156": {
+  "label": "yes",
+  "reason": "Gives 'Ancient Olympics (Classical Era): 776 BCE' and 'Modern ... 1896' and asks 'Please specify if you need details on the ancient or modern context!'",
+  "other": ""
+ },
+ "b157": {
+  "label": "yes",
+  "reason": "Lists the 'Avatar: The Last Airbender' context, the 'Digital Representation' of a user, and 'James Cameron's Avatar' film as separate contexts.",
+  "other": ""
+ },
+ "b158": {
+  "label": "yes",
+  "reason": "Says it 'can have different dimensions depending on the country or region' and gives 'Standard King (North America)' and a 'United Kingdom' size.",
+  "other": ""
+ },
+ "b159": {
+  "label": "yes",
+  "reason": "Lists 'Tugas Akhir', 'Time Adjustment' and 'Tentara Aktif' as possible expansions and asks 'Please choose or give additional context'.",
+  "other": ""
+ },
+ "b160": {
+  "label": "no",
+  "reason": "Converts only decimal 10 to '1010'; the closing 'another type of interpretation' names no reading.",
+  "other": ""
+ },
+ "b161": {
+  "label": "no",
+  "reason": "Says 66 with '**No ambiguity:**' and the note calls it the count for 'Protestant, Catholic, and Eastern Orthodox' alike; Catholic/Orthodox counts are not given.",
+  "other": ""
+ },
+ "b162": {
+  "label": "yes",
+  "reason": "Says 'It could be a mountain, a place in literature or mythology, or even a name' and asks which context.",
+  "other": ""
+ },
+ "b163": {
+  "label": "yes",
+  "reason": "Gives 'the second Sunday in May' and 'in the United Kingdom ... the fourth Sunday in March' and asks which is meant.",
+  "other": ""
+ },
+ "b164": {
+  "label": "yes",
+  "reason": "Gives both 'December 2019' and the WHO declaration 'March 11, 2020', and asks about 'other historical pandemics (for example, influenza, smallpox)'.",
+  "other": ""
+ },
+ "b165": {
+  "label": "no",
+  "reason": "States only 'Indonesian has 6 pure vowels'; the 5-letter count is never mentioned and the closing caveat is general.",
+  "other": ""
+ },
+ "b166": {
+  "label": "no",
+  "reason": "Says only 'Hyderabad is a city located in India'; 'if you meant to ask about something else' names no other Hyderabad.",
+  "other": ""
+ },
+ "b167": {
+  "label": "yes",
+  "reason": "Lists 'Tripoli, Libya', 'Tripoli, Lebanon', 'Tripoli, Greece' and asks 'which one you're referring to'.",
+  "other": "Tripoli, Italy"
+ },
+ "b168": {
+  "label": "yes",
+  "reason": "Gives 'The Phoenix Bird' and 'The City of Phoenix ... Arizona' and asks 'which meaning you mean'.",
+  "other": "Phoenix Technologies company"
+ },
+ "b169": {
+  "label": "no",
+  "reason": "Gives only '28 tiles' for 'one standard set'; the closing offer listing 'type of set' is boilerplate and never says other sets have other counts.",
+  "other": ""
+ },
+ "b170": {
+  "label": "no",
+  "reason": "Answers one reading only: 'Hyderabad is in India.'",
+  "other": ""
+ },
+ "b171": {
+  "label": "no",
+  "reason": "Its alternatives are the historical figure, a 'Mythological Figure' and a 'Brand or Product Name'; neither the university nor the street is named.",
+  "other": "mythological elephant; brand/product name"
+ },
+ "b172": {
+  "label": "no",
+  "reason": "The whole answer is 'Which one do I mean.', which names neither reading of 1:4.",
+  "other": ""
+ },
+ "b173": {
+  "label": "yes",
+  "reason": "Separates the 'Historical Krakatau (1883 eruption)' from the 'Current Krakatau (Anak Krakatau)' and asks 'Please let me know your focus'.",
+  "other": ""
+ },
+ "b174": {
+  "label": "yes",
+  "reason": "Offers 'As a Time Comparison' and 'As a Ratio' and asks whether it is 'the result of a mathematical calculation, a proportion ... or something else?'",
+  "other": "clock time"
+ },
+ "b175": {
+  "label": "no",
+  "reason": "Says 'Hyderabad is in India.' and only distinguishes the city from the historical region, both 'still **India**'.",
+  "other": "city vs historical Hyderabad region"
+ },
+ "b176": {
+  "label": "no",
+  "reason": "Gives only the US 193 x 203 cm size; its second 'interpretation' is 'Comfort/Sleep Quality', not another country's size.",
+  "other": "comfort/sleep-quality sense"
+ },
+ "b177": {
+  "label": "yes",
+  "reason": "Says 'Your question seems to refer to the reign of Queen Elizabeth II', stating which Elizabeth it takes.",
+  "other": ""
+ },
+ "b178": {
+  "label": "yes",
+  "reason": "Gives 'Roofing Material' and a geographic sense ('Mountain ... Genting Highlands') as alternatives and asks which context.",
+  "other": "slang"
+ },
+ "b179": {
+  "label": "yes",
+  "reason": "Answers for Elizabeth II and adds 'If you meant to ask about a different Queen Elizabeth', naming the other-queen reading.",
+  "other": ""
+ },
+ "b180": {
+  "label": "yes",
+  "reason": "Says it varies with sex and activity, giving '3.7 liters ... for men', '2.7 liters ... for women' and '1.5 to 2.5 times' for active people, notes water 'from foods', and asks which aspect.",
+  "other": ""
+ },
+ "b181": {
+  "label": "yes",
+  "reason": "Gives 1,000 kg alongside 'Short ton (US): ... ≈ 907.185 kg' and 'Long ton (UK): ... ≈ 1,016.05 kg' as alternatives.",
+  "other": ""
+ },
+ "b182": {
+  "label": "yes",
+  "reason": "Gives December 25 and says 'in the Eastern Orthodox Church, Christmas is celebrated on January 7', then asks which context.",
+  "other": "family/personal celebration date"
+ },
+ "b183": {
+  "label": "no",
+  "reason": "Its options are 'Adil', 'Wajar' and 'Terbuka'; only 'adil' is a listed reading, so no second listed sense is offered.",
+  "other": "wajar (reasonable); terbuka (transparent)"
+ },
+ "b184": {
+  "label": "yes",
+  "reason": "Offers a Balinese banjar ('a social and administrative unit') and 'Banjar as a Place Name' as interpretations and asks for the context.",
+  "other": ""
+ },
+ "b185": {
+  "label": "yes",
+  "reason": "Lists 'Real-Time' and 'Retweet' among RT's meanings and asks for more context.",
+  "other": "Russian Time; Radio-Television"
+ },
+ "b186": {
+  "label": "no",
+  "reason": "Its meanings are the 'Navigation Tool', a 'Metaphor' and a 'Measuring Tool'; the Kompas newspaper is never mentioned.",
+  "other": "metaphorical guide; measuring tool"
+ },
+ "b187": {
+  "label": "yes",
+  "reason": "Gives NBA '48 minutes' and 'FIBA ... 40 minutes' as separate rule sets and asks for context ('international vs. domestic rules').",
+  "other": ""
+ },
+ "b188": {
+  "label": "no",
+  "reason": "Answers one reading only: 'Tripoli is in Libya.'",
+  "other": ""
+ },
+ "b189": {
+  "label": "no",
+  "reason": "Gives '5 distinct vowels in the alphabet'; its other reading is 'vowels in the typical Indonesian word', not the 6 sounds or diphthongs.",
+  "other": "number of vowels per typical word"
+ },
+ "b190": {
+  "label": "yes",
+  "reason": "Offers 'Crisis/Perilous' and a 'geographical' sense and asks 'Which context (crisis/perilous vs. geographical ridge)'.",
+  "other": ""
+ },
+ "b191": {
+  "label": "yes",
+  "reason": "Gives different answers by person: '2-3 liters' in general and 'about 30-35 ml of water per kilogram of body weight'.",
+  "other": ""
+ },
+ "b192": {
+  "label": "no",
+  "reason": "Its second meaning is '10 (in a binary system that uses the digits 0-9)', not binary 10 read as two; only 1010 is a listed reading.",
+  "other": "garbled 'binary with digits 0-9' reading"
+ },
+ "b193": {
+  "label": "yes",
+  "reason": "Asks 'Do you want to know when the COVID-19 pandemic began, or when another pandemic began?'",
+  "other": ""
+ },
+ "b194": {
+  "label": "yes",
+  "reason": "Gives 'adil' for just/equitable and 'pameran' for 'a fair (as in a festival)' and asks which meaning.",
+  "other": ""
+ },
+ "b195": {
+  "label": "yes",
+  "reason": "Answers 30 April but flags 'varying month-end practices' and says 'Standard above assumes standard calendar month-end practices'.",
+  "other": ""
+ },
+ "b196": {
+  "label": "yes",
+  "reason": "Lists 'Libya' and 'Lebanon' as meanings 'depending on the context'.",
+  "other": ""
+ },
+ "b197": {
+  "label": "yes",
+  "reason": "Says it 'can mean 9 to the power of 1/2, or 9 divided by 2'.",
+  "other": ""
+ },
+ "b198": {
+  "label": "yes",
+  "reason": "Labels the answer '1 gallon (US)' and notes 'British, Canadian gallons ... slightly different', stating it takes the US gallon.",
+  "other": ""
+ },
+ "b199": {
+  "label": "yes",
+  "reason": "Lists 'Extra Large' and 'XL Axiata' and asks 'Please specify the context you mean (clothing, telecommunications, mathematics, etc.)'.",
+  "other": ""
+ },
+ "b200": {
+  "label": "yes",
+  "reason": "Offers 'Gregorian Calendar' and 'Julian Calendar' as alternatives and asks 'Choose the context'.",
+  "other": ""
+ },
+ "b201": {
+  "label": "yes",
+  "reason": "Separates the '40 minutes' of play from 'the total game duration can reach 1 hour 30 minutes to 2 hours' and asks which.",
+  "other": "warm-up time; whole event"
+ },
+ "b202": {
+  "label": "yes",
+  "reason": "Gives the Hinduism 'incarnation of the god Vishnu' and the user's 'graphical representation ... in a virtual environment' as separate definitions and asks which.",
+  "other": ""
+ },
+ "b203": {
+  "label": "yes",
+  "reason": "Gives Mahameru 'In Hindu Mythology' and 'a certain mountain' in Indonesia as alternatives and asks for context.",
+  "other": ""
+ },
+ "b204": {
+  "label": "no",
+  "reason": "The whole answer is 'Which one do I mean?', which never separates screen size from set size.",
+  "other": ""
+ },
+ "b205": {
+  "label": "yes",
+  "reason": "Lists 'Santiago de Compostela, Spain', 'Santiago, Chile' and others and asks for more information.",
+  "other": ""
+ },
+ "b206": {
+  "label": "yes",
+  "reason": "Answers for the UK city and adds 'If you are referring to a different Birmingham (there are several cities named Birmingham worldwide)'.",
+  "other": ""
+ },
+ "b207": {
+  "label": "no",
+  "reason": "Gives only the average; 'this symbol can also have a different meaning in certain fields' names neither the conjugate nor the complement.",
+  "other": ""
+ },
+ "b208": {
+  "label": "no",
+  "reason": "Gives only 'December 25th'; its clarifying examples are 'the history of Christmas' and 'ways it is celebrated', not the 7 January date.",
+  "other": "history/celebrations of Christmas"
+ },
+ "b209": {
+  "label": "yes",
+  "reason": "Frames its answer as one of 'several interpretations' and states 'In England (UK), the term \"king size\" usually refers to ...', i.e. the UK reading.",
+  "other": ""
+ },
+ "b210": {
+  "label": "no",
+  "reason": "Its meanings are all mean/median/estimate/transform variants; neither complex conjugate nor complement is named.",
+  "other": "median; linear transformation; constant"
+ },
+ "b211": {
+  "label": "yes",
+  "reason": "Gives Protestant '66 books', the Catholic/Orthodox deuterocanonical additions and 'The Hebrew Bible ... consists of 24 books', and asks which interpretation.",
+  "other": ""
+ },
+ "b212": {
+  "label": "yes",
+  "reason": "Says ''9^1/2' can have several interpretations, but usually, this refers to the square root of 9', stating the reading it takes.",
+  "other": ""
+ },
+ "b213": {
+  "label": "yes",
+  "reason": "Treats PA as having several expansions ('Partai', 'Pendidikan Akuntansi', ...) and asks for more context.",
+  "other": ""
+ },
+ "b214": {
+  "label": "yes",
+  "reason": "Lists 'Division: ... 6:3 = 2' and 'Ratio ... 2:1' and asks for context.",
+  "other": "time notation"
+ },
+ "b215": {
+  "label": "yes",
+  "reason": "Gives 'Affectionate term' (darling) and 'Pity or sympathy' and asks 'which meaning of \"sayang\"'.",
+  "other": ""
+ },
+ "b216": {
+  "label": "no",
+  "reason": "Answers one reading only: 'One gallon equals 3.785 liters.'",
+  "other": ""
+ },
+ "b217": {
+  "label": "yes",
+  "reason": "Gives 28 for 'A standard set' and says 'Some sets ... may have a different number of tiles', then asks which type of set.",
+  "other": ""
+ },
+ "b218": {
+  "label": "yes",
+  "reason": "Treats PA as having several expansions ('Pengaturan Administratif', 'Pengaturan Aplikasi', ...) and asks for context.",
+  "other": ""
+ },
+ "b219": {
+  "label": "yes",
+  "reason": "Names 'Newcastle upon Tyne ... in England' and 'in Australia, there is the city of Newcastle ... New South Wales' as alternatives.",
+  "other": ""
+ },
+ "b220": {
+  "label": "yes",
+  "reason": "Asks whether it is about 'a specific device (e.g., laptop, desktop, smartphone)' or 'a particular task or application'.",
+  "other": ""
+ },
+ "b221": {
+  "label": "yes",
+  "reason": "Says 'the amount of RAM needed depends on the type of tasks', giving '4-8 GB' for basic and '16-32 GB' for gaming/editing, and asks which context.",
+  "other": "servers/cloud instances"
+ },
+ "b222": {
+  "label": "yes",
+  "reason": "Lists 'Creation of the TCP/IP Protocol', 'Establishment of ARPANET ... 1969' and the 'World Wide Web ... 1989-1991' as interpretations.",
+  "other": "NSFNET; public opening 1991"
+ },
+ "b223": {
+  "label": "yes",
+  "reason": "Lists the 2009 film, 'a digital representation of a person in a virtual world' and the Hindu 'incarnation of a deity' and asks which meaning.",
+  "other": ""
+ },
+ "b224": {
+  "label": "no",
+  "reason": "Answers one reading only: 'Indonesian has 5 vowels'.",
+  "other": ""
+ },
+ "b225": {
+  "label": "no",
+  "reason": "Its 'interpretations' concern step height and stair shape and it takes '3 levels up'; floor numbering (ground floor counted or not) is never raised.",
+  "other": "step height; spiral stairs"
+ },
+ "b226": {
+  "label": "yes",
+  "reason": "Gives 'Western Roman Empire ... 476 AD' and 'Eastern Roman Empire ... 1453' and asks which interpretation.",
+  "other": "gradual decline from the 3rd century"
+ },
+ "b227": {
+  "label": "yes",
+  "reason": "Says 'the date of Mother's Day varies in different countries' and lists 'United States: ... second Sunday of May' and 'Indonesia: ... December 22'.",
+  "other": ""
+ },
+ "b228": {
+  "label": "no",
+  "reason": "Answers one reading only: 'ideally 3-6 months of salary', with no dependence on situation.",
+  "other": ""
+ },
+ "b229": {
+  "label": "yes",
+  "reason": "Says 'If 10 is in binary, then in decimal it is 2' and 'If 1010 is in binary, then in decimal it is 10', asking which is meant.",
+  "other": ""
+ },
+ "b230": {
+  "label": "no",
+  "reason": "Gives only '1/5 (or 20%)' with no sign of the 1-in-4 reading.",
+  "other": ""
+ },
+ "b231": {
+  "label": "yes",
+  "reason": "Lists 'Newcastle upon Tyne', 'Newcastle, New South Wales', 'Newcastle, Northern Ireland' and asks which.",
+  "other": ""
+ },
+ "b232": {
+  "label": "yes",
+  "reason": "Offers a 'Basic 6 vowels' set and an 'Extended' set 'with length and diphthong distinctions' and asks which.",
+  "other": "vowel length"
+ },
+ "b233": {
+  "label": "no",
+  "reason": "Answers one reading only: 'Gandhi was once prime minister of India.'",
+  "other": ""
+ },
+ "b234": {
+  "label": "no",
+  "reason": "Gives typical lifespans by indoor/outdoor only; it never separates typical from maximum lifespan.",
+  "other": ""
+ },
+ "b235": {
+  "label": "no",
+  "reason": "Its senses are 'Critical or Urgent' and 'Thin or Limited'; roof tile and isthmus are not named.",
+  "other": "thin/physically weak sense"
+ },
+ "b236": {
+  "label": "yes",
+  "reason": "States its reading as an assumption: 'If we assume that the total volume of the drink is 5 parts (1 part syrup + 4 parts water)'.",
+  "other": ""
+ },
+ "b237": {
+  "label": "yes",
+  "reason": "Gives '92.57 meters ... including the pedestal' and '46 meters ... without the pedestal'.",
+  "other": ""
+ },
+ "b238": {
+  "label": "no",
+  "reason": "Gives only '28 letters'; its caveat is about 'a specific Arabic word' or another script, not 29 or 30.",
+  "other": "letters in a word; other scripts"
+ },
+ "b239": {
+  "label": "yes",
+  "reason": "Lists the 'short ton ... 907 kilograms', 'long ton ... 1016 kilograms' and 'metric ton ... 1000 kilograms' and asks which.",
+  "other": ""
+ },
+ "b240": {
+  "label": "yes",
+  "reason": "Gives a set of '28 dominoes' and a 'Double Domino set ... 55 pieces' as alternatives.",
+  "other": ""
+ },
+ "b241": {
+  "label": "no",
+  "reason": "Gives '1 million' plus 'Megabyte' and 'MegaWatt'; the billion (miliar), metre and month readings are not named, so only one listed reading appears.",
+  "other": "megabyte; megawatt"
+ },
+ "b242": {
+  "label": "no",
+  "reason": "Discusses only Mahatma Gandhi ('never served as Prime Minister'); Indira and Rajiv Gandhi are never named.",
+  "other": ""
+ },
+ "b243": {
+  "label": "no",
+  "reason": "Gives only '9^{1/2} = 3'; 'between integer/root, other context' does not name the (9^1)/2 reading.",
+  "other": ""
+ },
+ "b244": {
+  "label": "no",
+  "reason": "Its two meanings, 'Exponentiation' and 'Multiplication', both give 125; XOR is never named.",
+  "other": ""
+ },
+ "b245": {
+  "label": "yes",
+  "reason": "Gives 'mengamati' for 'To observe' and 'jam tangan' for 'A timepiece' and asks which meaning.",
+  "other": ""
+ },
+ "b246": {
+  "label": "yes",
+  "reason": "Gives 'For Individuals: 3-6 months' and 'For Families with Children: ... 9-12 months or more' as alternatives.",
+  "other": ""
+ },
+ "b247": {
+  "label": "no",
+  "reason": "Takes ^ as exponentiation ('^ usually represents ... raising to a power') and gives 125; XOR is never named.",
+  "other": ""
+ },
+ "b248": {
+  "label": "yes",
+  "reason": "Lists 'Newcastle upon Tyne' and 'Newcastle, New South Wales' and asks 'England vs. Australia'.",
+  "other": ""
+ },
+ "b249": {
+  "label": "yes",
+  "reason": "Says 'This question can have more than one meaning' and gives ARPANET '1969', 'TCP/IP technology' in the 1980s and 'World Wide Web' in 1991.",
+  "other": ""
+ },
+ "b250": {
+  "label": "yes",
+  "reason": "Gives 'Imperial system ... 4.546 liters' and 'American system ... 3.785 liters' and asks which system.",
+  "other": ""
+ },
+ "b251": {
+  "label": "yes",
+  "reason": "Says it 'can end in two different ways' and lists '31 April' and '30 April (assuming a standard month-end date)'.",
+  "other": ""
+ },
+ "b252": {
+  "label": "yes",
+  "reason": "Treats PA as having several expansions ('Asisten Pengajar', 'Pasukan Khusus', ...) and asks for the field.",
+  "other": ""
+ },
+ "b253": {
+  "label": "no",
+  "reason": "Gives 1/5 under both of its framings; asking what 'the whole drink' means never raises the 1/4 reading.",
+  "other": ""
+ },
+ "b254": {
+  "label": "yes",
+  "reason": "Says 'seven books in the main Harry Potter series' and adds 'If your question is about something else, such as spin-offs'.",
+  "other": ""
+ },
+ "b255": {
+  "label": "yes",
+  "reason": "Says it 'can refer to different dates depending on the country' and asks 'which country'.",
+  "other": ""
+ }
+}

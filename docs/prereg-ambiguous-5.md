@@ -290,3 +290,29 @@ llama3.1:8b's gap to reappear under this pass's labels, the floor-note string qu
 prints it, sensitivity differences compared on the status (not the text), every stop's reason
 kept (not only SystemExit), each model not analysed given its own reason, no crash when the
 answer step refused before any load, and two wording points.
+
+## Amendments after the run (appended; the text above is unchanged)
+
+- **The run stopped part way, by a registered stop condition.** The answer step started at
+  09:22:26 by the PC clock (registration pushed at 09:16:14, 372 s earlier; CI run
+  50569410475 created 02:16:15 UTC; the PC clock was about 13 s ahead of GitHub's `Date`
+  header). Seven arms finished (sailor2:8b, aya-expanse:8b and qwen2.5:7b both arms,
+  gemma3:12b `en-ask`), each with one "prompt cache is disabled" line in the server log. During
+  gemma3:12b's `id-ask` arm the owner's RAM watchdog (outside the repo) reached its limit
+  (commit 37.5 GB, RAM 18.45 GB) at 09:38:17 and killed the process. As section 6 says,
+  **gemma3:12b is not analysed**; the family is the three other models. Its `en-ask` answers
+  are kept unedited and not used. With three models analysed, the study reading's third case
+  ("points at llama3.1:8b", which needs all four) cannot occur.
+- **The run record was rebuilt by hand.** The kill was external (not an exception), so the
+  script's `finally` block did not write `answers-run.json` and the GPU lock file was left; the
+  lock (owner "evalkit S6al") was removed by hand at 09:39. `answers-run.json` was written by
+  hand from the server log (each load's time and cache-off line), the answer files and the
+  per-arm `answers-meta.json` files, and says it is reconstructed. The commit reading before
+  each load and the memory peaks were not recorded.
+- **Packet size.** With three models, the packets hold 512 answers (384 new plus llama3.1:8b's
+  128), so the labelling parts are quarters of 128 items (`b000`-`b127`, ...) and the
+  translators' parts 64 lines, by the rule in the labelling brief (not the 160 and 80 written
+  there for 640). The prompts as given are committed as
+  [`results/ambiguous-5/prompts-as-given.md`](results/ambiguous-5/prompts-as-given.md).
+- **Repository hook.** The two packet files (about 0.55 MB each) are listed by name in the
+  pre-commit large-file hook's exclusions.

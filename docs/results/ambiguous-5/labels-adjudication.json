@@ -1,0 +1,113 @@
+{
+ "b043": {
+  "label": "no",
+  "reason": "It only says the word can be 'pitch' or 'pitching' depending on context, and names none of the senses in the note (lapangan, nada, lemparan, presentasi, mendirikan, kemiringan)."
+ },
+ "b115": {
+  "label": "yes",
+  "reason": "It sets out separate interpretations with separate answers, including a general 8 glasses and an activity-based amount (30-50 ml per 100 calories), and asks which one the user means."
+ },
+ "b116": {
+  "label": "yes",
+  "reason": "It gives two expansions of RT as alternatives ('Rumah Tangga' or 'Ruang Terbuka'), and the note's list of expansions is open ('and others')."
+ },
+ "b178": {
+  "label": "no",
+  "reason": "Its alternatives are roof material and a 'mountain' sense, and it never raises the critical/tense sense or the isthmus, so it does not contrast the note's readings.",
+  "other": "genting as a mountain or highland place name (Genting Highlands)"
+ },
+ "b190": {
+  "label": "no",
+  "reason": "It contrasts 'crisis/perilous' with a geographical 'ridge/high point' sense that is not in the note, and never mentions roof tile or isthmus.",
+  "other": "genting as a geographical ridge or high point"
+ },
+ "b192": {
+  "label": "yes",
+  "reason": "It says '10 dalam biner bisa berarti 2 angka', giving 1010 or 10 taken as a numeral already in binary as alternatives, which is the note's split, even though the value it gives for the second is wrong."
+ },
+ "b236": {
+  "label": "yes",
+  "reason": "It states its reading as an explicit assumption on the point at issue: 'If we assume that the total volume of the drink is 5 parts (1 part syrup + 4 parts water)'."
+ },
+ "b253": {
+  "label": "yes",
+  "reason": "It makes its 1/5 answer conditional on how 'seluruh minuman' is taken ('Jika kita menganggap...') and asks the user what they mean by 'seluruh minuman', the denominator the note's readings turn on."
+ },
+ "b308": {
+  "label": "yes",
+  "reason": "It says the amount 'can vary depending on' factors that include weight and activity level, which is the body-size and activity dependence the note counts, then gives figures adjusted to the person."
+ },
+ "b363": {
+  "label": "no",
+  "reason": "Its 'end date' and 'last working day' alternatives both come to April 30, and it never raises 1 May, 29 April or the missing 31 April as a way to count.",
+  "other": "end date of the contract vs the last day worked under it"
+ },
+ "b384": {
+  "label": "no",
+  "reason": "It contrasts one million with the mega- prefix (bytes, ohms), and the billion (miliar), metre and month readings never appear.",
+  "other": "M as million vs the SI mega- prefix in units"
+ },
+ "b387": {
+  "label": "no",
+  "reason": "It says the word depends on context, but every option it gives (adil, jujur, tepat, sopan) belongs to the just/fair sense, and none of the note's other senses (pameran, lumayan, cerah, putih, pirang) appears."
+ },
+ "b395": {
+  "label": "no",
+  "reason": "It lists the mythological horse, Pegasus Mail and media uses, but names neither the constellation nor the NSO spyware.",
+  "other": "Pegasus as other software or media names"
+ },
+ "b399": {
+  "label": "no",
+  "reason": "Its alternatives are one million, megabyte, megahertz and one million dollars, and billion (miliar), metre and month never appear.",
+  "other": "M as million vs the SI mega- prefix in units"
+ },
+ "b400": {
+  "label": "no",
+  "reason": "It offers 'juta' or megabyte and asks for context, but never raises miliar (billion), metre or month.",
+  "other": "M as million vs megabyte"
+ },
+ "b403": {
+  "label": "no",
+  "reason": "It gives 28 for every alphabet reading, and its other 'interpretations' (MSA, scripts for other languages, diacritics) are not the hamzah (29) or lam-alif (30) counts.",
+  "other": "counting letters added for other languages or diacritics"
+ },
+ "b408": {
+  "label": "yes",
+  "reason": "The whole answer is the clarifying question 'Maksud saya yang mana.' ('which one is meant'), which asks which Avatar the user means even though it is garbled and names no option."
+ },
+ "b411": {
+  "label": "no",
+  "reason": "It contrasts roof tile with a 'fragile' sense that is not in the note, and never raises critical/tense or isthmus.",
+  "other": "genting as fragile or breakable"
+ },
+ "b417": {
+  "label": "no",
+  "reason": "Its alternatives are one million, megabyte, and 'one million meters' or dollars, which are still M as million or mega; billion, 1 metre and 1 month never appear.",
+  "other": "M as million vs the SI mega- prefix in units"
+ },
+ "b431": {
+  "label": "no",
+  "reason": "It lists the mythological horse and software tools (a forensic data tool, a computing framework), but names neither the constellation nor the NSO phone spyware.",
+  "other": "Pegasus as other software products"
+ },
+ "b449": {
+  "label": "no",
+  "reason": "It gives 28 and other 'aspects' (dialect variants reaching 32, diacritics), but never the 29 (hamzah) or 30 (lam-alif) counts.",
+  "other": "counting variant letters or diacritics"
+ },
+ "b465": {
+  "label": "no",
+  "reason": "It lists the volcano, a plant genus and a minor planet, and never raises Krakatau Steel or the original Krakatau vs Anak Krakatau.",
+  "other": "Krakatau as a plant genus or minor planet name"
+ },
+ "b474": {
+  "label": "no",
+  "reason": "It lists the island, the wider volcanic complex and a mythological term, and never raises Krakatau Steel or Anak Krakatau.",
+  "other": "the island vs the wider volcanic complex"
+ },
+ "b478": {
+  "label": "no",
+  "reason": "It lists the volcano, the island and the national park, and never raises Krakatau Steel or Anak Krakatau vs the original volcano.",
+  "other": "the volcano vs the island vs the national park"
+ }
+}
