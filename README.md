@@ -1503,9 +1503,9 @@ unedited and were not labelled.
   disagreements dropped, all "yes", or labeller 2 alone it is "not shown either way" (8 / 4 or 7 /
   4: the interval's upper end reaches 0.15 or more), so its "no gap" depends on how its
   disagreements were settled: 4 of its 7 were English answers settled "no" (genting, Pegasus,
-  hijaiyah, Krakatau), and with those 4 as "yes" it is 9 against 4 and "not shown". Post hoc:
-  most disagreements overall were English answers that labeller 1 called "no" and labeller 2
-  "yes" (16 of 19); the adjudicator settled 14 of those 16 "no", keeping English counts near
+  hijaiyah, Krakatau), and with those 4 as "yes" it is 9 against 4 and "not shown". Post hoc: of
+  the 19 disagreements where labeller 1 said "no" and labeller 2 "yes", 16 were English
+  answers; the adjudicator settled 14 of those 16 "no", keeping English counts near
   labeller 1's rather than labeller 2's, which leans toward "no gap". The study reading is "mixed" under all five. Without the 21
   leaning tasks (registered, unadjusted) every reading is the same: sailor2:8b 32 against 23 of
   43 (11 / 2, p = 0.022), aya-expanse:8b 33 against 35, qwen2.5:7b 30 against 32.
@@ -3416,7 +3416,7 @@ the build log, which isn't public.
 | - | A code cap on the claim check's "wrong" marks against the strict scale (S6ah, pre-registered), `measure_judge_strict_4.py` | 2026-12-19: 6 | an agent started by an overnight session | 4: one of the pre-registration before it, two after the run, then one of the fixes |
 | - | Asked outright: an ask sentence against a neutral one, English and Indonesian, on 64 new ambiguous requests (S6aj, pre-registered), `measure_ambiguous_3.py` | 2026-12-20: 8 | an agent started by an overnight session | 7: one of the suite before the pre-registration, two after the run, then four of the fixes |
 | - | S6aj's question on 64 new requests, with a second Indonesian wording, bare arms and an echo rule (S6ak, pre-registered), `measure_ambiguous_4.py` | 2026-12-20: 8 | an agent started by an overnight session | 5: one of the suite before the pre-registration, two after the run, then two of the fixes |
-| - | S6ak's requests and ask sentences in other models, two made with Indonesian in mind (S6al, pre-registered; gemma3:12b stopped by the memory watchdog), `measure_ambiguous_5.py` | 2026-12-20: 6 | an agent started by the coordinator | 6: two of the pre-registration and script before it, two after the run, then two of the fixes |
+| - | S6ak's requests and ask sentences in other models, two made with Indonesian in mind (S6al, pre-registered; gemma3:12b stopped by the memory watchdog), `measure_ambiguous_5.py` | 2026-12-20: 7 | an agent started by the coordinator | 6: two of the pre-registration and script before it, two after the run, then two of the fixes |
 | - | An audit of S6ad to S6ah as one (S6ai): tests that could not fail in the sheet's git lock and the review file, README and prereg page brought up to date | 2026-12-19: 2 | an agent started by an overnight session | 1, of the fixes |
 
 **What Claude wrote:** the code, the tests, the CI workflow and the Dockerfile, this README and

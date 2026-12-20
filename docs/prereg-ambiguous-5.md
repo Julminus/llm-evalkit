@@ -318,7 +318,9 @@ answer step refused before any load, and two wording points.
   pre-commit large-file hook's exclusions.
 - **After the run, from the rule 15 reviews (no reading changed):** the answer step now writes
   `answers-run.json` after every step, not only at the end, so a kill like this one leaves the
-  record (future runs only; this run's record stays the rebuilt one, with its sources named).
+  record (future runs only; this run's record stays the rebuilt one, with its sources named);
+  a run killed part way is marked "no end recorded" in `stopped`, and a clean finish has no
+  `stopped`.
   Tests were added for rules the first tests did not pin (the llama3.1:8b condition, the
   unadjusted without-leaning status, a floor change under a sensitivity variant, the per-load
   checks, the shuffle seed). Two points are left as they are: the printed per-model sentences
