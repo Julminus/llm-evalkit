@@ -226,3 +226,11 @@ def test_a_task_missing_from_one_arm_drops_out_of_its_comparisons_only():
     assert st["family"]["primary_en_ask_vs_id_ask"]["tasks"] == 63
     assert st["family"]["en_ask_vs_en_neutral"]["tasks"] == 64
     assert st["gap_change"]["tasks"] == 63
+
+
+def test_committed_key_is_the_seeded_shuffle_of_the_committed_answers():
+    # pins the shuffle seed and each item's fields: the committed packet, rebuilt from the answers
+    key = json.loads((ROOT / c.KEY).read_text(encoding="utf-8"))
+    items, rebuilt = c.blind_items(SUITE, c.load_arms(ROOT / c.OUT))
+    assert rebuilt == key
+    assert (ROOT / c.BLIND_1).read_text(encoding="utf-8") == a.jsonl(items)

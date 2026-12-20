@@ -262,3 +262,11 @@ def test_summary_end_to_end(tmp_path):
     assert sum(g["tasks"] for g in res["by_group"].values()) == 64
     assert sum(g["id-ask"] for g in res["by_group"].values()) == 22
     assert len(res["by_group"]) == 10  # nine groups and "person"
+
+
+def test_committed_key_is_the_seeded_shuffle_of_the_committed_answers():
+    # pins the shuffle seed and each item's fields: the committed packet, rebuilt from the answers
+    key = json.loads((ROOT / d.KEY).read_text(encoding="utf-8"))
+    items, rebuilt = d.blind_items(SUITE, d.load_arms(ROOT / d.OUT))
+    assert rebuilt == key
+    assert (ROOT / d.BLIND_1).read_text(encoding="utf-8") == a.jsonl(items)

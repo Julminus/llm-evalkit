@@ -447,6 +447,8 @@ def fake_answer_step(monkeypatch, tmp_path, cache_off):
     monkeypatch.setattr(e.s2, "wait_for_commit", lambda *a, **k: 20.0)
     monkeypatch.setattr(e.mt, "cmd_answer", answer)
     monkeypatch.setattr(e, "OUT", tmp_path / "out")
+    # the 11:30 rule has its own tests; without this, these fail when run after 11:30
+    monkeypatch.setattr(e, "past_start_limit", lambda now: False)
     return log, seen
 
 
