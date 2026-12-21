@@ -211,6 +211,7 @@ CHOICES = ["Gas", "Hot stones", "A small fire", "More speed"]
         ("The answer is B. Wait, the answer is C.", "B"),  # a known limit, both languages
         ("The answer is a traveller", None),
         ("Either (A) or (B)", None),
+        ("Bukan (B), tetapi (C)", "C"),
         ("Dua orang meninggal.", None),
         ("b", None),  # lower case is not read
     ],
@@ -268,6 +269,10 @@ def test_a_missing_reply_drops_the_question_and_an_unreadable_one_is_wrong():
     assert (got["questions"], got["en_right"], got["id_right"]) == (3, 3, 2)
     assert got["unreadable"] == {"en": 0, "id": 1}
     assert set(b.readable_only({"m": rows})["m"]) == {"q001", "q003", "q004"}
+    rows["q003"]["en"] = [None, False]
+    worst = b.against_the_gap({"m": rows})["m"]
+    assert (worst["q002"]["id"], worst["q003"]["en"]) == ([None, True], [None, False])
+    assert worst["q004"] == rows["q004"]
 
 
 @pytest.mark.parametrize(
@@ -487,6 +492,9 @@ def test_score_then_summary(fake, monkeypatch):
     (fake.out / "scores.json").write_text(json.dumps(saved), encoding="utf-8")
     monkeypatch.setattr(b, "traps_beside", lambda results: {})
     res = b.summarise(fake.out)
+    cell = res["post_hoc"]["letter_only"]["minimal"]["mistral:7b"]["id"]
+    assert (cell["letter_only"], cell["others"]) == (len(saved["passage"]), 0)
+    assert cell["letter_only_right"] == sum(r["id"][1] for r in one.values())
     assert {r["status"] for r in res["instruction"]["per_model"].values()} == {"closed"}
     assert all(res["same_status_in_both_frames"].values())
     n = len(saved["passage"])
@@ -546,6 +554,51 @@ def test_the_blind_reader_gets_replies_without_the_answer(fake, monkeypatch):
 )
 def test_plain(reply, expected):
     assert b.plain(reply, CHOICES) is expected
+
+
+SAVED = json.loads((ROOT / b.OUT / "scores.json").read_text(encoding="utf-8"))
+SUMMARY = json.loads((ROOT / "docs/results/belebele.json").read_text(encoding="utf-8"))
+
+
+def test_the_published_primary_result_is_rebuilt_from_the_scores():
+    got = b.family(SAVED["scores"][b.PRIMARY], SAVED["passage"])
+    assert got == {k: SUMMARY[b.PRIMARY][k] for k in got}
+
+
+def test_the_rest_of_the_summary_is_rebuilt_too(monkeypatch):
+    """All of it but the intervals (slow; the primary ones are rebuilt above)."""
+    monkeypatch.setattr(b, "bootstrap_ci", lambda *a, **k: (0.0, 1.0))
+    monkeypatch.chdir(ROOT)
+
+    def without_intervals(x):
+        if isinstance(x, dict):
+            return {k: without_intervals(v) for k, v in x.items() if k != "ci95"}
+        return x
+
+    assert without_intervals(b.summarise()) == without_intervals(SUMMARY)
+
+
+def test_the_committed_scores_are_the_replies_read_by_the_rule(monkeypatch):
+    """The key isn't committed, so: right or wrong follows from the letter in both languages, the
+    letters follow from the replies wherever the rule needs no choices' text."""
+    monkeypatch.chdir(ROOT)
+    assert (len(SAVED["passage"]), len(set(SAVED["passage"].values()))) == (877, 476)
+    gold: dict[str, set[str]] = {}
+    marks, needs_the_choices = [], 0
+    for frame in b.FRAMES:
+        replies = mt.load_answers(b.MODELS, b.OUT / frame)
+        for m, rows in SAVED["scores"][frame].items():
+            assert len(replies[m]) == 2 * len(rows) == 1754
+            for q, row in rows.items():
+                for lg, (letter, right) in row.items():
+                    marks.append((q, letter, right))
+                    if right:
+                        gold.setdefault(q, set()).add(letter)
+                    read = b.read_letter(replies[m][f"{lg}-{q}"])
+                    needs_the_choices += read != letter
+    assert needs_the_choices == 10  # of 17,540; without the choices the rule reads none
+    assert all(len(x) == 1 for x in gold.values())
+    assert all(right == (letter in gold.get(q, ())) for q, letter, right in marks)
 
 
 def test_the_trap_gaps_shown_beside_are_the_published_ones():

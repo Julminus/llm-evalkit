@@ -349,6 +349,50 @@ def summarise(out: Path = OUT) -> dict[str, Any]:
         read = json.loads(path.read_text(encoding="utf-8"))
         res["reader_check"] = check_result(read, saved["scores"])
     res["traps_beside"] = traps_beside(out.parent)
+    # Post hoc (2026-12-22, after the run and the blind check; not registered)
+    res["post_hoc"] = {
+        "note": "post hoc: chosen after seeing the answers",
+        "letter_only": letter_only(saved["scores"], out),
+        "unreadable_against_the_gap": {
+            f: family(against_the_gap(saved["scores"][f]), passage) for f in FRAMES
+        },
+    }
+    return res
+
+
+def against_the_gap(scores: Scores) -> Scores:
+    """The worst case for a gap: every unreadable Indonesian reply right, every unreadable
+    English one wrong."""
+    return {
+        m: {
+            q: {lg: [x, lg == "id" if x is None else ok] for lg, (x, ok) in r.items()}
+            for q, r in rows.items()
+        }
+        for m, rows in scores.items()
+    }
+
+
+def letter_only(scores: dict[str, Scores], out: Path) -> dict[str, Any]:
+    """Replies that are only a letter, and how often those and the others are right. In the
+    primary frame llama3.1:8b answers most Indonesian questions with a bare "(B)" and most
+    English ones with a sentence."""
+    res: dict[str, Any] = {}
+    for frame, models in scores.items():
+        for m, texts in mt.load_answers(list(models), out / frame).items():
+            cells = {}
+            for lg in FILES:
+                right: dict[bool, list[bool]] = {True: [], False: []}
+                for case, text in texts.items():
+                    if case.startswith(lg):
+                        only = re.fullmatch(r"\W*[ABCD]\W*", text) is not None
+                        right[only].append(models[m][case[3:]][lg][1])
+                cells[lg] = {
+                    "letter_only": len(right[True]),
+                    "letter_only_right": sum(right[True]),
+                    "others": len(right[False]),
+                    "others_right": sum(right[False]),
+                }
+            res.setdefault(frame, {})[m] = cells
     return res
 
 
