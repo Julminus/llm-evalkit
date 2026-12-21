@@ -1,5 +1,6 @@
 import asyncio
 import json
+import re
 from typing import Any
 
 import httpx
@@ -243,7 +244,9 @@ def test_credentials_in_the_base_url_are_kept_out_of_identity_and_errors() -> No
         async with OpenAICompatProvider(
             "m", base_url=SECRET_URL, transport=httpx.MockTransport(handler)
         ) as p:
-            assert p.identity()["base_url"] == "https://proxy.test/v1?***"
+            assert re.fullmatch(
+                r"https://proxy\.test/v1\?\*\*\*[0-9a-f]{8}", p.identity()["base_url"]
+            )
             assert "SECRET" not in json.dumps(p.manifest_info())
             with pytest.raises(ProviderError) as info:
                 await p.generate(Prompt(user="Hi"), GenerationParams())
@@ -252,6 +255,18 @@ def test_credentials_in_the_base_url_are_kept_out_of_identity_and_errors() -> No
     error = asyncio.run(go())
     assert "SECRET" not in str(error)
     assert "cannot reach https://proxy.test/v1" in str(error)
+    with pytest.raises(ProviderConfigError, match="must start with http") as bad:
+        OpenAICompatProvider("m", base_url=SECRET_URL.removeprefix("https://") + "@SECRET")
+    assert "SECRET" not in str(bad.value)
+    # The cache key is made from the identity: another query is another server, but the
+    # same server under another password is not.
+    url = "https://{}@proxy.test/v1?deployment={}"
+    a, b, c = (
+        OpenAICompatProvider("m", base_url=url.format(*x)).identity()
+        for x in [("u:1", "a"), ("u:1", "b"), ("u:2", "a")]
+    )
+    assert a != b
+    assert a == c
 
 
 def test_a_url_without_credentials_keeps_its_identity() -> None:

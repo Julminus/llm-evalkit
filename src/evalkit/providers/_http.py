@@ -7,6 +7,7 @@ happy-path response shape.
 
 from __future__ import annotations
 
+import hashlib
 from typing import Any
 from urllib.parse import urlsplit
 
@@ -31,8 +32,9 @@ def require_http_url(url: str, *, provider: str) -> str:
     url = url.strip().rstrip("/")
     parts = urlsplit(url)
     if parts.scheme not in {"http", "https"} or not parts.netloc:
+        # Not shown: it may hold a password, and a URL that doesn't parse can't be redacted.
         raise ProviderConfigError(
-            f"{provider}: base URL {url!r} must start with http:// or https://, "
+            f"{provider}: the base URL must start with http:// or https://, "
             "e.g. http://127.0.0.1:8000/v1"
         )
     return url
@@ -42,12 +44,16 @@ def redact_url(url: str) -> str:
     """``url`` without what may be a credential: a user and password, and the query.
 
     For every place a server URL is written or shown (manifest, cache entry, error).
-    A URL without either comes back unchanged, so its cache keys don't move.
+    A URL without either comes back unchanged, so its cache keys don't move. The query
+    leaves a short digest: it can pick the server or model behind the URL
+    (``?deployment=a``), and the cache key is made from this, so ``?deployment=b`` must
+    not get a's replies.
     """
     parts = urlsplit(url)
     if "@" not in parts.netloc and not parts.query:
         return url
-    query = "***" if parts.query else ""
+    digest = hashlib.sha256(parts.query.encode("utf-8", "surrogatepass")).hexdigest()[:8]
+    query = f"***{digest}" if parts.query else ""
     return parts._replace(netloc=parts.netloc.rpartition("@")[2], query=query).geturl()
 
 
