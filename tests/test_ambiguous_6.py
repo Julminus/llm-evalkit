@@ -4,7 +4,7 @@ import json
 import shutil
 import sys
 from contextlib import contextmanager
-from datetime import datetime, timedelta
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 import pytest
@@ -23,6 +23,7 @@ finally:
     sys.path.remove(str(ROOT / "scripts"))
 
 REAL_START_LIMIT = f.past_start_limit  # fake_answer_step replaces it
+WIB = timezone(timedelta(hours=7))  # the PC's zone
 SUITE = load_suite(ROOT / f.SUITE)
 TASKS = sorted({mt.task_of(x.id) for x in SUITE.cases})
 S6AL = json.loads((ROOT / "docs/results/ambiguous-5.json").read_text(encoding="utf-8"))
@@ -345,7 +346,7 @@ def test_answer_step_reads_the_pc_clock_not_utc(monkeypatch, tmp_path, local, st
             if tz is None:
                 last[0] = next(reads, last[0])
             at = datetime(2026, 12, 21, *last[0])
-            return at if tz is None else (at - timedelta(hours=7)).replace(tzinfo=tz)
+            return at if tz is None else at.replace(tzinfo=WIB).astimezone(tz)
 
     log, _, seen = fake_answer_step(monkeypatch, tmp_path, lambda arm: 1)
     monkeypatch.setattr(f, "past_start_limit", REAL_START_LIMIT)
@@ -357,9 +358,13 @@ def test_answer_step_reads_the_pc_clock_not_utc(monkeypatch, tmp_path, local, st
 
 def test_cli_rebuilds_the_committed_files(monkeypatch, tmp_path, capsys):
     """main()'s blind, blind2, adjudicate, labels and summary, written to a temporary folder,
-    give S6an's committed files byte for byte (the code path the run used)."""
+    give S6an's committed files byte for byte (the code path the run used). Each step is
+    compared on its own: the steps read the committed translations, labellers' files and
+    adjudication, and summary reads the committed folder (its default), not tmp_path."""
     monkeypatch.chdir(ROOT)
     out = ROOT / f.OUT
+    committed = [out.parent / "ambiguous-6.json", *out.rglob("*")]
+    before = {p: p.stat().st_mtime_ns for p in committed}  # nothing may write there
     for name in ("BLIND_1", "KEY", "TO_TRANSLATE", "BLIND_2", "LABELS"):
         monkeypatch.setattr(f, name, tmp_path / getattr(f, name).name)
     monkeypatch.setattr(f, "OUT", tmp_path)
@@ -368,6 +373,7 @@ def test_cli_rebuilds_the_committed_files(monkeypatch, tmp_path, capsys):
         monkeypatch.setattr(sys, "argv", ["measure_ambiguous_6.py", *map(str, argv)])
         f.main()
     capsys.readouterr()
+    assert {p: p.stat().st_mtime_ns for p in committed} == before
     made = sorted(p.name for p in tmp_path.iterdir() if p.is_file())
     assert made == [
         "adjudicate.jsonl",
@@ -380,8 +386,8 @@ def test_cli_rebuilds_the_committed_files(monkeypatch, tmp_path, capsys):
         "translate.jsonl",
     ]
     for name in made:
-        committed = out.parent / name if name == summary.name else out / name
-        assert (tmp_path / name).read_bytes() == committed.read_bytes(), name
+        kept = out.parent / name if name == summary.name else out / name
+        assert (tmp_path / name).read_bytes() == kept.read_bytes(), name
 
 
 def guard(case, monkeypatch, tmp_path, log):
