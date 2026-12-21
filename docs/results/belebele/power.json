@@ -1,0 +1,79 @@
+{
+ "questions": 877,
+ "passages": 476,
+ "discordant=0.15 gap=0.0 copy=0.2": {
+  "alpha_over_5": 0.006,
+  "alpha": 0.025,
+  "upper_end_under_margin": 0.936
+ },
+ "discordant=0.15 gap=0.03 copy=0.2": {
+  "alpha_over_5": 0.328,
+  "alpha": 0.539,
+  "upper_end_under_margin": 0.292
+ },
+ "discordant=0.15 gap=0.05 copy=0.2": {
+  "alpha_over_5": 0.801,
+  "alpha": 0.915,
+  "upper_end_under_margin": 0.031
+ },
+ "discordant=0.15 gap=0.08 copy=0.2": {
+  "alpha_over_5": 0.997,
+  "alpha": 0.998,
+  "upper_end_under_margin": 0.0
+ },
+ "discordant=0.15 gap=0.12 copy=0.2": {
+  "alpha_over_5": 1.0,
+  "alpha": 1.0,
+  "upper_end_under_margin": 0.0
+ },
+ "discordant=0.25 gap=0.0 copy=0.2": {
+  "alpha_over_5": 0.007,
+  "alpha": 0.024,
+  "upper_end_under_margin": 0.769
+ },
+ "discordant=0.25 gap=0.03 copy=0.2": {
+  "alpha_over_5": 0.164,
+  "alpha": 0.358,
+  "upper_end_under_margin": 0.2
+ },
+ "discordant=0.25 gap=0.05 copy=0.2": {
+  "alpha_over_5": 0.527,
+  "alpha": 0.756,
+  "upper_end_under_margin": 0.026
+ },
+ "discordant=0.25 gap=0.08 copy=0.2": {
+  "alpha_over_5": 0.954,
+  "alpha": 0.994,
+  "upper_end_under_margin": 0.0
+ },
+ "discordant=0.25 gap=0.12 copy=0.2": {
+  "alpha_over_5": 1.0,
+  "alpha": 1.0,
+  "upper_end_under_margin": 0.0
+ },
+ "discordant=0.35 gap=0.0 copy=0.2": {
+  "alpha_over_5": 0.008,
+  "alpha": 0.027,
+  "upper_end_under_margin": 0.621
+ },
+ "discordant=0.35 gap=0.03 copy=0.2": {
+  "alpha_over_5": 0.113,
+  "alpha": 0.276,
+  "upper_end_under_margin": 0.136
+ },
+ "discordant=0.35 gap=0.05 copy=0.2": {
+  "alpha_over_5": 0.387,
+  "alpha": 0.634,
+  "upper_end_under_margin": 0.022
+ },
+ "discordant=0.35 gap=0.08 copy=0.2": {
+  "alpha_over_5": 0.867,
+  "alpha": 0.953,
+  "upper_end_under_margin": 0.002
+ },
+ "discordant=0.35 gap=0.12 copy=0.2": {
+  "alpha_over_5": 0.997,
+  "alpha": 1.0,
+  "upper_end_under_margin": 0.0
+ }
+}
