@@ -1,0 +1,148 @@
+{
+ "digests": {
+  "llama3.1:8b": "46e0c10c039e019119339687c3c1757cc81b9da49709a3b3924863ba87ca666e",
+  "aya-expanse:8b": "65f986688a01b456158c57b042bc48afcb85d060646a82d491d1c0a01375b10e",
+  "mistral:7b": "6577803aa9a036369e481d648a2baebb381ebc6e897f2bb9a766a2aa7bfbc1cf",
+  "granite3.3:8b": "fd429f23b90980ed1bef53b990894e7b0199331f6ae90c5650240a7d5b70f1f7",
+  "phi4-mini:3.8b": "78fad5d182a7c33065e153a5f8ba210754207ba9d91973f57dffa7f487363753"
+ },
+ "ollama_version": "0.40.18",
+ "starts": [
+  {
+   "utc": "2026-12-21T16:30:09+00:00",
+   "git_head": "f778e89714ae07768e72e458fbbf4eaaf5ffe019"
+  }
+ ],
+ "loads": [
+  {
+   "frame": "instruction",
+   "model": "llama3.1:8b",
+   "started_utc": "2026-12-21T16:30:09+00:00",
+   "commit_gb_before": 17.97,
+   "gpu_mib_before": 2538,
+   "valid": true,
+   "cache_off_lines": 1,
+   "memory_peaks_so_far": {
+    "ram_gb": 12.58,
+    "commit_gb": 25.95
+   }
+  },
+  {
+   "frame": "instruction",
+   "model": "aya-expanse:8b",
+   "started_utc": "2026-12-21T16:36:06+00:00",
+   "commit_gb_before": 17.92,
+   "gpu_mib_before": 2540,
+   "valid": true,
+   "cache_off_lines": 1,
+   "memory_peaks_so_far": {
+    "ram_gb": 12.88,
+    "commit_gb": 25.95
+   }
+  },
+  {
+   "frame": "instruction",
+   "model": "mistral:7b",
+   "started_utc": "2026-12-21T16:54:09+00:00",
+   "commit_gb_before": 17.96,
+   "gpu_mib_before": 2539,
+   "valid": true,
+   "cache_off_lines": 1,
+   "memory_peaks_so_far": {
+    "ram_gb": 12.88,
+    "commit_gb": 25.95
+   }
+  },
+  {
+   "frame": "instruction",
+   "model": "granite3.3:8b",
+   "started_utc": "2026-12-21T16:57:47+00:00",
+   "commit_gb_before": 18.0,
+   "gpu_mib_before": 2560,
+   "valid": true,
+   "cache_off_lines": 1,
+   "memory_peaks_so_far": {
+    "ram_gb": 13.46,
+    "commit_gb": 26.37
+   }
+  },
+  {
+   "frame": "instruction",
+   "model": "phi4-mini:3.8b",
+   "started_utc": "2026-12-21T17:02:43+00:00",
+   "commit_gb_before": 19.95,
+   "gpu_mib_before": 2880,
+   "valid": true,
+   "cache_off_lines": 1,
+   "memory_peaks_so_far": {
+    "ram_gb": 13.81,
+    "commit_gb": 26.37
+   }
+  },
+  {
+   "frame": "minimal",
+   "model": "llama3.1:8b",
+   "started_utc": "2026-12-21T17:04:22+00:00",
+   "commit_gb_before": 19.93,
+   "gpu_mib_before": 2875,
+   "valid": true,
+   "cache_off_lines": 1,
+   "memory_peaks_so_far": {
+    "ram_gb": 13.81,
+    "commit_gb": 26.37
+   }
+  },
+  {
+   "frame": "minimal",
+   "model": "aya-expanse:8b",
+   "started_utc": "2026-12-21T17:12:18+00:00",
+   "commit_gb_before": 19.95,
+   "gpu_mib_before": 2876,
+   "valid": true,
+   "cache_off_lines": 1,
+   "memory_peaks_so_far": {
+    "ram_gb": 14.74,
+    "commit_gb": 28.87
+   }
+  },
+  {
+   "frame": "minimal",
+   "model": "mistral:7b",
+   "started_utc": "2026-12-21T17:36:03+00:00",
+   "commit_gb_before": 20.54,
+   "gpu_mib_before": 2875,
+   "valid": true,
+   "cache_off_lines": 1,
+   "memory_peaks_so_far": {
+    "ram_gb": 14.74,
+    "commit_gb": 28.87
+   }
+  },
+  {
+   "frame": "minimal",
+   "model": "granite3.3:8b",
+   "started_utc": "2026-12-21T17:40:58+00:00",
+   "commit_gb_before": 20.5,
+   "gpu_mib_before": 2879,
+   "valid": true,
+   "cache_off_lines": 1,
+   "memory_peaks_so_far": {
+    "ram_gb": 14.74,
+    "commit_gb": 28.87
+   }
+  },
+  {
+   "frame": "minimal",
+   "model": "phi4-mini:3.8b",
+   "started_utc": "2026-12-21T17:57:54+00:00",
+   "commit_gb_before": 19.87,
+   "gpu_mib_before": 2875,
+   "valid": true,
+   "cache_off_lines": 1,
+   "memory_peaks_so_far": {
+    "ram_gb": 14.74,
+    "commit_gb": 28.87
+   }
+  }
+ ]
+}
