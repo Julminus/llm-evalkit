@@ -11,9 +11,9 @@ repos:
         args: ["--maxkb=500"]
         # Measured raw data the README cites (800 judge records with every reply,
         # 1.4 MB; S6al's two blind labelling packets, 512 answers each, ~0.55 MB; S6ap's
-        # raw answers, about 1,750 replies a file, and their scores).
+        # raw answers, about 1,750 replies a file, and their scores; S6aq's scores).
         # Listed by name, so any other large file is still caught.
-        exclude: ^docs/results/(reliability-s4\.json|ambiguous-5/label-(original|english)\.jsonl|belebele/((instruction|minimal)/[^/]+\.jsonl|scores\.json))$
+        exclude: ^docs/results/(reliability-s4\.json|ambiguous-5/label-(original|english)\.jsonl|belebele/((instruction|minimal)/[^/]+\.jsonl|scores\.json)|belebele-forced/scores\.json)$
       - id: mixed-line-ending
         args: ["--fix=lf"]
 

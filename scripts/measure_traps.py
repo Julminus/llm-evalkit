@@ -242,7 +242,13 @@ def cmd_power() -> dict[str, Any]:
 # ---------------------------------------------------------------- runs (need Ollama)
 
 
-def cmd_answer(host: str, models: list[str], suite: Suite, out: Path = OUT) -> None:
+def cmd_answer(
+    host: str,
+    models: list[str],
+    suite: Suite,
+    out: Path = OUT,
+    provider_cls: type[OllamaProvider] = OllamaProvider,
+) -> None:
     """measure_family.cmd_answer on this suite: fresh load, S6's params, one request at a
     time; a failed case is left out of the answers file and recorded."""
     if clash := [p.as_posix() for m in models if (p := answers_path(m, out)).exists()]:
@@ -256,7 +262,7 @@ def cmd_answer(host: str, models: list[str], suite: Suite, out: Path = OUT) -> N
         asyncio.run(fresh(host))
 
         async def one(model: str = model) -> RunResult:
-            async with OllamaProvider(model, host=host) as provider:
+            async with provider_cls(model, host=host) as provider:
                 await fresh_load(provider, host)
                 return await run_suite(
                     suite, provider, params=PARAMS, concurrency=1, cache=None, out_dir=None

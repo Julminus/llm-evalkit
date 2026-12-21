@@ -280,11 +280,13 @@ def status(row: dict[str, Any], rejected: bool) -> str:
     return "closed" if under else "unclear"
 
 
-def family(scores: Scores, passage: dict[str, int]) -> dict[str, Any]:
-    """Every model's test, Holm across the five (unrounded p; a model with no valid answers
-    counts as p = 1), and the registered readings."""
+def family(
+    scores: Scores, passage: dict[str, int], models: Sequence[str] = tuple(MODELS)
+) -> dict[str, Any]:
+    """Every model's test, Holm across `models`, here the five (unrounded p; a model with no
+    valid answers counts as p = 1), and the registered readings."""
     rows = {m: model_test(r, passage) for m, r in scores.items()}
-    rejected = mt.holm(dict.fromkeys(MODELS, 1.0) | {m: r["p_sign_flip"] for m, r in rows.items()})
+    rejected = mt.holm(dict.fromkeys(models, 1.0) | {m: r["p_sign_flip"] for m, r in rows.items()})
     for m, r in rows.items():
         r["holm_rejected"] = rejected[m]
         r["status"] = status(r, rejected[m])
@@ -296,19 +298,19 @@ def family(scores: Scores, passage: dict[str, int]) -> dict[str, Any]:
         r["ci95"] = [round(x, 4) for x in r["ci95"]]
         for k in ("p_sign_flip", "p_mcnemar_questions"):
             r[k] = float(f"{r[k]:.3g}")
-    return {"per_model": rows, "overall": overall(rows)}
+    return {"per_model": rows, "overall": overall(rows, models)}
 
 
-def overall(rows: dict[str, dict[str, Any]]) -> str:
-    """The registered answer to the question, always out of the five models."""
+def overall(rows: dict[str, dict[str, Any]], models: Sequence[str] = tuple(MODELS)) -> str:
+    """The registered answer to the question, always out of all of `models` (here the five)."""
     shown = [m for m, r in rows.items() if r["status"] in ("gap", "small")]
-    missing = [m for m in MODELS if m not in rows]
+    missing = [m for m in models if m not in rows]
     if shown:
-        text = f"shown in {len(shown)} of {len(MODELS)} models: {', '.join(shown)}"
+        text = f"shown in {len(shown)} of {len(models)} models: {', '.join(shown)}"
     elif not missing and all(
         r["status"] in ("closed", "reversed") and not r["floor_note"] for r in rows.values()
     ):
-        text = f"no gap of 5 points or more with English ahead in any of the {len(MODELS)} models"
+        text = f"no gap of 5 points or more with English ahead in any of the {len(models)} models"
     else:
         text = "not shown: no model shows a gap, and not every model rules one out"
     return text + (f" (no result: {', '.join(missing)})" if missing else "")
@@ -425,10 +427,16 @@ def flip_p(ones: int, twos: int, total: int) -> float:
 
 
 def power(
-    pairs: int, singles: int, discordant: float, gap: float, copy: float, sims: int = 1000
+    pairs: int,
+    singles: int,
+    discordant: float,
+    gap: float,
+    copy: float,
+    sims: int = 1000,
+    tests: int = 5,
 ) -> dict[str, float]:
-    """Simulated chance that one model's test rejects with English ahead at 0.05/5 (Holm's
-    strictest step) and at 0.05, and that a normal approximation to the interval's upper end
+    """Simulated chance that one model's test rejects with English ahead at 0.05/`tests`
+    (Holm's strictest step) and at 0.05, and that a normal approximation to the interval's upper end
     lies under MARGIN. `pairs` passages have two questions, `singles` one; a question's two
     languages disagree with probability `discordant`, English right with probability
     (discordant + gap) / (2 * discordant); the second question on a passage repeats the first's
@@ -454,19 +462,19 @@ def power(
         est = sum(sums) / total_n
         pv = flip_p(size_[1], size_[2], abs(sum(sums)))
         se = sum((s - est * k) ** 2 for s, k in zip(sums, sizes, strict=True)) ** 0.5 / total_n
-        hits["alpha_over_5"] += est > 0 and pv <= mt.ALPHA / 5
+        hits[f"alpha_over_{tests}"] += est > 0 and pv <= mt.ALPHA / tests
         hits["alpha"] += est > 0 and pv <= mt.ALPHA
         hits["upper_end_under_margin"] += est + 1.96 * se < MARGIN
-    return {k: hits[k] / sims for k in ("alpha_over_5", "alpha", "upper_end_under_margin")}
+    return {k: hits[k] / sims for k in (f"alpha_over_{tests}", "alpha", "upper_end_under_margin")}
 
 
-def cmd_power(items: dict[str, Item]) -> dict[str, Any]:
+def cmd_power(items: dict[str, Item], tests: int = 5) -> dict[str, Any]:
     per = Counter(Counter(items[q]["passage"] for q in sample_ids(items)).values())
     grid: dict[str, Any] = {"questions": 2 * per[2] + per[1], "passages": per[2] + per[1]}
     for discordant in (0.15, 0.25, 0.35):
         for gap in (0.0, 0.03, 0.05, 0.08, 0.12):
             key = f"discordant={discordant} gap={gap} copy=0.2"
-            grid[key] = power(per[2], per[1], discordant, gap, copy=0.2)
+            grid[key] = power(per[2], per[1], discordant, gap, copy=0.2, tests=tests)
             print(key, grid[key], flush=True)
     return grid
 
@@ -487,7 +495,7 @@ def git(*args: str) -> str:
     return subprocess.run(["git", *args], capture_output=True, text=True, check=True).stdout.strip()
 
 
-def server_checks(host: str, log: Path) -> str:
+def server_checks(host: str, log: Path, digests: dict[str, str] = DIGESTS) -> str:
     """This server's log, version and weights are the registered ones; returns the version."""
     port = host.rsplit(":", 1)[-1]
     if not log.exists() or f"Listening on 127.0.0.1:{port}" not in log.read_text(
@@ -500,7 +508,7 @@ def server_checks(host: str, log: Path) -> str:
     if version != t3.OLLAMA_VERSION:
         raise SystemExit(f"Ollama {version}, not {t3.OLLAMA_VERSION}")
     tags = asyncio.run(t3.tags_on(host))
-    if wrong := {m: tags.get(m) for m in MODELS if tags.get(m) != DIGESTS[m]}:
+    if wrong := {m: tags.get(m) for m in digests if tags.get(m) != digests[m]}:
         raise SystemExit(f"digests not the registered ones: {wrong}")  # before any load
     return str(version)
 
@@ -598,6 +606,11 @@ def score(items: dict[str, Item], out: Path = OUT) -> dict[str, Any]:
             scores[frame][m] = rows
     passage = {q: links[items[q]["passage"]] for q in ids}
     return {"passage": passage, "scores": scores}
+
+
+def dump_scores(saved: dict[str, Any]) -> str:
+    text = json.dumps(saved, separators=(",", ":"))
+    return re.sub(r'(?<=[{,])(?="q\d+":\{)', "\n", text) + "\n"  # a line a question
 
 
 def plain(reply: str, choices: Sequence[str]) -> bool:
@@ -711,9 +724,7 @@ def main() -> None:
         write_text_atomic(args.out / "key.json", json.dumps(key, indent=1) + "\n")
     else:
         saved = score(items)
-        text = json.dumps(saved, separators=(",", ":"))
-        text = re.sub(r'(?<=[{,])(?="q\d+":\{)', "\n", text)  # a line a question
-        write_text_atomic(OUT / "scores.json", text + "\n")
+        write_text_atomic(OUT / "scores.json", dump_scores(saved))
         print("unreadable:", {
             f: {m: sum(x[0] is None for r in rows.values() for x in r.values())
                 for m, rows in ms.items()} for f, ms in saved["scores"].items()
