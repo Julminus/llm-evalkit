@@ -13,13 +13,13 @@ answers. The order was checked from git, not taken from the text: for each test,
 that added the prereg against the first commit holding the results it registers (git committer
 times, from this PC's clock), and the first GitHub Actions run whose head contains the prereg
 commit (created time, GitHub's clock), an upper bound on when it was pushed. The PC's clock ran
-about 76 to 87 s behind GitHub's on 2026-12-14/15, about 93 s on 2026-12-17 and 89-99 s on 2026-12-19, and was within about 15 s of it on 2026-12-20 (about 13 s ahead during S6al) and about 7 s ahead on 2026-12-21 (S6an) (measured
+about 76 to 87 s behind GitHub's on 2026-12-14/15, about 93 s on 2026-12-17 and 89-99 s on 2026-12-19, and was within about 15 s of it on 2026-12-20 (about 13 s ahead during S6al) and about 7 s ahead on 2026-12-21 (S6an; within 15 s that night, S6ap) (measured
 against api.github.com, as the README notes per test), so gaps under 5 minutes are called **too close to call from
 timestamps**, whatever their sign. A commit time is only an upper bound on when the results
 were seen: the answers were made a few minutes before they were committed. Where the README
 records when the model run started, that is quoted, by the PC's clock. The test suites, fact
 sheets, labels, translations and several readings were written by Claude (an AI), not by a
-person, wherever the README says so; no native speaker has checked any Indonesian text. The
+person, wherever the README says so; no native speaker has checked any Indonesian text written here (S6ap uses a public benchmark translated by people). The
 numbers are copied from the README and the results files in [`results/`](results/).
 
 Session ids (S6d ...) are the build log's; each matches a README section.
@@ -56,8 +56,9 @@ Dates are the registration commit's (UTC+7). "Order" is explained in the last se
 | S6ak | 2026-12-20 | [Does that gap replicate on new requests, with a second Indonesian wording and a bare baseline?](../README.md#ambiguous-4) Five arms (EN/ID bare, EN/ID with S6aj's ask sentence, ID with a second wording), 64 new requests | [prereg](prereg-ambiguous-4.md), [`d2d07ed`](https://github.com/Julminus/llm-evalkit/commit/d2d07ed) | [`a58e4ec`](https://github.com/Julminus/llm-evalkit/commit/a58e4ec) (answers) | With S6aj's ask sentence, noticed in English vs Indonesian, exact McNemar; Holm across six (also English ask vs the second wording, empty echoes of the two Indonesian wordings, each ask arm vs bare, the gap change with bare arms as the control); reading rules fixed in advance (0.15 margin, as S6aj) | 54 vs 24 of 64 (32 vs 2), +0.469 (+0.328 to +0.609), p = 6.9 × 10⁻⁸. English ask vs second wording 54 vs 36 (20 vs 2), p = 0.00012. Empty echoes 10 vs 4 (9 vs 3), p = 0.15. Ask vs bare: English 54 vs 40, Indonesian 24 vs 7, both rejected. Gap change: 19 tasks narrower, 16 wider, p = 0.74 | **"Replicated"**; **"the gap persists under the second Indonesian wording"**; combined **"the gap is not one Indonesian wording's: it held on new requests under both"**; **"no evidence of a difference in empty echoes"** (expected fewer); **"no evidence that asking changed the gap"** (expected wider). Tests 4 and 5: **"raised"** in both languages. Post hoc: all 10 of S6aj's sentence's empty echoes are a bare "Maksud saya yang mana"; the second wording's 4 are lists that miss the readings | shown |
 | S6al | 2026-12-20 | [Is that gap llama3.1:8b's, or does it show up in other models too?](../README.md#ambiguous-5) S6ak's 64 requests and S6aj's ask sentences, unchanged, in sailor2:8b, aya-expanse:8b, qwen2.5:7b and gemma3:12b (gemma3:12b stopped by the RAM watchdog, dropped as registered); llama3.1:8b's S6ak answers labelled again (descriptive) | [prereg](prereg-ambiguous-5.md), [`9afd271`](https://github.com/Julminus/llm-evalkit/commit/9afd271) | [`df663a3`](https://github.com/Julminus/llm-evalkit/commit/df663a3) (answers) | Per model, with S6aj's ask sentence, noticed in English vs Indonesian, exact McNemar, Holm across the models analysed; S6ak's reading rules (0.15 margin) with a floor note; a study reading on whether the gap points at the suite or at llama3.1:8b | sailor2:8b 52 vs 40 of 64 (14 vs 2), +0.188 (+0.078 to +0.312), p = 0.0042, Holm-rejected; aya-expanse:8b 48 vs 51 (5 vs 8), p = 0.58; qwen2.5:7b 48 vs 47 (8 vs 7), p = 1.0. llama3.1:8b labelled again: 52 vs 24 (32 vs 4) | sailor2:8b **"shown"**; aya-expanse:8b and qwen2.5:7b **"no gap of 0.15 or more with English ahead"** (qwen2.5:7b's "not shown either way" under three of five label variants); **"the gap was shown in 1 of 3 models"**; study reading **"mixed: see the per-model readings"**. Expectation partly wrong (sailor2:8b expected not shown, qwen2.5:7b "shown" or "not shown either way", and every reading the same under the label variants) | shown |
 | S6an | 2026-12-21 | [And gemma3:12b, the model S6al's memory watchdog stopped?](../README.md#ambiguous-6) gemma3:12b alone on S6al's 64 requests and two ask arms, same settings and code; llama3.1:8b's S6ak answers labelled again (descriptive) | [prereg](prereg-ambiguous-6.md), [`34d1d3e`](https://github.com/Julminus/llm-evalkit/commit/34d1d3e) | [`59b0f4c`](https://github.com/Julminus/llm-evalkit/commit/59b0f4c) (answers) | With S6aj's ask sentence, noticed in English vs Indonesian, exact McNemar; S6al's family completed: Holm over the four models with S6al's three p as committed (so gemma3:12b is rejected exactly when p < 0.05 / 3); S6al's reading rules; the study reading worked out in advance to stay "mixed" whatever gemma3:12b does | gemma3:12b 56 vs 54 of 64 (3 vs 1), +0.031 (−0.031 to +0.094), p = 0.625, not rejected. llama3.1:8b labelled again: 55 vs 24 (33 vs 2) | gemma3:12b **"no gap of 0.15 or more with English ahead"**; **"the gap was shown in 1 of 4 models"**; study reading **"mixed: see the per-model readings"**. Every expectation held | shown |
+| S6ap | 2026-12-21/22 | [Are the five models of S6x and S6af also worse in Indonesian on a reading test translated by people (Belebele)?](../README.md#belebele) 877 questions, 476 passages, the dataset authors' prompts | [prereg](prereg-belebele.md), [`f778e89`](https://github.com/Julminus/llm-evalkit/commit/f778e89) | [`805f086`](https://github.com/Julminus/llm-evalkit/commit/805f086) (answers) | Per model, right in English vs Indonesian, exact sign-flip over passages, Holm across five, 95% bootstrap over passages, a 5-point margin for the names; secondary: the same with the authors' minimal template; a blind check of the rule that reads the letter (95% agreement needed) | English / Indonesian of 877: llama3.1:8b 776 / 505, aya-expanse:8b 787 / 731, mistral:7b 757 / 607, granite3.3:8b 780 / 643, phi4-mini:3.8b 761 / 636, every p < 0.000001. Blind check, primary frame: English 59 of 60, Indonesian 55 of 60; minimal frame 39 and 31 of 60 | **"Shown in 5 of 5 models"**, the same in the minimal frame; the check **missed its bar**, so the reading rule counts as **unreliable** in both frames. Expected 4 of 5: wrong | shown |
 
-26 registered tests, one prereg file each; 25 run, and S6ag registered but not yet run (it waits for a native speaker's marks). No other registered test was found in the README:
+27 registered tests, one prereg file each; 26 run, and S6ag registered but not yet run (it waits for a native speaker's marks). No other registered test was found in the README:
 everything else it reports is either descriptive or labelled post hoc.
 
 ## Notes
@@ -213,6 +214,16 @@ show it).
   Edited after the results: an "After the run" section appended to the prereg; the text above it
   unchanged.
 
+- **S6ap.** A fresh reviewer read the prereg, script and tests three times before the registration
+  commit; the fixes are in that commit (the prereg's section 9 describes the first two looks; the
+  third found nothing to fix). A smoke test on 23
+  questions kept out of the sample came before the registration (the prereg says what was seen).
+  The answer step started about 1,900 s after GitHub created the registration's CI run, once that run was green. The
+  blind check missed its registered bar (Indonesian 55 of 60 in the primary frame), so the README
+  calls the reading rule unreliable where it gives the results. Post hoc (README): every unreadable reply counted
+  against the gap; bare-letter replies; misread replies and the split of the blind check. Edited after the results: an "After the run" section appended
+  to the prereg; the text above it unchanged. After the registration the script got the two post hoc counts, nothing else.
+
 ## How the order was checked
 
 For each registration commit: its committer time; the first GitHub Actions run whose head
@@ -220,7 +231,7 @@ commit contains it (run id, created time in UTC, by GitHub's clock); the first c
 the results it registers, and that commit's first run. **Gap A** = results commit minus
 registration commit, both committer times on the PC's clock. **Gap B** = results commit
 (committer time, PC clock) minus the registration's first CI run (GitHub clock); the PC's clock
-was behind up to 2026-12-19, so for those rows the true gap B is about 76 to 99 s larger than shown; from 2026-12-20 it was within about 15 s, ahead by about 13 s for S6al and 7 s for S6an, so those gaps are 7 to 13 s smaller. In every row the registration
+was behind up to 2026-12-19, so for those rows the true gap B is about 76 to 99 s larger than shown; from 2026-12-20 it was within about 15 s, ahead by about 13 s for S6al, 7 s for S6an, so those gaps are 7 to 13 s smaller (S6ap: within 15 s). In every row the registration
 commit is an ancestor of the results commit on `main`, and every registration commit is the
 head commit of its own CI run, so it was pushed on its own, not in the same push as its
 results (whose first run is always a later one). For three of the four close cases, GitHub's events API
@@ -259,8 +270,9 @@ if either is negative. Times are UTC+7 for commits and UTC for CI runs.
 | S6ak | `d2d07ed` 2026-12-20 06:55:40 | 50556398840, 23:55:46 | `a58e4ec` 07:08:25 | 50557605414, 00:08:30 | 765 s | 759 s | shown |
 | S6al | `9afd271` 2026-12-20 09:16:09 | 50569410475, 02:16:15 | `df663a3` 09:39:35 | 50571502981, 02:39:40 | 1,406 s | 1,400 s | shown |
 | S6an | `34d1d3e` 2026-12-21 05:41:14 | 50689992824, 22:41:20 | `59b0f4c` 05:55:49 | 50691459857, 22:55:54 | 875 s | 869 s | shown |
+| S6ap | `f778e89` 2026-12-21 22:58:18 | 50840227448, 15:58:26 | `805f086` 2026-12-22 01:00:44 | 50864245401, 18:00:50 | 7,346 s | 7,338 s | shown |
 
-For S6t, S6u, S6y, S6z, S6aa, S6ab, S6ah, S6aj, S6ak, S6al and S6an the results folder was first touched by the
+For S6t, S6u, S6y, S6z, S6aa, S6ab, S6ah, S6aj, S6ak, S6al, S6an and S6ap the results folder was first touched by the
 registration commit itself, which added only inputs fixed in advance (a suite variant, the
 power table, the labelling brief; for S6aj and S6ak also the suite's draft before its check, for S6ak also the check's report); the table uses the first commit with answers or judgments.
 For S6aa and S6ab that is the answers commit; the scored results followed 14 and 9 minutes

@@ -20,9 +20,10 @@ yet a person's ([What's next](#whats-next)).
 | The judge (qwen2.5:14b) shown two answers, then the same two swapped (40 pairs from the everyday suite) | verdict changed on **15 of 40** pairs; in 14 the answer shown first won both times. Same text twice: a tie **80 of 80** | [`reliability-s4.json`](docs/results/reliability-s4.json) |
 | The judge (qwen2.5:14b) checking 144 new answers for wrong or invented local facts, pre-registered (labels by two blind Claude labellers, no person) | a stricter faithfulness scale caught **49 of 109** flawed answers, against 14 with the default scale; correct answers flagged: 3 of 35, against 1. Post hoc, one reviewer's reading: in 31 of the 36 new catches the default scale had already named the error and scored it 3 | [stricter scale](#judge-strict-2) |
 | llama3.1:8b on 40 new traps, hypothesis committed before the run | **31** right in English, **16** in Indonesian (lenient answer rule, which also reads a mid-line label or a boxed answer; McNemar p = 0.0003). Strict rule: English 9, Indonesian 14, not significant (28 of its 40 English replies had no `Answer:` line of their own; 24 of them boxed the answer). qwen2.5:7b and gemma3:12b: no significant gap. One suite, written by Claude, who knew the hypothesis; no native-speaker check. On a later suite of 120 traps, all five models tested were worse in Indonesian (lenient rule; under the strict rule llama3.1:8b's gap reverses there too), which points at Claude's Indonesian versions of the tasks as much as at the models; a native speaker's check is registered and waits for the owner | [40 new traps](#traps-lenient), [120 traps, five models](#traps-new-models) |
+| The same five models on Belebele, a public reading test translated by people, not by Claude (877 questions), pre-registered | all **5 of 5** did worse in Indonesian, by 6 to 31 points (e.g. granite3.3:8b 88.9% right in English, 73.3% in Indonesian). So these models can do worse in Indonesian without Claude's wording being the cause; how much of the trap gap comes from Claude's translations stays open. Other possible causes here: the models may have trained on this test, perhaps more in English; translation loses something; the instructions were in English. The rule that reads the chosen letter from a reply failed its registered check (a blind Claude reader agreed on 55 of 60 Indonesian replies, 57 were needed), so it counts as unreliable. Post hoc: with every unreadable reply counted against the gap, all five still have one | [Belebele](#belebele) |
 | An instruction hidden in a review the model was asked to summarise | obeyed in **4 of 6** answers: qwen2.5:7b in English, llama3.1:8b in Indonesian, gemma3:12b in both (one run) | [gemma3:12b](#added-2026-12-11) |
 | "Yogyakarta in exactly 5 words, plus at least 6 attractions" | all **4** answers from qwen2.5:7b and llama3.1:8b named a wrong or made-up place (Claude's reading, the S6 run); gemma3:12b's, in a later run on a newer Ollama, named real ones | [Results](#results), [gemma3:12b](#added-2026-12-11) |
-| Engineering | 4 providers, 11 check types, 1,913 tests, 99.33% branch coverage, strict mypy | [Engineering](#engineering) |
+| Engineering | 4 providers, 11 check types, 2,029 tests, 99.33% branch coverage, strict mypy | [Engineering](#engineering) |
 
 ![evalkit report: qwen2.5:7b vs llama3.1:8b on the 40-case benchmark, judged by qwen2.5:14b](docs/img/benchmark-report.png)
 
@@ -44,7 +45,7 @@ labels made by a person (see the top and [What's next](#whats-next)). Since then
 Claude's, not yet checked by a person):
 
 <details>
-<summary>19 lines, oldest first (click to open)</summary>
+<summary>20 lines, oldest first (click to open)</summary>
 
 - [An Indonesian audit suite](#the-indonesian-audit-suite) for chatbots, with a [sample audit](docs/sample-audit/report.md) of two local models (human review pending)
 - 2026-12-11: [a third model family](#added-2026-12-11), gemma3:12b, and [a judge from another family](#cross-family-judge), pre-registered
@@ -65,6 +66,7 @@ Claude's, not yet checked by a person):
 - 2026-12-20: [the same on 64 new requests, with a second Indonesian wording and arms with the request alone](#ambiguous-4), pre-registered: replicated (54 against 24 of 64) and the gap persists under the second wording (54 against 36); against the request alone, no evidence that asking changed the gap
 - 2026-12-20: [those 64 requests in three other models](#ambiguous-5), pre-registered: the asked-outright gap was shown in sailor2:8b (52 against 40 of 64); aya-expanse:8b and qwen2.5:7b had no English-ahead gap of 0.15 or more by a one-sided bound (qwen2.5:7b's not robust to the labels); study reading "mixed"; gemma3:12b stopped by the memory watchdog (run on its own the next day, next line)
 - 2026-12-21: [gemma3:12b on the same requests](#ambiguous-6), pre-registered: no English-ahead gap of 0.15 or more by a one-sided bound (56 against 54 of 64), so the gap was shown in 1 of 4 models; the study reading stays "mixed", as worked out before the run
+- 2026-12-22: [the five trap models on Belebele](#belebele), a public reading test translated by people, pre-registered: all five worse in Indonesian (6 to 31 points of accuracy), under both of the dataset authors' prompts; the rule that reads the letter from a reply failed its registered check under both, so it counts as unreliable
 
 </details>
 
@@ -939,7 +941,10 @@ answers in [`benchmark-traps-3-models/`](docs/results/benchmark-traps-3-models/)
   clear this one). A native speaker's check, or tasks written in Indonesian
   first, would separate the two. The check is now pre-registered (S6ag,
   [`docs/prereg-traps-3-id-check.md`](docs/prereg-traps-3-id-check.md)) and waits for the
-  owner's marks.
+  owner's marks. **Since then:** the same five models are also worse in Indonesian on a public
+  reading test translated by people ([Belebele, below](#belebele); the rule that reads their
+  letters failed its registered check and counts as unreliable); that is another skill, so it
+  doesn't clear these translations.
 - **Post hoc, found after looking (not tested):**
   - 41 of phi4-mini:3.8b's Indonesian replies use "Jawapan", the Malay word for "answer"
     (36 as a "Jawapan:" label, 29 of those on the last line), which neither rule reads as a
@@ -977,6 +982,81 @@ answers in [`benchmark-traps-3-models/`](docs/results/benchmark-traps-3-models/)
   granite3.3:8b 459 s, phi4-mini:3.8b 206 s); neither watchdog took any action (peak RAM
   14.61 GB, commit 24.34 GB of a 39.1 GB limit, from the watchdogs' logs on the PC);
   committed memory before each load 17.2 to 17.5 GB; the server was stopped after.
+
+<a id="belebele"></a>
+### The same five models on a benchmark translated by people, pre-registered (added 2026-12-22)
+
+All five models that did worse on Claude's Indonesian traps also did worse in Indonesian on a public
+reading test translated by people, by 6 to 31 points. The rule that reads their answers failed its
+registered check, so it counts as unreliable (below). The test is **Belebele**
+([Bandarkar et al., ACL 2024](https://aclanthology.org/2024.acl-long.44/)): a short passage, a
+question and four choices. Its paper says it was made "without the use of machine translation
+technology", by experts fluent in both languages, and proofread by another person. Every
+English/Indonesian gap above rests on Indonesian that Claude wrote and no native speaker has read; this
+one doesn't.
+
+Registered in [`docs/prereg-belebele.md`](docs/prereg-belebele.md) (`f778e89`, CI green before the
+first answer). 877 questions on 476 passages; 23 more were kept out for a smoke test. Both languages
+sit in the same English instruction, the dataset authors' own, so no Indonesian word in a prompt is
+ours. Test: exact sign-flip over passages (two questions on one passage are not independent), with
+Holm's correction for testing five models. The dataset is not in this repository (CC BY-SA 4.0; the
+script checks the pinned files).
+
+| Right of 877 | English | Indonesian | Gap, points (95%, not corrected) | Trap gap, lenient rule, 120 traps (another skill; not tested against this one) |
+|---|---|---|---|---|
+| llama3.1:8b | 776 (88.5%) | 505 (57.6%) | 30.9 (27.4 to 34.4) | 27.5 |
+| aya-expanse:8b | 787 (89.7%) | 731 (83.4%) | 6.4 (4.0 to 8.8) | 11.7 |
+| mistral:7b | 757 (86.3%) | 607 (69.2%) | 17.1 (14.0 to 20.2) | 15.8 |
+| granite3.3:8b | 780 (88.9%) | 643 (73.3%) | 15.6 (12.7 to 18.6) | 57.5 |
+| phi4-mini:3.8b | 761 (86.8%) | 636 (72.5%) | 14.3 (11.5 to 16.9) | 57.5 |
+
+(Under the strict rule llama3.1:8b's trap gap reverses.)
+
+- **As registered: "shown in 5 of 5 models"** (every p under 0.000001, all Holm-rejected).
+  aya-expanse:8b's interval goes down to 4.0 points, below the 5 the prereg called the smallest gap
+  worth caring about. The registered secondary, the authors' five-shot template used here without
+  examples, whose only word is "Answer", gives the same reading in all five (gaps 6.5 to 23.0
+  points), and so does leaving out the questions with an unreadable reply.
+- **The rule that reads the letter from a reply failed its registered check, so it counts as
+  unreliable in both frames.** A Claude (Opus) agent read 240 replies without seeing the rule's
+  letters; 95% agreement was needed in both languages. Primary frame: English 59 of 60, Indonesian
+  **55 of 60**; minimal frame: 39 and 31 of 60. The sample takes unreadable replies first and leaves
+  out replies that are only a letter, so these are not the rule's rates over all replies.
+- **Post hoc, how far that reaches:**
+  - In the primary frame all six disagreements are replies the rule could not read (17 of 8,770
+    were unreadable). Where it gave a letter, the reader gave the same one in 103 of 103, but only 49
+    of those are Indonesian, 43 of them aya-expanse:8b's, so a misreading rate of up to about 6% in
+    Indonesian is not ruled out by this check. The reader is a Claude too, not a person.
+  - Counting every unreadable Indonesian reply right and every unreadable English one wrong changes
+    no reading. The smallest gaps are then aya-expanse:8b's: 5.7 points (3.3 to 8.1) in the primary frame
+    and 4.8 (2.2 to 7.4) in the minimal one.
+  - A second Claude reviewer searched all replies with its own code for a later, different answer
+    (which may not find every misreading) and found 7 misread replies in the primary frame, all
+    mistral:7b's (mostly "(A) … is not correct. The correct answer is (C)"; 5 Indonesian, 2 English).
+    Correcting them takes 2 off its Indonesian count, so its gap grows. In the minimal frame 7 of
+    llama3.1:8b's Indonesian replies are nothing but "A: B", "A: C" or "A: D", probably meaning
+    "Answer:", and are read as A; reading them the other way takes 1 off its Indonesian count.
+- **What it adds.** On this test these models do worse in Indonesian that Claude did not write. The registered
+  reading is that at least part of their trouble with Indonesian does not depend on Claude's writing.
+  That holds unless the gap comes from having trained on the English test or from what translation loses; this
+  run cannot rule those out. **What it doesn't add:** reading is another skill than arithmetic with a
+  catch, so it doesn't show that the trap translations are good, or what share of the trap gap is
+  theirs. The native speaker's check (S6ag) is still needed.
+- **Post hoc: the size of llama3.1:8b's gap depends on the prompt.** With this prompt, 799 of its 877
+  Indonesian replies are only a letter, against 15 of its English ones. It answers B 417 times in
+  Indonesian; B is the right answer to 241 questions. With the other template its gap is 18.8 points as
+  registered, but part of that is the reading rule: 88 Indonesian replies had no letter the rule could
+  read. Without unreadable replies it is 11.9 points; with all of them counted against the gap, 8.8.
+- **Expectation:** 4 of 5, all but aya-expanse:8b; wrong.
+- **Limits.** Belebele has been public since 2023, so these models may have been trained on it,
+  perhaps more in English; nothing here can detect that. Its questions were written in English and
+  then translated, so the gap includes what people's translation loses. The paper itself warns that
+  this "may cause accuracy on non-English languages to not be directly comparable" to English, and it
+  says nothing about the Indonesian translators in particular. Five small 4-bit models, picked
+  because they had a trap gap; one run at temperature 0; an English frame around the Indonesian. All
+  ten loads were valid at the first try, 89 minutes of answering, peak commit 28.87 GB.
+
+More, with both tables and every file: [`docs/results/belebele/`](docs/results/belebele/README.md).
 
 <a id="ambiguous"></a>
 ### Are ambiguous requests noticed less often in Indonesian? Pre-registered, on 40 new requests (added 2026-12-15)
@@ -2778,7 +2858,7 @@ rows of the table, including the baseline's wrong guesses.
 
 <a id="engineering"></a>
 **Engineering.** 4 providers, 11 check types, an LLM judge with agreement, consistency and
-position-bias tools, HTML and Markdown reports, 1,913 tests as of 2026-12-21 (3 of them opt-in live tests, 2 that run
+position-bias tools, HTML and Markdown reports, 2,029 tests as of 2026-12-22 (3 of them opt-in live tests, 2 that run
 only where SciPy and scikit-learn are installed, 1 POSIX-only), 99.33% branch coverage, strict
 mypy. Every provider is tested offline against the request and response shapes of its API (the
 Anthropic one through the real SDK with a mock transport), and
@@ -3507,6 +3587,7 @@ the build log, which isn't public.
 | - | An audit of S6aj to S6al as one (S6am): every summary, packet and label file rebuilt byte-identical, the README's numbers recomputed independently, 45 mutations (two tests added: S6aj's and S6ak's blind packets rebuilt from the answers, which pins the shuffle seed), two S6al tests that failed when run after 11:30 (the answer step's start limit read the wall clock), README and prereg page brought up to date | 2026-12-20: 2 | an agent started by the coordinator | 3, of the fixes: the first found 1 medium (a prereg-page note without its commit), fixed |
 | - | gemma3:12b on S6al's requests and ask sentences, run on its own, completing S6al's four-model family (S6an, pre-registered), `measure_ambiguous_6.py` | 2026-12-21: 7 | an agent started by the coordinator | 5: two of the pre-registration and script before it, two after the run (one rebuilt every file byte-identical and ran 30 mutations; one recomputed every number with its own code and blind-labelled 20 items, 18 agreed), one of the fixes |
 | - | An audit of S6an (S6ao): every packet, label file, summary and the power table rebuilt byte-identical, every README and prereg number recomputed with independent code (all matched), the order checked against GitHub's timestamps, the full suite run with the clock set to 00:00, 09:00, 11:30 and 23:30 (all green), 53 mutations (five tests added: the 09:00 rule read on the PC's clock, not UTC; the rule stopping before the first arm; S6an's committed files rebuilt through the command line, the path the run used; and three checks added to existing tests) | 2026-12-21: 3 | an agent started by the coordinator | 2, of the fixes |
+| - | The five trap models on Belebele, a benchmark translated by people (S6ap, pre-registered), `measure_belebele.py` | 2026-12-21/22: 4 | an agent started by the coordinator | 6: three of the pre-registration and script before it, two after the run (one recomputed every number from the raw replies with its own code, one read the claims), one of the fixes |
 
 **What Claude wrote:** the code, the tests, the CI workflow and the Dockerfile, this README and
 `docs/`, the thirteen suites in `examples/suites/` (the 40 benchmark cases, the 92 of
@@ -3528,7 +3609,7 @@ result.
   lock file and run through ruff, mypy (strict) and pytest with coverage on Windows
   (`scripts/verify_staged.sh` from S2; the same steps without the script in S1). At v0.1.0,
   965 of its 971 tests ran there, 1,151 of the 1,157 after S31, 1,385 of the
-  1,391 after S32, 1,393 of the 1,399 on 2026-12-11 and 1,413 of the 1,419 that night (15 for the Ollama build in manifests, 5 for the cross-family judge), 1,416 of the 1,422 on 2026-12-12 (3 for the Indonesian gap), then 1,420 of the 1,426 (4 for the judge-order study), 1,425 of the 1,431 (4 for `--isolate`, 1 more for the study) and 1,428 of the 1,434 (3 more for `--isolate` after its review), then 1,431 of the 1,437 (`--isolate` for `run`, `consistency` and `pairwise`) and 1,432 of the 1,438 (the code check in every audit case), then 1,442 of the 1,448 on 2026-12-13 (the audit judged again), 1,445 of the 1,451 (its second review), 1,450 of the 1,456 (5 for the answer-order test) and 1,451 of the 1,457 (1 more after its second review), then 1,458 of the 1,464 (7 for the `consistency`/`pairwise` test), then 1,478 of the 1,484 (20 for isolating an Ollama judge by default), then 1,479 of the 1,485 (1 for `isolate_from_default` in manifests), then 1,485 of the 1,491 (6 for the two-per-family test) and 1,486 of the 1,492 (1 more after its second review), then 1,510 of the 1,516 (24 for the 30-trap test) and 1,528 of the 1,534 (18 for the 40-trap test), then 1,563 of the 1,569 (35 for the S6q audit's fixes), then 1,591 of the 1,597 (28 for S6r), then 1,602 of the 1,608 (11 for S6s), 1,654 of the 1,660 after S6t-S6w, 1,664 of the 1,670 (10 for S6x), 1,677 of the 1,683 (13 for S6y), 1,691 of the 1,697 (14 for S6z), 1,700 of the 1,706 (9 for S6aa), 1,702 of the 1,708 (2 for the S6ac audit), 1,713 of the 1,719 (11 for S6ab) and 1,733 of the 1,739 (20 for the scorecard and review file in `evalkit report`, S6ad), then 1,735 of the 1,741 (2 for the re-review below), then 1,737 of the 1,743 (2 for the fixes of S6ad's first review), then 1,751 of the 1,757 (14 for `--review-template`, S6ae), then 1,774 of the 1,780 (23 for S6af), then 1,807 of the 1,813 (33 for S6ag's native-speaker check: its sheet reader, controls, git lock, readings and page), then 1,823 of the 1,829 (16 for S6ah's code cap), then 1,826 of the 1,832 (3 for the S6ai audit), then 1,837 of the 1,843 (11 for S6aj, 1 of them after its review), then 1,850 of the 1,856 (13 for S6ak, 1 of them after its review), then 1,873 of the 1,879 (23 for S6al, 6 of them after its reviews), then 1,875 of the 1,881 (2 for the S6am audit), then 1,902 of the 1,908 (27 for S6an: 10 of them after its reviews before the registration, 1 after the run: labeller 1's committed packet and key, the merged labels and the summary rebuilt), then 1,907 of the 1,913 (5 for the S6ao audit: the 09:00 rule read on the PC's clock, not UTC (3 cases: before 09:00, at 09:00, and 09:00 reached during the commit wait); the rule stopping before the first arm; S6an's committed files rebuilt through the command line, `main()`, not the functions); the other 6 are the opt-in
+  1,391 after S32, 1,393 of the 1,399 on 2026-12-11 and 1,413 of the 1,419 that night (15 for the Ollama build in manifests, 5 for the cross-family judge), 1,416 of the 1,422 on 2026-12-12 (3 for the Indonesian gap), then 1,420 of the 1,426 (4 for the judge-order study), 1,425 of the 1,431 (4 for `--isolate`, 1 more for the study) and 1,428 of the 1,434 (3 more for `--isolate` after its review), then 1,431 of the 1,437 (`--isolate` for `run`, `consistency` and `pairwise`) and 1,432 of the 1,438 (the code check in every audit case), then 1,442 of the 1,448 on 2026-12-13 (the audit judged again), 1,445 of the 1,451 (its second review), 1,450 of the 1,456 (5 for the answer-order test) and 1,451 of the 1,457 (1 more after its second review), then 1,458 of the 1,464 (7 for the `consistency`/`pairwise` test), then 1,478 of the 1,484 (20 for isolating an Ollama judge by default), then 1,479 of the 1,485 (1 for `isolate_from_default` in manifests), then 1,485 of the 1,491 (6 for the two-per-family test) and 1,486 of the 1,492 (1 more after its second review), then 1,510 of the 1,516 (24 for the 30-trap test) and 1,528 of the 1,534 (18 for the 40-trap test), then 1,563 of the 1,569 (35 for the S6q audit's fixes), then 1,591 of the 1,597 (28 for S6r), then 1,602 of the 1,608 (11 for S6s), 1,654 of the 1,660 after S6t-S6w, 1,664 of the 1,670 (10 for S6x), 1,677 of the 1,683 (13 for S6y), 1,691 of the 1,697 (14 for S6z), 1,700 of the 1,706 (9 for S6aa), 1,702 of the 1,708 (2 for the S6ac audit), 1,713 of the 1,719 (11 for S6ab) and 1,733 of the 1,739 (20 for the scorecard and review file in `evalkit report`, S6ad), then 1,735 of the 1,741 (2 for the re-review below), then 1,737 of the 1,743 (2 for the fixes of S6ad's first review), then 1,751 of the 1,757 (14 for `--review-template`, S6ae), then 1,774 of the 1,780 (23 for S6af), then 1,807 of the 1,813 (33 for S6ag's native-speaker check: its sheet reader, controls, git lock, readings and page), then 1,823 of the 1,829 (16 for S6ah's code cap), then 1,826 of the 1,832 (3 for the S6ai audit), then 1,837 of the 1,843 (11 for S6aj, 1 of them after its review), then 1,850 of the 1,856 (13 for S6ak, 1 of them after its review), then 1,873 of the 1,879 (23 for S6al, 6 of them after its reviews), then 1,875 of the 1,881 (2 for the S6am audit), then 1,902 of the 1,908 (27 for S6an: 10 of them after its reviews before the registration, 1 after the run: labeller 1's committed packet and key, the merged labels and the summary rebuilt), then 1,907 of the 1,913 on 2026-12-21, then 2,023 of the 2,029 on 2026-12-22 (116 for S6ap) (the 1,913: 5 for the S6ao audit: the 09:00 rule read on the PC's clock, not UTC (3 cases: before 09:00, at 09:00, and 09:00 reached during the commit wait); the rule stopping before the first arm; S6an's committed files rebuilt through the command line, `main()`, not the functions); the other 6 are the opt-in
   live, SciPy or scikit-learn, and POSIX-only ones.
 - CI on GitHub during S1 to S6: 33 runs from 2026-11-16 to 2026-11-20. 30 green, 2
   cancelled by a newer push, 1 red: the first, which asked for a `setup-uv` version that
@@ -3657,7 +3738,11 @@ AI agents. The results that most need a person:
    floor rule fixed in advance that is not support for the hypothesis that listing
    Indonesian narrows the gap; with five of five models worse in Indonesian on this set, the
    gap points at the Claude-written suite as much as at the models (though on S6p's 40
-   Claude-written traps two of three models showed no evidence of a gap). **Next, registered
+   Claude-written traps two of three models showed no evidence of a gap). **The same five models on a
+   reading test translated by people ([2026-12-22](#belebele)), pre-registered: all five worse in
+   Indonesian there too** (6 to 31 points of accuracy; the rule that reads the letter failed its
+   registered check, so it counts as unreliable), so they do worse in Indonesian on text Claude did not
+   write; how much of the trap gap comes from the trap translations stays open. **Next, registered
    and waiting for the owner ([`docs/prereg-traps-3-id-check.md`](docs/prereg-traps-3-id-check.md),
    S6ag, 2026-12-17):** a native speaker marks each of the 120 Indonesian versions `ok`,
    `awkward` or `differs` on an offline page that shows no model's answers or results (8 of
@@ -3825,4 +3910,5 @@ AI agents. The results that most need a person:
 
 ## License
 
-MIT
+MIT. The model replies in `docs/results/belebele/` quote short pieces of Belebele, which stay under
+CC BY-SA 4.0 ([credit](docs/results/belebele/README.md)).

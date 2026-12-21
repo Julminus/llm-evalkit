@@ -254,3 +254,23 @@ more easily in Indonesian), so the rule was made simpler: the first answer state
     uv run python scripts/measure_belebele.py check --data <folder> --out <scratch folder>   # packet for the blind reader
     uv run python scripts/measure_belebele.py reader --out <scratch folder>                  # its letters.json, joined
     uv run python scripts/measure_belebele.py summary --out docs/results/belebele.json       # needs neither the data nor a model
+
+## After the run (appended; the text above is unchanged)
+
+- **The run went as registered**, in one start: this file was committed as `f778e89` (2026-12-21
+  22:58:18 by the PC's clock, within 15 s of GitHub's that night), its CI run 50840227448 was green on all
+  five jobs, and the answer step started at 23:30:09 and ended at 01:00:29. Ten loads, all valid at
+  the first try, no failed request, commit 17.9 to 20.5 GB before each load, peak 14.74 GB RAM and
+  28.87 GB commit; the watchdog did not act. The answers were committed unedited in `805f086`,
+  before they were scored.
+- **The blind check missed its bar** (Indonesian 55 of 60 in the primary frame; 39 and 31 of 60 in
+  the minimal one), so the results are reported with the reading rule called unreliable, as
+  section 5 says. The sample takes unreadable replies first (17 of the primary frame's 120, 57 of the
+  minimal frame's) and leaves out replies that are only a letter or a letter with its own choice's
+  text, so these are not the rule's rates over all replies; 55 of the 56 disagreements are replies
+  the rule could not read. The bar and the verdict stay as registered.
+- **Added after the results, labelled post hoc:** the tests with every unreadable reply counted
+  against the gap; the count of replies that are only a letter; the split of the blind check into
+  unreadable and misread replies; and a second reviewer's list of misread replies (the last two are
+  not in the script or `belebele.json`). No registered method, rule or
+  reading changed.
