@@ -4,7 +4,7 @@ import json
 import shutil
 import sys
 from contextlib import contextmanager
-from datetime import datetime
+from datetime import datetime, timedelta
 from pathlib import Path
 
 import pytest
@@ -22,6 +22,7 @@ try:
 finally:
     sys.path.remove(str(ROOT / "scripts"))
 
+REAL_START_LIMIT = f.past_start_limit  # fake_answer_step replaces it
 SUITE = load_suite(ROOT / f.SUITE)
 TASKS = sorted({mt.task_of(x.id) for x in SUITE.cases})
 S6AL = json.loads((ROOT / "docs/results/ambiguous-5.json").read_text(encoding="utf-8"))
@@ -46,6 +47,7 @@ def test_same_suite_arms_weights_and_settings_as_s6al():
 def test_halves_and_the_start_limit():
     assert f.halves(256) == [(0, 127), (128, 255)]
     assert f.halves(5) == [(0, 2), (3, 4)]
+    assert f.halves(2) == [(0, 0), (1, 1)]
     assert f.halves(1) == [(0, 0)]
     assert not f.past_start_limit(datetime(2026, 12, 21, 8, 59, 59))
     assert f.past_start_limit(datetime(2026, 12, 21, 9, 0))
@@ -106,6 +108,8 @@ def test_floor_note_for_a_low_english_arm():
     assert low["floor_note"]
     assert "floor note: English noticed only 30 of 64" in low["reading"]
     assert not run(0, 0, both=32)["family"][f.MODEL]["floor_note"]
+    unclear = run(8, 2, both=20)["family"][f.MODEL]  # English 28, p = 0.11, upper end over 0.15
+    assert (unclear["status"], unclear["floor_note"]) == ("unclear", True)
     shown = run(30, 0, both=0)["family"][f.MODEL]  # English 30, but a gap: no floor note
     assert shown["status"] == "gap"
     assert not shown["floor_note"]
@@ -119,6 +123,11 @@ def test_llama_condition_needs_both_passes():
     final = {f.MODEL: gemma(0, 0), f.LLAMA: S6AL_LABELS[f.LLAMA]}
     s6al_flat = {**S6AL_LABELS, f.LLAMA: flat}  # no gap in S6al's pass
     assert f.registered(final, s6al_flat)["llama_gap_reappeared"] is False
+    swapped = {  # llama3.1:8b's arms swapped: a gap as large, but Indonesian ahead
+        k.replace("en-", "@").replace("id-", "en-").replace("@", "id-"): v
+        for k, v in S6AL_LABELS[f.LLAMA].items()
+    }
+    assert f.llama_gap({f.LLAMA: swapped}) is False
 
 
 def test_s6al_variants_reproduce_s6al_sensitivity():
@@ -296,6 +305,15 @@ def test_answer_step_bad_load_and_start_rule(monkeypatch, tmp_path, lines):
     assert read_run(tmp_path)["stopped"] == "09:00 rule: id-ask not started"
 
 
+def test_answer_step_past_the_start_rule_starts_nothing(monkeypatch, tmp_path):
+    log, gates, seen = fake_answer_step(monkeypatch, tmp_path, lambda arm: 1)
+    calls = iter([True])  # a second call would raise: the loop must stop at the first arm
+    monkeypatch.setattr(f, "past_start_limit", lambda now: next(calls))
+    f.cmd_answer("http://127.0.0.1:11436", log)
+    assert read_run(tmp_path)["stopped"] == "09:00 rule: en-ask not started"
+    assert (gates, seen) == ([], [])
+
+
 def test_answer_step_rechecks_the_start_rule_after_the_commit_wait(monkeypatch, tmp_path):
     log, _, seen = fake_answer_step(monkeypatch, tmp_path, lambda arm: 1)
     calls = iter([False, True])
@@ -305,6 +323,65 @@ def test_answer_step_rechecks_the_start_rule_after_the_commit_wait(monkeypatch, 
     assert run["stopped"] == "09:00 rule: en-ask not started (after the commit wait)"
     assert run["loads"] == []
     assert seen == []
+
+
+@pytest.mark.parametrize(
+    ("local", "stopped", "arms"),
+    [
+        ([(8, 59)], None, 2),
+        ([(9, 0)], "09:00 rule: en-ask not started", 0),
+        ([(8, 59), (9, 0)], "09:00 rule: en-ask not started (after the commit wait)", 0),
+    ],
+)
+def test_answer_step_reads_the_pc_clock_not_utc(monkeypatch, tmp_path, local, stopped, arms):
+    """The 09:00 rule is on the PC's local clock (both checks): UTC is 7 hours behind, as in
+    WIB. Successive local reads step through `local`, then stay at its last time."""
+    reads = iter(local)
+    last = [local[0]]
+
+    class Clock(datetime):
+        @classmethod
+        def now(cls, tz=None):
+            if tz is None:
+                last[0] = next(reads, last[0])
+            at = datetime(2026, 12, 21, *last[0])
+            return at if tz is None else (at - timedelta(hours=7)).replace(tzinfo=tz)
+
+    log, _, seen = fake_answer_step(monkeypatch, tmp_path, lambda arm: 1)
+    monkeypatch.setattr(f, "past_start_limit", REAL_START_LIMIT)
+    monkeypatch.setattr(f, "datetime", Clock)
+    f.cmd_answer("http://127.0.0.1:11436", log)
+    assert read_run(tmp_path).get("stopped") == stopped
+    assert len(seen) == arms
+
+
+def test_cli_rebuilds_the_committed_files(monkeypatch, tmp_path, capsys):
+    """main()'s blind, blind2, adjudicate, labels and summary, written to a temporary folder,
+    give S6an's committed files byte for byte (the code path the run used)."""
+    monkeypatch.chdir(ROOT)
+    out = ROOT / f.OUT
+    for name in ("BLIND_1", "KEY", "TO_TRANSLATE", "BLIND_2", "LABELS"):
+        monkeypatch.setattr(f, name, tmp_path / getattr(f, name).name)
+    monkeypatch.setattr(f, "OUT", tmp_path)
+    summary = tmp_path / "ambiguous-6.json"
+    for argv in (["blind"], ["blind2"], ["adjudicate"], ["labels"], ["summary", "--out", summary]):
+        monkeypatch.setattr(sys, "argv", ["measure_ambiguous_6.py", *map(str, argv)])
+        f.main()
+    capsys.readouterr()
+    made = sorted(p.name for p in tmp_path.iterdir() if p.is_file())
+    assert made == [
+        "adjudicate.jsonl",
+        "ambiguous-6.json",
+        "label-english.jsonl",
+        "label-key.json",
+        "label-original.jsonl",
+        "labels-meta.json",
+        "labels.json",
+        "translate.jsonl",
+    ]
+    for name in made:
+        committed = out.parent / name if name == summary.name else out / name
+        assert (tmp_path / name).read_bytes() == committed.read_bytes(), name
 
 
 def guard(case, monkeypatch, tmp_path, log):
