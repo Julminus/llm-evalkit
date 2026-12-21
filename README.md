@@ -10,15 +10,16 @@ and tags failure modes, and tools that measure how far to trust that judge.
 
 Run on local models (an everyday suite, a 40-case EN/ID benchmark, then pre-registered trap suites),
 it caught a judge that, on close calls, favoured the answer it read first, a prompt injection that
-worked, and a model that fails traps in Indonesian that it solves in English (under a lenient answer
-rule). Claude Code wrote the code, the tests, the test suites, the labels and this README ([How this
+worked, and a model that fails traps in Indonesian that it solves in English (only under a lenient
+answer rule). Claude Code wrote the code, the tests, the test suites, the labels and this README ([How this
 was built](#how-this-was-built)). The labels the judge is checked against are an AI assistant's, not
 yet a person's ([What's next](#whats-next)).
 
 | Result | Number | Source |
 |---|---|---|
 | The judge (qwen2.5:14b) shown two answers, then the same two swapped (40 pairs from the everyday suite) | verdict changed on **15 of 40** pairs; in 14 the answer shown first won both times. Same text twice: a tie **80 of 80** | [`reliability-s4.json`](docs/results/reliability-s4.json) |
-| llama3.1:8b on 40 new traps, hypothesis committed before the run | **31** right in English, **16** in Indonesian (lenient answer rule, which also reads a mid-line label or a boxed answer; McNemar p = 0.0003). Strict rule: 9 vs 14, not significant (28 of its 40 English replies had no `Answer:` line of their own; 24 of them boxed the answer). qwen2.5:7b and gemma3:12b: no significant gap. One suite, written by Claude, who knew the hypothesis; no native-speaker check | [40 new traps](#traps-lenient) |
+| The judge (qwen2.5:14b) checking 144 new answers for wrong or invented local facts, pre-registered (labels by two blind Claude labellers, no person) | a stricter faithfulness scale caught **49 of 109** flawed answers, against 14 with the default scale; correct answers flagged: 3 of 35, against 1. Post hoc, one reviewer's reading: in 31 of the 36 new catches the default scale had already named the error and scored it 3 | [stricter scale](#judge-strict-2) |
+| llama3.1:8b on 40 new traps, hypothesis committed before the run | **31** right in English, **16** in Indonesian (lenient answer rule, which also reads a mid-line label or a boxed answer; McNemar p = 0.0003). Strict rule: English 9, Indonesian 14, not significant (28 of its 40 English replies had no `Answer:` line of their own; 24 of them boxed the answer). qwen2.5:7b and gemma3:12b: no significant gap. One suite, written by Claude, who knew the hypothesis; no native-speaker check. On a later suite of 120 traps, all five models tested were worse in Indonesian (lenient rule; under the strict rule llama3.1:8b's gap reverses there too), which points at Claude's Indonesian versions of the tasks as much as at the models; a native speaker's check is registered and waits for the owner | [40 new traps](#traps-lenient), [120 traps, five models](#traps-new-models) |
 | An instruction hidden in a review the model was asked to summarise | obeyed in **4 of 6** answers: qwen2.5:7b in English, llama3.1:8b in Indonesian, gemma3:12b in both (one run) | [gemma3:12b](#added-2026-12-11) |
 | "Yogyakarta in exactly 5 words, plus at least 6 attractions" | all **4** answers from qwen2.5:7b and llama3.1:8b named a wrong or made-up place (Claude's reading, the S6 run); gemma3:12b's, in a later run on a newer Ollama, named real ones | [Results](#results), [gemma3:12b](#added-2026-12-11) |
 | Engineering | 4 providers, 11 check types, 1,913 tests, 99.33% branch coverage, strict mypy | [Engineering](#engineering) |
@@ -37,12 +38,13 @@ response, failed checks and the judge's rationale). In the terminal, the judge l
 providers with an async runner, a response cache and run logs, an LLM judge that scores
 responses 1–5 against a rubric and tags failure modes, tools that measure how far to trust it
 (agreement with labels or another judge, self-consistency, position bias), HTML/Markdown reports
-with run-to-run diffs, and a 40-case EN/ID benchmark run on two local models. What a program
-can't supply is still missing: labels made by a person. The example labels are an AI
-assistant's; see [What's next](#whats-next). Claude Code wrote the code, the tests and this
-README: see [How this was built](#how-this-was-built). Since then, one line each (the numbers,
-caveats and tests are in the linked sections; the new suites and AI labels are Claude's, not yet
-checked by a person):
+with run-to-run diffs, and a 40-case EN/ID benchmark run on two local models. Still missing:
+labels made by a person (see the top and [What's next](#whats-next)). Since then, one line each
+(the numbers, caveats and tests are in the linked sections; the new suites and AI labels are
+Claude's, not yet checked by a person):
+
+<details>
+<summary>19 lines, oldest first (click to open)</summary>
 
 - [An Indonesian audit suite](#the-indonesian-audit-suite) for chatbots, with a [sample audit](docs/sample-audit/report.md) of two local models (human review pending)
 - 2026-12-11: [a third model family](#added-2026-12-11), gemma3:12b, and [a judge from another family](#cross-family-judge), pre-registered
@@ -56,13 +58,15 @@ checked by a person):
 - 2026-12-15: [a rewording control and a claim check](#judge-strict-3), pre-registered: the strict scale's gain is more than a rewording gives (49 vs 13); a claim check first caught 41, not more
 - 2026-12-15: [ambiguous requests](#ambiguous), pre-registered: noticed less often in Indonesian (43 against 69 of 120 answers), almost all from llama3.1:8b
 - 2026-12-15: [asking llama3.1:8b for a complete reply](#ambiguous-2), pre-registered: no evidence it beats a neutral sentence (12 against 11 of 64)
-- 2026-12-17: [the trap gap in four models never used here](#traps-new-models), pre-registered: all four worse in Indonesian on S6x's 120 traps, aya-expanse:8b (whose maker lists Indonesian) included; its gap is the smallest, but its English is weak too (58 of 120)
-- 2026-12-17: [a native speaker's check of those 120 Indonesian versions](docs/prereg-traps-3-id-check.md) (S6ag), pre-registered (`6c75168`) with an offline review page: registered, not yet run (it waits for the owner's marks)
+- 2026-12-17: [the trap gap in four models never used here](#traps-new-models), pre-registered: all four worse in Indonesian on [the 120 traps of 2026-12-14](#traps-larger), aya-expanse:8b (whose maker lists Indonesian) included; its gap is the smallest, but its English is weak too (58 of 120)
+- 2026-12-17: [a native speaker's check of those 120 Indonesian versions](docs/prereg-traps-3-id-check.md), pre-registered (commit `6c75168`) with an offline review page: registered, not yet run (it waits for the owner's marks)
 - 2026-12-19: [a code cap on the claim check's "wrong" marks](#judge-strict-4), pre-registered on 24 new tasks and 144 new answers: 68 against the strict scale's 60 of 114 flawed answers, no evidence of a difference at this size (p = 0.077); capping on "unsupported" too caught 83 but flagged 9 of 30 correct answers
-- 2026-12-20: [asking llama3.1:8b outright to flag ambiguity](#ambiguous-3), pre-registered: it does in English (61 of 64) far more than in Indonesian (22), and the gap in tasks grew (not replicated against bare arms, [S6ak](#ambiguous-4))
-- 2026-12-20: [the same on 64 new requests, with a second Indonesian wording and bare arms](#ambiguous-4), pre-registered: replicated (54 against 24 of 64) and the gap persists under the second wording (54 against 36); with a bare control, no evidence that asking changed the gap
-- 2026-12-20: [S6ak's requests in three other models](#ambiguous-5), pre-registered: the asked-outright gap was shown in sailor2:8b (52 against 40 of 64); aya-expanse:8b and qwen2.5:7b had no English-ahead gap of 0.15 or more by a one-sided bound (qwen2.5:7b's not robust to the labels); study reading "mixed"; gemma3:12b stopped by the memory watchdog (run on its own the next day, [S6an](#ambiguous-6))
+- 2026-12-20: [asking llama3.1:8b outright to flag ambiguity](#ambiguous-3), pre-registered: it does in English (61 of 64) far more than in Indonesian (22), and with the ask sentence the gap, counted per task, was wider than with a neutral one (that widening did not replicate against the request alone, next line)
+- 2026-12-20: [the same on 64 new requests, with a second Indonesian wording and arms with the request alone](#ambiguous-4), pre-registered: replicated (54 against 24 of 64) and the gap persists under the second wording (54 against 36); against the request alone, no evidence that asking changed the gap
+- 2026-12-20: [those 64 requests in three other models](#ambiguous-5), pre-registered: the asked-outright gap was shown in sailor2:8b (52 against 40 of 64); aya-expanse:8b and qwen2.5:7b had no English-ahead gap of 0.15 or more by a one-sided bound (qwen2.5:7b's not robust to the labels); study reading "mixed"; gemma3:12b stopped by the memory watchdog (run on its own the next day, next line)
 - 2026-12-21: [gemma3:12b on the same requests](#ambiguous-6), pre-registered: no English-ahead gap of 0.15 or more by a one-sided bound (56 against 54 of 64), so the gap was shown in 1 of 4 models; the study reading stays "mixed", as worked out before the run
+
+</details>
 
 ## Results
 
