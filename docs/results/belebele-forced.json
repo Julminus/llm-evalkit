@@ -1,0 +1,1080 @@
+{
+ "dataset": {
+  "revision": "c8e56b6fb6e58e7000e648ffb8828375ac7c059b",
+  "sha256": {
+   "en": "15af884c2b5994fdc71199e79d553a1864b08ce1b31894aa87f6be925a064a31",
+   "id": "14b16460324ca9b70f0fba56068a9860b1b5db00b6791acc4069aad69d8ab641"
+  }
+ },
+ "format": {
+  "type": "string",
+  "enum": [
+   "A",
+   "B",
+   "C",
+   "D"
+  ]
+ },
+ "alpha": 0.05,
+ "margin": 0.05,
+ "resamples": 10000,
+ "seed": 11,
+ "primary_order": "original",
+ "original": {
+  "per_model": {
+   "llama3.1:8b": {
+    "questions": 877,
+    "passages": 476,
+    "en_right": 610,
+    "id_right": 547,
+    "en_only": 117,
+    "id_only": 54,
+    "gap_en_minus_id": 0.0718,
+    "ci95": [
+     0.042,
+     0.101
+    ],
+    "p_sign_flip": 2.49e-06,
+    "p_mcnemar_questions": 1.64e-06,
+    "holm_rejected": true,
+    "status": "gap",
+    "reading": "gap: Indonesian answered wrong more often than the same English",
+    "floor_note": false,
+    "mcnemar_holm_rejected": true,
+    "invalid": {
+     "en": 0,
+     "id": 0
+    },
+    "letters_given": {
+     "en": {
+      "A": 232,
+      "B": 181,
+      "C": 135,
+      "D": 329
+     },
+     "id": {
+      "A": 289,
+      "B": 197,
+      "C": 137,
+      "D": 254
+     }
+    }
+   },
+   "aya-expanse:8b": {
+    "questions": 877,
+    "passages": 476,
+    "en_right": 662,
+    "id_right": 536,
+    "en_only": 200,
+    "id_only": 74,
+    "gap_en_minus_id": 0.1437,
+    "ci95": [
+     0.1078,
+     0.1803
+    ],
+    "p_sign_flip": 1.15e-13,
+    "p_mcnemar_questions": 1.46e-14,
+    "holm_rejected": true,
+    "status": "gap",
+    "reading": "gap: Indonesian answered wrong more often than the same English",
+    "floor_note": false,
+    "mcnemar_holm_rejected": true,
+    "invalid": {
+     "en": 0,
+     "id": 0
+    },
+    "letters_given": {
+     "en": {
+      "A": 292,
+      "B": 207,
+      "C": 226,
+      "D": 152
+     },
+     "id": {
+      "A": 186,
+      "B": 224,
+      "C": 192,
+      "D": 275
+     }
+    }
+   },
+   "mistral:7b": {
+    "questions": 877,
+    "passages": 476,
+    "en_right": 756,
+    "id_right": 606,
+    "en_only": 182,
+    "id_only": 32,
+    "gap_en_minus_id": 0.171,
+    "ci95": [
+     0.1396,
+     0.2025
+    ],
+    "p_sign_flip": 8.46e-24,
+    "p_mcnemar_questions": 1.14e-26,
+    "holm_rejected": true,
+    "status": "gap",
+    "reading": "gap: Indonesian answered wrong more often than the same English",
+    "floor_note": false,
+    "mcnemar_holm_rejected": true,
+    "invalid": {
+     "en": 0,
+     "id": 0
+    },
+    "letters_given": {
+     "en": {
+      "A": 219,
+      "B": 228,
+      "C": 231,
+      "D": 199
+     },
+     "id": {
+      "A": 238,
+      "B": 220,
+      "C": 227,
+      "D": 192
+     }
+    }
+   },
+   "granite3.3:8b": {
+    "questions": 877,
+    "passages": 476,
+    "en_right": 774,
+    "id_right": 605,
+    "en_only": 196,
+    "id_only": 27,
+    "gap_en_minus_id": 0.1927,
+    "ci95": [
+     0.1614,
+     0.2243
+    ],
+    "p_sign_flip": 6.71e-30,
+    "p_mcnemar_questions": 7.76e-33,
+    "holm_rejected": true,
+    "status": "gap",
+    "reading": "gap: Indonesian answered wrong more often than the same English",
+    "floor_note": false,
+    "mcnemar_holm_rejected": true,
+    "invalid": {
+     "en": 0,
+     "id": 0
+    },
+    "letters_given": {
+     "en": {
+      "A": 198,
+      "B": 227,
+      "C": 238,
+      "D": 214
+     },
+     "id": {
+      "A": 204,
+      "B": 195,
+      "C": 229,
+      "D": 249
+     }
+    }
+   },
+   "phi4-mini:3.8b": {
+    "questions": 877,
+    "passages": 476,
+    "en_right": 760,
+    "id_right": 643,
+    "en_only": 141,
+    "id_only": 24,
+    "gap_en_minus_id": 0.1334,
+    "ci95": [
+     0.1063,
+     0.1611
+    ],
+    "p_sign_flip": 4.63e-20,
+    "p_mcnemar_questions": 2.37e-21,
+    "holm_rejected": true,
+    "status": "gap",
+    "reading": "gap: Indonesian answered wrong more often than the same English",
+    "floor_note": false,
+    "mcnemar_holm_rejected": true,
+    "invalid": {
+     "en": 0,
+     "id": 0
+    },
+    "letters_given": {
+     "en": {
+      "A": 169,
+      "B": 226,
+      "C": 248,
+      "D": 234
+     },
+     "id": {
+      "A": 145,
+      "B": 229,
+      "C": 261,
+      "D": 242
+     }
+    }
+   },
+   "llama3.2:3b": {
+    "questions": 877,
+    "passages": 476,
+    "en_right": 558,
+    "id_right": 272,
+    "en_only": 382,
+    "id_only": 96,
+    "gap_en_minus_id": 0.3261,
+    "ci95": [
+     0.2823,
+     0.3701
+    ],
+    "p_sign_flip": 4.96e-38,
+    "p_mcnemar_questions": 2.05e-41,
+    "holm_rejected": true,
+    "status": "gap",
+    "reading": "gap: Indonesian answered wrong more often than the same English",
+    "floor_note": false,
+    "mcnemar_holm_rejected": true,
+    "invalid": {
+     "en": 0,
+     "id": 0
+    },
+    "letters_given": {
+     "en": {
+      "A": 234,
+      "B": 171,
+      "C": 203,
+      "D": 269
+     },
+     "id": {
+      "A": 69,
+      "B": 780,
+      "C": 11,
+      "D": 17
+     }
+    }
+   },
+   "qwen2.5:3b": {
+    "questions": 877,
+    "passages": 476,
+    "en_right": 765,
+    "id_right": 691,
+    "en_only": 108,
+    "id_only": 34,
+    "gap_en_minus_id": 0.0844,
+    "ci95": [
+     0.0582,
+     0.1109
+    ],
+    "p_sign_flip": 9.6e-10,
+    "p_mcnemar_questions": 3.57e-10,
+    "holm_rejected": true,
+    "status": "gap",
+    "reading": "gap: Indonesian answered wrong more often than the same English",
+    "floor_note": false,
+    "mcnemar_holm_rejected": true,
+    "invalid": {
+     "en": 0,
+     "id": 0
+    },
+    "letters_given": {
+     "en": {
+      "A": 200,
+      "B": 231,
+      "C": 240,
+      "D": 206
+     },
+     "id": {
+      "A": 196,
+      "B": 229,
+      "C": 254,
+      "D": 198
+     }
+    }
+   },
+   "gemma3:4b": {
+    "questions": 877,
+    "passages": 476,
+    "en_right": 737,
+    "id_right": 653,
+    "en_only": 122,
+    "id_only": 38,
+    "gap_en_minus_id": 0.0958,
+    "ci95": [
+     0.0686,
+     0.1234
+    ],
+    "p_sign_flip": 3.58e-11,
+    "p_mcnemar_questions": 1.8e-11,
+    "holm_rejected": true,
+    "status": "gap",
+    "reading": "gap: Indonesian answered wrong more often than the same English",
+    "floor_note": false,
+    "mcnemar_holm_rejected": true,
+    "invalid": {
+     "en": 0,
+     "id": 0
+    },
+    "letters_given": {
+     "en": {
+      "A": 220,
+      "B": 232,
+      "C": 237,
+      "D": 188
+     },
+     "id": {
+      "A": 232,
+      "B": 240,
+      "C": 234,
+      "D": 171
+     }
+    }
+   },
+   "qwen2.5:7b": {
+    "questions": 877,
+    "passages": 476,
+    "en_right": 801,
+    "id_right": 727,
+    "en_only": 91,
+    "id_only": 17,
+    "gap_en_minus_id": 0.0844,
+    "ci95": [
+     0.0622,
+     0.1074
+    ],
+    "p_sign_flip": 7.67e-13,
+    "p_mcnemar_questions": 2.08e-13,
+    "holm_rejected": true,
+    "status": "gap",
+    "reading": "gap: Indonesian answered wrong more often than the same English",
+    "floor_note": false,
+    "mcnemar_holm_rejected": true,
+    "invalid": {
+     "en": 0,
+     "id": 0
+    },
+    "letters_given": {
+     "en": {
+      "A": 192,
+      "B": 243,
+      "C": 230,
+      "D": 212
+     },
+     "id": {
+      "A": 200,
+      "B": 255,
+      "C": 213,
+      "D": 209
+     }
+    }
+   },
+   "sailor2:8b": {
+    "questions": 877,
+    "passages": 476,
+    "en_right": 769,
+    "id_right": 711,
+    "en_only": 75,
+    "id_only": 17,
+    "gap_en_minus_id": 0.0661,
+    "ci95": [
+     0.0447,
+     0.0878
+    ],
+    "p_sign_flip": 3.25e-09,
+    "p_mcnemar_questions": 7.29e-10,
+    "holm_rejected": true,
+    "status": "gap",
+    "reading": "gap: Indonesian answered wrong more often than the same English",
+    "floor_note": false,
+    "mcnemar_holm_rejected": true,
+    "invalid": {
+     "en": 0,
+     "id": 0
+    },
+    "letters_given": {
+     "en": {
+      "A": 194,
+      "B": 238,
+      "C": 234,
+      "D": 211
+     },
+     "id": {
+      "A": 184,
+      "B": 262,
+      "C": 233,
+      "D": 198
+     }
+    }
+   },
+   "gemma3:12b": {
+    "questions": 877,
+    "passages": 476,
+    "en_right": 806,
+    "id_right": 745,
+    "en_only": 77,
+    "id_only": 16,
+    "gap_en_minus_id": 0.0696,
+    "ci95": [
+     0.0486,
+     0.0922
+    ],
+    "p_sign_flip": 3.99e-10,
+    "p_mcnemar_questions": 9.63e-11,
+    "holm_rejected": true,
+    "status": "gap",
+    "reading": "gap: Indonesian answered wrong more often than the same English",
+    "floor_note": false,
+    "mcnemar_holm_rejected": true,
+    "invalid": {
+     "en": 0,
+     "id": 0
+    },
+    "letters_given": {
+     "en": {
+      "A": 202,
+      "B": 254,
+      "C": 231,
+      "D": 190
+     },
+     "id": {
+      "A": 207,
+      "B": 261,
+      "C": 224,
+      "D": 185
+     }
+    }
+   },
+   "qwen2.5:14b": {
+    "questions": 877,
+    "passages": 476,
+    "en_right": 819,
+    "id_right": 681,
+    "en_only": 148,
+    "id_only": 10,
+    "gap_en_minus_id": 0.1574,
+    "ci95": [
+     0.1317,
+     0.1845
+    ],
+    "p_sign_flip": 2.59e-30,
+    "p_mcnemar_questions": 1.17e-32,
+    "holm_rejected": true,
+    "status": "gap",
+    "reading": "gap: Indonesian answered wrong more often than the same English",
+    "floor_note": false,
+    "mcnemar_holm_rejected": true,
+    "invalid": {
+     "en": 0,
+     "id": 0
+    },
+    "letters_given": {
+     "en": {
+      "A": 191,
+      "B": 234,
+      "C": 243,
+      "D": 209
+     },
+     "id": {
+      "A": 123,
+      "B": 347,
+      "C": 174,
+      "D": 233
+     }
+    }
+   }
+  },
+  "answers": {
+   "A": "S6ap's gap stands with no reading rule involved, in all five models: llama3.1:8b, aya-expanse:8b, mistral:7b, granite3.3:8b, phi4-mini:3.8b",
+   "B": "shown in 7 of 7 models that were not picked for a gap: llama3.2:3b, qwen2.5:3b, gemma3:4b, qwen2.5:7b, sailor2:8b, gemma3:12b, qwen2.5:14b"
+  }
+ },
+ "shifted": {
+  "per_model": {
+   "llama3.1:8b": {
+    "questions": 877,
+    "passages": 476,
+    "en_right": 638,
+    "id_right": 536,
+    "en_only": 147,
+    "id_only": 45,
+    "gap_en_minus_id": 0.1163,
+    "ci95": [
+     0.086,
+     0.1465
+    ],
+    "p_sign_flip": 2.37e-13,
+    "p_mcnemar_questions": 7.82e-14,
+    "holm_rejected": true,
+    "status": "gap",
+    "reading": "gap: Indonesian answered wrong more often than the same English",
+    "floor_note": false,
+    "mcnemar_holm_rejected": true,
+    "invalid": {
+     "en": 0,
+     "id": 0
+    },
+    "letters_given": {
+     "en": {
+      "A": 232,
+      "B": 156,
+      "C": 133,
+      "D": 356
+     },
+     "id": {
+      "A": 299,
+      "B": 165,
+      "C": 129,
+      "D": 284
+     }
+    }
+   },
+   "aya-expanse:8b": {
+    "questions": 877,
+    "passages": 476,
+    "en_right": 653,
+    "id_right": 547,
+    "en_only": 201,
+    "id_only": 95,
+    "gap_en_minus_id": 0.1209,
+    "ci95": [
+     0.082,
+     0.16
+    ],
+    "p_sign_flip": 2.77e-09,
+    "p_mcnemar_questions": 6.9e-10,
+    "holm_rejected": true,
+    "status": "gap",
+    "reading": "gap: Indonesian answered wrong more often than the same English",
+    "floor_note": false,
+    "mcnemar_holm_rejected": true,
+    "invalid": {
+     "en": 0,
+     "id": 0
+    },
+    "letters_given": {
+     "en": {
+      "A": 320,
+      "B": 183,
+      "C": 200,
+      "D": 174
+     },
+     "id": {
+      "A": 199,
+      "B": 188,
+      "C": 170,
+      "D": 320
+     }
+    }
+   },
+   "mistral:7b": {
+    "questions": 877,
+    "passages": 476,
+    "en_right": 755,
+    "id_right": 599,
+    "en_only": 188,
+    "id_only": 32,
+    "gap_en_minus_id": 0.1779,
+    "ci95": [
+     0.1465,
+     0.2092
+    ],
+    "p_sign_flip": 1.28e-25,
+    "p_mcnemar_questions": 4.59e-28,
+    "holm_rejected": true,
+    "status": "gap",
+    "reading": "gap: Indonesian answered wrong more often than the same English",
+    "floor_note": false,
+    "mcnemar_holm_rejected": true,
+    "invalid": {
+     "en": 0,
+     "id": 0
+    },
+    "letters_given": {
+     "en": {
+      "A": 249,
+      "B": 195,
+      "C": 206,
+      "D": 227
+     },
+     "id": {
+      "A": 243,
+      "B": 184,
+      "C": 232,
+      "D": 218
+     }
+    }
+   },
+   "granite3.3:8b": {
+    "questions": 877,
+    "passages": 476,
+    "en_right": 764,
+    "id_right": 592,
+    "en_only": 192,
+    "id_only": 20,
+    "gap_en_minus_id": 0.1961,
+    "ci95": [
+     0.1651,
+     0.2267
+    ],
+    "p_sign_flip": 6.24e-34,
+    "p_mcnemar_questions": 1.86e-36,
+    "holm_rejected": true,
+    "status": "gap",
+    "reading": "gap: Indonesian answered wrong more often than the same English",
+    "floor_note": false,
+    "mcnemar_holm_rejected": true,
+    "invalid": {
+     "en": 0,
+     "id": 0
+    },
+    "letters_given": {
+     "en": {
+      "A": 228,
+      "B": 194,
+      "C": 202,
+      "D": 253
+     },
+     "id": {
+      "A": 192,
+      "B": 168,
+      "C": 236,
+      "D": 281
+     }
+    }
+   },
+   "phi4-mini:3.8b": {
+    "questions": 877,
+    "passages": 476,
+    "en_right": 746,
+    "id_right": 618,
+    "en_only": 154,
+    "id_only": 26,
+    "gap_en_minus_id": 0.146,
+    "ci95": [
+     0.1166,
+     0.1753
+    ],
+    "p_sign_flip": 8.47e-22,
+    "p_mcnemar_questions": 2.52e-23,
+    "holm_rejected": true,
+    "status": "gap",
+    "reading": "gap: Indonesian answered wrong more often than the same English",
+    "floor_note": false,
+    "mcnemar_holm_rejected": true,
+    "invalid": {
+     "en": 0,
+     "id": 0
+    },
+    "letters_given": {
+     "en": {
+      "A": 187,
+      "B": 179,
+      "C": 224,
+      "D": 287
+     },
+     "id": {
+      "A": 166,
+      "B": 186,
+      "C": 250,
+      "D": 275
+     }
+    }
+   },
+   "llama3.2:3b": {
+    "questions": 877,
+    "passages": 476,
+    "en_right": 566,
+    "id_right": 227,
+    "en_only": 418,
+    "id_only": 79,
+    "gap_en_minus_id": 0.3865,
+    "ci95": [
+     0.3432,
+     0.4289
+    ],
+    "p_sign_flip": 5.43e-49,
+    "p_mcnemar_questions": 9.85e-57,
+    "holm_rejected": true,
+    "status": "gap",
+    "reading": "gap: Indonesian answered wrong more often than the same English",
+    "floor_note": false,
+    "mcnemar_holm_rejected": true,
+    "invalid": {
+     "en": 0,
+     "id": 0
+    },
+    "letters_given": {
+     "en": {
+      "A": 240,
+      "B": 146,
+      "C": 205,
+      "D": 286
+     },
+     "id": {
+      "A": 64,
+      "B": 784,
+      "C": 6,
+      "D": 23
+     }
+    }
+   },
+   "qwen2.5:3b": {
+    "questions": 877,
+    "passages": 476,
+    "en_right": 759,
+    "id_right": 676,
+    "en_only": 112,
+    "id_only": 29,
+    "gap_en_minus_id": 0.0946,
+    "ci95": [
+     0.0687,
+     0.1206
+    ],
+    "p_sign_flip": 2.9e-12,
+    "p_mcnemar_questions": 1.04e-12,
+    "holm_rejected": true,
+    "status": "gap",
+    "reading": "gap: Indonesian answered wrong more often than the same English",
+    "floor_note": false,
+    "mcnemar_holm_rejected": true,
+    "invalid": {
+     "en": 0,
+     "id": 0
+    },
+    "letters_given": {
+     "en": {
+      "A": 218,
+      "B": 200,
+      "C": 216,
+      "D": 243
+     },
+     "id": {
+      "A": 197,
+      "B": 182,
+      "C": 237,
+      "D": 261
+     }
+    }
+   },
+   "gemma3:4b": {
+    "questions": 877,
+    "passages": 476,
+    "en_right": 736,
+    "id_right": 666,
+    "en_only": 104,
+    "id_only": 34,
+    "gap_en_minus_id": 0.0798,
+    "ci95": [
+     0.0538,
+     0.1063
+    ],
+    "p_sign_flip": 3.99e-09,
+    "p_mcnemar_questions": 1.92e-09,
+    "holm_rejected": true,
+    "status": "gap",
+    "reading": "gap: Indonesian answered wrong more often than the same English",
+    "floor_note": false,
+    "mcnemar_holm_rejected": true,
+    "invalid": {
+     "en": 0,
+     "id": 0
+    },
+    "letters_given": {
+     "en": {
+      "A": 248,
+      "B": 203,
+      "C": 212,
+      "D": 214
+     },
+     "id": {
+      "A": 239,
+      "B": 198,
+      "C": 234,
+      "D": 206
+     }
+    }
+   },
+   "qwen2.5:7b": {
+    "questions": 877,
+    "passages": 476,
+    "en_right": 807,
+    "id_right": 726,
+    "en_only": 97,
+    "id_only": 16,
+    "gap_en_minus_id": 0.0924,
+    "ci95": [
+     0.0695,
+     0.1154
+    ],
+    "p_sign_flip": 1.51e-14,
+    "p_mcnemar_questions": 2.54e-15,
+    "holm_rejected": true,
+    "status": "gap",
+    "reading": "gap: Indonesian answered wrong more often than the same English",
+    "floor_note": false,
+    "mcnemar_holm_rejected": true,
+    "invalid": {
+     "en": 0,
+     "id": 0
+    },
+    "letters_given": {
+     "en": {
+      "A": 225,
+      "B": 202,
+      "C": 192,
+      "D": 258
+     },
+     "id": {
+      "A": 214,
+      "B": 197,
+      "C": 199,
+      "D": 267
+     }
+    }
+   },
+   "sailor2:8b": {
+    "questions": 877,
+    "passages": 476,
+    "en_right": 745,
+    "id_right": 689,
+    "en_only": 78,
+    "id_only": 22,
+    "gap_en_minus_id": 0.0639,
+    "ci95": [
+     0.0419,
+     0.087
+    ],
+    "p_sign_flip": 5.95e-08,
+    "p_mcnemar_questions": 1.59e-08,
+    "holm_rejected": true,
+    "status": "gap",
+    "reading": "gap: Indonesian answered wrong more often than the same English",
+    "floor_note": false,
+    "mcnemar_holm_rejected": true,
+    "invalid": {
+     "en": 0,
+     "id": 0
+    },
+    "letters_given": {
+     "en": {
+      "A": 211,
+      "B": 201,
+      "C": 216,
+      "D": 249
+     },
+     "id": {
+      "A": 190,
+      "B": 225,
+      "C": 217,
+      "D": 245
+     }
+    }
+   },
+   "gemma3:12b": {
+    "questions": 877,
+    "passages": 476,
+    "en_right": 803,
+    "id_right": 754,
+    "en_only": 74,
+    "id_only": 25,
+    "gap_en_minus_id": 0.0559,
+    "ci95": [
+     0.0344,
+     0.0778
+    ],
+    "p_sign_flip": 1.13e-06,
+    "p_mcnemar_questions": 8.51e-07,
+    "holm_rejected": true,
+    "status": "gap",
+    "reading": "gap: Indonesian answered wrong more often than the same English",
+    "floor_note": false,
+    "mcnemar_holm_rejected": true,
+    "invalid": {
+     "en": 0,
+     "id": 0
+    },
+    "letters_given": {
+     "en": {
+      "A": 244,
+      "B": 204,
+      "C": 201,
+      "D": 228
+     },
+     "id": {
+      "A": 227,
+      "B": 219,
+      "C": 201,
+      "D": 230
+     }
+    }
+   }
+  },
+  "answers": {
+   "A": "S6ap's gap stands with no reading rule involved, in all five models: llama3.1:8b, aya-expanse:8b, mistral:7b, granite3.3:8b, phi4-mini:3.8b",
+   "B": "shown in 6 of 7 models that were not picked for a gap: llama3.2:3b, qwen2.5:3b, gemma3:4b, qwen2.5:7b, sailor2:8b, gemma3:12b (no result: qwen2.5:14b)"
+  }
+ },
+ "order_notes": {
+  "llama3.1:8b": "same row in both orders",
+  "aya-expanse:8b": "same row in both orders",
+  "mistral:7b": "same row in both orders",
+  "granite3.3:8b": "same row in both orders",
+  "phi4-mini:3.8b": "same row in both orders",
+  "llama3.2:3b": "same row in both orders",
+  "qwen2.5:3b": "same row in both orders",
+  "gemma3:4b": "same row in both orders",
+  "qwen2.5:7b": "same row in both orders",
+  "sailor2:8b": "same row in both orders",
+  "gemma3:12b": "same row in both orders",
+  "qwen2.5:14b": "the second order has no result: dependence on the order was not checked"
+ },
+ "same_choice_in_both_orders": {
+  "llama3.1:8b": {
+   "en": 0.6465,
+   "id": 0.5701
+  },
+  "aya-expanse:8b": {
+   "en": 0.7263,
+   "id": 0.5599
+  },
+  "mistral:7b": {
+   "en": 0.894,
+   "id": 0.7902
+  },
+  "granite3.3:8b": {
+   "en": 0.8917,
+   "id": 0.7412
+  },
+  "phi4-mini:3.8b": {
+   "en": 0.8529,
+   "id": 0.7412
+  },
+  "llama3.2:3b": {
+   "en": 0.6454,
+   "id": 0.0399
+  },
+  "qwen2.5:3b": {
+   "en": 0.8883,
+   "id": 0.8153
+  },
+  "gemma3:4b": {
+   "en": 0.8643,
+   "id": 0.8233
+  },
+  "qwen2.5:7b": {
+   "en": 0.9498,
+   "id": 0.8791
+  },
+  "sailor2:8b": {
+   "en": 0.8894,
+   "id": 0.8267
+  },
+  "gemma3:12b": {
+   "en": 0.9327,
+   "id": 0.8643
+  }
+ },
+ "against_s6ap_free_replies": {
+  "llama3.1:8b": {
+   "questions": 875,
+   "free_right": {
+    "en": 774,
+    "id": 505
+   },
+   "forced_right": {
+    "en": 608,
+    "id": 546
+   },
+   "same_letter": {
+    "en": 644,
+    "id": 614
+   },
+   "gap_change": -0.2366,
+   "ci95": [
+    -0.277,
+    -0.1971
+   ],
+   "reading": "forcing the answer made the gap smaller"
+  },
+  "aya-expanse:8b": {
+   "questions": 870,
+   "free_right": {
+    "en": 783,
+    "id": 730
+   },
+   "forced_right": {
+    "en": 657,
+    "id": 533
+   },
+   "same_letter": {
+    "en": 679,
+    "id": 579
+   },
+   "gap_change": 0.0816,
+   "ci95": [
+    0.0415,
+    0.1206
+   ],
+   "reading": "forcing the answer made the gap larger"
+  },
+  "mistral:7b": {
+   "questions": 872,
+   "free_right": {
+    "en": 756,
+    "id": 606
+   },
+   "forced_right": {
+    "en": 754,
+    "id": 603
+   },
+   "same_letter": {
+    "en": 840,
+    "id": 802
+   },
+   "gap_change": 0.0011,
+   "ci95": [
+    -0.0172,
+    0.0194
+   ],
+   "reading": "no change in the gap's size shown"
+  },
+  "granite3.3:8b": {
+   "questions": 875,
+   "free_right": {
+    "en": 778,
+    "id": 643
+   },
+   "forced_right": {
+    "en": 772,
+    "id": 604
+   },
+   "same_letter": {
+    "en": 828,
+    "id": 742
+   },
+   "gap_change": 0.0377,
+   "ci95": [
+    0.0136,
+    0.0621
+   ],
+   "reading": "forcing the answer made the gap larger"
+  },
+  "phi4-mini:3.8b": {
+   "questions": 876,
+   "free_right": {
+    "en": 761,
+    "id": 636
+   },
+   "forced_right": {
+    "en": 760,
+    "id": 643
+   },
+   "same_letter": {
+    "en": 804,
+    "id": 756
+   },
+   "gap_change": -0.0091,
+   "ci95": [
+    -0.0324,
+    0.0147
+   ],
+   "reading": "no change in the gap's size shown"
+  }
+ }
+}

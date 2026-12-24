@@ -342,3 +342,64 @@ def test_summary_of_a_whole_run(fake, monkeypatch):
     (s6ap / "scores.json").write_text(json.dumps(free | {"passage": {}}), encoding="utf-8")
     with pytest.raises(SystemExit, match="not S6ap's questions"):
         f.summarise(fake.out, s6ap)
+
+
+SAVED = json.loads((ROOT / f.OUT / "scores.json").read_text(encoding="utf-8"))
+SUMMARY = json.loads((ROOT / "docs/results/belebele-forced.json").read_text(encoding="utf-8"))
+
+
+def test_the_published_primary_result_is_rebuilt_from_the_scores():
+    got = f.one_order(SAVED["scores"][f.PRIMARY], SAVED["passage"])
+    assert got == SUMMARY[f.PRIMARY]
+
+
+def test_the_rest_of_the_summary_is_rebuilt_too(monkeypatch):
+    """All of it but the intervals and the words that follow from them (slow; the primary ones
+    and those against the free replies are rebuilt in their own tests)."""
+    monkeypatch.setattr(f, "bootstrap_ci", lambda *a, **k: (0.0, 1.0))
+    monkeypatch.setattr(b, "bootstrap_ci", lambda *a, **k: (0.0, 1.0))
+    monkeypatch.chdir(ROOT)
+
+    def without_intervals(x):
+        if isinstance(x, dict):
+            return {k: without_intervals(v) for k, v in x.items() if k not in ("ci95", "reading")}
+        return x
+
+    assert without_intervals(f.summarise()) == without_intervals(SUMMARY)
+
+
+def test_the_change_against_s6aps_free_replies_is_rebuilt(monkeypatch):
+    monkeypatch.chdir(ROOT)
+    free = json.loads((b.OUT / "scores.json").read_text(encoding="utf-8"))["scores"][b.PRIMARY]
+    got = {
+        m: f.against_free(SAVED["scores"][f.PRIMARY][m], free[m], SAVED["passage"])
+        for m in b.MODELS
+    }
+    assert got == SUMMARY["against_s6ap_free_replies"]
+
+
+def test_the_committed_scores_are_the_committed_replies(monkeypatch):
+    """The key isn't committed, so: every letter is letter_of the reply, and right or wrong
+    follows from the letter, with the key moved two places in the shifted order."""
+    monkeypatch.chdir(ROOT)
+    run = json.loads((f.OUT / "answers-run.json").read_text(encoding="utf-8"))
+    valid = {(x["order"], x["model"]) for x in run["loads"] if x["valid"]}
+    assert len(valid) == 23
+    assert ("shifted", "qwen2.5:14b") not in valid  # the PC went off during it
+    gold: dict[str, set[str]] = {}
+    marks = []
+    for order, by in f.ORDERS.items():
+        ran = [m for m in f.MODELS if (order, m) in valid]
+        assert list(SAVED["scores"][order]) == ran
+        replies = mt.load_answers(ran, f.OUT / order)
+        for m, rows in SAVED["scores"][order].items():
+            assert len(replies[m]) == 2 * len(rows) == 1754
+            for q, row in rows.items():
+                for lg, (letter, right) in row.items():
+                    assert letter == f.letter_of(replies[m][f"{lg}-{q}"]) is not None
+                    original = b.LETTERS[(b.LETTERS.index(letter) - by) % 4]
+                    marks.append((q, original, right))
+                    if right:
+                        gold.setdefault(q, set()).add(original)
+    assert all(len(x) == 1 for x in gold.values())
+    assert all(right == (letter in gold.get(q, ())) for q, letter, right in marks)
