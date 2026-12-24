@@ -202,4 +202,6 @@ def test_other_type_errors_propagate(monkeypatch: pytest.MonkeyPatch) -> None:
 
 def test_credentials_in_the_base_url_are_kept_out_of_identity() -> None:
     p = AnthropicProvider("m", api_key="k", base_url="https://u:SECRET@gw.example.com/?SECRET")
-    assert p.identity()["base_url"] == "https://gw.example.com/?***"
+    base_url = p.identity()["base_url"]
+    assert base_url.startswith("https://gw.example.com/?***")
+    assert "SECRET" not in base_url

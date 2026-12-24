@@ -352,7 +352,7 @@ def test_credentials_in_the_host_are_kept_out_of_identity_and_errors() -> None:
         "user:SECRET@gpu:x",
         "http://u:SECRET@localhost:abc",
         "[::1:11434",
-        "http://localhost:abc/?token=SECRET",
+        "http://localhost:abc/?token=x@SECRET",
         "http://localhost:abc/#SECRET",
     ],
 )

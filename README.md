@@ -33,15 +33,23 @@ EN/ID cases, judged by qwen2.5:14b on an RTX 5080 (the whole report:
 response, failed checks and the judge's rationale). In the terminal, the judge looks like
 [this](docs/img/judge-output.svg) and the generation step like [this](docs/img/run-output.svg).</sub>
 
-## Updates since v0.1.0
+<a id="updates-since-v010"></a>
+## What's new in v0.2.0
 
-**v0.1.0 has all six planned stages.** The test-suite format, the deterministic checks, model
+[v0.2.0](https://github.com/Julminus/llm-evalkit/releases/tag/v0.2.0) (2026-12-22) adds, since v0.1.0
+(2026-11-20): `--isolate`, now on by default for an `ollama:` judge; a scorecard by tag and a file for
+a person's verdicts in `evalkit report`; two opt-in faithfulness options in a case's rubric; the
+Ollama build and weights digest in manifests; an Indonesian audit suite; and the studies below. An
+Ollama judge's scores, some word and sentence counts and `--run-id` can behave differently from
+v0.1.0: see "Upgrading" in the release notes.
+
+v0.1.0 had all six planned stages: the test-suite format, the deterministic checks, model
 providers with an async runner, a response cache and run logs, an LLM judge that scores
 responses 1–5 against a rubric and tags failure modes, tools that measure how far to trust it
 (agreement with labels or another judge, self-consistency, position bias), HTML/Markdown reports
 with run-to-run diffs, and a 40-case EN/ID benchmark run on two local models. Still missing:
-labels made by a person (see the top and [What's next](#whats-next)). Since then, one line each
-(the numbers, caveats and tests are in the linked sections; the new suites and AI labels are
+labels made by a person (see the top and [What's next](#whats-next)). One line each for what came
+after v0.1.0 (the numbers, caveats and tests are in the linked sections; the new suites and AI labels are
 Claude's, not yet checked by a person):
 
 <details>
@@ -3281,7 +3289,8 @@ judged nothing, which `evalkit judge` already failed) is an error.
 Needs [uv](https://docs.astral.sh/uv/). No API keys.
 
 ```bash
-git clone https://github.com/Julminus/llm-evalkit.git && cd llm-evalkit
+git clone https://github.com/Julminus/llm-evalkit.git
+cd llm-evalkit
 uv sync
 uv run evalkit run examples/suites/smoke.yaml -p mock --mock-responses examples/responses/smoke.jsonl
 uv run evalkit judge examples/suites/smoke.yaml examples/responses/smoke.jsonl -j mock --mock-judgments examples/judgments/smoke.jsonl --run-id quickstart
@@ -3588,6 +3597,7 @@ the build log, which isn't public.
 | - | gemma3:12b on S6al's requests and ask sentences, run on its own, completing S6al's four-model family (S6an, pre-registered), `measure_ambiguous_6.py` | 2026-12-21: 7 | an agent started by the coordinator | 5: two of the pre-registration and script before it, two after the run (one rebuilt every file byte-identical and ran 30 mutations; one recomputed every number with its own code and blind-labelled 20 items, 18 agreed), one of the fixes |
 | - | An audit of S6an (S6ao): every packet, label file, summary and the power table rebuilt byte-identical, every README and prereg number recomputed with independent code (all matched), the order checked against GitHub's timestamps, the full suite run with the clock set to 00:00, 09:00, 11:30 and 23:30 (all green), 53 mutations (five tests added: the 09:00 rule read on the PC's clock, not UTC; the rule stopping before the first arm; S6an's committed files rebuilt through the command line, the path the run used; and three checks added to existing tests) | 2026-12-21: 3 | an agent started by the coordinator | 2, of the fixes |
 | - | The five trap models on Belebele, a benchmark translated by people (S6ap, pre-registered), `measure_belebele.py` | 2026-12-21/22: 4 | an agent started by the coordinator | 6: three of the pre-registration and script before it, two after the run (one recomputed every number from the raw replies with its own code, one read the claims), one of the fixes |
+| - | Release v0.2.0 (S26d): install, quick start and offline commands from a fresh clone; the sdist limited to the package (a build from a working folder packed local files); two servers that differ only in the URL's query no longer share cached replies (a gap S6q's fix opened), and the errors for a base URL without `http://` and for a bad Ollama host no longer repeat it, as it may hold a password | 2026-12-22: 3 | an agent started by the coordinator | 4: one of the notes and the diff (it found the cache gap), three of the fixes |
 
 **What Claude wrote:** the code, the tests, the CI workflow and the Dockerfile, this README and
 `docs/`, the thirteen suites in `examples/suites/` (the 40 benchmark cases, the 92 of
@@ -3645,7 +3655,8 @@ result.
   newlines took 23 s per sentence or language check; now linear, and the old and new patterns
   give the same sentences and languages on all 2,605 saved answers); a user, password or query
   in `--base-url`, `OLLAMA_HOST` or `OPENAI_BASE_URL` went into manifests, cache entries and
-  error messages (now removed; a URL without them, like every recorded run's, keeps its cache
+  error messages (now removed; a query leaves a short digest, since v0.2.0, so that two servers
+  that differ only in it don't share cached replies; a URL without them, like every recorded run's, keeps its cache
   key); `--run-id ../x` wrote outside `--out` (now a usage error); an API key with a stray
   carriage return (a CRLF `.env`) was retried as a network fault on every case (now stripped); a bad
   `OLLAMA_HOST` port was a traceback. No recorded number changed: no saved run hit any of these.

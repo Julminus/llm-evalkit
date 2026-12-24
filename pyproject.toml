@@ -1,6 +1,6 @@
 [project]
 name = "llm-evalkit"
-version = "0.1.0"
+version = "0.2.0"
 description = "A bilingual (EN/ID) harness for evaluating instruction-following and reasoning quality in LLMs."
 readme = "README.md"
 license = "MIT"
@@ -58,6 +58,11 @@ build-backend = "hatchling.build"
 
 [tool.hatch.build.targets.wheel]
 packages = ["src/evalkit"]
+
+# An allow-list: hatch reads .gitignore but not .git/info/exclude, so by default a build from a
+# working folder would pack local files into the sdist.
+[tool.hatch.build.targets.sdist]
+only-include = ["src"]
 
 # ---------------------------------------------------------------- ruff
 [tool.ruff]

@@ -32,6 +32,11 @@ jobs:
           uv venv /tmp/pip-env --seed
           /tmp/pip-env/bin/pip install -e .
           /tmp/pip-env/bin/evalkit report examples/suites/smoke.yaml examples/responses/smoke.jsonl -o /tmp/pip-report
+      - name: the sdist holds the package only, and the wheel builds from it
+        run: |
+          uv build -o /tmp/dist
+          tar tzf /tmp/dist/*.tar.gz > sdist.txt
+          if grep -vE '^[^/]+/(src/evalkit/.*|README\.md|LICENSE|pyproject\.toml|PKG-INFO|\.gitignore)$' sdist.txt; then exit 1; fi
 
   test:
     runs-on: ubuntu-latest
