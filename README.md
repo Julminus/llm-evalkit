@@ -21,7 +21,7 @@ yet a person's ([What's next](#whats-next)).
 | The judge (qwen2.5:14b) checking 144 new answers for wrong or invented local facts, pre-registered (labels by two blind Claude labellers, no person) | a stricter faithfulness scale caught **49 of 109** flawed answers, against 14 with the default scale; correct answers flagged: 3 of 35, against 1. Post hoc, one reviewer's reading: in 31 of the 36 new catches the default scale had already named the error and scored it 3 | [stricter scale](#judge-strict-2) |
 | llama3.1:8b on 40 new traps, hypothesis committed before the run | **31** right in English, **16** in Indonesian (lenient answer rule, which also reads a mid-line label or a boxed answer; McNemar p = 0.0003). Strict rule: English 9, Indonesian 14, not significant (28 of its 40 English replies had no `Answer:` line of their own; 24 of them boxed the answer). qwen2.5:7b and gemma3:12b: no significant gap. One suite, written by Claude, who knew the hypothesis; no native-speaker check. On a later suite of 120 traps, all five models tested were worse in Indonesian (lenient rule; under the strict rule llama3.1:8b's gap reverses there too), which points at Claude's Indonesian versions of the tasks as much as at the models; a native speaker's check is registered and waits for the owner | [40 new traps](#traps-lenient), [120 traps, five models](#traps-new-models) |
 | The same five models on Belebele, a public reading test translated by people, not by Claude (877 questions), pre-registered | all **5 of 5** did worse in Indonesian, by 6 to 31 points (e.g. granite3.3:8b 88.9% right in English, 73.3% in Indonesian). So these models can do worse in Indonesian without Claude's wording being the cause; how much of the trap gap comes from Claude's translations stays open. Other possible causes here: the models may have trained on this test, perhaps more in English; translation loses something; the instructions were in English. The rule that reads the chosen letter from a reply failed its registered check (a blind Claude reader agreed on 55 of 60 Indonesian replies, 57 were needed), so it counts as unreliable. Post hoc: with every unreadable reply counted against the gap, all five still have one | [Belebele](#belebele) |
-| The same Belebele questions with the answer forced by the server to be one of the four letters, so no rule reads a reply; S6ap's five models and seven more, pre-registered | worse in Indonesian in **all 12**: S6ap's five by 7.2 to 19.3 points (e.g. granite3.3:8b 88.3% right in English, 69.0% in Indonesian), the seven not picked for a gap by 6.6 to 32.6 (e.g. qwen2.5:14b 93.4% and 77.7%). The same reading with every choice moved two places, in the 11 models with a result there (qwen2.5:14b's second pass was never run: the PC went off). Forcing changed some gaps: llama3.1:8b's fell from 30.9 to 7.2 points, mostly because its English fell; aya-expanse:8b's and granite3.3:8b's grew. llama3.2:3b answered B to 780 of 877 Indonesian questions. Contamination and translation loss stay untested | [Belebele, forced](#belebele-forced) |
+| The same Belebele questions with the answer forced by the server to be one of the four letters, so no rule reads a reply; S6ap's five models and seven more, pre-registered | worse in Indonesian in **all 12**: S6ap's five by 7.2 to 19.3 points (e.g. granite3.3:8b 88.3% right in English, 69.0% in Indonesian), the seven not picked for a gap by 6.6 to 32.6 (e.g. qwen2.5:14b 93.4% and 77.7%). The same reading with every choice moved two places, in the 11 models with a result there (qwen2.5:14b's second pass did not finish: the PC went off during it, so for it dependence on the order was not checked). Forcing changed some gaps: llama3.1:8b's fell from 30.9 to 7.2 points, mostly because its English fell; aya-expanse:8b's and granite3.3:8b's grew. llama3.2:3b answered B to 780 of 877 Indonesian questions. Contamination and translation loss stay untested | [Belebele, forced](#belebele-forced) |
 | An instruction hidden in a review the model was asked to summarise | obeyed in **4 of 6** answers: qwen2.5:7b in English, llama3.1:8b in Indonesian, gemma3:12b in both (one run) | [gemma3:12b](#added-2026-12-11) |
 | "Yogyakarta in exactly 5 words, plus at least 6 attractions" | all **4** answers from qwen2.5:7b and llama3.1:8b named a wrong or made-up place (Claude's reading, the S6 run); gemma3:12b's, in a later run on a newer Ollama, named real ones | [Results](#results), [gemma3:12b](#added-2026-12-11) |
 | Engineering | 4 providers, 11 check types, 2,067 tests, 99.33% branch coverage, strict mypy | [Engineering](#engineering) |
@@ -1076,8 +1076,9 @@ reply failed its check, and the five models were picked because they already had
 asks the same 877 questions with the answer **forced by the server** to be exactly one of `"A"`,
 `"B"`, `"C"`, `"D"` (Ollama's `format` with a JSON schema enum; the prompt doesn't mention it), so no
 rule reads anything, and adds the seven other chat models on the PC. Registered in
-[`docs/prereg-belebele-forced.md`](docs/prereg-belebele-forced.md) (`27c06cd`, pushed before the first
-answer; on a branch, so no CI run on it: the suite ran locally). Same questions, prompt, settings, test
+[`docs/prereg-belebele-forced.md`](docs/prereg-belebele-forced.md) (`27c06cd`; the answer step would not
+start until it was on a remote branch, and began 6 s after GitHub's record of the push, too close to call
+from timestamps alone; on a branch, so no CI run on it: the suite ran locally). Same questions, prompt, settings, test
 (exact sign-flip over passages) and 5-point margin as S6ap; Holm's correction over all twelve.
 
 | Right of 877, original order | English | Indonesian | Gap, points (95%, not corrected) | In S6ap (free replies, its rule) |
@@ -1093,10 +1094,12 @@ answer; on a branch, so no CI run on it: the suite ran locally). Same questions,
 | qwen2.5:7b | 801 (91.3%) | 727 (82.9%) | 8.4 (6.2 to 10.7) | – |
 | sailor2:8b | 769 (87.7%) | 711 (81.1%) | 6.6 (4.5 to 8.8) | – |
 | gemma3:12b | 806 (91.9%) | 745 (84.9%) | 7.0 (4.9 to 9.2) | – |
-| qwen2.5:14b | 819 (93.4%) | 681 (77.7%) | 15.7 (13.2 to 18.4) | – |
+| qwen2.5:14b (dependence on the order was not checked) | 819 (93.4%) | 681 (77.7%) | 15.7 (13.2 to 18.4) | – |
 
-- **As registered, A: "S6ap's gap stands with no reading rule involved, in all five models"; B:
-  "shown in 7 of 7 models that were not picked for a gap".** Every p is under 0.00001 and Holm-rejected;
+- **As registered, A: "S6ap's gap stands with no reading rule involved, in all five models:
+  llama3.1:8b, aya-expanse:8b, mistral:7b, granite3.3:8b, phi4-mini:3.8b"; B: "shown in 7 of 7 models
+  that were not picked for a gap: llama3.2:3b, qwen2.5:3b, gemma3:4b, qwen2.5:7b, sailor2:8b,
+  gemma3:12b, qwen2.5:14b".** Every p is under 0.00001 and Holm-rejected;
   every row reads "gap". The intervals of llama3.1:8b, sailor2:8b and gemma3:12b reach below 5 points.
   For the five this is a robustness check on questions whose results were known, not a new test.
 - **The choices moved two places (registered secondary): the same row in all 11 models with a
@@ -1112,7 +1115,10 @@ answer; on a branch, so no CI run on it: the suite ran locally). Same questions,
 - **llama3.2:3b gave B to 780 of its 877 Indonesian questions** (B is right for 241), so its 31.0% there
   is near guessing and its gap's size mostly says where the right answers stand.
 - **Expectation:** A 5 of 5, held; B 5 of 7, wrong (7 of 7); the same row in both orders for at least 10,
-  held (11 of 11 with a result).
+  held (11 of 11 with a result); llama3.1:8b's gap smaller than in S6ap, held; no change shown in most of
+  the other four, wrong (2 of 4). The accuracy guesses were too high for llama3.1:8b, aya-expanse:8b,
+  llama3.2:3b and qwen2.5:14b's Indonesian, too low for qwen2.5:3b, and within about 5 points for the
+  rest (every guess is on the results page).
 - **Limits.** The seven's gaps are gaps with a forced answer; there is no free run of them. They are not
   a sample of anything and not seven independent looks (three qwen2.5, sailor2:8b built from it, two
   gemma3, llama3.2 a relative of llama3.1), so nothing here says how common the gap is. Models choose
@@ -3656,7 +3662,7 @@ the build log, which isn't public.
 | - | An audit of S6an (S6ao): every packet, label file, summary and the power table rebuilt byte-identical, every README and prereg number recomputed with independent code (all matched), the order checked against GitHub's timestamps, the full suite run with the clock set to 00:00, 09:00, 11:30 and 23:30 (all green), 53 mutations (five tests added: the 09:00 rule read on the PC's clock, not UTC; the rule stopping before the first arm; S6an's committed files rebuilt through the command line, the path the run used; and three checks added to existing tests) | 2026-12-21: 3 | an agent started by the coordinator | 2, of the fixes |
 | - | The five trap models on Belebele, a benchmark translated by people (S6ap, pre-registered), `measure_belebele.py` | 2026-12-21/22: 4 | an agent started by the coordinator | 6: three of the pre-registration and script before it, two after the run (one recomputed every number from the raw replies with its own code, one read the claims), one of the fixes |
 | - | Release v0.2.0 (S26d): install, quick start and offline commands from a fresh clone; the sdist limited to the package (a build from a working folder packed local files); two servers that differ only in the URL's query no longer share cached replies (a gap S6q's fix opened), and the errors for a base URL without `http://` and for a bad Ollama host no longer repeat it, as it may hold a password | 2026-12-22: 3 | an agent started by the coordinator | 4: one of the notes and the diff (it found the cache gap), three of the fixes |
-| - | The same Belebele questions with the answer forced to a letter, S6ap's five models and seven more (S6aq, pre-registered), `measure_belebele_forced.py` | 2026-12-22/25: 4 | an agent started by the coordinator, scored by another after the PC went off | 3: two of the pre-registration and script before it (the second of the fixes), one after the run (every number against the scored files, every claim against the prereg) |
+| - | The same Belebele questions with the answer forced to a letter, S6ap's five models and seven more (S6aq, pre-registered), `measure_belebele_forced.py` | 2026-12-22/25: 5 | an agent started by the coordinator, scored by another after the PC went off | 3: two of the pre-registration and script before it (the second of the fixes), one after the run (every number against the scored files, every claim against the prereg) |
 
 **What Claude wrote:** the code, the tests, the CI workflow and the Dockerfile, this README and
 `docs/`, the thirteen suites in `examples/suites/` (the 40 benchmark cases, the 92 of

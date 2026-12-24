@@ -1,8 +1,9 @@
 # S6aq: Belebele again, with the answer forced to be a letter, and seven more models
 
 Run 2026-12-22 by the PC's clock. Pre-registered in
-[`docs/prereg-belebele-forced.md`](../../prereg-belebele-forced.md) (commit `27c06cd`, pushed before
-the first answer; no CI run on it, as the prereg's section 10 says). Script:
+[`docs/prereg-belebele-forced.md`](../../prereg-belebele-forced.md) (commit `27c06cd`; the answer step
+would not start until it was on a remote branch, and began 6 s after GitHub's record of the push, too
+close to call from timestamps alone; no CI run on it, as the prereg's section 10 says). Script:
 [`scripts/measure_belebele_forced.py`](../../../scripts/measure_belebele_forced.py). Numbers:
 [`../belebele-forced.json`](../belebele-forced.json).
 
@@ -42,7 +43,7 @@ instruction). Exact sign-flip test over passages, Holm's correction over all twe
 | qwen2.5:7b | 801 (91.3%) | 727 (82.9%) | 8.4 (6.2 to 10.7) | 91 / 17 | 7.7e-13 | gap |
 | sailor2:8b | 769 (87.7%) | 711 (81.1%) | 6.6 (4.5 to 8.8) | 75 / 17 | 3.3e-09 | gap |
 | gemma3:12b | 806 (91.9%) | 745 (84.9%) | 7.0 (4.9 to 9.2) | 77 / 16 | 4.0e-10 | gap |
-| qwen2.5:14b | 819 (93.4%) | 681 (77.7%) | 15.7 (13.2 to 18.4) | 148 / 10 | 2.6e-30 | gap |
+| qwen2.5:14b | 819 (93.4%) | 681 (77.7%) | 15.7 (13.2 to 18.4) | 148 / 10 | 2.6e-30 | gap; dependence on the order was not checked |
 
 The first five rows are S6ap's models, the last seven the new ones. All twelve are rejected by Holm's
 correction (the largest p, 2.5e-06, is far under the strictest step, 0.05/12). The plain McNemar test
@@ -108,7 +109,8 @@ passages, not corrected.
   and 19.3.
 - **llama3.1:8b's gap shrank because its English fell**, from 774 right to 608, while its Indonesian
   rose a little (505 to 546). aya-expanse:8b's English fell too (783 to 657), and its Indonesian more
-  (730 to 533). The other three changed by a few questions at most. The forced format costs some models
+  (730 to 533). mistral:7b and phi4-mini:3.8b changed by a few questions at most; granite3.3:8b's English changed
+  little (778 to 772), but its Indonesian fell from 643 to 604. The forced format costs some models
   accuracy, as the prereg expected it might, and not the same in both languages.
 - "No change shown" is not "the same size". This comparison uses S6ap's reading rule on the replies it
   could read, the rule whose check failed.
@@ -126,8 +128,8 @@ too, less (347 of 877; English 234). Every count is in `letters_given` in the su
 
 - **A stands in all five.** S6ap's failed check of its reading rule is no longer a reason to doubt
   **that** these five do worse in Indonesian on Belebele. The check stays failed, S6ap's text stays,
-  and its sizes remain what its rule read: here two gaps are larger, one much smaller, two about the
-  same.
+  and its sizes remain what its rule read: here two gaps are larger, one much smaller, and for two no change
+  is shown.
 - **B is shown in all seven new models**, so on this test the gap is not only found in models picked
   because they had a trap gap. Seven models on one PC, three of them one family (qwen2.5), sailor2:8b
   built from it, two gemma3 and llama3.2 a relative of llama3.1, are not seven independent looks and not
