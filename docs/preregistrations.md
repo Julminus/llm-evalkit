@@ -57,8 +57,9 @@ Dates are the registration commit's (UTC+7). "Order" is explained in the last se
 | S6al | 2026-12-20 | [Is that gap llama3.1:8b's, or does it show up in other models too?](../README.md#ambiguous-5) S6ak's 64 requests and S6aj's ask sentences, unchanged, in sailor2:8b, aya-expanse:8b, qwen2.5:7b and gemma3:12b (gemma3:12b stopped by the RAM watchdog, dropped as registered); llama3.1:8b's S6ak answers labelled again (descriptive) | [prereg](prereg-ambiguous-5.md), [`9afd271`](https://github.com/Julminus/llm-evalkit/commit/9afd271) | [`df663a3`](https://github.com/Julminus/llm-evalkit/commit/df663a3) (answers) | Per model, with S6aj's ask sentence, noticed in English vs Indonesian, exact McNemar, Holm across the models analysed; S6ak's reading rules (0.15 margin) with a floor note; a study reading on whether the gap points at the suite or at llama3.1:8b | sailor2:8b 52 vs 40 of 64 (14 vs 2), +0.188 (+0.078 to +0.312), p = 0.0042, Holm-rejected; aya-expanse:8b 48 vs 51 (5 vs 8), p = 0.58; qwen2.5:7b 48 vs 47 (8 vs 7), p = 1.0. llama3.1:8b labelled again: 52 vs 24 (32 vs 4) | sailor2:8b **"shown"**; aya-expanse:8b and qwen2.5:7b **"no gap of 0.15 or more with English ahead"** (qwen2.5:7b's "not shown either way" under three of five label variants); **"the gap was shown in 1 of 3 models"**; study reading **"mixed: see the per-model readings"**. Expectation partly wrong (sailor2:8b expected not shown, qwen2.5:7b "shown" or "not shown either way", and every reading the same under the label variants) | shown |
 | S6an | 2026-12-21 | [And gemma3:12b, the model S6al's memory watchdog stopped?](../README.md#ambiguous-6) gemma3:12b alone on S6al's 64 requests and two ask arms, same settings and code; llama3.1:8b's S6ak answers labelled again (descriptive) | [prereg](prereg-ambiguous-6.md), [`34d1d3e`](https://github.com/Julminus/llm-evalkit/commit/34d1d3e) | [`59b0f4c`](https://github.com/Julminus/llm-evalkit/commit/59b0f4c) (answers) | With S6aj's ask sentence, noticed in English vs Indonesian, exact McNemar; S6al's family completed: Holm over the four models with S6al's three p as committed (so gemma3:12b is rejected exactly when p < 0.05 / 3); S6al's reading rules; the study reading worked out in advance to stay "mixed" whatever gemma3:12b does | gemma3:12b 56 vs 54 of 64 (3 vs 1), +0.031 (−0.031 to +0.094), p = 0.625, not rejected. llama3.1:8b labelled again: 55 vs 24 (33 vs 2) | gemma3:12b **"no gap of 0.15 or more with English ahead"**; **"the gap was shown in 1 of 4 models"**; study reading **"mixed: see the per-model readings"**. Every expectation held | shown |
 | S6ap | 2026-12-21/22 | [Are the five models of S6x and S6af also worse in Indonesian on a reading test translated by people (Belebele)?](../README.md#belebele) 877 questions, 476 passages, the dataset authors' prompts | [prereg](prereg-belebele.md), [`f778e89`](https://github.com/Julminus/llm-evalkit/commit/f778e89) | [`805f086`](https://github.com/Julminus/llm-evalkit/commit/805f086) (answers) | Per model, right in English vs Indonesian, exact sign-flip over passages, Holm across five, 95% bootstrap over passages, a 5-point margin for the names; secondary: the same with the authors' minimal template; a blind check of the rule that reads the letter (95% agreement needed) | English / Indonesian of 877: llama3.1:8b 776 / 505, aya-expanse:8b 787 / 731, mistral:7b 757 / 607, granite3.3:8b 780 / 643, phi4-mini:3.8b 761 / 636, every p < 0.000001. Blind check, primary frame: English 59 of 60, Indonesian 55 of 60; minimal frame 39 and 31 of 60 | **"Shown in 5 of 5 models"**, the same in the minimal frame; the check **missed its bar**, so the reading rule counts as **unreliable** in both frames. Expected 4 of 5: wrong | shown |
+| S6aq | 2026-12-22 | [With the answer forced to a letter, are S6ap's five models still worse in Indonesian on Belebele, and are seven models not picked for a gap?](../README.md#belebele-forced) S6ap's 877 questions, Ollama's `format` with a four-letter enum, twelve models, the choices in two orders | [prereg](prereg-belebele-forced.md), [`27c06cd`](https://github.com/Julminus/llm-evalkit/commit/27c06cd) | [`198b5a5`](https://github.com/Julminus/llm-evalkit/commit/198b5a5) (answers) | Per model, right in English vs Indonesian, exact sign-flip over passages, Holm across twelve, 95% bootstrap over passages, S6ap's 5-point margin and names; secondary: the same with every choice moved two places; descriptive: the change of the gap against S6ap's free replies | English / Indonesian of 877: S6ap's five 610 / 547 to 774 / 605, gaps 7.2 to 19.3 points; the seven 558 / 272 to 819 / 681, gaps 6.6 to 32.6; every p < 0.00001. Moved order: the same row in all 11 with a result; qwen2.5:14b's load has no result (the PC went off). Against the free replies: llama3.1:8b's gap smaller, aya-expanse:8b's and granite3.3:8b's larger | A **"S6ap's gap stands with no reading rule involved, in all five models"**; B **"shown in 7 of 7 models that were not picked for a gap"**; qwen2.5:14b: **"dependence on the order was not checked"**. Expected B 5 of 7: wrong | too close to call |
 
-27 registered tests, one prereg file each; 26 run, and S6ag registered but not yet run (it waits for a native speaker's marks). No other registered test was found in the README:
+28 registered tests, one prereg file each; 27 run, and S6ag registered but not yet run (it waits for a native speaker's marks). No other registered test was found in the README:
 everything else it reports is either descriptive or labelled post hoc.
 
 ## Notes
@@ -224,6 +225,16 @@ show it).
   against the gap; bare-letter replies; misread replies and the split of the blind check. Edited after the results: an "After the run" section appended
   to the prereg; the text above it unchanged. After the registration the script got the two post hoc counts, nothing else.
 
+- **S6aq.** A fresh reviewer read the prereg, script and tests before the registration commit, and
+  again after the fixes; both rounds' fixes are in that commit (the prereg's section 10). A smoke test on
+  S6ap's 23 kept-out questions came before it (section 7 says what was seen). The registration is on a
+  branch, so it has no CI run; GitHub's activity log has its push at 19:46:41 UTC, and the answer step
+  started 6 s later by the PC's clock, after the script checked that HEAD was on a remote branch (below).
+  The PC was switched off during the last load, which has no result as section 4.3 says; the answers were
+  committed and scored three days later on another PC. Edited after the results: an "After the run"
+  section appended to the prereg; the text above it unchanged. After the registration the script was
+  not changed.
+
 ## How the order was checked
 
 For each registration commit: its committer time; the first GitHub Actions run whose head
@@ -232,7 +243,7 @@ the results it registers, and that commit's first run. **Gap A** = results commi
 registration commit, both committer times on the PC's clock. **Gap B** = results commit
 (committer time, PC clock) minus the registration's first CI run (GitHub clock); the PC's clock
 was behind up to 2026-12-19, so for those rows the true gap B is about 76 to 99 s larger than shown; from 2026-12-20 it was within about 15 s, ahead by about 13 s for S6al, 7 s for S6an, so those gaps are 7 to 13 s smaller (S6ap: within 15 s). In every row the registration
-commit is an ancestor of the results commit on `main`, and every registration commit is the
+commit is an ancestor of the results commit on `main`, and every registration commit but S6aq's (below) is the
 head commit of its own CI run, so it was pushed on its own, not in the same push as its
 results (whose first run is always a later one). For three of the four close cases, GitHub's events API
 logs the push 1 to 2 s before the CI run where it still lists it (S6g, S6s, S6v). Reading: **shown** if both gaps are at
@@ -271,6 +282,7 @@ if either is negative. Times are UTC+7 for commits and UTC for CI runs.
 | S6al | `9afd271` 2026-12-20 09:16:09 | 50569410475, 02:16:15 | `df663a3` 09:39:35 | 50571502981, 02:39:40 | 1,406 s | 1,400 s | shown |
 | S6an | `34d1d3e` 2026-12-21 05:41:14 | 50689992824, 22:41:20 | `59b0f4c` 05:55:49 | 50691459857, 22:55:54 | 875 s | 869 s | shown |
 | S6ap | `f778e89` 2026-12-21 22:58:18 | 50840227448, 15:58:26 | `805f086` 2026-12-22 01:00:44 | 50864245401, 18:00:50 | 7,346 s | 7,338 s | shown |
+| S6aq | `27c06cd` 2026-12-22 02:46:32 | none (a branch); GitHub's push record 19:46:41 | `198b5a5` 2026-12-25 01:16:44; the answer step started 2026-12-22 02:46:47 | – | 15 s to the answer step | 6 s to the answer step | too close to call |
 
 For S6t, S6u, S6y, S6z, S6aa, S6ab, S6ah, S6aj, S6ak, S6al, S6an and S6ap the results folder was first touched by the
 registration commit itself, which added only inputs fixed in advance (a suite variant, the
@@ -278,8 +290,8 @@ power table, the labelling brief; for S6aj and S6ak also the suite's draft befor
 For S6aa and S6ab that is the answers commit; the scored results followed 14 and 9 minutes
 later (`143eee0`, `4ad7259`).
 
-**Where the order can't be shown from timestamps.** Five tests: S6g, S6s, S6v, S6w and S6aj
-(the last below). In the first four, the results were committed 4 min 47 s to 5 min 55 s after the registration commit by
+**Where the order can't be shown from timestamps.** Six tests: S6g, S6s, S6v, S6w, S6aj and S6aq
+(the last two below). In the first four, the results were committed 4 min 47 s to 5 min 55 s after the registration commit by
 the PC's clock, and under 5 minutes after GitHub created the registration's CI run (by mixed clocks).
 Nothing shows the results came first (every gap is positive, and every registration commit is
 an ancestor of its results), but the margin is inside what this page treats as clock error.
@@ -293,5 +305,14 @@ item), and, for S6o, that Claude's local-knowledge reading was done before looki
 judge's scores (it is committed in the same results commit).
 
 **S6aj** (2026-12-20): answers committed 298 s after the registration commit and 287 s after GitHub created its CI run. That night the PC's clock was within about 10 s of GitHub's (api.github.com `Date` header), not behind, so the gaps need no offset. The README records the push of `94e5cc4` returning at 04:52:12 and the answer step starting at 04:52:30 by the PC's clock, run one after the other in one shell (the author's record); the committed `en-ask/answers-meta.json` dates the first arm's start 21:52:31 UTC by the PC's clock, 18 s after GitHub created the registration's CI run.
+
+**S6aq** (2026-12-22): the registration was pushed to a branch (CI runs only on `main` and pull
+requests), so its row uses GitHub's activity log for the push (19:46:41 UTC) and the run record for the
+answer step's start (19:46:47 UTC by the PC's clock, `answers-run.json`), not a results commit: the PC
+was switched off after the run, and the answers were committed three days later. 6 s is inside the clock
+error this page allows (the PC was within about 15 s of GitHub's clock earlier that night, S6ap), so it
+is too close to call from timestamps. The script would not start unless `git branch -r --contains HEAD`
+was non-empty, which a push sets only once GitHub has accepted it; that is the script's check, not
+something a timestamp shows.
 
 No test was found with its results committed before its registration.

@@ -258,3 +258,22 @@ points was not marked in every answer, and one fault in the order note still pas
     uv run python scripts/measure_belebele_forced.py summary --out docs/results/belebele-forced.json   # needs neither the data nor a model
 
 `<folder>` holds the two files of [S6ap's section 10](prereg-belebele.md#10-commands-in-order).
+
+## After the run (appended; the text above is unchanged)
+
+- **The run, by the PC's clock:** one start, at 02:46:47 on 2026-12-22, 6 s after GitHub logged the
+  push of `27c06cd` (19:46:41 UTC; the script refuses to start unless HEAD is on a remote branch). 23 loads
+  were valid at the first try, with 0 failed requests and 0 invalid replies each, 55 minutes of answering;
+  commit 20.0 to 20.4 GB before each load, peak 14.29 GB RAM and 30.76 GB commit; the RAM watchdog did not act.
+- **One load has no result:** qwen2.5:14b with the choices moved, the last of the 24. It started at
+  03:43:50, and the PC was switched off during it, before its replies were saved. Under section 4.3 no
+  load could start after 04:45, so it was never tried again: as registered, "no result", p = 1 in the
+  secondary's Holm correction, and "dependence on the order was not checked" where its primary result is
+  given. It was not run on a later day or another PC: this repository compares models only within one run
+  on one build. Its record in `answers-run.json` is kept as the script wrote it (`"valid": false`).
+- **Committed and scored later, on another PC** (2026-12-25): the answers unedited in `198b5a5`, then
+  `score` and `summary` as in section 11, with no model loaded. The scoring check of section 4.4 passed
+  because 04:45 on 2026-12-22 had passed and no run held the GPU lock.
+- **Added after the results:** four tests that rebuild the published scores and summary from the
+  committed replies; no registered method, rule, reading or line of the script changed. The results
+  page's note on llama3.2:3b's B answers, and its comparison of the guesses in section 8, are descriptive.
