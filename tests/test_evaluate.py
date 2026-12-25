@@ -78,6 +78,23 @@ def test_all_skipped_is_skip() -> None:
     assert report.status is Status.SKIP
 
 
+@pytest.mark.parametrize("response", ["", " \n"])
+def test_an_empty_response_fails_every_constraint(response: str) -> None:
+    # "At most 50 words" passed and the language check skipped, so no answer counted as a pass.
+    case = EvalCase.model_validate(
+        {
+            "id": "x",
+            "language": "id",
+            "prompt": "Jelaskan.",
+            "constraints": [{"type": "word_count", "max": 50}],
+        }
+    )
+    report = check_case(case, response)
+    assert report.status is Status.FAIL
+    assert [r.check for r in report.failures] == ["word_count", "language"]
+    assert {r.message for r in report.failures} == {"the response is empty"}
+
+
 def test_status_is_serialized(suite: Suite) -> None:
     dumped = check_case(suite.case("en-1"), GOOD_EN).model_dump(mode="json")
     assert dumped["status"] == "pass"
@@ -107,6 +124,12 @@ def test_skips_do_not_count_toward_pass_rate(suite: Suite) -> None:
     summary = check_suite(suite, {"en-1": GOOD_EN, "id-1": GOOD_ID, "num-1": "4"})
     assert summary.counts[Status.SKIP] == 1
     assert summary.pass_rate == 1.0
+
+
+def test_a_language_with_only_skipped_cases_has_no_pass_rate(suite: Suite) -> None:
+    # It was shown as 0%.
+    summary = check_suite(suite, {"id-1": GOOD_ID, "num-1": "4"})
+    assert summary.pass_rate_by_language() == {"id": 1.0}
 
 
 def test_empty_summary_pass_rate() -> None:

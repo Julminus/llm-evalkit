@@ -27,7 +27,8 @@ from evalkit.text import fold_quotes, normalize
 
 # Possessive quantifiers (Python 3.11+): the same matches as the plain ones,
 # without backtracking, which made "```" plus 30,000 spaces take 2.8 s.
-_FENCE_RE = re.compile(r"```[ \t]*+(?:json|JSON)?+[ \t]*+\r?\n(.*?)\r?\n[ \t]*```", re.DOTALL)
+# Any language, so that the end of a "```python" block isn't read as the start of the next one.
+_FENCE_RE = re.compile(r"```([^\n`]*+)\n(.*?)\r?\n[ \t]*```", re.DOTALL)
 _JSON_START_RE = re.compile(r"[{\[]")
 _MAX_REPORTED_ERRORS = 3
 _MEMO_LIMIT = 256
@@ -191,10 +192,10 @@ class JsonSchemaCheck(BaseCheck):
 
     By default the whole response must be JSON, optionally wrapped in a single
     Markdown code fence. ``allow_surrounding_text: true`` accepts JSON embedded
-    in prose: the first fenced block, else the first JSON object or array that
-    matches the schema (so a citation like "[1]" before the real object does
-    not hide it), else the first object. NaN and Infinity are rejected, as the
-    JSON standard requires.
+    in prose: the first fenced block marked ``json`` or not marked, else the first
+    JSON object or array that matches the schema (so a citation like "[1]" before
+    the real object does not hide it), else the first object. NaN and Infinity are
+    rejected, as the JSON standard requires.
     """
 
     type: Literal["json_schema"] = "json_schema"
@@ -242,11 +243,12 @@ class JsonSchemaCheck(BaseCheck):
         except ValueError as exc:
             first_error = f"not valid JSON: {_decode_error(exc)}"
 
-        fence = _FENCE_RE.search(stripped)
+        fences = _FENCE_RE.finditer(stripped)
+        fence = next((m for m in fences if m[1].strip() in ("", "json", "JSON")), None)
         whole_fence = fence is not None and fence.span() == (0, len(stripped))
         if fence and ((whole_fence and self.allow_code_fence) or self.allow_surrounding_text):
             try:
-                return _loads(fence.group(1)), "code fence"
+                return _loads(fence.group(2)), "code fence"
             except ValueError as exc:
                 return f"fenced block is not valid JSON: {_decode_error(exc)}"
 

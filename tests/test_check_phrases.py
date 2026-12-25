@@ -84,6 +84,37 @@ def test_required_phrase_with_typographic_apostrophe() -> None:
     assert RequiredPhrases(phrases=["don't"]).check("Please don’t panic.").passed
 
 
+def test_required_phrase_with_a_non_breaking_hyphen() -> None:
+    assert RequiredPhrases(phrases=["anak-anak"]).check("Untuk anak\u2011anak.").passed
+    assert ForbiddenPhrases(phrases=["anak\u2011anak"]).check("Untuk anak-anak.").failed
+
+
+@pytest.mark.parametrize(
+    ("phrase", "response", "found"),
+    [
+        ("25", "Harganya Rp 25.000.", False),
+        ("25", "It costs 25,000.", False),
+        ("5", "Beratnya 1,5 kg.", False),
+        ("000", "Harganya 25.000.", False),
+        ("1.000", "Totalnya 1.000.000.", False),
+        ("25", "Jawabannya 25.", True),
+        ("25", "Bukan 24, 25, atau 26.", True),
+        ("25.000", "Harganya Rp 25.000,00.", True),  # the same amount
+        ("Rp25.000", "Harganya Rp25.000,00", True),
+        ("3.5", "Skornya 3.5.", True),
+    ],
+)
+def test_a_number_is_not_found_inside_a_longer_number(
+    phrase: str, response: str, found: bool
+) -> None:
+    assert RequiredPhrases(phrases=[phrase]).check(response).passed is found
+    assert ForbiddenPhrases(phrases=[phrase]).check(response).failed is found
+
+
+def test_part_of_a_number_is_found_without_whole_word() -> None:
+    assert RequiredPhrases(phrases=["25"], whole_word=False).check("Rp 25.000").passed
+
+
 def test_parse(parse) -> None:
     check = parse({"type": "forbidden_phrases", "phrases": ["lorem"]})
     assert isinstance(check, ForbiddenPhrases)

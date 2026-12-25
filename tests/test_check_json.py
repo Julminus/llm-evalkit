@@ -402,6 +402,22 @@ def test_parse_uses_schema_alias(parse) -> None:
 DEEP = 200_000  # 5,000 levels raised RecursionError on Windows, not on Linux's deeper C stack
 
 
+def test_a_code_block_in_another_language_before_the_json() -> None:
+    # The end of the Python block was read as the start of a block holding "Hasil:".
+    check = JsonSchemaCheck.model_validate(
+        {
+            "type": "json_schema",
+            "schema": {"type": "object", "required": ["a"]},
+            "allow_surrounding_text": True,
+        }
+    )
+    code = '```python\nx = {"b": 1}\n```\nHasil:\n'
+    result = check.check(code + '```json\n{"a": 1}\n```')
+    assert result.passed
+    assert result.observed["found_in"] == "code fence"
+    assert check.check(code + '```json\n{"b": 1}\n```').failed
+
+
 @pytest.mark.parametrize("surrounding", [False, True])
 @pytest.mark.parametrize("response", ["[" * DEEP, "[" * DEEP + "]" * DEEP, '{"a": ' * DEEP])
 def test_deeply_nested_json_fails_instead_of_crashing(surrounding: bool, response: str) -> None:

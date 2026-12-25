@@ -22,6 +22,12 @@ def _phrase_pattern(phrase: str, case_sensitive: bool, whole_word: bool) -> re.P
         # Lookarounds instead of \b so phrases that start or end with
         # punctuation ("C++", "$5") still work.
         body = rf"(?<!\w){body}(?!\w)"
+        # A grouped number is one word (evalkit.text): "25" is not in "25.000" or "1,25",
+        # but "25.000" is in "25.000,00", the same amount.
+        if phrase[0].isdigit():
+            body = rf"(?<!\d[.,]){body}"
+        if phrase[-1].isdigit():
+            body = rf"{body}(?![.,](?!00?(?!\d))\d)"
     return re.compile(body, 0 if case_sensitive else re.IGNORECASE)
 
 

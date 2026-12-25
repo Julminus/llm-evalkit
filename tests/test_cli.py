@@ -90,6 +90,15 @@ def test_check_json() -> None:
     assert by_id["en-json-001"]["results"][0]["observed"]["found_in"] == "code fence"
 
 
+def test_check_shows_no_pass_rate_when_every_case_is_skipped(tmp_path: Path) -> None:
+    suite = tmp_path / "s.yaml"
+    suite.write_text("name: s\ncases: [{id: a, language: en, prompt: '2+2?'}]\n", "utf-8")
+    answers = tmp_path / "r.jsonl"
+    answers.write_text('{"id": "a", "response": "4"}\n', "utf-8")
+    result = runner.invoke(app, ["check", str(suite), str(answers)])
+    assert "0 pass, 0 fail, 1 skip; pass rate -" in result.output
+
+
 def test_check_strict_exit_code() -> None:
     result = runner.invoke(app, ["check", "--strict", str(SMOKE_SUITE), str(SMOKE_RESPONSES)])
     assert result.exit_code == 1

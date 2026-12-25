@@ -352,9 +352,10 @@ def _print_summary(summary: CheckSummary, *, verbose: bool) -> None:
 
     counts = summary.counts
     by_lang = ", ".join(f"{k} {v:.0%}" for k, v in summary.pass_rate_by_language().items())
+    rate = f"{summary.pass_rate:.0%} ({by_lang})" if by_lang else "-"
     console.print(
         f"cases: {counts[Status.PASS]} pass, {counts[Status.FAIL]} fail, "
-        f"{counts[Status.SKIP]} skip; pass rate {summary.pass_rate:.0%} ({by_lang})"
+        f"{counts[Status.SKIP]} skip; pass rate {rate}"
     )
     modes = summary.failure_modes()
     if modes:

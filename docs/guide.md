@@ -16,13 +16,15 @@ constraint.
 | `word_count` | constraint_violation | word count in `[min, max]`; "anak-anak" and "don't" count as one word |
 | `sentence_count` | constraint_violation | sentence count; knows EN/ID abbreviations (Dr., dll., Jl., "No." before a number) and name initials, skips code and URLs |
 | `paragraph_count` | constraint_violation | paragraphs separated by blank lines |
-| `required_phrases` | constraint_violation | all (or any) phrases present; whole-word, case-insensitive by default |
+| `required_phrases` | constraint_violation | all (or any) phrases present; whole-word, case-insensitive by default ("25" is not in "25.000", nor "2024" in "31.12.2024") |
 | `forbidden_phrases` | constraint_violation | none of the phrases present |
 | `regex` | constraint_violation | must / must not match; optional full match or match-count range |
 | `json_schema` | format_error | valid JSON (bare or in one code fence) that validates against a JSON Schema; every `$ref` must resolve when the suite loads |
 | `bullet_list` | format_error | top-level list items in `[min_items, max_items]`, ignoring rules and code blocks; optional style and "list only" |
 | `starts_with` / `ends_with` | format_error | prefix / suffix; ignores Markdown emphasis at the edge unless `loose: false` |
 | `language` | language_mismatch | response is EN or ID; skips text with too few function words |
+
+An empty response (nothing but whitespace) fails every constraint of its case, `language` included.
 
 Any constraint can override its tag with `fails_as`. For example, a regex that enforces "answer
 with the number only" is a `format_error`, not a `constraint_violation`.

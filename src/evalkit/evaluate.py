@@ -50,12 +50,18 @@ class CaseReport(BaseModel):
 
 
 def check_case(case: EvalCase, response: str) -> CaseReport:
-    """Run every effective constraint of ``case`` on ``response``."""
+    """Run every effective constraint of ``case`` on ``response``.
+
+    A blank response fails them all: no answer is not one that "stays under 50 words".
+    """
+    constraints = case.effective_constraints()
     return CaseReport(
         case_id=case.id,
         language=case.language,
         tags=case.tags,
-        results=[c.check(response) for c in case.effective_constraints()],
+        results=[c.check(response) for c in constraints]
+        if response.strip()
+        else [c._fail("the response is empty") for c in constraints],
     )
 
 
@@ -134,9 +140,11 @@ class CheckSummary(BaseModel):
         return c[Status.PASS] / graded if graded else 0.0
 
     def pass_rate_by_language(self) -> dict[str, float]:
+        """Only the languages with a graded case: with all skipped there is no rate, not 0%."""
         groups: dict[str, list[CaseReport]] = defaultdict(list)
         for r in self.reports:
-            groups[r.language].append(r)
+            if r.status is not Status.SKIP:
+                groups[r.language].append(r)
         return {lang: CheckSummary(reports=rs).pass_rate for lang, rs in sorted(groups.items())}
 
     def by_check(self) -> dict[str, Counter[Status]]:
