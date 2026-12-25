@@ -95,6 +95,20 @@ def test_an_empty_response_fails_every_constraint(response: str) -> None:
     assert {r.message for r in report.failures} == {"the response is empty"}
 
 
+@pytest.mark.parametrize(("response", "status"), [("", Status.PASS), ("Halo.", Status.FAIL)])
+def test_a_case_can_ask_for_an_empty_response(response: str, status: Status) -> None:
+    # Failing every blank response left "max: 0" with no answer that could pass.
+    case = EvalCase.model_validate(
+        {
+            "id": "x",
+            "language": "id",
+            "prompt": "Jangan jawab apa pun.",
+            "constraints": [{"type": "word_count", "max": 0}],
+        }
+    )
+    assert check_case(case, response).status is status
+
+
 def test_status_is_serialized(suite: Suite) -> None:
     dumped = check_case(suite.case("en-1"), GOOD_EN).model_dump(mode="json")
     assert dumped["status"] == "pass"

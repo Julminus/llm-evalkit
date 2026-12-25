@@ -53,14 +53,16 @@ def check_case(case: EvalCase, response: str) -> CaseReport:
     """Run every effective constraint of ``case`` on ``response``.
 
     A blank response fails them all: no answer is not one that "stays under 50 words".
+    Unless the case asks for one, with a word, sentence or paragraph count of ``max: 0``.
     """
     constraints = case.effective_constraints()
+    wants_blank = any(getattr(c, "max", None) == 0 for c in constraints)
     return CaseReport(
         case_id=case.id,
         language=case.language,
         tags=case.tags,
         results=[c.check(response) for c in constraints]
-        if response.strip()
+        if response.strip() or wants_blank
         else [c._fail("the response is empty") for c in constraints],
     )
 

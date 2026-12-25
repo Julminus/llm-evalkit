@@ -24,7 +24,9 @@ constraint.
 | `starts_with` / `ends_with` | format_error | prefix / suffix; ignores Markdown emphasis at the edge unless `loose: false` |
 | `language` | language_mismatch | response is EN or ID; skips text with too few function words |
 
-An empty response (nothing but whitespace) fails every constraint of its case, `language` included.
+An empty response (nothing but whitespace) fails every constraint of its case, `language`
+and `forbidden_phrases` included, unless a count in the case has `max: 0`, which asks for an empty one.
+A request that failed has an error and no response: it is reported as missing, not as an empty answer.
 
 Any constraint can override its tag with `fails_as`. For example, a regex that enforces "answer
 with the number only" is a `format_error`, not a `constraint_violation`.
