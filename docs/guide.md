@@ -16,7 +16,7 @@ constraint.
 | `word_count` | constraint_violation | word count in `[min, max]`; "anak-anak" and "don't" count as one word |
 | `sentence_count` | constraint_violation | sentence count; knows EN/ID abbreviations (Dr., dll., Jl., "No." before a number) and name initials, skips code and URLs |
 | `paragraph_count` | constraint_violation | paragraphs separated by blank lines |
-| `required_phrases` | constraint_violation | all (or any) phrases present; whole-word, case-insensitive by default ("25" is not in "25.000", nor "2024" in "31.12.2024") |
+| `required_phrases` | constraint_violation | all (or any) phrases present; whole-word, case-insensitive by default ("25" is not in "25.000" or "1,25", but "2024" is in "31.12.2024"; `whole_word: false` finds any part) |
 | `forbidden_phrases` | constraint_violation | none of the phrases present |
 | `regex` | constraint_violation | must / must not match; optional full match or match-count range |
 | `json_schema` | format_error | valid JSON (bare or in one code fence) that validates against a JSON Schema; every `$ref` must resolve when the suite loads |

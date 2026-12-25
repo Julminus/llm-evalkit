@@ -1,3 +1,5 @@
+import time
+
 import pytest
 from pydantic import ValidationError
 
@@ -102,6 +104,23 @@ def test_required_phrase_with_a_non_breaking_hyphen() -> None:
         ("25.000", "Harganya Rp 25.000,00.", True),  # the same amount
         ("Rp25.000", "Harganya Rp25.000,00", True),
         ("3.5", "Skornya 3.5.", True),
+        ("3.5", "Skornya 3,5.", False),
+        ("0", "Skornya 5.0.", False),
+        ("567", "Totalnya 1.234.567,89.", False),
+        ("5 5", "1,5 5 5", True),
+        # Dates, versions, addresses and lists are several numbers, not one.
+        ("2024", "Jakarta, 31.12.2024.", True),
+        ("31", "Jakarta, 31.12.2024.", True),
+        ("31.12", "Jakarta, 31.12.2024.", True),
+        ("12", "Jakarta, 31.12.2024.", True),
+        ("24", "Tanggal 31.12.24", True),
+        ("3.1", "Pakai versi 3.1.4.", True),
+        ("v1.2", "Pakai v1.2.", True),
+        ("192", "Alamatnya 192.168.1.10.", True),
+        ("25", "Pilih 24,25,26.", True),
+        ("20", "Umurnya 20-25 tahun.", True),
+        ("25", "Naik 25%.", True),
+        ("10", "Mulai pukul 10.00.", True),
     ],
 )
 def test_a_number_is_not_found_inside_a_longer_number(
@@ -109,6 +128,12 @@ def test_a_number_is_not_found_inside_a_longer_number(
 ) -> None:
     assert RequiredPhrases(phrases=[phrase]).check(response).passed is found
     assert ForbiddenPhrases(phrases=[phrase]).check(response).failed is found
+
+
+def test_a_long_run_of_digits_is_read_in_linear_time() -> None:
+    start = time.perf_counter()
+    RequiredPhrases(phrases=["25"]).check("1" * 100_000)
+    assert time.perf_counter() - start < 0.5
 
 
 def test_part_of_a_number_is_found_without_whole_word() -> None:
