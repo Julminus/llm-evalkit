@@ -2,7 +2,7 @@
 
 ``docs/sample-audit/`` is built by ``scripts/audit_report.py`` from
 ``docs/results/audit-s6j.json`` (S32's answers, judged again on 2026-12-12). If the files, the suite or the report code change, the
-committed pages go stale: rebuild them, and check the README's numbers with them.
+committed pages go stale: rebuild them, and check the numbers in docs/studies.md with them.
 """
 
 import dataclasses
@@ -112,7 +112,7 @@ def test_the_status_line_says_machine_judged_and_review_pending() -> None:
     assert "Ahmad" in first
 
 
-def test_the_readme_shows_the_reports_numbers() -> None:
+def test_the_studies_page_shows_the_reports_numbers() -> None:
     runs = audit_report.build_runs(DATA, SUITE)
     per_area = {
         tag: audit_report.tagged_cases(SUITE, runs, tag)
@@ -154,9 +154,9 @@ def test_the_readme_shows_the_reports_numbers() -> None:
         f"{m['flagged_unstable']} of {m['flagged']}.",
     ]
     # Wrapping doesn't matter: compare with single spaces.
-    readme = " ".join((ROOT / "README.md").read_text("utf-8").split())
+    studies = " ".join((ROOT / "docs/studies.md").read_text("utf-8").split())
     for row in rows:
-        assert row in readme, row
+        assert row in studies, row
 
 
 # ---------------------------------------------------------------- claims made in the prose
@@ -769,15 +769,15 @@ def test_incomplete_data_is_an_error(what: str, message: str) -> None:
         audit_report.check_complete(data, SUITE)
 
 
-def test_the_readme_separates_the_two_reasons() -> None:
-    readme = " ".join((ROOT / "README.md").read_text("utf-8").split())
+def test_the_studies_page_separates_the_two_reasons() -> None:
+    studies = " ".join((ROOT / "docs/studies.md").read_text("utf-8").split())
     (f1, s1, _), (f2, s2, u2) = recount_changes(S32, OLD), recount_changes(OLD, DATA)
     assert (
         f"changed the flag on {f1[0]} and {f1[1]} answers (and some score on {s1[0]} and {s1[1]} "
         f"of 54); against that, the new checks changed the flag on {f2[0]} and {f2[1]} (some "
         f"score on {s2[0]} and {s2[1]} of the {u2[0]} and {u2[1]} both judgings graded)"
-    ) in readme
-    assert f"None of those {sum(f2)} flags is on an answer a new check fails" in readme
+    ) in studies
+    assert f"None of those {sum(f2)} flags is on an answer a new check fails" in studies
     stable = [
         " and ".join(str(audit_report.flag_stability(d, model)[0]) for model in audit_report.MODELS)
         for d in (S32, OLD, DATA)
@@ -789,8 +789,8 @@ def test_the_readme_separates_the_two_reasons() -> None:
         f"the flag is the same in all 5 samples for {stable[0]} answers in S32, {stable[1]} with "
         f"S32's suite on the private server (of {old_total}: one of llama3.1:8b's answers has an "
         f"unusable sample and is left out), and {stable[2]} now"
-    ) in readme
-    assert "(26 and 30, and 36/54 and 35/54 for the repeats below)" in readme
+    ) in studies
+    assert "(26 and 30, and 36/54 and 35/54 for the repeats below)" in studies
     assert [
         sum(
             audit_report.is_flagged(JudgeRecord.model_validate(r))

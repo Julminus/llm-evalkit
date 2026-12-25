@@ -1,9 +1,9 @@
-"""Regression guard: the benchmark numbers the README publishes, from the saved answers.
+"""Regression guard: the benchmark numbers docs/studies.md publishes, from the saved answers.
 
 ``examples/responses/benchmark-*.jsonl`` are qwen2.5:7b's and llama3.1:8b's answers to
 ``examples/suites/benchmark.yaml`` (``scripts/measure_benchmark.py``). If a change to
 the checks, the suite or the answer parser moves these numbers, this test says so;
-re-run ``measure_benchmark.py --summary`` and update the README with it.
+re-run ``measure_benchmark.py --summary`` and update docs/studies.md and the README with it.
 """
 
 import asyncio

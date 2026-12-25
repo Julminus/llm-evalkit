@@ -1,7 +1,7 @@
 # Measured results
 
-Raw output of the measurement scripts. The repository README quotes these files; every number
-there can be recomputed from them. The pre-registered tests among them, with their verdicts and
+Raw output of the measurement scripts. [`docs/studies.md`](../studies.md) and the repository README
+quote these files; every number there can be recomputed from them. The pre-registered tests among them, with their verdicts and
 how their order was checked, are listed in [`../preregistrations.md`](../preregistrations.md).
 
 | File | Made by | What it holds |
@@ -27,7 +27,7 @@ how their order was checked, are listed in [`../preregistrations.md`](../preregi
 | `audit-s6j-old-suite.json`, `audit-s6j-old-suite-repeats.jsonl`, `audit-s6j-old-suite/` | `scripts/measure_audit.py --rejudge --old-suite` | The same judging, same server and session, with the suite as S32 judged it (digest 5e50b409bb5ffb13), to separate the new checks' effect from the server's; `measure_audit.py --compare A B` counts the differences. |
 | `crossjudge.json`, `benchmark-crossjudge/` | `scripts/measure_crossjudge.py` | 2026-12-11: gemma3:12b re-judging the 120 answers of `benchmark-s6-gemma/` (a judge from another family), self-preference and agreement; pre-registered in `docs/prereg-crossjudge.md`. |
 | `family.json`, `benchmark-family/` | `scripts/measure_family.py` | 2026-12-13: two models per family (the three new 3-4B models' answers here, `answers-meta.json` with every digest; the other three are `benchmark-s6-gemma/`'s), all six judged by qwen2.5:14b and gemma3:12b with `--isolate` on a cache-off private server (`judged-by-<judge>-<model>/`, each with `provenance.json`); pre-registered in `docs/prereg-family.md`. |
-| `benchmark-sea.json`, `benchmark-sea/` | `scripts/measure_benchmark.py --models sailor2:8b qwen2.5:7b gemma3:12b llama3.1:8b` | 2026-12-11: the benchmark with Sailor2-8B; its judging had six mid-run judge reloads (README, `#sailor2`). |
+| `benchmark-sea.json`, `benchmark-sea/` | `scripts/measure_benchmark.py --models sailor2:8b qwen2.5:7b gemma3:12b llama3.1:8b` | 2026-12-11: the benchmark with Sailor2-8B; its judging had six mid-run judge reloads ([`studies.md`](../studies.md#sailor2)). |
 | `gap-sea.json` | `scripts/measure_gap.py` | The Indonesian gap per model and Sailor2 minus its base, as pre-registered in `docs/prereg-sailor2.md`. |
 | `judge-order.json`, `judge-order/` | `scripts/measure_judge_order.py` | 2026-12-12: the 160 Sailor2-run answers judged in nine conditions (order, resets, prompt cache), per-condition reply hashes and scores, `provenance.txt` (which server each ran on) and `isolate-cli-check.json` (`evalkit judge --isolate` end to end); pre-registered in `docs/prereg-judge-order.md`. |
 | `answer-drift.json`, `answer-drift/` | `scripts/measure_answer_drift.py` | 2026-12-12: qwen2.5:7b's benchmark answers fresh and warm, prompt cache on and off (the four runs as `evalkit run` wrote them); pre-registered in `docs/prereg-answer-drift.md`. |
@@ -54,7 +54,7 @@ how their order was checked, are listed in [`../preregistrations.md`](../preregi
 | `ambiguous.json`, `ambiguous/` | `scripts/measure_ambiguous.py` | 2026-12-15 (S6aa): S6o's three models on 40 new EN/ID ambiguous requests (`examples/suites/benchmark-ambiguous.yaml`, written by Claude, not checked by a native speaker), bare prompts, no judge; `ambiguous/` holds the answers, `power.json`, the labelling briefs (`label-prompt.md`), labeller 1's packet (`label-original.jsonl`), the translator's input and output (`translate.jsonl`, `translations.json`), labeller 2's English packet (`label-english.jsonl`), the key, both labellers' labels with reasons, the adjudication and the merged `labels.json`; `ambiguous.json` holds the primary (task-level sign-flip), per-model McNemar with Holm, the five registered sensitivity variants, counts per tag and a post hoc block (reply lengths, one-line replies, the primary test without llama3.1:8b). Pre-registered in `docs/prereg-ambiguous.md`; every label is an AI's (Claude Opus), none a person's. |
 
 Reproducing a judge run with the CLI: since 2026-12-13 `evalkit judge`, `consistency` and
-`pairwise` isolate an `ollama:` judge by default (README, What's next 7). The judge runs here
+`pairwise` isolate an `ollama:` judge by default ([`history.md`](../history.md#whats-next), item 7). The judge runs here
 whose manifest says `"isolate": false`, or has no `isolate` field, were made before that; add
 `--no-isolate` (and the manifest's `concurrency`) to reproduce one. The scripts call the
 library, whose default is unchanged, or pass the flag themselves.

@@ -169,7 +169,7 @@ def test_by_reading_lists_only_answers_the_scorer_marks_wrong() -> None:
 
 
 def test_saved_run_numbers() -> None:
-    """The README's trap numbers, from the saved answers (re-run `summary` if this moves)."""
+    """docs/studies.md's trap numbers, from the saved answers (re-run `summary` if this moves)."""
     res = mt.trap_stats(mt.correctness(SUITE, mt.load_answers(mt.MODELS, ROOT / mt.OUT)))
     p = res["primary"]
     assert (p["gap_en_minus_id"], p["ci95"], p["p_sign_flip"]) == (0.0, [-0.1, 0.1], 1.0)
@@ -178,7 +178,7 @@ def test_saved_run_numbers() -> None:
 
 
 def test_saved_run_post_hoc_and_with_s6(monkeypatch: pytest.MonkeyPatch) -> None:
-    """The README's post hoc and 35-task figures, from the saved files."""
+    """docs/studies.md's post hoc and 35-task figures, from the saved files."""
     monkeypatch.chdir(ROOT)
     res = mt.summarise(
         SUITE, mt.load_answers(mt.MODELS), mt.judged(mt.MODELS), mt.s6_answers(mt.MODELS)

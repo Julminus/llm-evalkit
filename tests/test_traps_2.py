@@ -157,7 +157,7 @@ def test_summarise_end_to_end() -> None:
 
 
 def test_saved_run_numbers() -> None:
-    """The README's S6p numbers, from the saved answers (re-run `summary` if this moves)."""
+    """docs/studies.md's S6p numbers, from the saved answers (re-run `summary` if this moves)."""
     res = m2.summarise(SUITE, mt.load_answers(m2.MODELS, ROOT / m2.OUT))
     llama = res["lenient"]["primary"]
     assert (llama["en_right"], llama["id_right"], llama["en_only"], llama["id_only"]) == (
