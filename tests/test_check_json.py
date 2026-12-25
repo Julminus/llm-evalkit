@@ -416,6 +416,8 @@ def test_a_code_block_in_another_language_before_the_json() -> None:
     assert result.passed
     assert result.observed["found_in"] == "code fence"
     assert check.check(code + '```json\n{"b": 1}\n```').failed
+    # A block marked json goes before an unmarked one, which can hold anything.
+    assert check.check('```\n$ python x.py\n```\n```json\n{"a": 1}\n```').passed
 
 
 @pytest.mark.parametrize("surrounding", [False, True])

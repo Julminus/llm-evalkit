@@ -192,10 +192,10 @@ class JsonSchemaCheck(BaseCheck):
 
     By default the whole response must be JSON, optionally wrapped in a single
     Markdown code fence. ``allow_surrounding_text: true`` accepts JSON embedded
-    in prose: the first fenced block marked ``json`` or not marked, else the first
-    JSON object or array that matches the schema (so a citation like "[1]" before
-    the real object does not hide it), else the first object. NaN and Infinity are
-    rejected, as the JSON standard requires.
+    in prose: the first fenced block marked ``json``, else the first unmarked one,
+    else the first JSON object or array that matches the schema (so a citation like
+    "[1]" before the real object does not hide it), else the first object. NaN and
+    Infinity are rejected, as the JSON standard requires.
     """
 
     type: Literal["json_schema"] = "json_schema"
@@ -243,8 +243,8 @@ class JsonSchemaCheck(BaseCheck):
         except ValueError as exc:
             first_error = f"not valid JSON: {_decode_error(exc)}"
 
-        fences = _FENCE_RE.finditer(stripped)
-        fence = next((m for m in fences if m[1].strip() in ("", "json", "JSON")), None)
+        fences = {m[1].strip(): m for m in reversed(list(_FENCE_RE.finditer(stripped)))}
+        fence = fences.get("json") or fences.get("JSON") or fences.get("")
         whole_fence = fence is not None and fence.span() == (0, len(stripped))
         if fence and ((whole_fence and self.allow_code_fence) or self.allow_surrounding_text):
             try:
