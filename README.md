@@ -59,7 +59,7 @@ uv run evalkit judge examples/suites/everyday.yaml runs/<run_id>/responses.jsonl
 uv run evalkit report examples/suites/everyday.yaml runs/<judge_run_id>
 ```
 
-`uv run pytest` runs the tests (2,120 of them: 13 minutes on a laptop with other work running).
+`uv run pytest` runs the tests (13 minutes on a laptop with other work running).
 llm-evalkit is not on PyPI; without uv, `pip install -e .` in a
 virtualenv works from the clone. Docker, the `make` shortcuts, useful flags and how to rebuild the
 saved reports without a model: [the guide](docs/guide.md#quickstart).
