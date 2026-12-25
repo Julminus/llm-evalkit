@@ -136,9 +136,8 @@ setting ([the measurement](docs/studies.md#judge-order), [the option](docs/guide
 
 <a id="updates-since-v010"></a>**The benchmark.** Two models, qwen2.5:7b and llama3.1:8b, answered 20
 tasks, each in English and in Indonesian; qwen2.5:14b judged. Both were weakest on ambiguous requests,
-where 6 of 20 answers noticed the ambiguity, and all 4 answers about sights in Yogyakarta named a wrong
-or made-up place (both by Claude's reading). On faithfulness the judge's agreement with Claude's labels
-was modest (quadratic kappa 0.51, 95% interval 0.20 to 0.72, 28 answers).
+where 6 of 20 answers noticed the ambiguity, and both made up local facts (by Claude's reading). On faithfulness
+the judge's agreement with Claude's labels was modest (quadratic kappa 0.51, 95% interval 0.20 to 0.72, 28 answers).
 [Tables and limits](docs/studies.md#results). What each release added is in
 [the history](docs/history.md#whats-new-in-v020).
 
@@ -154,16 +153,16 @@ at this size, not shown to be absent.
 | <a id="more-traps"></a>[30 reasoning traps](docs/studies.md#more-traps), three models | yes | 62 of 90 right in both languages; no evidence of a gap |
 | <a id="traps-lenient"></a>[40 new traps](docs/studies.md#traps-lenient), three models | yes | llama3.1:8b 31 against 16 of 40 (p = 0.0003) under the lenient rule, 9 against 14 under the strict one; the other two not significant |
 | <a id="traps-small"></a>[The same in three smaller models](docs/studies.md#traps-small) | yes | not shown: no gap survives the Holm correction (lenient rule) |
-| <a id="traps-working"></a>[Asking for the working](docs/studies.md#traps-working) | yes | unclear: Indonesian 16 to 22 of 40, p = 0.21 |
-| <a id="traps-neutral"></a>[Against a neutral sentence](docs/studies.md#traps-neutral) (control) | yes | unclear: 22 against 20 of 40, p = 0.81 |
-| <a id="traps-larger"></a>[Both on 120 new traps](docs/studies.md#traps-larger) | yes | working beat neutral in Indonesian, 58 against 42 of 120 (p = 0.026, not robust); without either sentence, 77 right in English and 44 in Indonesian (all under the lenient rule; under the strict one that gap reverses) |
+| <a id="traps-working"></a>[Asking for the working](docs/studies.md#traps-working) | yes | unclear: llama3.1:8b's Indonesian 16 to 22 of 40, p = 0.21 (lenient rule) |
+| <a id="traps-neutral"></a>[Against a neutral sentence](docs/studies.md#traps-neutral) (control) | yes | unclear: working 22 against neutral 20 of 40 in Indonesian, same model, p = 0.81 (lenient rule) |
+| <a id="traps-larger"></a>[Both on 120 new traps](docs/studies.md#traps-larger) | yes | llama3.1:8b again: working beat neutral in Indonesian, 58 against 42 of 120 (p = 0.026, not robust); without either sentence, 77 right in English and 44 in Indonesian (all under the lenient rule; under the strict one that gap reverses) |
 | <a id="traps-new-models"></a>[Four new models on those 120](docs/studies.md#traps-new-models) | yes | all four worse in Indonesian (lenient rule); with five of five models worse, the Claude-written suite is as much a suspect as the models |
 | <a id="belebele"></a>[Five models on Belebele](docs/studies.md#belebele), translated by people | yes | all five worse in Indonesian, by 6 to 31 points; the rule that read the letter failed its registered check, so it counts as unreliable |
 | <a id="belebele-forced"></a>[Belebele with the answer forced to a letter](docs/studies.md#belebele-forced), 12 models | yes | all 12 worse, by 6.6 to 32.6 points, with no reading rule involved; order dependence not checked for qwen2.5:14b |
 | <a id="sailor2"></a>[Sailor2-8B against its base](docs/studies.md#sailor2) | yes | gap a little smaller, no interval excludes 0; mostly because its English is worse |
 | **Ambiguous requests** | | |
 | <a id="ambiguous"></a>[40 requests, three models](docs/studies.md#ambiguous) | yes | noticed in 69 of 120 English and 43 of 120 Indonesian answers (p = 0.0003), almost all from llama3.1:8b |
-| <a id="ambiguous-2"></a>[Asking llama3.1:8b for a complete reply](docs/studies.md#ambiguous-2) | yes | no evidence it beats a neutral sentence: 12 against 11 of 64 |
+| <a id="ambiguous-2"></a>[Asking llama3.1:8b for a complete reply](docs/studies.md#ambiguous-2) | yes | no evidence it beats a neutral sentence in Indonesian: 12 against 11 of 64 |
 | <a id="ambiguous-3"></a>[Asking it outright to flag ambiguity](docs/studies.md#ambiguous-3) | yes | 61 of 64 in English, 22 in Indonesian |
 | <a id="ambiguous-4"></a>[The same on new requests, two wordings](docs/studies.md#ambiguous-4) | yes | replicated: 54 against 24 of 64, and 54 against 36 with the second wording; no evidence that asking changed the gap |
 | <a id="ambiguous-5"></a>[Three other models](docs/studies.md#ambiguous-5) | yes | "mixed": shown in sailor2:8b (52 against 40 of 64); no gap of 0.15 or more in the other two, qwen2.5:7b's not robust to the labels |
@@ -232,9 +231,9 @@ and every "by Claude's reading". The other answers and judge replies come from t
 with each result. The commits carry a `Co-Authored-By: Claude` trailer and were made under the
 repository owner's git identity.
 
-Before every commit the staged files were installed from the lock file in an empty folder and run through
-ruff, strict mypy and pytest. Claude reviewer agents that hadn't written the code reviewed each session's
-changes and checked the claims against the raw results; the last fixes of some sessions went in without
+Before committing, the staged files were installed from the lock file in an empty folder and run through
+ruff, strict mypy and pytest; commits made seconds apart can't each have had their own run. Claude
+reviewer agents that hadn't written the code reviewed each session's changes and checked the claims against the raw results; the last fixes of some sessions went in without
 another review. So every check was automated or done by AI: no person has reviewed the suites, the
 labels, the sample audit or the readings.
 [Every session, its reviews, and what still needs a person](docs/history.md#how-this-was-built).

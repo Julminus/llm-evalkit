@@ -6,11 +6,12 @@ version, [`preregistrations.md`](preregistrations.md) one row per pre-registered
 [`results/`](results/README.md) the raw output. Unless a section says otherwise, Claude (an AI)
 wrote the test cases, the labels and the readings of answers, and no native speaker has checked
 the Indonesian. This text was the README's until 2026-12-25; it moved here word for word, apart
-from links and a few cross-references.
+from links, a few cross-references and one corrected claim about the checks before commits.
 
 > **Marking the Indonesian traps for [S6ag](prereg-traps-3-id-check.md)?** The trap sections below
 > are the ones that page calls "the README's trap sections". Don't read them before your finished
-> sheet is downloaded.
+> sheet is downloaded. Labelling the benchmark answers? The same goes for this whole page, which says
+> what is wrong with many of them.
 
 ## Results at a glance
 
@@ -2885,7 +2886,7 @@ Anthropic one through the real SDK with a mock transport), and
 `EVALKIT_LIVE_OLLAMA=1 uv run pytest -m live` runs the Ollama paths for real. CI runs the tests on
 Python 3.11, 3.12 and 3.13 (Linux) plus the whole pipeline with the mock provider and the mock
 judge, natively (report and compare included) and in the Docker image (report included), and
-checks that a plain `pip install -e .` works; the tests also run on Windows before each commit
+checks that a plain `pip install -e .` works; the tests also run on Windows before committing
 (`scripts/verify_staged.sh`), where file locking and console encodings differ. `evalkit --help` starts in about 0.29 s (median of 15 runs on this PC; the same before and
 after the report commands, since Jinja2 loads only when a report is written).
 

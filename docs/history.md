@@ -4,6 +4,9 @@ What changed since v0.1.0, how each session was run and reviewed, and the full l
 with what came of each. The [README](../README.md) has the short versions. "Results" means the
 measurements in [`studies.md`](studies.md); session ids (S6d ...) are the build log's.
 
+> **Marking the Indonesian traps for [S6ag](prereg-traps-3-id-check.md), or labelling the benchmark
+> answers?** This page gives results for both. Don't read it before your finished sheet is saved.
+
 <a id="updates-since-v010"></a>
 ## What's new in v0.2.0
 
@@ -144,9 +147,10 @@ result.
 
 **What checked it:**
 
-- Before every commit, the staged files were exported to an empty folder, installed from the
+- Before committing, the staged files were exported to an empty folder, installed from the
   lock file and run through ruff, mypy (strict) and pytest with coverage on Windows
-  (`scripts/verify_staged.sh` from S2; the same steps without the script in S1). At v0.1.0,
+  (`scripts/verify_staged.sh` from S2; the same steps without the script in S1). Not every commit had
+  its own run: 31 of the 408 up to 2026-12-25 came within 3 seconds of the one before. At v0.1.0,
   965 of its 971 tests ran there, 1,151 of the 1,157 after S31, 1,385 of the
   1,391 after S32, 1,393 of the 1,399 on 2026-12-11 and 1,413 of the 1,419 that night (15 for the Ollama build in manifests, 5 for the cross-family judge), 1,416 of the 1,422 on 2026-12-12 (3 for the Indonesian gap), then 1,420 of the 1,426 (4 for the judge-order study), 1,425 of the 1,431 (4 for `--isolate`, 1 more for the study) and 1,428 of the 1,434 (3 more for `--isolate` after its review), then 1,431 of the 1,437 (`--isolate` for `run`, `consistency` and `pairwise`) and 1,432 of the 1,438 (the code check in every audit case), then 1,442 of the 1,448 on 2026-12-13 (the audit judged again), 1,445 of the 1,451 (its second review), 1,450 of the 1,456 (5 for the answer-order test) and 1,451 of the 1,457 (1 more after its second review), then 1,458 of the 1,464 (7 for the `consistency`/`pairwise` test), then 1,478 of the 1,484 (20 for isolating an Ollama judge by default), then 1,479 of the 1,485 (1 for `isolate_from_default` in manifests), then 1,485 of the 1,491 (6 for the two-per-family test) and 1,486 of the 1,492 (1 more after its second review), then 1,510 of the 1,516 (24 for the 30-trap test) and 1,528 of the 1,534 (18 for the 40-trap test), then 1,563 of the 1,569 (35 for the S6q audit's fixes), then 1,591 of the 1,597 (28 for S6r), then 1,602 of the 1,608 (11 for S6s), 1,654 of the 1,660 after S6t-S6w, 1,664 of the 1,670 (10 for S6x), 1,677 of the 1,683 (13 for S6y), 1,691 of the 1,697 (14 for S6z), 1,700 of the 1,706 (9 for S6aa), 1,702 of the 1,708 (2 for the S6ac audit), 1,713 of the 1,719 (11 for S6ab) and 1,733 of the 1,739 (20 for the scorecard and review file in `evalkit report`, S6ad), then 1,735 of the 1,741 (2 for the re-review below), then 1,737 of the 1,743 (2 for the fixes of S6ad's first review), then 1,751 of the 1,757 (14 for `--review-template`, S6ae), then 1,774 of the 1,780 (23 for S6af), then 1,807 of the 1,813 (33 for S6ag's native-speaker check: its sheet reader, controls, git lock, readings and page), then 1,823 of the 1,829 (16 for S6ah's code cap), then 1,826 of the 1,832 (3 for the S6ai audit), then 1,837 of the 1,843 (11 for S6aj, 1 of them after its review), then 1,850 of the 1,856 (13 for S6ak, 1 of them after its review), then 1,873 of the 1,879 (23 for S6al, 6 of them after its reviews), then 1,875 of the 1,881 (2 for the S6am audit), then 1,902 of the 1,908 (27 for S6an: 10 of them after its reviews before the registration, 1 after the run: labeller 1's committed packet and key, the merged labels and the summary rebuilt), then 1,907 of the 1,913 on 2026-12-21, then 2,023 of the 2,029 on 2026-12-22 (116 for S6ap), then 2,061 of the 2,067 on 2026-12-25 (38 for S6aq, 4 of them after the run: the published scores and summary rebuilt from the committed replies) (the 1,913: 5 for the S6ao audit: the 09:00 rule read on the PC's clock, not UTC (3 cases: before 09:00, at 09:00, and 09:00 reached during the commit wait); the rule stopping before the first arm; S6an's committed files rebuilt through the command line, `main()`, not the functions); the other 6 are the opt-in
   live, SciPy or scikit-learn, and POSIX-only ones.
