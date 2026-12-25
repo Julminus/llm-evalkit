@@ -19,6 +19,8 @@ class TestWords:
             ("biaya Rp12.500 dan Rp7.500", 4),
             ("versi v2.0", 2),
             ("kalimat.123", 2),  # letters, then a dot: still two words
+            # Models also write the hyphen as U+2011 (which NFKC makes U+2010).
+            ("Anak\u2011anak bermain kupu\u2010kupu", 3),
             ("**bold** and _italic_", 3),
             ("Hello, world! Apa kabar?", 4),
         ],
@@ -90,6 +92,26 @@ class TestSentences:
             ("Wait... what?", 2),
             ('He said "stop." Then he left.', 2),
             ("Is it? (Yes.) Good.", 3),
+            # Bold or italics around a sentence don't hide its end...
+            ("**Halo dunia.** Ini kalimat kedua.", 2),
+            ("*Satu.* __Dua!__ Tiga.", 3),
+            ("Jawaban: **C.** Karena itu benar.", 2),
+            # ...nor an abbreviation, nor the capital or number after one.
+            ("**Dr. Budi** datang.", 1),
+            ("**Dr.** Budi datang.", 1),
+            ("Lihat UU No. **27** Tahun 2022.", 1),
+            ("We bought apples, pears, etc. **Then** we left.", 2),
+            # A list number after another marker, or in bold, is still a marker.
+            ("### 1. Persiapan bahan", 1),
+            ("**1. Persiapan bahan**", 1),
+            ("**1.** Siapkan bahan.", 1),
+            ("> 2. Campur gula.", 1),
+            ("- a. Jakarta", 1),
+            # A number alone on its line is the answer, trailing space or not.
+            ("42. ", 1),
+            ("The shop opens at 9 a.m. on weekdays.", 1),
+            ("The shop opens at 9 a.m. Then it gets busy.", 2),
+            ("The U.S. economy grew.", 1),
         ],
     )
     def test_counts(self, source: str, expected: int) -> None:
@@ -142,6 +164,7 @@ def test_normalize_collapses_whitespace() -> None:
 
 def test_fold_quotes_maps_typographic_quotes_to_ascii() -> None:
     assert text.fold_quotes("don’t ‘a’ “b”") == "don't 'a' \"b\""
+    assert text.fold_quotes("anak\u2011anak, kupu\u2010kupu") == "anak-anak, kupu-kupu"
 
 
 def test_strip_code_removes_fences_inline_code_and_urls() -> None:

@@ -315,11 +315,10 @@ def validate(
 
 
 def _summary_payload(summary: CheckSummary) -> dict[str, Any]:
+    by_language = summary.pass_rate_by_language()
     return {
-        "pass_rate": round(summary.pass_rate, 4),
-        "pass_rate_by_language": {
-            k: round(v, 4) for k, v in summary.pass_rate_by_language().items()
-        },
+        "pass_rate": round(summary.pass_rate, 4) if by_language else None,  # null: none graded
+        "pass_rate_by_language": {k: round(v, 4) for k, v in by_language.items()},
         "counts": {s.value: summary.counts[s] for s in Status},
         "by_check": {
             check: {s.value: c[s] for s in Status} for check, c in summary.by_check().items()
@@ -352,9 +351,10 @@ def _print_summary(summary: CheckSummary, *, verbose: bool) -> None:
 
     counts = summary.counts
     by_lang = ", ".join(f"{k} {v:.0%}" for k, v in summary.pass_rate_by_language().items())
+    rate = f"{summary.pass_rate:.0%} ({by_lang})" if by_lang else "-"
     console.print(
         f"cases: {counts[Status.PASS]} pass, {counts[Status.FAIL]} fail, "
-        f"{counts[Status.SKIP]} skip; pass rate {summary.pass_rate:.0%} ({by_lang})"
+        f"{counts[Status.SKIP]} skip; pass rate {rate}"
     )
     modes = summary.failure_modes()
     if modes:

@@ -16,7 +16,9 @@ import unicodedata
 # run of letters/digits that may be joined by hyphens or apostrophes, so
 # Indonesian reduplication ("anak-anak", "kupu-kupu") and English contractions
 # ("don't") each count once, as a human would count them.
-_WORD_RE = re.compile(r"[^\W\d_]*+\d++(?:[.,]\d+)+|\w+(?:[-'’]\w+)*")  # possessive: no backtracking
+# NFKC turns a non-breaking hyphen (U+2011) into U+2010, not into "-".
+# Possessive quantifiers: no backtracking.
+_WORD_RE = re.compile(r"[^\W\d_]*+\d++(?:[.,]\d+)+|\w+(?:[-\u2010'’]\w+)*")
 
 # "[^\S\n]*", not "\s*": "\s*" ran on through every blank line at each line start (quadratic).
 _FENCED_CODE_RE = re.compile(r"^[^\S\n]*(```|~~~).*?^[^\S\n]*\1[^\n]*$", re.MULTILINE | re.DOTALL)
@@ -27,17 +29,19 @@ _URL_RE = re.compile(r"(?:https?://|www\.)\S+?(?=[.,;:!?)\]\"']*(?:\s|$))")
 
 # Leading list markers and Markdown headings are structure, not sentence text.
 # Markers: bullets, "1." / "1)", lettered options "a." / "B)", and short roman
-# numerals "iv." / "IV)". A letter or numeral is a marker only when text
-# follows on the line: a line that is just "B." is the answer itself.
+# numerals "iv." / "IV)". A number, letter or numeral is a marker only when text
+# follows on the line: a line that is just "B." is the answer itself. It may come
+# after the other markers and in bold ("### 1. Title", "- **a.** text").
 _LINE_PREFIX_RE = re.compile(
-    r"^\s*(?:#{1,6}\s+|>\s*|[-*+•]\s+|\d+[.)]\s+"
-    r"|(?:[A-Za-z]|[ivx]{1,4}|[IVX]{1,4})[.)]\s+(?=\S))"
+    r"^\s*(?:(?:#{1,6}|[-*+•])\s+|>\s*)*"
+    r"(?:[*_]*(?:\d+|[A-Za-z]|[ivx]{1,4}|[IVX]{1,4})[.)][*_]*\s+(?=\S))?"
 )
 
-# Candidate sentence end: terminal punctuation, optional closing quotes or
-# brackets, then whitespace or end of line. "3.14" has no space after the dot,
-# so it is never a candidate.
-_BOUNDARY_RE = re.compile(r"[.!?…]+[\"'”’)\]]*(?=\s|$)")
+# Candidate sentence end: terminal punctuation, optional closing quotes, brackets
+# or Markdown emphasis, then whitespace or end of line. "3.14" has no space after
+# the dot, so it is never a candidate.
+_CLOSING_PUNCT = "\"'”’)]*_"
+_BOUNDARY_RE = re.compile(rf"[.!?…]+[{re.escape(_CLOSING_PUNCT)}]*(?=\s|$)")
 
 # Abbreviations that end with a dot but do not end a sentence. Lowercase,
 # without the final dot. EN and ID together, because responses mix them.
@@ -46,6 +50,7 @@ _ABBREVIATIONS = frozenset({
     # English
     "mr", "mrs", "ms", "dr", "prof", "sr", "jr", "st", "vs", "e.g", "i.e",
     "cf", "al", "fig", "approx", "dept", "est", "inc", "ltd", "co", "etc",
+    "a.m", "p.m", "u.s", "u.k",
     # Indonesian
     "dll", "dsb", "dst", "yth", "bpk", "sdr", "sdri", "jl", "tgl", "hlm",
     "kab", "kec", "prov", "drs", "ir", "pt", "rp", "no", "s.kom", "s.h",
@@ -55,20 +60,23 @@ _ABBREVIATIONS = frozenset({
 # Of those, the ones that often close a sentence ("..., apples, etc. Then we",
 # "Kuotanya sudah maks. Silakan"). They end a sentence only when the next word
 # starts with a capital letter other than an amount in rupiah ("maks. Rp2.000.000").
-_MAY_END_SENTENCE = frozenset({"etc", "dll", "dsb", "dst", "maks"})
+_MAY_END_SENTENCE = frozenset({"etc", "dll", "dsb", "dst", "maks", "a.m", "p.m", "u.s", "u.k"})
 # Of those, the ones that abbreviate only before a number ("No. 27",
 # "Rp. 50.000"). Anywhere else "No." is the answer word and ends a sentence.
 _BEFORE_NUMBER_ONLY = frozenset({"no", "rp"})
 # A rupiah amount: "Rp2.000", "Rp **2.000**", but not "RPP".
 _RUPIAH_AMOUNT_RE = re.compile(r"rp\.?\s*[*_]*\d", re.IGNORECASE)
 
-_OPENING_PUNCT = "(\"'“‘["
+_OPENING_PUNCT = "(\"'“‘[*_"
 
 _PARAGRAPH_SPLIT_RE = re.compile(r"\n\s*\n")
 
 # NFKC leaves typographic quotes alone, but models write "don’t" as often as
-# "don't", and a phrase check should treat the two as the same text.
-_QUOTE_FOLD = str.maketrans({"’": "'", "‘": "'", "ʼ": "'", "“": '"', "”": '"'})
+# "don't", and a phrase check should treat the two as the same text. The same goes
+# for the hyphens U+2010 and U+2011 ("anak‑anak").
+_QUOTE_FOLD = str.maketrans(
+    {"’": "'", "‘": "'", "ʼ": "'", "“": '"', "”": '"', "\u2010": "-", "\u2011": "-"}
+)
 
 
 _LONE_SURROGATE_RE = re.compile("[\ud800-\udfff]")
@@ -91,7 +99,7 @@ def normalize(text: str) -> str:
 
 
 def fold_quotes(text: str) -> str:
-    """Map typographic quotes and apostrophes to their ASCII forms."""
+    """Map typographic quotes, apostrophes and hyphens to their ASCII forms."""
     return text.translate(_QUOTE_FOLD)
 
 
@@ -144,12 +152,12 @@ def _is_initial(before: list[str], rest: str) -> bool:
 
 def _is_abbreviation_stop(line: str, start: int, boundary: re.Match[str]) -> bool:
     """True if the dot at ``boundary`` belongs to an abbreviation, not a sentence end."""
-    if not boundary.group().startswith(".") or len(boundary.group().rstrip("\"'”’)]")) > 1:
+    if not boundary.group().startswith(".") or len(boundary.group().rstrip(_CLOSING_PUNCT)) > 1:
         return False  # "!", "?", or an ellipsis
     before = line[start : boundary.start()].split()
     if not before:
         return False
-    rest = line[boundary.end() :].lstrip()
+    rest = line[boundary.end() :].lstrip().lstrip("*_")
     token = before[-1].lstrip(_OPENING_PUNCT).lower()
     if len(token) == 1:
         return _is_initial(before, rest)

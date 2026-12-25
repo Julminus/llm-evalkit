@@ -12,6 +12,23 @@ from pydantic import Field, field_validator
 from evalkit.checks.base import BaseCheck, CheckResult
 from evalkit.text import fold_quotes
 
+# Digits joined by dots or commas. One number if they are grouped thousands or have one
+# decimal part; "31.12.2024", "3.1.4" and "24,25,26" are several numbers.
+_DIGIT_RUN_RE = re.compile(r"(?<!\d)\d++(?:[.,]\d++)+")  # the lookbehind keeps it linear
+_ONE_NUMBER_RE = re.compile(r"\d{1,3}([.,])\d{3}(?:\1\d{3})*(?:(?!\1)[.,]\d+)?|\d+[.,]\d+")
+
+
+def _join_number(run: re.Match[str]) -> str:
+    """Put "_" around the separators in one number, so that the whole-word rule covers it.
+
+    "25.000" becomes "25_._000", where neither "25" nor "000" is a whole word. A zero
+    decimal part gets it on the inside only: "25.000" is in "25.000,00", the same amount.
+    """
+    if not _ONE_NUMBER_RE.fullmatch(run[0]):
+        return run[0]
+    joined = re.sub(r"([.,])", r"_\1_", run[0])
+    return re.sub(r"_([.,]_00?)$", r"\1", joined)
+
 
 @lru_cache(maxsize=1024)
 def _phrase_pattern(phrase: str, case_sensitive: bool, whole_word: bool) -> re.Pattern[str]:
@@ -21,6 +38,8 @@ def _phrase_pattern(phrase: str, case_sensitive: bool, whole_word: bool) -> re.P
     if whole_word:
         # Lookarounds instead of \b so phrases that start or end with
         # punctuation ("C++", "$5") still work.
+        # The "_?" are for the marks of _join_number.
+        body = re.sub(r"(?<=\d)(\\\.|,)(?=\d)", r"_?\1_?", body)
         body = rf"(?<!\w){body}(?!\w)"
     return re.compile(body, 0 if case_sensitive else re.IGNORECASE)
 
@@ -42,6 +61,8 @@ class _PhraseCheck(BaseCheck):
     def _present(self, response: str) -> list[str]:
         # Typographic quotes are folded on both sides, so "can't" matches "can’t".
         haystack = fold_quotes(unicodedata.normalize("NFKC", response))
+        if self.whole_word:
+            haystack = _DIGIT_RUN_RE.sub(_join_number, haystack)
         return [
             p
             for p in self.phrases
