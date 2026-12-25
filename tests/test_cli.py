@@ -97,6 +97,8 @@ def test_check_shows_no_pass_rate_when_every_case_is_skipped(tmp_path: Path) -> 
     answers.write_text('{"id": "a", "response": "4"}\n', "utf-8")
     result = runner.invoke(app, ["check", str(suite), str(answers)])
     assert "0 pass, 0 fail, 1 skip; pass rate -" in result.output
+    result = runner.invoke(app, ["check", str(suite), str(answers), "--json"])
+    assert json.loads(result.output)["pass_rate"] is None  # it was 0.0
 
 
 def test_check_strict_exit_code() -> None:

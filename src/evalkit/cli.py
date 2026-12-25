@@ -315,11 +315,10 @@ def validate(
 
 
 def _summary_payload(summary: CheckSummary) -> dict[str, Any]:
+    by_language = summary.pass_rate_by_language()
     return {
-        "pass_rate": round(summary.pass_rate, 4),
-        "pass_rate_by_language": {
-            k: round(v, 4) for k, v in summary.pass_rate_by_language().items()
-        },
+        "pass_rate": round(summary.pass_rate, 4) if by_language else None,  # null: none graded
+        "pass_rate_by_language": {k: round(v, 4) for k, v in by_language.items()},
         "counts": {s.value: summary.counts[s] for s in Status},
         "by_check": {
             check: {s.value: c[s] for s in Status} for check, c in summary.by_check().items()
