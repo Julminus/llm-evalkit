@@ -189,7 +189,7 @@ def test_jawapan_is_read_only_post_hoc() -> None:
 
 
 def test_saved_run_numbers() -> None:
-    """The README's S6af numbers, from the saved answers (re-run `summary` if this moves)."""
+    """docs/studies.md's S6af numbers, from the saved answers (re-run `summary` if this moves)."""
     res = s.summarise(SUITE, mt.load_answers(s.MODELS, ROOT / s.OUT))
     got = {
         rule: {

@@ -31,12 +31,12 @@ def test_corpus_shape(rows: list[dict]) -> None:
 
 
 def test_published_numbers(rows: list[dict]) -> None:
-    """The README's figures, exactly: 72/78 decided, 72/72 correct, 0 false alarms.
+    """The published figures (docs/studies.md), exactly: 72/78 decided, 72/72 correct, 0 false alarms.
 
     Any change to the detector or its word lists that moves these numbers
-    fails here, so the README can't silently go stale. If a change is an
+    fails here, so docs/studies.md can't silently go stale. If a change is an
     improvement, re-run ``scripts/measure_langdetect.py`` and update the
-    README, PROGRESS and this test together.
+    docs/studies.md, README, PROGRESS and this test together.
     """
     outcomes = [
         LanguageCheck(expected=r["label"]).check(r["text"]).status

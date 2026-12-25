@@ -103,7 +103,7 @@ def test_same_suite_and_rules_as_s6p() -> None:
 
 
 def test_saved_run_numbers() -> None:
-    """The README's S6s numbers, from the saved answers (re-run `summary` if this moves)."""
+    """docs/studies.md's S6s numbers, from the saved answers (re-run `summary` if this moves)."""
     res = s.summarise(SUITE, mt.load_answers(s.MODELS, ROOT / s.OUT))
     got = {
         rule: {
