@@ -261,3 +261,14 @@ class TestLoadSuite:
         path.write_text("name: demo\n", encoding="utf-16")
         with pytest.raises(SuiteError, match="UTF-16, not UTF-8"):
             load_suite(path)
+
+    @pytest.mark.parametrize("value", ["2026-02-30", "9" * 5000])
+    def test_a_date_or_number_python_cannot_hold_is_a_yaml_error(
+        self, tmp_path: Path, value: str
+    ) -> None:
+        path = tmp_path / "s.yaml"
+        path.write_text(
+            f"name: s\nversion: {value}\ncases: [{{id: a, language: en, prompt: hi}}]\n", "utf-8"
+        )
+        with pytest.raises(SuiteError, match="put it in quotes"):
+            load_suite(path)

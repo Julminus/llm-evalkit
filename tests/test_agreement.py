@@ -764,3 +764,13 @@ class TestReviewFindings:
         labels = load_labels(write(tmp_path, text))
         assert labels.skipped == ["c2"]
         assert labels.ratings["c1"].failure_modes == frozenset()
+
+
+def test_a_sheet_with_a_very_long_answer_reads_back(tmp_path: Path) -> None:
+    # A runaway answer (40,960 tokens were measured once) is over the csv module's default limit.
+    path = tmp_path / "s.csv"
+    row = {"id": "a", "language": "en", "prompt": "p", "response": "kata " * 40_000}
+    write_label_sheet(path, [row], scored=lambda _: list(Dimension))
+    text = path.read_text("utf-8-sig").replace("a,en,,,,,,", "a,en,4,4,4,4,none,", 1)
+    path.write_text(text, "utf-8-sig")
+    assert load_labels(path).ratings["a"].scores[Dimension.FAITHFULNESS] == 4

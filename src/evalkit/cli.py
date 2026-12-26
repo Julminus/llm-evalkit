@@ -492,6 +492,8 @@ def _run_async(main: Callable[[], Coroutine[Any, Any, _T]], progress: Progress, 
             return asyncio.run(main())
     except ProviderError as exc:
         raise _exit_error(str(exc)) from exc
+    except OSError as exc:  # the run directory can't be made or written
+        raise _exit_error(f"cannot write the run log: {exc}") from exc
     except KeyboardInterrupt as exc:
         err_console.print(
             f"[yellow]interrupted.[/] Completed {what} are in the run log and the cache; "

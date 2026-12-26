@@ -282,6 +282,10 @@ def _parse_yaml(text: str) -> object:
         if _FastUniqueKeyLoader is _UniqueKeyLoader:
             raise
         return yaml.load(text, Loader=_UniqueKeyLoader)
+    except ValueError as exc:  # PyYAML builds dates and numbers itself: 2026-02-30, 5,000 digits
+        raise yaml.YAMLError(
+            f"a value that looks like a date or a number can't be read ({exc}); put it in quotes"
+        ) from exc
 
 
 def load_suite(path: str | Path) -> Suite:

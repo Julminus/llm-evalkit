@@ -1,4 +1,6 @@
 import json
+import subprocess
+import sys
 from pathlib import Path
 from typing import Any, ClassVar
 
@@ -277,3 +279,15 @@ def test_a_bad_ollama_host_is_a_clean_error(
     assert result.exit_code == 1
     assert "not a valid host" in result.output
     assert "Traceback" not in result.output
+
+
+def test_an_out_dir_that_is_a_file_is_an_error(tmp_path: Path) -> None:
+    # On Windows this looped forever, so it runs in a process that can be stopped.
+    (tmp_path / "runs").write_text("a file", "utf-8")
+    args = ["run", str(SMOKE_SUITE), "-p", "mock", "--out", "runs", "--no-cache"]
+    done = subprocess.run(
+        [sys.executable, "-m", "evalkit", *args], cwd=tmp_path, capture_output=True, timeout=60
+    )
+    assert done.returncode == 1
+    assert b"cannot write the run log" in done.stderr
+    assert b"Traceback" not in done.stderr

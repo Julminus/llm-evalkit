@@ -91,6 +91,8 @@ LABEL_COLUMNS: tuple[str, ...] = (*(d.value for d in Dimension), "failure_modes"
 _BLANK = {"", "n/a", "na", "-"}
 _MODE_SPLIT = re.compile(r"[;,|\n]+")
 _MODE_NAMES = {m.value: m for m in FailureMode}
+_MAX_CELL = 2**31 - 1
+"""The csv module's default, 131,072 characters, is less than one runaway answer."""
 _FORMULA_STARTS = ("=", "+", "-", "@", "\t", "\r")
 
 
@@ -182,6 +184,7 @@ def load_labels(path: Path) -> Ratings:
     if text.lstrip().startswith('{"'):  # how every JSONL record starts
         raise LabelsError(f"{path}: this looks like a judgments file, not a sheet: name it .jsonl")
     first_line = text.split("\n", 1)[0]
+    csv.field_size_limit(_MAX_CELL)
     # strict: an unclosed quote is an error, not a cell that swallows every row after it.
     reader = csv.reader(
         io.StringIO(text, newline=""), delimiter=_delimiter(first_line), strict=True
