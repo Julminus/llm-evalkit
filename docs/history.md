@@ -7,6 +7,14 @@ measurements in [`studies.md`](studies.md); session ids (S6d ...) are the build 
 > **Marking the Indonesian traps for [S6ag](prereg-traps-3-id-check.md), or labelling the benchmark
 > answers?** This page gives results for both. Don't read it before your finished sheet is saved.
 
+## What's new in v0.2.1
+
+[v0.2.1](https://github.com/Julminus/llm-evalkit/releases/tag/v0.2.1) (2026-12-27) is bug fixes. Empty
+answers no longer pass checks, a request that failed behind a router is no longer graded as the model's
+answer, `report` and `compare` say when a run didn't finish, and a Windows hang and a few crashes are
+gone. Some phrase, word and sentence checks can change their verdict: see "Upgrading" in the release
+notes. The bootstrap intervals are computed faster, with the same draws.
+
 <a id="updates-since-v010"></a>
 ## What's new in v0.2.0
 

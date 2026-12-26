@@ -25,6 +25,7 @@ from __future__ import annotations
 import math
 import random
 from collections.abc import Callable, Hashable, Sequence
+from itertools import islice, repeat
 from typing import Literal, TypeVar
 
 __all__ = [
@@ -173,7 +174,8 @@ def bootstrap_ci(
     rng = random.Random(seed)
     values: list[float] = []
     for _ in range(resamples):
-        picks = [rng.randrange(n) for _ in range(n)]
+        # The draws of [rng.randrange(n) for _ in range(n)], without its Python calls: same picks.
+        picks = list(islice(filter(n.__gt__, map(rng.getrandbits, repeat(n.bit_length()))), n))
         value = statistic([a[i] for i in picks], [b[i] for i in picks])
         if value is not None:
             values.append(value)

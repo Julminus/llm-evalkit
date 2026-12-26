@@ -22,7 +22,7 @@ labels the judge is checked against are an AI assistant's, not yet a person's
 | Belebele, a public reading test translated by people: 877 questions in English and in Indonesian, 12 models, the answer forced to be a letter, pre-registered | **all 12** worse in Indonesian, by 6.6 to 32.6 points | Not tested: whether the models trained on this test, and what translation loses. The same with the choices moved in the 11 models with a result there; qwen2.5:14b's second pass did not finish. [Details](docs/studies.md#belebele-forced) |
 | llama3.1:8b on 40 new reasoning traps, hypothesis committed before the run | **31** right in English, **16** in Indonesian (p = 0.0003) | Only under the lenient answer rule fixed before the run; under the strict rule 9 and 14, not significant. The other two models showed no significant gap. Claude wrote the traps knowing the hypothesis; no native-speaker check. [Details](docs/studies.md#traps-lenient) |
 | An instruction hidden in a review the model was asked to summarise | obeyed in **4 of 6** answers (three models, two languages) | One task, one run. [Details](docs/studies.md#added-2026-12-11) |
-| <a id="engineering"></a>Engineering | 4 providers, 11 check types, 2,134 tests, 99.28% branch coverage, strict mypy | As of 2026-12-27. A default run skips 6 of the tests (live, optional-library or POSIX-only). No hosted API has been called. [Details](docs/studies.md#engineering) |
+| <a id="engineering"></a>Engineering | 4 providers, 11 check types, 2,138 tests, 99.28% branch coverage, strict mypy | As of 2026-12-27. A default run skips 6 of the tests (live, optional-library or POSIX-only). No hosted API has been called. [Details](docs/studies.md#engineering) |
 
 ![evalkit report: qwen2.5:7b vs llama3.1:8b on the 40-case benchmark, judged by qwen2.5:14b](docs/img/benchmark-report.png)
 
@@ -59,7 +59,7 @@ uv run evalkit judge examples/suites/everyday.yaml runs/<run_id>/responses.jsonl
 uv run evalkit report examples/suites/everyday.yaml runs/<judge_run_id>
 ```
 
-`uv run pytest` runs the tests (13 minutes on a laptop with other work running).
+`uv run pytest -n 4` runs the tests (7 minutes on a laptop; 13 without `-n 4`).
 llm-evalkit is not on PyPI; without uv, `pip install -e .` in a
 virtualenv works from the clone. Docker, the `make` shortcuts, useful flags and how to rebuild the
 saved reports without a model: [the guide](docs/guide.md#quickstart).
@@ -140,7 +140,7 @@ tasks, each in English and in Indonesian; qwen2.5:14b judged. Both were weakest 
 where 6 of 20 answers noticed the ambiguity, and both made up local facts (by Claude's reading). On faithfulness
 the judge's agreement with Claude's labels was modest (quadratic kappa 0.51, 95% interval 0.20 to 0.72, 28 answers).
 [Tables and limits](docs/studies.md#results). What each release added is in
-[the history](docs/history.md#whats-new-in-v020).
+[the history](docs/history.md#whats-new-in-v021).
 
 **The studies.** "Pre-registered" means the method was committed and pushed before the data it judges
 existed or was scored ([the commits](docs/preregistrations.md); for six tests the timestamps are too close

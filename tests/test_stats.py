@@ -124,6 +124,14 @@ class TestBootstrap:
         with pytest.raises(ValueError, match="level"):
             bootstrap_ci([1, 2], [1, 2], spearman, level=1.5)
 
+    @pytest.mark.parametrize("n", [2, 7, 8, 100])
+    def test_the_picks_are_randranges(self, n: int) -> None:
+        """Published intervals rest on these draws, so they must not change."""
+        seen: list[list[int]] = []
+        bootstrap_ci(range(n), range(n), lambda a, _: seen.append(list(a)), resamples=20, seed=3)
+        rng = random.Random(3)
+        assert seen == [[rng.randrange(n) for _ in range(n)] for _ in range(20)]
+
 
 class TestAgainstReferenceLibraries:
     """Optional cross-check: runs only where scikit-learn / SciPy are installed
