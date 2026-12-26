@@ -475,7 +475,10 @@ formula; that wasn't tried in Excel itself.
 **Known limits of the reports.** A judge run's manifest stores the path of the responses it judged
 as it was typed (with `/` as the separator, so it reads back on any OS), so a relative path works
 only from the same working directory; elsewhere the
-report says so and shows no response text (the scores and checks are still there). A judge run
+report says so and shows no response text (the scores and checks are still there). A run that was
+interrupted or killed is reported on the cases it reached, with a note that it didn't finish. A
+printed judge mean is rounded twice (to 3 decimals, then 2), so its last digit can be one too high
+or too low; the JSON has 3. A judge run
 made with another version of the suite keeps that version's check verdicts, the ones its judge
 saw: the report says so and leaves out the failed-check messages, and a diff against a run checked
 with the new version can show changes that come from the suite, not the model. A run judged several times
