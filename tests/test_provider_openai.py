@@ -187,6 +187,30 @@ def test_an_answer_with_an_error_field_keeps_the_answer(error: Any) -> None:
     assert generate(lambda req: httpx.Response(200, json={**ok(), "error": error})).text == "Hello!"
 
 
+@pytest.mark.parametrize("text", ["", "The capital of"])
+def test_an_error_inside_a_choice_is_not_an_answer(text: str) -> None:
+    # OpenRouter's shape when the model's host fails mid-answer. It was graded and cached as
+    # the model's answer: an empty one, or a fragment.
+    body = ok(text, "error")
+    body["choices"][0]["error"] = {"code": 502, "message": "Provider disconnected"}
+    with pytest.raises(ProviderError, match="Provider disconnected") as info:
+        generate(lambda req: httpx.Response(200, json=body))
+    assert info.value.retryable is True
+
+
+def test_an_error_next_to_empty_choices_is_reported() -> None:
+    body = {"error": {"code": 429, "message": "slow down"}, "choices": []}
+    with pytest.raises(ProviderError, match="slow down") as info:
+        generate(lambda req: httpx.Response(200, json=body))
+    assert info.value.retryable is True
+
+
+def test_content_that_is_not_text_is_an_error_not_an_empty_answer() -> None:
+    parts = [{"type": "text", "text": "Jakarta"}]
+    with pytest.raises(ProviderError, match="content is a list, not text"):
+        generate(lambda req: httpx.Response(200, json=ok(parts)))
+
+
 class TestConfig:
     def test_key_required_for_openai_itself(self, monkeypatch: pytest.MonkeyPatch) -> None:
         monkeypatch.delenv("OPENAI_API_KEY", raising=False)
@@ -211,7 +235,7 @@ class TestConfig:
         assert OpenAICompatProvider("gpt-4o-mini").base_url == "https://api.openai.com/v1"
 
     @pytest.mark.parametrize(
-        "url", ["localhost:8000/v1", "127.0.0.1:8000", "ftp://box/v1", "http://"]
+        "url", ["localhost:8000/v1", "127.0.0.1:8000", "ftp://box/v1", "http://", "http://[::1/v1"]
     )
     def test_scheme_less_or_bad_base_url_is_a_config_error(self, url: str) -> None:
         # Before, "localhost:8000/v1" failed every request with a transport

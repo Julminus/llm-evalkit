@@ -30,8 +30,12 @@ def require_http_url(url: str, *, provider: str) -> str:
     with a transport error that looks transient and gets retried.
     """
     url = url.strip().rstrip("/")
-    parts = urlsplit(url)
-    if parts.scheme not in {"http", "https"} or not parts.netloc:
+    try:
+        parts = urlsplit(url)
+        valid = parts.scheme in {"http", "https"} and bool(parts.netloc)
+    except ValueError:  # "http://[::1/v1"
+        valid = False
+    if not valid:
         # Not shown: it may hold a password, and a URL that doesn't parse can't be redacted.
         raise ProviderConfigError(
             f"{provider}: the base URL must start with http:// or https://, "
@@ -64,6 +68,11 @@ def error_detail(resp: httpx.Response) -> str:
     except ValueError:
         text = resp.text.strip()
         return text[:_MAX_DETAIL] if text else resp.reason_phrase
+    return _reported(data)
+
+
+def _reported(data: object) -> str:
+    """The error message in a decoded body."""
     if isinstance(data, dict):
         err = data.get("error")
         if isinstance(err, str):  # Ollama: {"error": "model 'x' not found"}
@@ -112,22 +121,32 @@ def parse_response(resp: httpx.Response, *, provider: str) -> dict[str, Any]:
         raise ProviderError(f"{provider}: response is not JSON", retryable=False) from exc
     if not isinstance(data, dict):
         raise ProviderError(f"{provider}: expected a JSON object in the response", retryable=False)
-    err = data.get("error")
     # Some servers and proxies (OpenRouter, LiteLLM) report a failure inside a 200.
     # A body that also has an answer (OpenAI "choices", Ollama "message") keeps it.
-    if err and "choices" not in data and "message" not in data:
-        code = str(err.get("code")) if isinstance(err, dict) else ""
-        is_status = len(code) == 3 and code.isascii() and code.isdigit() and code[0] in "12345"
-        status = int(code) if is_status else None
-        raise ProviderError(
-            f"{provider}: error reported in an HTTP {resp.status_code} response: "
-            f"{error_detail(resp)}",
-            # The same policy as an HTTP status: retried only for a retryable code.
-            retryable=status in RETRYABLE_STATUS,
-            status=status,
+    if data.get("error") and not data.get("choices") and "message" not in data:
+        raise reported_error(
+            data,
+            provider=provider,
+            where=f"an HTTP {resp.status_code} response",
             retry_after=parse_retry_after(resp.headers.get("retry-after")),
         )
     return data
+
+
+def reported_error(
+    data: dict[str, Any], *, provider: str, where: str, retry_after: float | None = None
+) -> ProviderError:
+    """The failure in ``data["error"]``, retryable by the same policy as an HTTP status."""
+    err = data.get("error")
+    code = str(err.get("code")) if isinstance(err, dict) else ""
+    is_status = len(code) == 3 and code.isascii() and code.isdigit() and code[0] in "12345"
+    status = int(code) if is_status else None
+    return ProviderError(
+        f"{provider}: error reported in {where}: {_reported(data)}",
+        retryable=status in RETRYABLE_STATUS,
+        status=status,
+        retry_after=retry_after,
+    )
 
 
 def optional_int(value: object) -> int | None:
