@@ -454,6 +454,8 @@ def _unique_dir(path: Path) -> Path:
         try:
             candidate.mkdir(parents=True)
         except FileExistsError:
+            if not path.parent.is_dir():  # a file is in the way: no suffix will help
+                raise
             n += 1
             candidate = path.with_name(f"{path.name}-{n}")
             continue

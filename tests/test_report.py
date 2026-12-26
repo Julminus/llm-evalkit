@@ -343,6 +343,25 @@ def test_names_and_duplicates() -> None:
         load_runs([SMOKE_RESPONSES], SUITE, ["a", "b"])
 
 
+def test_a_log_named_from_its_own_folder_gets_the_folders_name(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    (tmp_path / "r1" / "sub").mkdir(parents=True)
+    monkeypatch.chdir(tmp_path / "r1")
+    assert default_name(Path("responses.jsonl")) == "r1"
+    monkeypatch.chdir(tmp_path / "r1" / "sub")
+    assert default_name(Path("../responses.jsonl")) == "r1"
+
+
+@pytest.mark.parametrize("status", ["running", "interrupted", "crashed", "complete"])
+def test_a_run_that_did_not_finish_is_noted(tmp_path: Path, status: str) -> None:
+    # A killed run keeps "running": its pass rate covers only the cases it reached.
+    shutil.copy(SMOKE_RESPONSES, tmp_path / "responses.jsonl")
+    (tmp_path / "manifest.json").write_text(json.dumps({"status": status}), "utf-8")
+    noted = any("didn't finish" in note for note in load_run(tmp_path, SUITE).notes)
+    assert noted is (status != "complete")
+
+
 def test_default_name() -> None:
     assert default_name(Path("runs/r1/responses.jsonl")) == "r1"
     assert default_name(Path("runs/r1/judgments.jsonl")) == "r1"

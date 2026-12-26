@@ -13,7 +13,13 @@ from urllib.parse import urlsplit
 
 import httpx
 
-from evalkit.providers._http import optional_int, post_json, redact_url, require_http_url
+from evalkit.providers._http import (
+    optional_int,
+    post_json,
+    redact_url,
+    reported_error,
+    require_http_url,
+)
 from evalkit.providers.base import (
     Completion,
     FinishReason,
@@ -91,10 +97,18 @@ class OpenAICompatProvider(Provider):
         if not isinstance(choices, list) or not choices or not isinstance(choices[0], dict):
             raise ProviderError("openai: response has no choices", retryable=False)
         choice = choices[0]
+        if choice.get("error"):  # OpenRouter: the model's host failed; any text is a fragment
+            raise reported_error(choice, provider=self.name, where="the response's choice")
         message = choice.get("message")
         if not isinstance(message, dict):
             raise ProviderError("openai: response choice has no message", retryable=False)
         content = message.get("content")
+        if content is not None and not isinstance(content, str):
+            # Some servers send a list of parts. Graded as "", it would be the model's failure.
+            raise ProviderError(
+                f"openai: the message content is a {type(content).__name__}, not text",
+                retryable=False,
+            )
         refusal = message.get("refusal")
         raw = choice.get("finish_reason")
         raw = raw if isinstance(raw, str) else None

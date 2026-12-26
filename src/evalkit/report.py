@@ -84,7 +84,9 @@ class RunError(ValueError):
 def default_name(path: Path) -> str:
     """A run log is ``runs/<run_id>/<log>.jsonl``: name it after the run."""
     if path.name in {"responses.jsonl", "judgments.jsonl"}:
-        return path.parent.name
+        name = path.parent.name
+        # "responses.jsonl" or "../responses.jsonl": the path itself doesn't say the run.
+        return name if name not in {"", ".."} else path.resolve().parent.name or path.stem
     return path.stem
 
 
@@ -284,6 +286,9 @@ def load_run(path: Path, suite: Suite, *, name: str | None = None) -> RunView:
     stale = _get(manifest, "suite", "digest") not in (None, suite_digest(suite))
     if stale:
         notes.append("made with a different version of the suite (its digest differs)")
+    status = _get(manifest, "status")
+    if status in {"running", "interrupted", "crashed"}:
+        notes.append(f"the run didn't finish (its manifest says {status!r}): cases may be missing")
     if _is_judgments(log):
         try:
             records = read_judgments(log)
